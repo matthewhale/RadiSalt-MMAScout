@@ -1,0 +1,52 @@
+{
+  "version": 2,
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8081
+  },
+  "engine": {
+    "gpu": 0,
+    "vision": "off",
+    "resident-experts": true,
+    "ple-io": "direct",
+    "vram-reserve-mib": 800,
+    "ram-reserve-mib": 10240
+  },
+  "models": [
+    {
+      "model": "E:\\Models\\basalt\\Qwen4-35B-A3B-NVFP4-MX8-MMAScout.basalt",
+      "alias": "qwen4-35b-a3b-nvfp4-mx8-mmascout",
+      "max-context": 262144,
+      "max-running": 4,
+      "kv": "nvfp4"
+    },
+    {
+      "model": "E:\\Models\\basalt\\Qwen4-35B-A3B-NVFP4-MMAScout.basalt",
+      "alias": "qwen4-35b-a3b-nvfp4-mmascout",
+      "max-context": 262144,
+      "max-running": 4,
+      "kv": "nvfp4"
+    },
+    {
+      "model": "E:\\Models\\basalt\\Inkling-2-Mini-NVFP4-MX8.basalt",
+      "alias": "inkling-2-mini-nvfp4-mx8",
+      "max-context": 131072,
+      "max-running": 4,
+      "kv": "int8"
+    },
+    {
+      "model": "E:\\Models\\basalt\\Inkling-2-Mini-Unbound-v3.1-NVFP4-q8.basalt",
+      "alias": "inkling-2-mini-unbound-v3.1-nvfp4-q8",
+      "max-context": 131072,
+      "max-running": 4,
+      "kv": "int8"
+    },
+    {
+      "model": "E:\\Models\\basalt\\DeepSeek-V4.1-Flash-1214-01.basalt",
+      "alias": "deepseek-v4.1-flash-1214",
+      "max-context": 65536,
+      "max-running": 1,
+      "kv": "int8"
+    }
+  ]
+}
