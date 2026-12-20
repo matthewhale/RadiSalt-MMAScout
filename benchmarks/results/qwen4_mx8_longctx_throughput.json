@@ -1,0 +1,50 @@
+{
+  "model": "qwen4-35b-a3b-nvfp4-mx8-mmascout",
+  "kv": "nvfp4",
+  "needle": [
+    {
+      "test": "needle-32k",
+      "target_tokens": 32000,
+      "actual_prompt_tokens": 43710,
+      "completion_tokens": 29,
+      "wall_s": 5.48,
+      "eff_prefill_tok_s": 7969.3,
+      "ok": true,
+      "passkey": "RADISALT-ALPHA-7391"
+    },
+    {
+      "test": "needle-64k",
+      "target_tokens": 64000,
+      "actual_prompt_tokens": 87330,
+      "completion_tokens": 34,
+      "wall_s": 10.12,
+      "eff_prefill_tok_s": 8627.3,
+      "ok": true,
+      "passkey": "MMASCOUT-OMEGA-4826"
+    },
+    {
+      "test": "needle-128k",
+      "target_tokens": 128000,
+      "actual_prompt_tokens": 174630,
+      "completion_tokens": 76,
+      "wall_s": 21.69,
+      "eff_prefill_tok_s": 8050.4,
+      "ok": true,
+      "passkey": "BLACKWELL-DELTA-9154"
+    }
+  ],
+  "throughput": {
+    "slot1": {
+      "slots": 1,
+      "completion_tokens": 512,
+      "wall_s": 3.2,
+      "tok_s": 160.1
+    },
+    "slot4": {
+      "slots": 4,
+      "total_completion_tokens": 2048,
+      "wall_s": 7.6,
+      "aggregate_tok_s": 269.5
+    }
+  }
+}

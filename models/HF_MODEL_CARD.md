@@ -53,7 +53,7 @@ Most local runners force an ugly tradeoff on 16 GB GPUs: either crush a 35B MoE 
 - **Shared Radix KV & Swarm-KV:** Prefix caching across sessions + RAM-parked conversation KV + DMA hot-swap across swarms.
 - **Speculative Decoding:** DFlash2 2-bit draft head (`K=7`) on AMD HIP / Strix Halo (`RAD2`) and native verify-window drafting on CUDA.
 - **Drop-In API Dialects:** Serves OpenAI (`/v1/chat/completions`, `/v1/responses`) and Anthropic (`/v1/messages`) endpoints plus structured JSON/grammar-constrained decoding.
-- **Live Memory & KV Console:** Browser UI showing exact resident VRAM/RAM/NVMe usage, live MoE expert routing heat, slot throughput, and Shared KV hit rates.
+- **Live Memory, Shared KV & Model Settings Console:** Browser UI showing exact resident VRAM/RAM/NVMe usage on a live **tessellated triangle memory map**, MoE routing heat, slot throughput, Shared KV hit rates, multi-model hot-swap dropdown, and a live **Model Settings modal** (`--max-context`, `--kv`, `--max-running`, VRAM/RAM reserves, Save & Reload).
 
 ---
 
@@ -61,14 +61,15 @@ Most local runners force an ugly tradeoff on 16 GB GPUs: either crush a 35B MoE 
 
 ### NVIDIA CUDA (`engines/cuda` — Single RTX 5060 Ti 16 GB + 64 GB RAM)
 
-| Benchmark / Workload | Result | Throughput | Memory Footprint |
-| --- | --- | --- | --- |
-| **AIME 2026 (Uncapped 128K)** | **29 / 30 (96.7%)** | `307–355 tok/s` (1-slot) | `14.6 GiB` VRAM |
-| **GSM8K-8 / HumanEval-8** | **8/8 (100%) · 8/8 (100%)** | `355 tok/s` (1-slot) | `14.6 GiB` VRAM |
-| **Long Context (`--kv nvfp4`)** | **`262,144` tokens** (`17.5k ctx/GiB`) | `215–312 tok/s` | `14.6 GiB` VRAM |
-| **8-Bot Parallel One-Shot Race** | **100/100** (Tetris 721L / 3D Horse 409L) | **`672.6 tok/s` agg** (`577 t/s` 3D) | `15.0 GiB` VRAM · `23.2 GiB` RAM free |
-| **32-Bot Swarm Concurrency** | **1.53M effective swarm ctx** | **`492.7 tok/s` agg** (`603 t/s` 8-bot warm) | `15.0 GiB` VRAM · `14.1 GiB` RAM free |
-| **Gen 6 PCIe DMA Swarm Hot-Swap** | **50 swarms × 16 bots (800 sessions)** | **`26.96 GB/s` DMA** (`4.38 ms` / 16k = **`468×`** vs cold prefill) | `0` leaked pages (`3.15 ms` GC) |
+| Benchmark / Workload | Pack | Result | Throughput | Memory Footprint |
+| --- | --- | --- | --- | --- |
+| **Long-Context Needle-in-a-Haystack (`--kv nvfp4`)** | `NVFP4+MXFP8` (`35.19 GiB`) | **3 / 3 (100%)** at **`43.7K` / `87.3K` / `174.6K`** actual prompt tokens | **`7,969–8,627 tok/s`** eff. prefill (`21.69 s` @ `174.6K`!) | `14.5 GiB` VRAM |
+| **GSM8K-16 / HumanEval-16 / Strict IFEval+JSON** | `NVFP4+MXFP8` (`35.19 GiB`) | **15/16 (93.8%)** · **15/16 (93.8%)** · **4/4 (100%)** | **`160.1 tok/s`** (1-slot) · **`269.5 tok/s`** (4-slot agg) | `14.5 GiB` VRAM |
+| **Uncapped AIME Stress (`aime-1-05` / `aime-1-07`)** | `NVFP4+MXFP8` (`35.19 GiB`) | **`4/4` (100%)** · **`4/4` (100%)** | Up to `12,966` tok deep proof @ `174.7 tok/s` | `14.5 GiB` VRAM |
+| **AIME 2026 (Uncapped 128K)** | `NVFP4` (`32.02 GiB`) | **29 / 30 (96.7%)** | `307–355 tok/s` (1-slot) | `14.6 GiB` VRAM |
+| **8-Bot Parallel One-Shot Race** | `NVFP4` (`32.02 GiB`) | **100/100** (Tetris 721L / 3D Horse 409L) | **`672.6 tok/s` agg** (`577 t/s` 3D) | `15.0 GiB` VRAM · `23.2 GiB` RAM free |
+| **32-Bot Swarm Concurrency** | `NVFP4` (`32.02 GiB`) | **1.53M effective swarm ctx** | **`492.7 tok/s` agg** (`603 t/s` 8-bot warm) | `15.0 GiB` VRAM · `14.1 GiB` RAM free |
+| **Gen 6 PCIe DMA Swarm Hot-Swap** | `NVFP4` (`32.02 GiB`) | **50 swarms × 16 bots (800 sessions)** | **`26.96 GB/s` DMA** (`4.38 ms` / 16k = **`468×`** vs cold prefill) | `0` leaked pages (`3.15 ms` GC) |
 
 ### AMD HIP (`engines/hip` — Strix Halo `gfx1151`, 128 GB Unified Memory)
 - **AIME 2026 (Problems 1–14, `k8v4` KV + DFlash2 `K=7`):** **14 / 14 (100%)**
@@ -88,7 +89,7 @@ To compare quantization honestly, **all tiny-context / token-cap truncations are
 | **`aime-1-07`** (ans `821`) | **FAIL** (`2,024` tok, got `4`) | capped (`2,048` tok) | — | **PASS `4 / 4` (100%)** *(uncapped, avg `7,550` tok, `63.0s`)* | `IQ3_XXS` finished cleanly under cap and emitted the wrong integer (`4`); `NVFP4+MXFP8` solved **4/4** (even a `12,966`-tok deep proof at `174.7 tok/s`). |
 | **`HumanEval/91`** (*is_bored*) | **FAIL** (`285` tok) | **FAIL** (`IQ3_XXS`, `766` tok) | **PASS** (`560` tok) | **PASS `4 / 6`** (`2/2` greedy · `2/4` @ `temp=0.6`) | Both `IQ3_XXS` packs failed cleanly; `NVFP4` & `NVFP4+MXFP8` pass reliably. |
 | **`HumanEval/0, 13, 39, 52, 78`** | PASS | **FAIL** (`5/5` on `IQ3_XXS`, `3/5` on `IQ3_S`) | **PASS** (`5/5`) | **PASS** (`9/10`) | Clean-finish coding regressions on sub-4-bit quants vs near-perfect pass on `NVFP4` / `MXFP8`. |
-| **Strict `ifeval`** | — | **0%** (`0/16` `IQ3_XXS`, `0/11` `Q2_0`) | — | — | Sub-4-bit quants collapse on strict formatting/instruction constraints. |
+| **Strict `ifeval` + JSON** | — | **0%** (`0/16` `IQ3_XXS`, `0/11` `Q2_0`) | — | **PASS `4 / 4` (100%)** | Lipogram ("no letter e"), exact 3 bullets, exact 8-word uppercase, and grammar-constrained JSON schema all pass. |
 
 ### Hidden Tax Even When `IQ3_XXS` Passes: 2×–3.2× Reasoning-Token Bloat
 Even on AIME problems where `IQ3_XXS` eventually lands on the right answer, quantization noise causes it to burn **2× to 3.2× more reasoning tokens** than `NVFP4`:

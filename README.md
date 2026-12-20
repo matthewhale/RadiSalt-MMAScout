@@ -73,10 +73,27 @@ RadiSalt brings MMAScout Gen 1–6 to NVIDIA GPUs so `32–475 GiB` frontier MoE
 | Model Pack | Pack Size | Hardware | Verified Result | Throughput |
 |---|---|---|---|---|
 | `Qwen4-35B-A3B` NVFP4 (`--kv nvfp4`, 262k ctx) | `32.02 GiB` | Single RTX 5060 Ti 16 GB | **29 / 30 (96.7%) AIME 2026** (`14.6 GiB` VRAM) | **307–355 tok/s** (single-stream) |
+| `Qwen4-35B-A3B` NVFP4+MXFP8 (`0,1,38,39`) — **Long-Context Needle (`--kv nvfp4`)** | `35.19 GiB` | Single RTX 5060 Ti 16 GB | **3 / 3 (100%)** at **`43.7K` / `87.3K` / `174.6K`** actual prompt tokens | **7,969–8,627 tok/s** eff. prefill (`21.69 s` @ `174.6K`!) |
+| `Qwen4-35B-A3B` NVFP4+MXFP8 (`0,1,38,39`) — **GSM8K-16 / HumanEval-16 / IFEval+JSON** | `35.19 GiB` | Single RTX 5060 Ti 16 GB | **15/16 (93.8%)** · **15/16 (93.8%)** · **4/4 (100%)** | **160.1 tok/s** (1-slot) · **269.5 tok/s** (4-slot agg) |
+| `Qwen4-35B-A3B` NVFP4+MXFP8 (`0,1,38,39`) — **Uncapped AIME Stress (`aime-1-05`, `aime-1-07`)** | `35.19 GiB` | Single RTX 5060 Ti 16 GB | **`4/4` (100%)** on `aime-1-05` · **`4/4` (100%)** on `aime-1-07` | Up to `12,966` tok deep proof @ `174.7 tok/s` |
 | `Qwen4-35B-A3B` NVFP4 — 8-Bot One-Shot Race | `32.02 GiB` | Single RTX 5060 Ti 16 GB | **100 / 100** | **672.6 tok/s** aggregate |
 | `Qwen4-35B-A3B` NVFP4 — 32-Bot Swarm Sweep | `32.02 GiB` | Single RTX 5060 Ti 16 GB | **1.53M** effective swarm context | **492.7 tok/s** aggregate |
 | Gen 6 Multi-Swarm PCIe DMA Hot-Swap (16k ctx) | `32.02 GiB` | Single RTX 5060 Ti 16 GB | `4.38 ms` restore (**468x** vs cold prefill, `0` leaked pages) | **26.96 GB/s** DMA |
 | `DeepSeek-V4.1-Flash-1214` (2-part split pack) | `475.67 GiB` | Single RTX 5060 Ti 16 GB + RAM + NVMe | Stage 4 verified 3-tier streaming | Interactive 16 GB execution |
+
+#### Why NVFP4 / NVFP4+MXFP8 Beats 16 GB-Fit `IQ3_XXS` & Sub-4-Bit Quants *(Truncations Excluded)*
+
+All comparisons below exclude tiny-context / token-cap truncations (only **clean-finish** outcomes are counted). Full raw JSON logs live in [`benchmarks/results/`](benchmarks/results/):
+
+| Test | `IQ3_XXS` (16 GB Fit) | `IQ3_XXS` / `IQ3_S` (Flash Next) | `NVFP4` (Basalt v0.9) | **`NVFP4+MXFP8` (MMAScout)** | Finding |
+|---|---|---|---|---|---|
+| **`aime-1-05`** (`279`) | **FAIL** (`2,048` tok, got `4`) | **FAIL** (`2,048` tok, got `8`/`3`) | **PASS** (`681` tok) | **PASS `4 / 4` (100%)** | All three `IQ3` runs drifted and missed; `NVFP4+MXFP8` solved 4/4 cleanly. |
+| **`aime-1-07`** (`821`) | **FAIL** (`2,024` tok, got `4`) | capped (`2,048` tok) | — | **PASS `4 / 4` (100%)** | `IQ3_XXS` finished cleanly under cap with wrong answer; `NVFP4+MXFP8` passed 4/4. |
+| **`HumanEval/91`** | **FAIL** (`285` tok) | **FAIL** (`IQ3_XXS`, `766` tok) | **PASS** (`560` tok) | **PASS `4 / 6`** (`2/2` greedy) | Clean-finish logic failure on both `IQ3_XXS` packs. |
+| **Strict `ifeval` + JSON** | — | **0%** (`0/16` `IQ3_XXS`, `0/11` `Q2_0`) | — | **PASS `4 / 4` (100%)** | Lipogram ("no letter e"), exact bullet count, word-count uppercase, & JSON schema all pass. |
+| **AIME Token Bloat** | **2.0×–3.2×** longer CoT | **2.0×–3.0×** longer CoT | **1.0×** baseline | Compact & exact | Even when `IQ3_XXS` passes (`aime-1-04/06/08`), quant noise burns 2–3.2× more tokens. |
+
+- **RadiSalt Web Console (`engines/cuda/serve/web/`):** Includes a live **tessellated triangle VRAM / System RAM / NVMe memory map** showing resident experts and routing heat, a unified **Shared KV** tab, a multi-model router dropdown (`models/radisalt-serve.json`), and a live **Model Settings modal** (`GET/POST /api/model/settings`) for editing context length, KV precision, concurrency slots, and VRAM/RAM reserves right from the browser.
 
 ### 2. MMAScout on AMD Strix Halo (`gfx1151`, 128 GB Unified Memory)
 

@@ -1,0 +1,373 @@
+{
+  "model": "qwen4-35b-a3b-nvfp4-mx8-mmascout",
+  "wall_s": 25.33,
+  "summary": {
+    "gsm8k": {
+      "passed": 15,
+      "total": 16,
+      "pct": 93.8,
+      "total_tokens": 3482,
+      "fails": [
+        "gsm-12"
+      ]
+    },
+    "humaneval": {
+      "passed": 15,
+      "total": 16,
+      "pct": 93.8,
+      "total_tokens": 3005,
+      "fails": [
+        "HumanEval/10"
+      ]
+    },
+    "ifeval_json": {
+      "passed": 4,
+      "total": 4,
+      "pct": 100.0,
+      "total_tokens": 1261,
+      "fails": []
+    }
+  },
+  "results": [
+    {
+      "suite": "gsm8k",
+      "id": "gsm-00",
+      "ok": true,
+      "exp": "18",
+      "got": "18",
+      "tok": 129,
+      "finish": "stop",
+      "s": 2.76
+    },
+    {
+      "suite": "gsm8k",
+      "id": "gsm-01",
+      "ok": true,
+      "exp": "3",
+      "got": "3",
+      "tok": 74,
+      "finish": "stop",
+      "s": 2.02
+    },
+    {
+      "suite": "gsm8k",
+      "id": "gsm-02",
+      "ok": true,
+      "exp": "70000",
+      "got": "70000",
+      "tok": 464,
+      "finish": "stop",
+      "s": 6.12
+    },
+    {
+      "suite": "gsm8k",
+      "id": "gsm-03",
+      "ok": true,
+      "exp": "540",
+      "got": "540",
+      "tok": 176,
+      "finish": "stop",
+      "s": 3.67
+    },
+    {
+      "suite": "gsm8k",
+      "id": "gsm-04",
+      "ok": true,
+      "exp": "20",
+      "got": "20",
+      "tok": 169,
+      "finish": "stop",
+      "s": 2.15
+    },
+    {
+      "suite": "gsm8k",
+      "id": "gsm-05",
+      "ok": true,
+      "exp": "64",
+      "got": "64",
+      "tok": 170,
+      "finish": "stop",
+      "s": 2.43
+    },
+    {
+      "suite": "gsm8k",
+      "id": "gsm-06",
+      "ok": true,
+      "exp": "260",
+      "got": "260",
+      "tok": 158,
+      "finish": "stop",
+      "s": 1.52
+    },
+    {
+      "suite": "gsm8k",
+      "id": "gsm-07",
+      "ok": true,
+      "exp": "160",
+      "got": "160",
+      "tok": 260,
+      "finish": "stop",
+      "s": 2.92
+    },
+    {
+      "suite": "gsm8k",
+      "id": "gsm-08",
+      "ok": true,
+      "exp": "45",
+      "got": "45",
+      "tok": 345,
+      "finish": "stop",
+      "s": 3.87
+    },
+    {
+      "suite": "gsm8k",
+      "id": "gsm-09",
+      "ok": true,
+      "exp": "460",
+      "got": "460",
+      "tok": 179,
+      "finish": "stop",
+      "s": 1.9
+    },
+    {
+      "suite": "gsm8k",
+      "id": "gsm-10",
+      "ok": true,
+      "exp": "366",
+      "got": "366",
+      "tok": 195,
+      "finish": "stop",
+      "s": 2.08
+    },
+    {
+      "suite": "gsm8k",
+      "id": "gsm-11",
+      "ok": true,
+      "exp": "694",
+      "got": "694",
+      "tok": 166,
+      "finish": "stop",
+      "s": 1.73
+    },
+    {
+      "suite": "gsm8k",
+      "id": "gsm-12",
+      "ok": false,
+      "exp": "13",
+      "got": "12",
+      "tok": 243,
+      "finish": "stop",
+      "s": 3.27
+    },
+    {
+      "suite": "gsm8k",
+      "id": "gsm-13",
+      "ok": true,
+      "exp": "18",
+      "got": "18",
+      "tok": 380,
+      "finish": "stop",
+      "s": 5.91
+    },
+    {
+      "suite": "gsm8k",
+      "id": "gsm-14",
+      "ok": true,
+      "exp": "60",
+      "got": "60",
+      "tok": 191,
+      "finish": "stop",
+      "s": 2.01
+    },
+    {
+      "suite": "gsm8k",
+      "id": "gsm-15",
+      "ok": true,
+      "exp": "125",
+      "got": "125",
+      "tok": 183,
+      "finish": "stop",
+      "s": 2.1
+    },
+    {
+      "suite": "humaneval",
+      "id": "HumanEval/0",
+      "ok": true,
+      "tok": 213,
+      "finish": "stop",
+      "s": 2.46,
+      "err": ""
+    },
+    {
+      "suite": "humaneval",
+      "id": "HumanEval/1",
+      "ok": true,
+      "tok": 347,
+      "finish": "stop",
+      "s": 3.9,
+      "err": ""
+    },
+    {
+      "suite": "humaneval",
+      "id": "HumanEval/2",
+      "ok": true,
+      "tok": 134,
+      "finish": "stop",
+      "s": 1.67,
+      "err": ""
+    },
+    {
+      "suite": "humaneval",
+      "id": "HumanEval/3",
+      "ok": true,
+      "tok": 161,
+      "finish": "stop",
+      "s": 1.62,
+      "err": ""
+    },
+    {
+      "suite": "humaneval",
+      "id": "HumanEval/4",
+      "ok": true,
+      "tok": 235,
+      "finish": "stop",
+      "s": 2.89,
+      "err": ""
+    },
+    {
+      "suite": "humaneval",
+      "id": "HumanEval/5",
+      "ok": true,
+      "tok": 180,
+      "finish": "stop",
+      "s": 3.04,
+      "err": ""
+    },
+    {
+      "suite": "humaneval",
+      "id": "HumanEval/6",
+      "ok": true,
+      "tok": 211,
+      "finish": "stop",
+      "s": 2.06,
+      "err": ""
+    },
+    {
+      "suite": "humaneval",
+      "id": "HumanEval/7",
+      "ok": true,
+      "tok": 116,
+      "finish": "stop",
+      "s": 0.96,
+      "err": ""
+    },
+    {
+      "suite": "humaneval",
+      "id": "HumanEval/8",
+      "ok": true,
+      "tok": 159,
+      "finish": "stop",
+      "s": 1.73,
+      "err": ""
+    },
+    {
+      "suite": "humaneval",
+      "id": "HumanEval/9",
+      "ok": true,
+      "tok": 162,
+      "finish": "stop",
+      "s": 1.75,
+      "err": ""
+    },
+    {
+      "suite": "humaneval",
+      "id": "HumanEval/10",
+      "ok": false,
+      "tok": 411,
+      "finish": "stop",
+      "s": 4.91,
+      "err": "AssertionError()"
+    },
+    {
+      "suite": "humaneval",
+      "id": "HumanEval/11",
+      "ok": true,
+      "tok": 157,
+      "finish": "stop",
+      "s": 2.12,
+      "err": ""
+    },
+    {
+      "suite": "humaneval",
+      "id": "HumanEval/12",
+      "ok": true,
+      "tok": 160,
+      "finish": "stop",
+      "s": 1.37,
+      "err": ""
+    },
+    {
+      "suite": "humaneval",
+      "id": "HumanEval/13",
+      "ok": true,
+      "tok": 119,
+      "finish": "stop",
+      "s": 1.3,
+      "err": ""
+    },
+    {
+      "suite": "humaneval",
+      "id": "HumanEval/14",
+      "ok": true,
+      "tok": 117,
+      "finish": "stop",
+      "s": 1.65,
+      "err": ""
+    },
+    {
+      "suite": "humaneval",
+      "id": "HumanEval/15",
+      "ok": true,
+      "tok": 123,
+      "finish": "stop",
+      "s": 1.66,
+      "err": ""
+    },
+    {
+      "suite": "ifeval_json",
+      "id": "ifeval-no-letter-e",
+      "ok": true,
+      "tok": 466,
+      "finish": "stop",
+      "s": 5.13,
+      "reply_preview": "A fat cat sits on a warm brick wall in a sunny spot. Its fur soaks up sunlight, and its tail hangs down, twitching slowly. It naps, calm and"
+    },
+    {
+      "suite": "ifeval_json",
+      "id": "ifeval-exact-3-bullets",
+      "ok": true,
+      "tok": 357,
+      "finish": "stop",
+      "s": 4.91,
+      "reply_preview": "- **Higher accuracy than INT4 at the same bit-width:** NVFP4 uses an E2M1 floating-point element format with two-level scaling (16-element b"
+    },
+    {
+      "suite": "ifeval_json",
+      "id": "ifeval-uppercase-word-count",
+      "ok": true,
+      "tok": 118,
+      "finish": "stop",
+      "s": 2.07,
+      "reply_preview": "GRAPHICS PROCESSING UNITS POWER MODERN GAMING AND AI."
+    },
+    {
+      "suite": "ifeval_json",
+      "id": "json-schema-strict",
+      "ok": true,
+      "tok": 320,
+      "finish": "stop",
+      "s": 3.48,
+      "reply_preview": "{\n  \"engine\": \"Unknown\",\n  \"tiers\": [\n    \"Tier 1\",\n    \"Tier 2\",\n    \"Tier 3\"\n  ],\n  \"max_context\": 262144\n}"
+    }
+  ]
+}
