@@ -92,21 +92,30 @@ let mapKey = "", easeSeq = 0;
 const MAP_CELLS = 576;   // the engine's map: every model's experts (or a dense model's weights) over 576 rounded tiles
 const MAP_SHAPES = [72, 64, 48, 36, 32, 24, 18, 16, 12];
 let mapCols = 36;
-function mapLayout(N, W, H, g = 2.5, pad = 0) {
+function mapLayout(N, W, H, g = 2.0, pad = 0) {
+  // Alternating up/down tessellated triangles: each triangle has width tw and height th = tw * 0.866;
+  // horizontally adjacent triangles overlap by half-width (sx = tw * 0.56), so a row of c triangles spans (c - 1) * sx + tw.
   if (N === MAP_CELLS) {
     let best = null;
     for (const c of MAP_SHAPES) {
-      const r = N / c, wW = (W - (c + pad - 1) * g) / (c + pad), wH = (H - (r - 1) * g) / r, s = Math.max(3, Math.min(wW, wH));
-      if (!best || s > best.w + .01 || (Math.abs(s - best.w) <= .01 && c === 36)) best = { c, r, w: s, h: s };
+      const r = N / c;
+      const twW = (W - pad * 10) / ((c - 1) * 0.56 + 1);
+      const thH = (H - (r - 1) * g) / r;
+      const tw = Math.max(5, Math.min(twW, thH / 0.866));
+      const th = tw * 0.866;
+      if (!best || tw > best.w + .01 || (Math.abs(tw - best.w) <= .01 && c === 36)) best = { c, r, w: tw, h: th };
     }
     return best;
   }
   let best = null;
-  for (let c = 8; c <= 90; c++) {
-    const r = Math.ceil(N / c), s = Math.min((W - (c - 1) * g) / c, (H - (r - 1) * g) / r);
-    if (s > 3 && (!best || s > best.w)) best = { c, r, w: s, h: s };
+  for (let c = 12; c <= 96; c++) {
+    const r = Math.ceil(N / c);
+    const twW = W / ((c - 1) * 0.56 + 1);
+    const thH = (H - (r - 1) * g) / r;
+    const tw = Math.min(twW, thH / 0.866);
+    if (tw > 5 && (!best || tw > best.w)) best = { c, r, w: tw, h: tw * 0.866 };
   }
-  return best || { c: 40, r: Math.ceil(N / 40), w: 8, h: 8 };
+  return best || { c: 40, r: Math.ceil(N / 40), w: 10, h: 8.66 };
 }
 function snapMap() {
   easeSeq++;
@@ -131,28 +140,35 @@ function buildMap(N, pad = 0) {
   const key = `${N}|${W}x${H}|${pad}`;
   if (key === mapKey) return true;
   mapKey = key;
-  const g = 2.5, { c, r, w, h } = mapLayout(N, W, H, g, pad), sx = w + g, sy = h + g;
+  const g = 2.0, { c, r, w, h } = mapLayout(N, W, H, g, pad);
+  const sx = w * 0.56, sy = h + g;
   mapCols = c;
-  const usedH = r * sy - g, ox = 1 + pad * sx, oy = Math.max(0, (H - usedH) / 2);
-  const rad = Math.min(3, Math.max(1.2, w * .24)).toFixed(1);
+  const usedW = (c - 1) * sx + w, usedH = r * sy - g;
+  const ox = Math.max(1, (W - usedW) / 2), oy = Math.max(0, (H - usedH) / 2);
   let p = "";
-  const xs = new Float32Array(N), ys = new Float32Array(N);
+  const xs = new Float32Array(N), ys = new Float32Array(N), dirs = new Uint8Array(N);
   for (let i = 0; i < N; i++) {
     const row = Math.floor(i / c), col = i % c;
-    const rx = ox + col * sx, ry = oy + row * sy;
-    xs[i] = rx + w / 2; ys[i] = ry + h / 2;
-    p += `<rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${rad}"/>`;
+    const up = ((row + col) & 1) === 0;
+    const x = ox + col * sx, y = oy + row * sy;
+    xs[i] = x + w / 2;
+    ys[i] = up ? (y + h * 0.62) : (y + h * 0.38);
+    dirs[i] = up ? 1 : 0;
+    const pts = up
+      ? `${(x + w / 2).toFixed(1)},${y.toFixed(1)} ${(x + w).toFixed(1)},${(y + h).toFixed(1)} ${x.toFixed(1)},${(y + h).toFixed(1)}`
+      : `${x.toFixed(1)},${y.toFixed(1)} ${(x + w).toFixed(1)},${y.toFixed(1)} ${(x + w / 2).toFixed(1)},${(y + h).toFixed(1)}`;
+    p += `<polygon points="${pts}"/>`;
   }
   snapMap();
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${p}</svg><canvas class="act" aria-hidden="true"></canvas>`;
-  actGeom(el.lastElementChild, W, H, xs, ys, w / 2, sx);
+  actGeom(el.lastElementChild, W, H, xs, ys, w, h, dirs);
   easeMap();
   return true;
 }
-// cls[i], op[i]: each cell's class and fill opacity ("" keeps the stylesheet's)
+// cls[i], op[i]: each triangle's class and fill opacity ("" keeps the stylesheet's)
 function paintMap(cls, op, pad = 0) {
   if (document.hidden || !buildMap(cls.length, pad)) return;
-  $("#exp-map").querySelectorAll("rect").forEach((el, i) => {
+  $("#exp-map").querySelectorAll("polygon").forEach((el, i) => {
     if (el.getAttribute("class") !== cls[i]) el.setAttribute("class", cls[i]);
     if (el.style.fillOpacity !== op[i]) el.style.fillOpacity = op[i];
   });
@@ -173,26 +189,28 @@ function drawSplit(tiers, tip) {
 }
 function drawExpertMap(map) {
   const per = Math.max(1, Math.round(map.total / map.tier.length));
-  // the stone: each cell's tier at a low opacity, lifted by its recent lookups against the typical cell's
+  // Vivid base visibility so resident VRAM experts, RAM experts, and NVMe spill are clearly seen even at idle
   const med = [...map.recent].sort((a, b) => a - b)[map.recent.length >> 1] || 1;
-  paintMap(map.tier.map(t => TIERS[t] || "t2"), map.recent.map(v => (.14 + .26 * (1 - Math.exp(-(v || 0) / med / 6))).toFixed(2)));
+  paintMap(
+    map.tier.map(t => TIERS[t] || "t2"),
+    map.recent.map((v, i) => {
+      const base = map.tier[i] === 0 ? 0.72 : map.tier[i] === 1 ? 0.74 : map.tier[i] === 3 ? 0.85 : 0.48;
+      return Math.min(0.98, base + 0.24 * (1 - Math.exp(-(v || 0) / med / 4))).toFixed(2);
+    })
+  );
   XA.sweep = null;
   actFeed(map.routed);
   $("#exp-map").title = BTI18N.t('experts.mapTitle', { cells: fmt(map.tier.length), total: fmt(map.total), per: fmt(per) });
 }
 
-/* ---- the experts at work: a canvas over the cells draws the routing in every mode, over the tier colours. Each cell's lookups a second
-   (the server's map, once a second, the sum of its experts') set its heat, which rises fast and cools slowly in the ember scale of the decode
-   number; between frames each cell sparks at its own measured rate (scaled down so the whole map sparks ~90 times a
-   second at most), and the busiest cells send out a hex ripple. Only drawn while there is heat, paused in a hidden tab;
-   prefers-reduced-motion keeps the heat and drops the sparks and ripples, one still frame a second. ---- */
-const XA = { sweep: null, cv: null, W: 0, H: 0, xs: null, ys: null, R: 0, sx: 0, rate: null, base: 0, scale: 1, heat: null, spark: null, rip: [], raf: 0, last: 0, spr: 0 };
-function actGeom(cv, W, H, xs, ys, R, sx) {
+/* ---- the experts at work: a canvas over the triangles draws live routing heat over the tier colours ---- */
+const XA = { sweep: null, cv: null, W: 0, H: 0, xs: null, ys: null, dirs: null, R: 0, th: 0, rate: null, base: 0, scale: 1, heat: null, spark: null, rip: [], raf: 0, last: 0, spr: 0 };
+function actGeom(cv, W, H, xs, ys, tw, th, dirs) {
   const dpr = Math.min(2, devicePixelRatio || 1);
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   cv.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
   const n = xs.length, keep = XA.heat && XA.heat.length === n;
-  Object.assign(XA, { cv, W, H, xs, ys, R, sx, rip: [] });
+  Object.assign(XA, { cv, W, H, xs, ys, dirs, R: tw * 0.5, th, rip: [] });
   if (!keep) { XA.heat = new Float32Array(n); XA.spark = new Float32Array(n); XA.rate = null; }
   actKick();
 }
@@ -228,23 +246,28 @@ function actLoop(now) {
   const busy = actFrame(dt);
   if (busy) XA.raf = requestAnimationFrame(actLoop);
 }
-function actHex(g, x, y, R) {
-  const s = R * 2, rad = Math.min(3.5, Math.max(1.2, R * .48));
+function actTri(g, x, y, R, up) {
+  const hw = R, hh = R * 0.866;
   g.beginPath();
-  if (typeof g.roundRect === "function") g.roundRect(x - R, y - R, s, s, rad);
-  else g.rect(x - R, y - R, s, s);
+  if (up) {
+    g.moveTo(x, y - hh * 1.24);
+    g.lineTo(x + hw, y + hh * 0.76);
+    g.lineTo(x - hw, y + hh * 0.76);
+  } else {
+    g.moveTo(x - hw, y - hh * 0.76);
+    g.lineTo(x + hw, y - hh * 0.76);
+    g.lineTo(x, y + hh * 1.24);
+  }
   g.closePath();
 }
 // one frame, dt seconds after the last (0: a still frame); true while anything is left to draw
 function sweepFrame(dt) {
-  // the forward pass a row at a time: each row a band of layers, top to bottom; the row being read lights whole, the ones
-  // above fade behind it. One pass shown per sweep, quicker as decode is (log scale)
   const g = XA.cv.getContext("2d"), n = XA.heat.length, R = XA.R, sw = XA.sweep, rows = Math.ceil(n / mapCols);
   g.clearRect(0, 0, XA.W, XA.H);
   const period = clamp(3.4 - .5 * Math.log2(Math.max(1, sw.tps) / 25), 1.6, 3.4);
   const row0 = Math.floor(sw.pos) % rows;
   if (sw.on && dt) { sw.pos += dt * rows / period * (sw.slow[row0] ? .3 : 1); if (sw.pos >= rows) sw.pos -= rows; }
-  const row = Math.floor(sw.pos) % rows, band = sw.prefill ? 3 : 1, down = 1 - Math.exp(-dt / (period / rows * 3.2));   // a trail of a few rows
+  const row = Math.floor(sw.pos) % rows, band = sw.prefill ? 3 : 1, down = 1 - Math.exp(-dt / (period / rows * 3.2));
   let busy = sw.on;
   for (let i = 0; i < n; i++) {
     let d = row - Math.floor(i / mapCols); if (d < 0) d += rows;
@@ -252,9 +275,9 @@ function sweepFrame(dt) {
     let h = XA.heat[i]; h = t > h ? t : h + (t - h) * down; XA.heat[i] = h;
     if (h > .01) busy = true;
     if (h < .04) continue;
-    const col = heatAt(.3 + .5 * h);
-    g.globalAlpha = Math.min(1, h * 1.05); g.fillStyle = col; actHex(g, XA.xs[i], XA.ys[i], R * .96); g.fill();
-    if (h > .6) { g.globalAlpha = (h - .6) * .5; g.lineWidth = 1; g.strokeStyle = heatAt(.86); actHex(g, XA.xs[i], XA.ys[i], R * .96); g.stroke(); }
+    const col = heatAt(.3 + .5 * h), up = XA.dirs ? XA.dirs[i] === 1 : true;
+    g.globalAlpha = Math.min(1, h * 1.05); g.fillStyle = col; actTri(g, XA.xs[i], XA.ys[i], R * .96, up); g.fill();
+    if (h > .6) { g.globalAlpha = (h - .6) * .5; g.lineWidth = 1; g.strokeStyle = heatAt(.86); actTri(g, XA.xs[i], XA.ys[i], R * .96, up); g.stroke(); }
   }
   g.globalAlpha = 1;
   return busy;
@@ -263,14 +286,13 @@ function actFrame(dt) {
   if (XA.sweep) return sweepFrame(dt);
   const g = XA.cv.getContext("2d"), n = XA.heat.length, R = XA.R, rate = XA.rate;
   g.clearRect(0, 0, XA.W, XA.H);
-  const up = 1 - Math.exp(-dt / .25), down = 1 - Math.exp(-dt / 1.4), fade = Math.exp(-dt / .28);
-  // sparks: Poisson at each cell's own rate, all of them scaled to ~90 a second at most
+  const upSpeed = 1 - Math.exp(-dt / .25), down = 1 - Math.exp(-dt / 1.4), fade = Math.exp(-dt / .28);
   const k = rate && XA.spr > 0 ? Math.min(1, 70 / XA.spr) : 0;
   let busy = false;
   for (let i = 0; i < n; i++) {
     const t = actTarget(i);
     let h = XA.heat[i];
-    if (dt) h += (t - h) * (t > h ? up : down);
+    if (dt) h += (t - h) * (t > h ? upSpeed : down);
     XA.heat[i] = h;
     let s = XA.spark[i] * (dt ? fade : 1);
     if (dt && k && rate[i] > 0 && Math.random() < rate[i] * k * dt) {
@@ -281,25 +303,23 @@ function actFrame(dt) {
     const v = Math.max(h, s * .9);
     if (v > .01) busy = true;
     if (v < .04) continue;
-    // the cell: the ember scale by heat, a spark lifts it toward gold
-    const col = heatAt(.3 + .56 * Math.min(1, h + s * .45));
+    const col = heatAt(.38 + .56 * Math.min(1, h + s * .45)), isUp = XA.dirs ? XA.dirs[i] === 1 : true;
     g.globalCompositeOperation = "source-over";
     g.globalAlpha = Math.min(1, v * 1.15);
     g.fillStyle = col;
-    actHex(g, XA.xs[i], XA.ys[i], R * .96); g.fill();
+    actTri(g, XA.xs[i], XA.ys[i], R * .96, isUp); g.fill();
     g.globalCompositeOperation = "lighter";
-    if (s > .3) { g.globalAlpha = (s - .3) * .8; g.fillStyle = heatAt(.9); actHex(g, XA.xs[i], XA.ys[i], R * .5); g.fill(); }
-    // the glow: a wider, faint hex around the hot ones
-    if (v > .5) { g.globalAlpha = (v - .5) * .3; g.fillStyle = col; actHex(g, XA.xs[i], XA.ys[i], R * 2); g.fill(); }
+    if (s > .3) { g.globalAlpha = (s - .3) * .8; g.fillStyle = heatAt(.92); actTri(g, XA.xs[i], XA.ys[i], R * .52, isUp); g.fill(); }
+    if (v > .5) { g.globalAlpha = (v - .5) * .28; g.fillStyle = col; actTri(g, XA.xs[i], XA.ys[i], R * 1.8, isUp); g.fill(); }
   }
   g.globalCompositeOperation = "lighter";
-  // the ripples: an ember hex outline that widens and fades over ~0.9 s
   g.lineWidth = 1;
   XA.rip = XA.rip.filter(r => (r.a += dt / .9) < 1);
   for (const r of XA.rip) {
+    const isUp = XA.dirs ? XA.dirs[r.i] === 1 : true;
     g.globalAlpha = .28 * (1 - r.a) * (1 - r.a);
-    g.strokeStyle = heatAt(.7 + .16 * (1 - r.a));
-    actHex(g, XA.xs[r.i], XA.ys[r.i], R * (1.1 + r.a * 2.4)); g.stroke();
+    g.strokeStyle = heatAt(.72 + .18 * (1 - r.a));
+    actTri(g, XA.xs[r.i], XA.ys[r.i], R * (1.1 + r.a * 2.1), isUp); g.stroke();
   }
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
   return busy || XA.rip.length > 0 || (rate != null && XA.spr > 0);
@@ -339,7 +359,28 @@ function drawExperts(eng, r, peers) {
     : `<span>${held ? esc(BTI18N.t('experts.heldInVramLine', { slots: fmt(Math.min(eng.expert_slots, eng.expert_total)), total: fmt(eng.expert_total) })) : ""}</span><span>${resident ? esc(BTI18N.t('experts.allInVram')) : hit == null ? (r ? esc(BTI18N.t('experts.noLookupsReported')) : esc(BTI18N.t('experts.noRequestYet'))) : esc(BTI18N.t('experts.lastRequestLookups'))}</span>`);
   if (map) return drawExpertMap(map);
   actFeed(null);
-  drawSplit(tiers, hit == null ? "" : [BTI18N.t('experts.splitTitle', { cells: SPLIT_CELLS }), held].filter(Boolean).join("\n"));
+  // Even before the first request or when no per-expert map is streamed, paint the triangles by actual resident memory breakdown
+  const hw = M.hardware || {}, g0 = (hw.gpus || [])[0] || {}, vp = g0.vram_parts || {}, rp = hw.ram_parts || {};
+  const conv = M.conversation || {};
+  const expVram = num(vp.experts) ? vp.experts : 0;
+  const kvVram = num(vp.kv) ? vp.kv : 0;
+  const denseVram = num(eng.gpu_weight_bytes) ? Math.max(0, eng.gpu_weight_bytes - expVram) : (num(vp.other) ? vp.other : 0);
+  const expRam = num(rp.experts) ? rp.experts : (num(eng.host_weight_bytes) ? eng.host_weight_bytes : 0);
+  const kvRam = num(conv.bytes) ? conv.bytes : 0;
+  const nvmeB = spill && num(spill.bytes) ? spill.bytes : 0;
+  const memTiers = [
+    ["Dense/Trunk", "var(--t-dense)", denseVram, "t-dense"],
+    ["Hot Experts (VRAM)", T_VRAM, expVram, "t0"],
+    ["KV Cache (VRAM)", "var(--t-kv)", kvVram, "t-kv"],
+    ["Parked KV (RAM)", "var(--t-kv-ram)", kvRam, "t-kv-ram"],
+    ["Cold Experts (RAM)", T_CPU, expRam, "t2"],
+    ["NVMe Spill", T_SSD, nvmeB, "t3"],
+  ].filter(x => x[2] > 0);
+  if (memTiers.length > 0) {
+    drawSplit(memTiers, "Memory map by resident bytes: Dense/Trunk (green), Hot Experts in VRAM (cyan), KV Cache (indigo), Cold Experts in RAM (slate), NVMe Spill (amber)");
+  } else {
+    drawSplit(tiers, hit == null ? "" : [BTI18N.t('experts.splitTitle', { cells: SPLIT_CELLS }), held].filter(Boolean).join("\n"));
+  }
 }
 // the weights of a dense model, drawn like the experts: where they sit (VRAM, RAM, SSD), by bytes. The token embedding and the
 // vision encoder kept in RAM on purpose count in the RAM tier; weights spilled to RAM or the SSD add a warning
@@ -687,21 +728,24 @@ function saverLayout() {
   const c = $("#ss"), r = c.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
   SS.W = r.width; SS.H = r.height; c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
   c.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
-  const step = SS.R * 2 + 6;
+  const tw = SS.R * 2, th = tw * 0.866, sx = tw * 0.56, sy = th + 4;
   SS.cells = [];
-  for (let y = SS.R + 4, row = 0; y < SS.H + SS.R; y += step, row++)
-    for (let x = SS.R + 4, col = 0; x < SS.W + SS.R; x += step, col++)
-      SS.cells.push({ x, y, base: STONE[(row * 7 + col * 13) % STONE.length] });
+  for (let y = 0, row = 0; y < SS.H + th; y += sy, row++)
+    for (let x = 0, col = 0; x < SS.W + tw; x += sx, col++)
+      SS.cells.push({ x: x + tw / 2, y: y + th / 2, up: ((row + col) & 1) === 0, base: STONE[(row * 7 + col * 13) % STONE.length] });
   if (!SS.cells.length) return;
   const near = (px, py) => SS.cells.reduce((b, c, i) => Math.hypot(c.x - px, c.y - py) < Math.hypot(SS.cells[b].x - px, SS.cells[b].y - py) ? i : b, 0);
   const m = SS.cells[near(SS.W / 2, SS.H * .44)];
-  SS.mark = [near(m.x, m.y), near(m.x + step, m.y), near(m.x, m.y + step), near(m.x + step, m.y + step)];
+  SS.mark = [near(m.x, m.y), near(m.x + sx, m.y), near(m.x - sx, m.y), near(m.x, m.y + sy)];
 }
-function hexPath(g, x, y, R) {
-  const s = (R - 1.5) * 2;
+function hexPath(g, x, y, R, up = true) {
+  const hw = R - 1, hh = hw * 0.866;
   g.beginPath();
-  if (typeof g.roundRect === "function") g.roundRect(x - s / 2, y - s / 2, s, s, 5);
-  else g.rect(x - s / 2, y - s / 2, s, s);
+  if (up) {
+    g.moveTo(x, y - hh); g.lineTo(x + hw, y + hh); g.lineTo(x - hw, y + hh);
+  } else {
+    g.moveTo(x - hw, y - hh); g.lineTo(x + hw, y - hh); g.lineTo(x, y + hh);
+  }
   g.closePath();
 }
 function saverFrame(still) {
@@ -722,7 +766,7 @@ function saverFrame(still) {
     if (h != null) col = h > .65 ? mix([56, 189, 248], [125, 211, 252], (h - .65) / .35) : mix(col, [56, 189, 248], Math.min(1, h / .65) * .7);
     const mi = SS.mark.indexOf(i);
     if (mi >= 0) col = markCols[mi];
-    hexPath(g, c.x, c.y, SS.R); g.fillStyle = `rgb(${col})`; g.fill();
+    hexPath(g, c.x, c.y, SS.R, c.up); g.fillStyle = `rgb(${col})`; g.fill();
   });
 }
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;

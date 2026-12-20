@@ -95,17 +95,22 @@ function slotSections(slot, series, reqs, size) {
   const history = `<section><h4>${esc(BTI18N.t('slots.recent'))}</h4>${H.length ? `<table class="mini"><thead><tr><th>${esc(BTI18N.t('slots.thTime'))}</th><th>${esc(BTI18N.t('slots.thEndpoint'))}</th><th class="r">${esc(BTI18N.t('slots.thOut'))}</th><th class="r">${esc(BTI18N.t('slots.tokS'))}</th></tr></thead><tbody>${H.map(r => `<tr><td>${clock(r.time * 1000)}</td><td class="dim">${esc(ep(r.path))}</td><td class="r">${fmt(r.output_tokens)}</td><td class="r">${num(r.decode_tok_s) ? r.decode_tok_s.toFixed(1) : "-"}</td></tr>`).join("")}</tbody></table>` : `<div class="dim">${esc(BTI18N.t('slots.noneYet'))}</div>`}</section>`;
   return { request, context, drafting, experts, history, where };
 }
-// a small block of rounded-square memory tiles in the tier colours, echoing the hero map: 60 cells, one per 1/60 of this slot's lookups
+// a small tessellated triangle block in the tier colours, echoing the hero memory map: 60 triangles
 function cellBlock(parts) {
   const C = 15, R = 4, n = C * R, tot = parts.reduce((a, p) => a + p[1], 0) || 1;
   const k = parts.map(p => Math.round(p[1] / tot * n)); k[0] += n - k.reduce((a, b) => a + b, 0);
   const col = []; parts.forEach((p, i) => { for (let j = 0; j < k[i]; j++) col.push(p[0]); });
-  const s = 9.5, gap = 2, step = s + gap;
+  const tw = 11, th = 9.5, sx = tw * 0.56, sy = th + 1.5;
   let g = "";
   for (let r = 0, i = 0; r < R; r++) for (let c = 0; c < C; c++, i++) {
-    g += `<rect x="${(c * step).toFixed(1)}" y="${(r * step).toFixed(1)}" width="${s}" height="${s}" rx="2.2" fill="${col[i]}"/>`;
+    const up = (r + c) % 2 === 0;
+    const x = c * sx, y = r * sy;
+    const pts = up
+      ? `${(x + tw / 2).toFixed(1)},${y.toFixed(1)} ${(x + tw).toFixed(1)},${(y + th).toFixed(1)} ${x.toFixed(1)},${(y + th).toFixed(1)}`
+      : `${x.toFixed(1)},${y.toFixed(1)} ${(x + tw).toFixed(1)},${y.toFixed(1)} ${(x + tw / 2).toFixed(1)},${(y + th).toFixed(1)}`;
+    g += `<polygon points="${pts}" fill="${col[i]}"/>`;
   }
-  return `<svg class="cb" viewBox="0 0 ${(C * step - gap).toFixed(1)} ${(R * step - gap).toFixed(1)}" preserveAspectRatio="xMinYMax meet" aria-hidden="true">${g}</svg>`;
+  return `<svg class="cb" viewBox="0 0 ${((C - 1) * sx + tw).toFixed(1)} ${((R - 1) * sy + th).toFixed(1)}" preserveAspectRatio="xMinYMax meet" aria-hidden="true">${g}</svg>`;
 }
 // the one chart that spans a card: the slot's decode rate over 60 s; tokens accepted per window as faint ticks under it (PENDING)
 function slotStrip(s, series, max) {
