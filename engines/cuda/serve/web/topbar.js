@@ -240,7 +240,8 @@ const BTBar = (function () {
     const word = v.icon === "ready" ? `<span class="sr">${esc(v.word)}</span>`
       : v.icon ? `<span class="stx ic" data-s="${v.s}" role="img" aria-label="${esc(v.word)}" title="${esc(v.word)}">${ICON[v.icon]}</span>`
       : v.word ? `<span class="stx" data-s="${v.s}">${nm || !v.off ? "· " : ""}${esc(v.word)}</span>` : "";
-    const modelBtn = `<button type="button" class="t btn q mdl" data-s="${v.icon || ""}" data-k="model" data-dd="model" aria-haspopup="dialog" aria-expanded="${open === "model"}"${v.off || !v.models.length ? " disabled" : ""}${v.tip ? ` title="${esc(v.tip)}"` : ""}>${name}${word}</button>`;
+    const chev = `<svg class="chev" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" style="margin-left:5px;opacity:.65;flex:none"><path d="M2.5 4.25L6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const modelBtn = `<button type="button" class="t btn q mdl" data-s="${v.icon || ""}" data-k="model" data-dd="model" aria-haspopup="dialog" aria-expanded="${open === "model"}"${v.off || !v.models.length ? " disabled" : ""}${v.tip ? ` title="${esc(v.tip)}"` : ""}>${name}${word}${v.models.length ? chev : ""}</button>`;
     const n = !v.off && v.count > 0 ? `<span class="cnt">${v.count}</span>` : "";
     const cur = p => p === page ? ' aria-current="page"' : "";
     return `<a class="brand" href="./" data-view="console" data-k="brand"><img src="web/mark.svg" alt=""><span class="wordmark">RadiSalt<small class="brand-tag">MMAScout</small></span></a><span class="sep"></span>`
