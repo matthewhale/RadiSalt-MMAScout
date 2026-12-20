@@ -16,5 +16,6 @@ int cmd_catalog(const std::string& repo_root, const std::vector<std::string>& ar
 int cmd_convert(const std::string& repo_root, const std::vector<std::string>& args);
 int cmd_serve(const std::string& repo_root, const std::vector<std::string>& args);
 int cmd_bench(const std::string& repo_root, const std::vector<std::string>& args);
+int cmd_ui(const std::string& repo_root, const std::vector<std::string>& args);
 
 }  // namespace radisalt

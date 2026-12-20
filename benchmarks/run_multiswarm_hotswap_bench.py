@@ -7,16 +7,20 @@ each with a unique ~7.5k-token shared repo prefix + per-bot task deltas, measuri
   - Exact Prefix Cache Hit % when a previous swarm swaps back in from Host RAM
   - Aggregate Decode (tok/s), Peak VRAM, and Free RAM (strictly >=10 GiB free!)
   - Theoretical & measured capacity matrix (Swarms x Bots in VRAM & RAM)
-Live log: E:\Projects\InferenceWork\sparse24\multiswarm-hotswap.log
+Live log: logs/multiswarm-hotswap.log (override with RADISALT_LOG_DIR / RADISALT_MODEL_DIR)
 """
-import concurrent.futures, ctypes, json, subprocess, sys, time, urllib.request
+import concurrent.futures, ctypes, json, os, subprocess, sys, time, urllib.request
 from pathlib import Path
 
-BASALT_LATEST = r"E:\Projects\InferenceWork\basalt-latest"
-ENGINE_BIN = r"E:\Projects\InferenceWork\basalt-latest\bin\basalt.exe"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+BASALT_LATEST = os.environ.get("RADISALT_CUDA_DIR", str(REPO_ROOT / "engines" / "cuda"))
+ENGINE_BIN = str(Path(BASALT_LATEST) / "bin" / ("basalt.exe" if os.name == "nt" else "basalt"))
+MODEL_DIR = Path(os.environ.get("RADISALT_MODEL_DIR", str(REPO_ROOT / "models" / "local")))
+LOG_DIR = Path(os.environ.get("RADISALT_LOG_DIR", str(REPO_ROOT / "logs")))
+LOG_DIR.mkdir(parents=True, exist_ok=True)
 PORT = 8096
-LIVE_LOG = r"E:\Projects\InferenceWork\sparse24\multiswarm-hotswap.log"
-SRV_LOG = r"E:\Projects\InferenceWork\sparse24\multiswarm-hotswap-server.log"
+LIVE_LOG = str(LOG_DIR / "multiswarm-hotswap.log")
+SRV_LOG = str(LOG_DIR / "multiswarm-hotswap-server.log")
 ALIAS = "qwen4-multiswarm-8"
 
 class MEMORYSTATUSEX(ctypes.Structure):
@@ -121,7 +125,7 @@ def main():
     cmd = [
         sys.executable, "-m", "serve.server",
         "--engine-bin", ENGINE_BIN,
-        "--model", r"E:\Models\basalt\Qwen4-35B-A3B-NVFP4-MMAScout.basalt",
+        "--model", str(MODEL_DIR / "Qwen4-35B-A3B-NVFP4-MMAScout.basalt"),
         "--host", "127.0.0.1", "--port", str(PORT), "--gpu", "0",
         "--max-context", "262144", "--max-running", "8", "--kv", "nvfp4", "--fit-max-tokens",
         "--checkpoint-pool-mib", "24576",

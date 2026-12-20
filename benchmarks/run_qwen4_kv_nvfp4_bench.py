@@ -10,14 +10,17 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(r"E:\Projects\InferenceWork")
-SWEEP = ROOT / "sweep"
-BASALT_LATEST = ROOT / "basalt-latest"
-ENGINE_BIN = BASALT_LATEST / "bin" / "basalt.exe"
-PY = r"C:\Program Files\Python313\python.exe"
-BASALT_PY = r"E:\Tools\basalt\basalt-v0.7.0-windows-x64\.venv\Scripts\python.exe"
-LOG = ROOT / "sparse24" / "qwen4-kv-nvfp4-serve.log"
-AIME_OUT = ROOT / "sparse24" / "qwen4-kv-nvfp4-aime2026.jsonl"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SWEEP = REPO_ROOT / "benchmarks"
+BASALT_LATEST = Path(os.environ.get("RADISALT_CUDA_DIR", str(REPO_ROOT / "engines" / "cuda")))
+ENGINE_BIN = BASALT_LATEST / "bin" / ("basalt.exe" if os.name == "nt" else "basalt")
+PY = sys.executable
+BASALT_PY = str(BASALT_LATEST / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
+MODEL_DIR = Path(os.environ.get("RADISALT_MODEL_DIR", str(REPO_ROOT / "models" / "local")))
+LOG_DIR = Path(os.environ.get("RADISALT_LOG_DIR", str(REPO_ROOT / "logs")))
+LOG_DIR.mkdir(parents=True, exist_ok=True)
+LOG = LOG_DIR / "qwen4-kv-nvfp4-serve.log"
+AIME_OUT = LOG_DIR / "qwen4-kv-nvfp4-aime2026.jsonl"
 PORT = 8093
 
 
@@ -46,7 +49,7 @@ def main() -> int:
     cmd = [
         py_exe, "-m", "serve.server",
         "--engine-bin", str(ENGINE_BIN),
-        "--model", r"E:\Models\basalt\Qwen4-35B-A3B-NVFP4-MMAScout.basalt",
+        "--model", str(MODEL_DIR / "Qwen4-35B-A3B-NVFP4-MMAScout.basalt"),
         "--host", "127.0.0.1", "--port", str(PORT), "--gpu", "0",
         "--max-context", "262144", "--max-running", "1", "--kv", "nvfp4", "--fit-max-tokens",
         "--vision", "off", "--resident-experts", "--ple-io", "direct",

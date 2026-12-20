@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RadiSalt-MMAScout — Unified Control Panel</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">RS</div>
+      <div>
+        <div class="brand-title">RadiSalt-MMAScout</div>
+        <div class="brand-sub" id="hw-summary">Detecting hardware...</div>
+      </div>
+    </div>
+    <div class="status-pills" id="status-pills"></div>
+    <div class="active-engine" id="active-engine">
+      <span class="dot dot-idle"></span>
+      <span>No model loaded</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="models">Models</button>
+    <button class="tab" data-tab="hf">Hugging Face <span class="badge" id="dl-count" hidden>0</span></button>
+    <button class="tab" data-tab="convert">Setup &amp; Convert <span class="badge" id="conv-count" hidden>0</span></button>
+    <button class="tab" data-tab="engine">Engine &amp; Chat</button>
+    <button class="tab" data-tab="settings">Settings</button>
+  </nav>
+
+  <main class="container">
+    <!-- First-run banner -->
+    <section class="banner" id="setup-banner" hidden>
+      <div>
+        <strong>First-time setup detected</strong> — Scan already-downloaded Hugging Face / GGUF models to convert for your hardware, or download pre-converted MMAScout packs.
+      </div>
+      <div class="banner-actions">
+        <button class="btn btn-primary" id="btn-open-wizard">Open First-Run Setup</button>
+        <button class="btn btn-ghost" id="btn-dismiss-banner">Dismiss</button>
+      </div>
+    </section>
+
+    <!-- MODELS TAB -->
+    <section class="panel active" id="tab-models">
+      <div class="toolbar">
+        <div class="filters" id="model-filters">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="installed">Installed</button>
+          <button class="chip" data-filter="downloadable">Available on HF</button>
+          <button class="chip" data-filter="cuda">CUDA (.basalt)</button>
+          <button class="chip" data-filter="hip">HIP / Strix Halo (.rad)</button>
+        </div>
+        <div class="toolbar-right">
+          <input type="search" id="model-search" placeholder="Filter models..." />
+          <button class="btn" id="btn-refresh-models">Refresh</button>
+        </div>
+      </div>
+      <div class="grid" id="models-grid"></div>
+    </section>
+
+    <!-- HUGGING FACE TAB -->
+    <section class="panel" id="tab-hf">
+      <div class="card">
+        <h3>Download from any Hugging Face Repository</h3>
+        <p class="muted">Paste any Hugging Face model repo (e.g. <code>FlopSterStudios/Qwen4-35B-A3B-NVFP4-MMAScout</code> or <code>FlopSterStudios/Qwen4-35B-A3B-MMAScout-RAD2</code>) to inspect and download <code>.basalt</code>, <code>.rad</code>, or <code>.scout</code> files directly into your models directory.</p>
+        <div class="row">
+          <input type="text" id="hf-repo-input" placeholder="org/repo-name" class="grow" />
+          <button class="btn btn-primary" id="btn-hf-inspect">Inspect Repo</button>
+        </div>
+        <div id="hf-inspect-results" class="mt"></div>
+      </div>
+
+      <div class="card mt">
+        <div class="row between">
+          <h3>Download Queue</h3>
+          <span class="muted" id="hf-dest-label"></span>
+        </div>
+        <div id="downloads-list" class="stack mt"></div>
+      </div>
+    </section>
+
+    <!-- SETUP & CONVERT TAB -->
+    <section class="panel" id="tab-convert">
+      <div class="card">
+        <div class="row between">
+          <div>
+            <h3>Already-Downloaded Checkpoints Ready to Convert</h3>
+            <p class="muted">Scans your model folders and Hugging Face cache for unconverted <code>safetensors</code> and <code>.gguf</code> models, and converts them into hardware-optimized <code>-MMAScout</code> packs.</p>
+          </div>
+          <button class="btn btn-primary" id="btn-scan-checkpoints">Scan Disk</button>
+        </div>
+        <div id="discover-list" class="stack mt"></div>
+      </div>
+
+      <div class="card mt">
+        <h3>Conversion Jobs</h3>
+        <div id="conversions-list" class="stack mt"></div>
+      </div>
+    </section>
+
+    <!-- ENGINE & CHAT TAB -->
+    <section class="panel" id="tab-engine">
+      <div class="split">
+        <div class="card">
+          <div class="row between">
+            <h3>Active Engine</h3>
+            <button class="btn btn-danger" id="btn-stop-engine">Stop Engine</button>
+          </div>
+          <div id="engine-meta" class="muted mt">No model running.</div>
+          <pre class="logbox mt" id="engine-logs"></pre>
+        </div>
+
+        <div class="card">
+          <h3>Quick Chat Test</h3>
+          <div id="chat-history" class="chat-history"></div>
+          <div class="row mt">
+            <input type="text" id="chat-input" placeholder="Send a test prompt to the loaded model..." class="grow" />
+            <button class="btn btn-primary" id="btn-chat-send">Send</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS TAB -->
+    <section class="panel" id="tab-settings">
+      <div class="card">
+        <h3>Storage &amp; Discovery</h3>
+        <label class="field">
+          <span>Model Directories (one per line)</span>
+          <textarea id="set-model-dirs" rows="4"></textarea>
+        </label>
+        <label class="field mt">
+          <span>Download &amp; Conversion Output Directory</span>
+          <input type="text" id="set-download-dir" />
+        </label>
+        <label class="check mt">
+          <input type="checkbox" id="set-scan-hf" />
+          <span>Scan local Hugging Face cache (<code>~/.cache/huggingface/hub</code>) for convertible checkpoints</span>
+        </label>
+        <div class="row mt">
+          <button class="btn btn-primary" id="btn-save-settings">Save Settings</button>
+          <span class="muted" id="settings-saved-msg"></span>
+        </div>
+      </div>
+
+      <div class="card mt">
+        <h3>Hugging Face Access Token</h3>
+        <p class="muted" id="hf-auth-status">Checking token...</p>
+        <div class="row mt">
+          <input type="password" id="set-hf-token" placeholder="hf_... (needed for private FlopSterStudios repos)" class="grow" />
+          <button class="btn" id="btn-save-hf-token">Save Token</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LOAD MODEL MODAL -->
+  <div class="modal-backdrop" id="load-modal" hidden>
+    <div class="modal">
+      <div class="row between">
+        <h3 id="load-modal-title">Load Model</h3>
+        <button class="btn btn-ghost" id="btn-close-load">✕</button>
+      </div>
+      <p class="muted" id="load-modal-sub"></p>
+
+      <div class="preset-row mt" id="load-presets"></div>
+
+      <div id="load-cuda-fields" class="form-grid mt">
+        <label class="field"><span>KV Cache Format</span>
+          <select id="opt-cuda-kv">
+            <option value="nvfp4">nvfp4 (smallest VRAM, 262k ctx)</option>
+            <option value="int8">int8 (recommended quality)</option>
+            <option value="fp16">fp16</option>
+          </select>
+        </label>
+        <label class="field"><span>Max Context</span>
+          <input type="number" id="opt-cuda-ctx" value="262144" step="8192" />
+        </label>
+        <label class="field"><span>VRAM Reserve (MiB for desktop apps)</span>
+          <input type="number" id="opt-cuda-reserve" value="1536" step="256" />
+        </label>
+        <label class="field"><span>PLE N-gram I/O</span>
+          <select id="opt-cuda-ple">
+            <option value="direct">direct (NVMe, saves ~11 GiB RAM)</option>
+            <option value="ram">ram (locks in RAM for speed)</option>
+          </select>
+        </label>
+        <label class="field"><span>Vision Encoder</span>
+          <select id="opt-cuda-vision">
+            <option value="off">off</option>
+            <option value="dynamic">dynamic (borrows expert cache)</option>
+          </select>
+        </label>
+        <label class="field"><span>Engine Port</span>
+          <input type="number" id="opt-port" value="8080" />
+        </label>
+      </div>
+
+      <div id="load-hip-fields" class="form-grid mt" hidden>
+        <label class="field"><span>KV Cache Dtype</span>
+          <select id="opt-hip-kv">
+            <option value="k8v4">k8v4 (Strix Halo recommended)</option>
+            <option value="f16">f16</option>
+          </select>
+        </label>
+        <label class="field"><span>Max Model Len</span>
+          <input type="number" id="opt-hip-ctx" value="262144" step="8192" />
+        </label>
+        <label class="field"><span>Scout-K (DFlash2 draft depth)</span>
+          <input type="number" id="opt-hip-scoutk" value="7" min="0" max="16" />
+        </label>
+        <label class="field"><span>VRAM Cap (MiB, blank = auto)</span>
+          <input type="text" id="opt-hip-vramcap" placeholder="e.g. 65536" />
+        </label>
+      </div>
+
+      <div class="row end mt">
+        <button class="btn" id="btn-cancel-load">Cancel</button>
+        <button class="btn btn-primary" id="btn-confirm-load">Launch Engine</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIRST-RUN SETUP WIZARD MODAL -->
+  <div class="modal-backdrop" id="wizard-modal" hidden>
+    <div class="modal modal-lg">
+      <div class="row between">
+        <h3>RadiSalt-MMAScout — First-Run Hardware &amp; Model Setup</h3>
+        <button class="btn btn-ghost" id="btn-close-wizard">✕</button>
+      </div>
+      <div id="wizard-hw" class="card-inset mt"></div>
+      <h4 class="mt">Already-Downloaded Models You Can Convert Now</h4>
+      <p class="muted">We scanned your local model folders and Hugging Face cache. Click <strong>Convert</strong> on any checkpoint to build a hardware-tuned <code>-MMAScout</code> pack, or skip straight to downloading pre-converted packs.</p>
+      <div id="wizard-discover" class="stack mt" style="max-height:280px;overflow:auto;"></div>
+      <div class="row between mt">
+        <button class="btn" id="btn-wizard-hf">Browse Hugging Face Packs</button>
+        <button class="btn btn-primary" id="btn-wizard-done">Finish Setup</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>

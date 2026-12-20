@@ -1,31 +1,55 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "project": "RadiSalt-MMAScout",
   "version": "0.1.0",
   "packs": [
-    {
-      "id": "qwen4-35b-a3b-nvfp4-cuda",
-      "name": "Qwen4-35B-A3B NVFP4 (MMAScout CUDA)",
-      "backend": "cuda",
-      "format": "basalt",
-      "size_gib": 32.02,
-      "precision": "NVFP4 (E2M1 g16) routed experts + high-precision attention trunk + NVFP4 KV (262k ctx)",
-      "hardware": "NVIDIA Blackwell sm_120a (RTX 5060 Ti 16 GB+), Ampere sm_86, Pascal sm_61",
-      "default_local_path": "E:\\Models\\basalt\\Qwen4-35B-A3B-NVFP4-MMAScout.basalt",
-      "convert_command": "python engines/cuda/tools/convert/convert.py --checkpoint <HF_BF16_DIR> --out <OUT.basalt>",
-      "verified_scores": "AIME 2026: 29/30 (96.7%) @ 307-355 tok/s; 8-bot race: 672.6 tok/s agg; 32-bot swarm: 492.7 tok/s; PCIe DMA hot-swap: 26.96 GB/s (468x vs cold prefill)"
-    },
     {
       "id": "qwen4-35b-a3b-nvfp4-mx8-cuda",
       "name": "Qwen4-35B-A3B NVFP4 + MXFP8 Bookends (MMAScout CUDA)",
       "backend": "cuda",
       "format": "basalt",
       "size_gib": 35.19,
+      "min_vram_gib": 16,
+      "min_ram_gib": 32,
+      "hf_repo": "FlopSterStudios/RadiSalt-MMAScout",
+      "hf_files": [
+        "nvidia/qwen4-35b-a3b-nvfp4-mx8/Qwen4-35B-A3B-NVFP4-MX8-MMAScout.basalt"
+      ],
       "precision": "NVFP4 routed experts + MXFP8 bookend layers (0,1,38,39) spliced from BF16",
       "hardware": "NVIDIA Blackwell sm_120a (RTX 5060 Ti 16 GB+)",
       "default_local_path": "E:\\Models\\basalt\\Qwen4-35B-A3B-NVFP4-MX8-MMAScout.basalt",
       "convert_command": "python engines/cuda/tools/convert/convert.py --splice <BASE_NVFP4.basalt> --checkpoint <HF_BF16_DIR> --experts-mxfp8 0,1,38,39 --out <OUT.basalt> --force",
-      "verified_scores": "Bookend MXFP8 precision upgrade over base NVFP4 pack"
+      "verified_scores": "Bookend MXFP8 precision upgrade over base NVFP4 pack; built locally from BF16",
+      "recommended_flags": {
+        "kv": "nvfp4",
+        "max_context": 262144,
+        "ple_io": "direct",
+        "vram_reserve_mib": 1024
+      }
+    },
+    {
+      "id": "qwen4-35b-a3b-nvfp4-cuda",
+      "name": "Qwen4-35B-A3B NVFP4 (MMAScout CUDA)",
+      "backend": "cuda",
+      "format": "basalt",
+      "size_gib": 32.02,
+      "min_vram_gib": 16,
+      "min_ram_gib": 32,
+      "hf_repo": "jesdga/Qwen4-35B-A3B-Basalt",
+      "hf_files": [
+        "Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "precision": "NVFP4 (E2M1 g16) routed experts + high-precision attention trunk + NVFP4 KV (262k ctx)",
+      "hardware": "NVIDIA Blackwell sm_120a (RTX 5060 Ti 16 GB+), Ampere sm_86, Pascal sm_61",
+      "default_local_path": "E:\\Models\\basalt\\Qwen4-35B-A3B-NVFP4-MMAScout.basalt",
+      "convert_command": "python engines/cuda/tools/convert/convert.py --checkpoint <HF_BF16_DIR> --out <OUT.basalt>",
+      "verified_scores": "AIME 2026: 29/30 (96.7%) @ 307-355 tok/s; 8-bot race: 672.6 tok/s agg; 32-bot swarm: 492.7 tok/s; PCIe DMA hot-swap: 26.96 GB/s (468x vs cold prefill)",
+      "recommended_flags": {
+        "kv": "nvfp4",
+        "max_context": 262144,
+        "ple_io": "direct",
+        "vram_reserve_mib": 1024
+      }
     },
     {
       "id": "qwen4-35b-a3b-mmascout-df2-hip",
@@ -33,11 +57,23 @@
       "backend": "hip",
       "format": "rad2",
       "size_gib": 39.58,
+      "min_vram_gib": 48,
+      "min_ram_gib": 64,
+      "hf_repo": "FlopSterStudios/RadiSalt-MMAScout",
+      "hf_files": [
+        "amd/qwen4-35b-a3b-mmascout-df2/Qwen4-35B-A3B-MMAScout-DF2.rad"
+      ],
       "precision": "4-bit w4nl (g64, FWHT128) routed experts (15.47 GiB), INT8 g128 FWHT128 attn/GDN/shared (1.59 GiB), INT8 output (492.58 MiB), FP8 E4M3 N-gram (19.07 GiB), BF16 embd/routers/HC (2.75 GiB), 2-bit DFlash2 (132.62 MiB)",
       "hardware": "AMD Strix Halo gfx1151 (Ryzen AI Max+ 395, 128 GB unified memory), RDNA3/4, x86 AVX",
       "default_local_path": "D:\\LocalLLM\\models\\qwen4-35b-a3b\\qwen4-35b-a3b-mmascout-df2.rad",
       "convert_command": "rad-convert <HF_BF16_DIR> --draft-model <DFLASH2_HF_DIR> --recipe engines/hip/data/recipes/qwen4-35b-a3b-df2.recipe --recipe engines/hip/data/recipes/qwen4-35b-a3b-mmascout-df2.recipe -o <OUT.rad>",
-      "verified_scores": "AIME 2026: 14/14 on problems 1-14 (in progress) with k8v4 KV + DFlash2 K=7; Swarm-KV v0.10.0 pass (8 seqs, 262k ctx)"
+      "verified_scores": "AIME 2026: 14/14 on problems 1-14 with k8v4 KV + DFlash2 K=7; Swarm-KV v0.10.0 pass (8 seqs, 262k ctx)",
+      "recommended_flags": {
+        "kv": "k8v4",
+        "max_context": 262144,
+        "scout_k": 7,
+        "vram_cap": ""
+      }
     },
     {
       "id": "deepseek-v4.1-flash-1214-cuda",
@@ -45,11 +81,24 @@
       "backend": "cuda",
       "format": "basalt",
       "size_gib": 475.67,
+      "min_vram_gib": 16,
+      "min_ram_gib": 64,
+      "hf_repo": "FlopSterStudios/RadiSalt-MMAScout",
+      "hf_files": [
+        "nvidia/deepseek-v4.1-flash-1214/DeepSeek-V4.1-Flash-1214-MMAScout-01.basalt",
+        "nvidia/deepseek-v4.1-flash-1214/DeepSeek-V4.1-Flash-1214-MMAScout-02.basalt"
+      ],
       "precision": "Native Basalt split pack (2 parts: 268.96 GiB + 206.71 GiB)",
       "hardware": "NVIDIA Blackwell sm_120a with 3-tier VRAM / Pinned RAM / NVMe DirectIO streaming",
       "default_local_path": "E:\\Models\\basalt\\DeepSeek-V4.1-Flash-1214-01.basalt",
       "convert_command": "python engines/cuda/tools/convert/convert.py --checkpoint <HF_DIR> --out <OUT-01.basalt>",
-      "verified_scores": "Stage 4 DeepSeek-V4.1 benchmark verified"
+      "verified_scores": "Stage 4 DeepSeek-V4.1 benchmark verified",
+      "recommended_flags": {
+        "kv": "int8",
+        "max_context": 65536,
+        "ple_io": "direct",
+        "vram_reserve_mib": 1024
+      }
     },
     {
       "id": "inkling-2-mini-nvfp4-mx8-cuda",
@@ -57,23 +106,38 @@
       "backend": "cuda",
       "format": "basalt",
       "size_gib": 18.26,
+      "min_vram_gib": 12,
+      "min_ram_gib": 24,
+      "hf_repo": "",
+      "hf_files": [],
       "precision": "NVFP4 + MXFP8 hybrid pack",
       "hardware": "NVIDIA Blackwell sm_120a / Ampere sm_86",
       "default_local_path": "E:\\Models\\basalt\\Inkling-2-Mini-NVFP4-MX8.basalt",
       "convert_command": "python engines/cuda/tools/convert/convert.py --checkpoint <HF_DIR> --out <OUT.basalt>",
-      "verified_scores": "Verified on RTX 5060 Ti 16 GB"
+      "verified_scores": "Verified on RTX 5060 Ti 16 GB",
+      "recommended_flags": {
+        "kv": "int8",
+        "max_context": 131072,
+        "ple_io": "direct",
+        "vram_reserve_mib": 1024
+      }
     },
     {
       "id": "scout-lookup-map",
       "name": "Scout Lookup Mode Map (.scout)",
       "backend": "scout",
       "format": "scout",
-      "size_gib": 0.0,
+      "size_gib": 0.2,
+      "min_vram_gib": 8,
+      "min_ram_gib": 16,
+      "hf_repo": "",
+      "hf_files": [],
       "precision": "NVMe BF16 safetensors byte-offset lookup table + FP4 / 2:4 Sparse FP4 VRAM scout weights",
       "hardware": "Any HF BF16 checkpoint on NVMe + NVIDIA GPU",
       "default_local_path": "E:\\Models\\tiny-smollm2-135m\\smollm2-basalt-sp24.scout",
       "convert_command": "python engines/cuda/tools/convert/scout_map.py --model <HF_BF16_DIR> --out <OUT.scout> --sparse24 --keep-bookend-bf16",
-      "verified_scores": "Scout Lookup Mode prototype verified on SmolLM2 / Qwen2.5 / Granite"
+      "verified_scores": "Scout Lookup Mode prototype verified on SmolLM2 / Qwen2.5 / Granite",
+      "recommended_flags": {}
     }
   ]
 }

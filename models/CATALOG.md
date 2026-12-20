@@ -2,7 +2,9 @@
 
 This catalog tracks all verified pre-converted model packs across both engines (**`.basalt`** for NVIDIA CUDA and **`.rad` RAD2** for AMD HIP / Strix Halo) as well as **`.scout`** NVMe lookup maps.
 
-Use `radisalt catalog` to list these packs from the CLI, `radisalt inspect <file>` to inspect any `.basalt`, `.rad`, or `.scout` container header natively in C++20, or `radisalt convert --pack <id> --dry-run` to preview exact conversion commands.
+Pre-converted packs are hosted in a single unified Hugging Face repository: **[`FlopSterStudios/RadiSalt-MMAScout`](https://huggingface.co/FlopSterStudios/RadiSalt-MMAScout)** organized under `nvidia/<model-slug>/` and `amd/<model-slug>/`.
+
+Use `radisalt catalog` to list these packs from the CLI, `radisalt ui` to download and launch them with one click, `radisalt inspect <file>` to inspect any `.basalt`, `.rad`, or `.scout` container header natively in C++20, or `radisalt convert --pack <id> --dry-run` to preview exact conversion commands.
 
 ## Container Formats Summary
 

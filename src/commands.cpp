@@ -449,4 +449,26 @@ int cmd_bench(const std::string& repo_root, const std::vector<std::string>& args
     return std::system(cmd.c_str());
 }
 
+int cmd_ui(const std::string& repo_root, const std::vector<std::string>& args) {
+    std::string host = "127.0.0.1";
+    int port = 8787;
+    bool dry_run = false;
+
+    for (size_t i = 0; i < args.size(); ++i) {
+        if (args[i] == "--host" && i + 1 < args.size()) host = args[++i];
+        else if (args[i] == "--port" && i + 1 < args.size()) port = std::atoi(args[++i].c_str());
+        else if (args[i] == "--dry-run") dry_run = true;
+    }
+
+    const fs::path script = fs::path(repo_root) / "ui" / "server.py";
+    std::ostringstream cmd;
+    cmd << "python -u " << quote_arg(script.string())
+        << " --host " << host << " --port " << port;
+
+    std::cout << "[radisalt ui] http://" << host << ":" << port << "\n";
+    std::cout << "  cmd: " << cmd.str() << "\n";
+    if (dry_run) return 0;
+    return std::system(cmd.str().c_str());
+}
+
 }  // namespace radisalt

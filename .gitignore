@@ -43,7 +43,9 @@ docs/_orig_*
 docs/_qa_*
 docs/_strip_*
 
-# IDE & OS clutter
+# IDE, UI runtime state & OS clutter
+.cursor/
+ui/config.json
 .vs/
 .vscode/
 .idea/

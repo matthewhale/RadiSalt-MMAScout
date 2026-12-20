@@ -24,18 +24,20 @@ Example usage:
   python run_oneshot_harness.py --models qwen4-35b --contexts 262144 --bots 4 --prompts cyberpunk-brick-breaker --mode swarm
   python run_oneshot_harness.py --list
 """
-import argparse, concurrent.futures, ctypes, datetime, json, re, subprocess, sys, time, urllib.request
+import argparse, concurrent.futures, ctypes, datetime, json, os, re, subprocess, sys, time, urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+REPO_ROOT = HERE.parent.parent
 PROMPTS_FILE = HERE / "reddit_oneshots.json"
-BASALT_LATEST = r"E:\Projects\InferenceWork\basalt-latest"
-ENGINE_BIN = r"E:\Projects\InferenceWork\basalt-latest\bin\basalt.exe"
+BASALT_LATEST = os.environ.get("RADISALT_CUDA_DIR", str(REPO_ROOT / "engines" / "cuda"))
+ENGINE_BIN = str(Path(BASALT_LATEST) / "bin" / ("basalt.exe" if os.name == "nt" else "basalt"))
+MODEL_DIR = Path(os.environ.get("RADISALT_MODEL_DIR", str(REPO_ROOT / "models" / "local")))
 
 MODEL_REGISTRY = {
     "qwen4-35b": {
         "label": "Qwen4-35B-A3B NVFP4 (MMAScout)",
-        "path": r"E:\Models\basalt\Qwen4-35B-A3B-NVFP4-MMAScout.basalt",
+        "path": str(MODEL_DIR / "Qwen4-35B-A3B-NVFP4-MMAScout.basalt"),
         "kv_default": "nvfp4",
         "extra_flags": ["--vision", "off", "--resident-experts", "--ple-io", "direct", "--vram-reserve-mib", "800"],
         "checkpoint_pool_mib": 16384,
@@ -43,7 +45,7 @@ MODEL_REGISTRY = {
     },
     "deepseek-552b": {
         "label": "DeepSeek-V4.1-Flash-1214 552B-A16B (MMAScout)",
-        "path": r"E:\Models\basalt\DeepSeek-V4.1-Flash-1214-01.basalt",
+        "path": str(MODEL_DIR / "DeepSeek-V4.1-Flash-1214-01.basalt"),
         "kv_default": "fp8",
         "extra_flags": ["--spec", "0", "--vision", "off", "--ple-io", "direct"],
         "checkpoint_pool_mib": 4096,

@@ -19,6 +19,7 @@ void print_help() {
         << "  convert [options]       Unified converter dispatcher (convert.py / rad-convert / scout_map.py)\n"
         << "  serve   [options]       Auto-route .basalt (CUDA) or .rad (HIP) to the right engine\n"
         << "  bench   [suite|--list]  Run curated CUDA or HIP benchmark suites\n"
+        << "  ui      [options]       Launch unified web Control Panel (--port 8787 --host 127.0.0.1)\n"
         << "  --version               Print version\n"
         << "  --help                  Print this help\n";
 }
@@ -51,6 +52,7 @@ int main(int argc, char** argv) {
     if (cmd == "convert") return radisalt::cmd_convert(repo_root, rest);
     if (cmd == "serve")   return radisalt::cmd_serve(repo_root, rest);
     if (cmd == "bench")   return radisalt::cmd_bench(repo_root, rest);
+    if (cmd == "ui")      return radisalt::cmd_ui(repo_root, rest);
 
     std::cerr << "Unknown command: " << cmd << "\n";
     print_help();
