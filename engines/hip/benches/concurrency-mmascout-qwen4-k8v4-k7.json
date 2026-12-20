@@ -1,0 +1,85 @@
+{
+  "model": "mmascout-qwen4-k8v4-k7",
+  "max_model_len": 262144,
+  "context_probe": {
+    "ok": true,
+    "prompt_n": 60030,
+    "out_n": 12,
+    "finish": "stop",
+    "wall_s": 38.98,
+    "error": null
+  },
+  "unique": [
+    {
+      "n": 1,
+      "ok": 1,
+      "fail": 0,
+      "wall_s": 1.56,
+      "out_tokens": 96,
+      "aggregate_tok_s": 61.65
+    },
+    {
+      "n": 2,
+      "ok": 2,
+      "fail": 0,
+      "wall_s": 1.94,
+      "out_tokens": 192,
+      "aggregate_tok_s": 99.11
+    },
+    {
+      "n": 4,
+      "ok": 4,
+      "fail": 0,
+      "wall_s": 2.58,
+      "out_tokens": 384,
+      "aggregate_tok_s": 148.7
+    },
+    {
+      "n": 8,
+      "ok": 8,
+      "fail": 0,
+      "wall_s": 5.52,
+      "out_tokens": 768,
+      "aggregate_tok_s": 139.15
+    }
+  ],
+  "extension": {
+    "grown_ok": true,
+    "grown_prompt_n": 2070,
+    "match_ok": true,
+    "match_prompt_n": 2072,
+    "prefix_hits_delta": 4096.0
+  },
+  "shared": [
+    {
+      "n": 2,
+      "ok": 2,
+      "fail": 0,
+      "wall_s": 3.86,
+      "out_tokens": 32,
+      "aggregate_tok_s": 8.29,
+      "prefix_hits_delta": 0.0
+    },
+    {
+      "n": 4,
+      "ok": 4,
+      "fail": 0,
+      "wall_s": 9.86,
+      "out_tokens": 64,
+      "aggregate_tok_s": 6.49,
+      "prefix_hits_delta": 0.0
+    },
+    {
+      "n": 8,
+      "ok": 8,
+      "fail": 0,
+      "wall_s": 19.56,
+      "out_tokens": 128,
+      "aggregate_tok_s": 6.54,
+      "prefix_hits_delta": 4096.0
+    }
+  ],
+  "prefix_hits_before": 0.0,
+  "prefix_hits_after": 8192.0,
+  "prefix_queries_after": 240568.0
+}

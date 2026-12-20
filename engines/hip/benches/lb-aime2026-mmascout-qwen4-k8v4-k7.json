@@ -1,0 +1,173 @@
+{
+  "benchmark": "AIME 2026 (MathArena)",
+  "model": "mmascout-qwen4-k8v4-k7",
+  "engine": "MMAScout-Strix-Halo v0.10.0 (Qwen4-35B-A3B Hybrid + k8v4 + DFlash2 K=7)",
+  "ts": "2026-12-20 11:33:05",
+  "temp": 1.0,
+  "presence_penalty": 0.0,
+  "effort": "xhigh",
+  "max_tokens": 120000,
+  "seed": 1,
+  "passed": 14,
+  "total": 14,
+  "pct": 100.0,
+  "avg_tg": 99.55,
+  "avg_tokens": 10643.6,
+  "truncations": 0,
+  "tasks": [
+    {
+      "id": "aime2026-01",
+      "gold": "277",
+      "pred": "277",
+      "ok": true,
+      "tg": 134.93,
+      "out_n": 999,
+      "wall_s": 7.93,
+      "finish": "stop",
+      "error": null
+    },
+    {
+      "id": "aime2026-02",
+      "gold": "62",
+      "pred": "62",
+      "ok": true,
+      "tg": 87.01,
+      "out_n": 2033,
+      "wall_s": 23.62,
+      "finish": "stop",
+      "error": null
+    },
+    {
+      "id": "aime2026-03",
+      "gold": "79",
+      "pred": "79",
+      "ok": true,
+      "tg": 78.32,
+      "out_n": 3438,
+      "wall_s": 44.18,
+      "finish": "stop",
+      "error": null
+    },
+    {
+      "id": "aime2026-04",
+      "gold": "70",
+      "pred": "70",
+      "ok": true,
+      "tg": 99.31,
+      "out_n": 2303,
+      "wall_s": 23.37,
+      "finish": "stop",
+      "error": null
+    },
+    {
+      "id": "aime2026-05",
+      "gold": "65",
+      "pred": "65",
+      "ok": true,
+      "tg": 118.27,
+      "out_n": 1214,
+      "wall_s": 10.53,
+      "finish": "stop",
+      "error": null
+    },
+    {
+      "id": "aime2026-06",
+      "gold": "441",
+      "pred": "441",
+      "ok": true,
+      "tg": 110.79,
+      "out_n": 1695,
+      "wall_s": 15.5,
+      "finish": "stop",
+      "error": null
+    },
+    {
+      "id": "aime2026-07",
+      "gold": "396",
+      "pred": "396",
+      "ok": true,
+      "tg": 94.65,
+      "out_n": 4085,
+      "wall_s": 43.36,
+      "finish": "stop",
+      "error": null
+    },
+    {
+      "id": "aime2026-08",
+      "gold": "244",
+      "pred": "244",
+      "ok": true,
+      "tg": 125.79,
+      "out_n": 1351,
+      "wall_s": 10.92,
+      "finish": "stop",
+      "error": null
+    },
+    {
+      "id": "aime2026-09",
+      "gold": "29",
+      "pred": "29",
+      "ok": true,
+      "tg": 78.74,
+      "out_n": 14243,
+      "wall_s": 181.23,
+      "finish": "stop",
+      "error": null
+    },
+    {
+      "id": "aime2026-10",
+      "gold": "156",
+      "pred": "156",
+      "ok": true,
+      "tg": 102.85,
+      "out_n": 18399,
+      "wall_s": 179.14,
+      "finish": "stop",
+      "error": null
+    },
+    {
+      "id": "aime2026-11",
+      "gold": "896",
+      "pred": "896",
+      "ok": true,
+      "tg": 78.88,
+      "out_n": 60510,
+      "wall_s": 767.54,
+      "finish": "stop",
+      "error": null
+    },
+    {
+      "id": "aime2026-12",
+      "gold": "161",
+      "pred": "161",
+      "ok": true,
+      "tg": 91.5,
+      "out_n": 8515,
+      "wall_s": 93.43,
+      "finish": "stop",
+      "error": null
+    },
+    {
+      "id": "aime2026-13",
+      "gold": "39",
+      "pred": "39",
+      "ok": true,
+      "tg": 93.28,
+      "out_n": 15078,
+      "wall_s": 161.99,
+      "finish": "stop",
+      "error": null
+    },
+    {
+      "id": "aime2026-14",
+      "gold": "681",
+      "pred": "681",
+      "ok": true,
+      "tg": 99.41,
+      "out_n": 15148,
+      "wall_s": 152.62,
+      "finish": "stop",
+      "error": null
+    }
+  ]
+}

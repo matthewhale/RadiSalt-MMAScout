@@ -1,0 +1,358 @@
+{
+  "live": {
+    "phase": "live",
+    "swarm": "swarm-080",
+    "warm": {
+      "ok": true,
+      "session_id": "swarm-080/warm",
+      "wall_s": 4.3,
+      "prompt_tokens": 12639,
+      "cache_n": 0,
+      "out_n": 8,
+      "finish": "length",
+      "text": ""
+    },
+    "parallel": [
+      {
+        "ok": true,
+        "session_id": "swarm-080/bot-0",
+        "wall_s": 3.37,
+        "prompt_tokens": 12643,
+        "cache_n": 10240,
+        "out_n": 8,
+        "finish": "length",
+        "text": ""
+      },
+      {
+        "ok": true,
+        "session_id": "swarm-080/bot-1",
+        "wall_s": 3.49,
+        "prompt_tokens": 12643,
+        "cache_n": 10240,
+        "out_n": 8,
+        "finish": "length",
+        "text": ""
+      },
+      {
+        "ok": true,
+        "session_id": "swarm-080/bot-2",
+        "wall_s": 3.79,
+        "prompt_tokens": 12643,
+        "cache_n": 10240,
+        "out_n": 8,
+        "finish": "length",
+        "text": ""
+      },
+      {
+        "ok": true,
+        "session_id": "swarm-080/bot-3",
+        "wall_s": 3.44,
+        "prompt_tokens": 12643,
+        "cache_n": 10240,
+        "out_n": 8,
+        "finish": "length",
+        "text": ""
+      }
+    ],
+    "parallel_hits": 4,
+    "grown": {
+      "ok": true,
+      "session_id": "swarm-080/grown",
+      "wall_s": 1.14,
+      "prompt_tokens": 15159,
+      "cache_n": 12288,
+      "out_n": 8,
+      "finish": "length",
+      "text": ""
+    },
+    "matched": {
+      "ok": true,
+      "session_id": "swarm-080/match",
+      "wall_s": 1.03,
+      "prompt_tokens": 15161,
+      "cache_n": 12608,
+      "out_n": 8,
+      "finish": "length",
+      "text": ""
+    },
+    "save_status": 200,
+    "save": {
+      "path": "C:/Projects/MMAScout-Strix-Halo/cache/swarm-prefix.kv",
+      "entries": 3826,
+      "tokens": 15304,
+      "snapshots": 9,
+      "sessions": 7,
+      "bytes": 747095241
+    },
+    "archive": "C:\\Projects\\MMAScout-Strix-Halo\\cache\\swarms\\swarm-080.kv",
+    "keep_tokens": 12575,
+    "released_keep": [
+      {
+        "label": "swarm-080/match",
+        "status": 200,
+        "body": {
+          "label": "swarm-080/match",
+          "keep_tokens": 12575,
+          "sessions": 1,
+          "entries": 6,
+          "tokens": 24,
+          "device_bytes": 209280,
+          "host_bytes": 209280,
+          "snapshots": 0,
+          "kept": {
+            "tokens": 12576,
+            "shared": 642,
+            "live": 0
+          }
+        }
+      },
+      {
+        "label": "swarm-080/grown",
+        "status": 200,
+        "body": {
+          "label": "swarm-080/grown",
+          "keep_tokens": 12575,
+          "sessions": 1,
+          "entries": 635,
+          "tokens": 2540,
+          "device_bytes": 22148800,
+          "host_bytes": 22148800,
+          "snapshots": 2,
+          "kept": {
+            "tokens": 12576,
+            "shared": 12,
+            "live": 0
+          }
+        }
+      },
+      {
+        "label": "swarm-080/bot-2",
+        "status": 200,
+        "body": {
+          "label": "swarm-080/bot-2",
+          "keep_tokens": 12575,
+          "sessions": 1,
+          "entries": 6,
+          "tokens": 24,
+          "device_bytes": 209280,
+          "host_bytes": 209280,
+          "snapshots": 0,
+          "kept": {
+            "tokens": 12576,
+            "shared": 12,
+            "live": 0
+          }
+        }
+      },
+      {
+        "label": "swarm-080/bot-1",
+        "status": 200,
+        "body": {
+          "label": "swarm-080/bot-1",
+          "keep_tokens": 12575,
+          "sessions": 1,
+          "entries": 0,
+          "tokens": 0,
+          "device_bytes": 0,
+          "host_bytes": 0,
+          "snapshots": 0,
+          "kept": {
+            "tokens": 12576,
+            "shared": 8,
+            "live": 0
+          }
+        }
+      },
+      {
+        "label": "swarm-080/bot-3",
+        "status": 200,
+        "body": {
+          "label": "swarm-080/bot-3",
+          "keep_tokens": 12575,
+          "sessions": 1,
+          "entries": 0,
+          "tokens": 0,
+          "device_bytes": 0,
+          "host_bytes": 0,
+          "snapshots": 0,
+          "kept": {
+            "tokens": 12576,
+            "shared": 8,
+            "live": 0
+          }
+        }
+      },
+      {
+        "label": "swarm-080/bot-0",
+        "status": 200,
+        "body": {
+          "label": "swarm-080/bot-0",
+          "keep_tokens": 12575,
+          "sessions": 1,
+          "entries": 0,
+          "tokens": 0,
+          "device_bytes": 0,
+          "host_bytes": 0,
+          "snapshots": 0,
+          "kept": {
+            "tokens": 12576,
+            "shared": 8,
+            "live": 0
+          }
+        }
+      },
+      {
+        "label": "swarm-080/warm",
+        "status": 200,
+        "body": {
+          "label": "swarm-080/warm",
+          "keep_tokens": 12575,
+          "sessions": 1,
+          "entries": 8,
+          "tokens": 32,
+          "device_bytes": 279040,
+          "host_bytes": 279040,
+          "snapshots": 1,
+          "kept": {
+            "tokens": 12576,
+            "shared": 0,
+            "live": 0
+          }
+        }
+      }
+    ],
+    "after_keep": {
+      "ok": true,
+      "session_id": "swarm-080/after-keep",
+      "wall_s": 0.97,
+      "prompt_tokens": 12638,
+      "cache_n": 10240,
+      "out_n": 8,
+      "finish": "length",
+      "text": ""
+    },
+    "released_drop": [
+      {
+        "label": "swarm-080/match",
+        "status": 404,
+        "body": {
+          "error": {
+            "message": "no stored session 'swarm-080/match'; GET /sessions lists them",
+            "type": "not_found_error",
+            "param": "label",
+            "code": null
+          }
+        }
+      },
+      {
+        "label": "swarm-080/grown",
+        "status": 404,
+        "body": {
+          "error": {
+            "message": "no stored session 'swarm-080/grown'; GET /sessions lists them",
+            "type": "not_found_error",
+            "param": "label",
+            "code": null
+          }
+        }
+      },
+      {
+        "label": "swarm-080/bot-2",
+        "status": 404,
+        "body": {
+          "error": {
+            "message": "no stored session 'swarm-080/bot-2'; GET /sessions lists them",
+            "type": "not_found_error",
+            "param": "label",
+            "code": null
+          }
+        }
+      },
+      {
+        "label": "swarm-080/bot-1",
+        "status": 404,
+        "body": {
+          "error": {
+            "message": "no stored session 'swarm-080/bot-1'; GET /sessions lists them",
+            "type": "not_found_error",
+            "param": "label",
+            "code": null
+          }
+        }
+      },
+      {
+        "label": "swarm-080/bot-3",
+        "status": 404,
+        "body": {
+          "error": {
+            "message": "no stored session 'swarm-080/bot-3'; GET /sessions lists them",
+            "type": "not_found_error",
+            "param": "label",
+            "code": null
+          }
+        }
+      },
+      {
+        "label": "swarm-080/bot-0",
+        "status": 404,
+        "body": {
+          "error": {
+            "message": "no stored session 'swarm-080/bot-0'; GET /sessions lists them",
+            "type": "not_found_error",
+            "param": "label",
+            "code": null
+          }
+        }
+      },
+      {
+        "label": "swarm-080/warm",
+        "status": 404,
+        "body": {
+          "error": {
+            "message": "no stored session 'swarm-080/warm'; GET /sessions lists them",
+            "type": "not_found_error",
+            "param": "label",
+            "code": null
+          }
+        }
+      }
+    ],
+    "reset_status": 200,
+    "reset": {
+      "entries_dropped": 3161
+    },
+    "after_drop": {
+      "ok": true,
+      "session_id": "swarm-080/after-drop",
+      "wall_s": 3.96,
+      "prompt_tokens": 12638,
+      "cache_n": 0,
+      "out_n": 8,
+      "finish": "length",
+      "text": ""
+    },
+    "pass": {
+      "shared_prefix": true,
+      "extended_prefix": true,
+      "saved": true,
+      "gc_kept_charter": true,
+      "gc_dropped_swarm": true
+    },
+    "ok": true
+  },
+  "restore": {
+    "phase": "restore",
+    "swarm": "swarm-080",
+    "restore": {
+      "ok": true,
+      "session_id": "swarm-080/restore",
+      "wall_s": 1.29,
+      "prompt_tokens": 12639,
+      "cache_n": 10240,
+      "out_n": 8,
+      "finish": "length",
+      "text": ""
+    },
+    "ok": true
+  }
+}

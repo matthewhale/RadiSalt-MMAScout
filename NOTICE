@@ -1,0 +1,26 @@
+RadiSalt-MMAScout
+Copyright (c) 2026 FlopSter Studios (borrowllm.com / BorrowGPU.com)
+
+This repository unifies two upstream inference engines alongside FlopSter Studios'
+MIT-licensed `radisalt` C++20 control plane and MMAScout Gen 1-6 extensions:
+
+1. `engines/cuda/` — Derived from Basalt (MIT License)
+   Copyright (c) 2026 Jesús Gulfo
+   Upstream: https://github.com/jesdga95/basalt
+   See `engines/cuda/LICENSE` and `engines/cuda/THIRD_PARTY_LICENSES`.
+   MMAScout CUDA additions (SM120a 2:4 sparse MMA wrappers, 3-Tier DirectFile /
+   Pinned-RAM ScoutExpertStore, Gen 6 SharedKvRadixCache, Multi-Swarm PCIe DMA
+   Hot-Swap, Ampere sm_86 and Pascal sm_61 kernels):
+   Copyright (c) 2026 FlopSter Studios (MIT License).
+
+2. `engines/hip/` — Derived from Radiance (Apache License, Version 2.0)
+   Copyright 2026 Deadcode and the radiance contributors
+   Upstream: https://codeberg.org/StillDeadcode/radiance
+   Windows 11 & AMD Strix Halo (gfx1151) native HIP port modifications:
+   Modified 2026 by Hanover Research (info@hanoverresearch.com), Apache-2.0.
+   MMAScout-Strix-Halo v0.7.0-v0.10.0 modifications (Win32 DirectIO, k8v4 KV cache,
+   --scout-k, --vram-cap, SWA-2048 BF16 drafter KV, unique-expert telemetry,
+   Swarm-KV orchestration):
+   Modified 2026 by FlopSter Studios.
+   Full upstream third-party notices are preserved in `engines/hip/NOTICE` and
+   the Apache-2.0 license text is preserved in `engines/hip/LICENSE`.

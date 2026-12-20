@@ -1,0 +1,102 @@
+{
+  "product": "MMAScout-Strix-Halo",
+  "version": "0.10.0",
+  "feature": "swarm KV cache",
+  "tested_as": "0.8.0 window label",
+  "date": "2026-12-19",
+  "model": "mmascout-qwen4-k8v4-k7",
+  "hardware": "AMD Strix Halo gfx1151",
+  "source": {
+    "live_log": "logs/swarm-eval-20261219-132811.log",
+    "restore_log": "logs/swarm-restore-20261219-132811.log",
+    "raw": "benches/swarm-kv-mmascout-qwen4-k8v4-k7.json"
+  },
+  "result": "pass",
+  "checks": {
+    "shared_prefix": true,
+    "extended_prefix": true,
+    "saved": true,
+    "gc_kept_charter": true,
+    "gc_dropped_swarm": true,
+    "restore_hit": true
+  },
+  "swarm": {
+    "id": "swarm-080",
+    "warm": { "prompt_tokens": 12639, "cache_n": 0, "wall_s": 4.3 },
+    "bots": [
+      { "session_id": "swarm-080/bot-0", "prompt_tokens": 12643, "cache_n": 10240, "wall_s": 3.37 },
+      { "session_id": "swarm-080/bot-1", "prompt_tokens": 12643, "cache_n": 10240, "wall_s": 3.49 },
+      { "session_id": "swarm-080/bot-2", "prompt_tokens": 12643, "cache_n": 10240, "wall_s": 3.79 },
+      { "session_id": "swarm-080/bot-3", "prompt_tokens": 12643, "cache_n": 10240, "wall_s": 3.44 }
+    ],
+    "parallel_hits": 4,
+    "grown": { "prompt_tokens": 15159, "cache_n": 12288, "wall_s": 1.14 },
+    "matched": { "prompt_tokens": 15161, "cache_n": 12608, "wall_s": 1.03 },
+    "save": {
+      "entries": 3826,
+      "tokens": 15304,
+      "snapshots": 9,
+      "sessions": 7,
+      "bytes": 747095241,
+      "mib": 712.49,
+      "wall_s": 0.6
+    },
+    "after_keep": { "prompt_tokens": 12638, "cache_n": 10240, "wall_s": 0.97, "keep_tokens": 12575 },
+    "reset_entries_dropped": 3161,
+    "after_drop": { "prompt_tokens": 12638, "cache_n": 0, "wall_s": 3.96 },
+    "restore": {
+      "loaded_entries": 3826,
+      "loaded_tokens": 15304,
+      "loaded_mib": 712.49,
+      "load_s": 0.3,
+      "prompt_tokens": 12639,
+      "cache_n": 10240,
+      "wall_s": 1.29
+    }
+  },
+  "prior_versions": {
+    "0.7.0": {
+      "decode_tok_s": 116.8,
+      "prefill_2k_tok_s": 3300.6,
+      "prefill_8k_tok_s": 3224.4,
+      "gsm8k_8": "8/8",
+      "humaneval_8": "8/8",
+      "passkey_32k": "3/3"
+    },
+    "0.8.0": {
+      "aime2026_completed": 10,
+      "aime2026_total": 30,
+      "aime2026_passed": 10,
+      "truncations": 0,
+      "avg_tg": 103.07,
+      "status": "paused"
+    },
+    "0.9.0": {
+      "runs": [
+        {
+          "log": "logs/conc-eval-20261219-131728.log",
+          "context_prompt_n": 60030,
+          "context_wall_s": 19.08,
+          "unique_n8_tok_s": 309.05,
+          "shared_prefix_hits": 0
+        },
+        {
+          "log": "logs/conc-eval-20261219-132007.log",
+          "context_prompt_n": 60030,
+          "context_wall_s": 39.76,
+          "unique_n8_tok_s": 243.64,
+          "shared_prefix_hits_n8": 0,
+          "extension_prefix_hits_delta": 4096
+        },
+        {
+          "log": "logs/conc-eval-20261219-131909.log",
+          "context_prompt_n": 60030,
+          "context_wall_s": 38.98,
+          "unique_n8_tok_s": 139.15,
+          "shared_n8_prefix_hits_delta": 4096,
+          "extension_prefix_hits_delta": 4096
+        }
+      ]
+    }
+  }
+}

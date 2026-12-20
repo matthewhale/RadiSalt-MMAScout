@@ -1,0 +1,6 @@
+{
+  "model": "qwen4-mmascout-k8v4-df2-k7",
+  "suite": "canary",
+  "c2_pass": true,
+  "c3_pass": true
+}

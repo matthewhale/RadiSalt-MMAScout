@@ -1,0 +1,186 @@
+[
+  {
+    "id": "horsey-3d",
+    "title": "Horsey Challenge — Low-Poly 3D Running Horse (Three.js)",
+    "subreddit": "r/LocalLLaMA",
+    "date": "2026-10-13",
+    "author": "u/Beneficial-Ad-8127 & u/bonobomaster",
+    "url": "https://www.reddit.com/r/LocalLLaMA/comments/1x4uipn/horsey_challenge_strata_fork_qwen_38_fn_nvfp4/",
+    "artifact_ext": "html",
+    "reddit_baselines": [
+      {
+        "model": "Qwen3.8-Flash-Next 125B-A6B NVFP4",
+        "hardware": "RTX 5090 32GB + 192GB RAM (Strata)",
+        "wall_seconds": 1390,
+        "wall_human": "23m 10s (agent)",
+        "tokens": 124443,
+        "tps": 103.0
+      },
+      {
+        "model": "Qwen3.8-27B-pi Q3_K_M",
+        "hardware": "Local one-shot (no harness)",
+        "wall_seconds": 144,
+        "wall_human": "2m 24s",
+        "tokens": 8160,
+        "tps": 56.7
+      },
+      {
+        "model": "Strata MXFP4 Fork",
+        "hardware": "RTX 5070 12GB + 64GB RAM",
+        "wall_seconds": 2239,
+        "wall_human": "37m 19s",
+        "tokens": 121826,
+        "tps": 54.5
+      }
+    ],
+    "prompt": "Create a low-poly 3D horse running in a seamless loop using Three.js. Build it procedurally from primitive geometry, animate the legs, body, head, and tail, and return a single self-contained HTML file.",
+    "checks": ["three", "requestAnimationFrame", "Mesh", "<html", "</html>"]
+  },
+  {
+    "id": "galaga-html5",
+    "title": "Arcade Galaga Clone (HTML5 Canvas + Starfield)",
+    "subreddit": "r/LocalLLM",
+    "date": "2026-08-15",
+    "author": "u/Positive-Bid-3029",
+    "url": "https://www.reddit.com/r/LocalLLM/comments/1vpgdch/galaga_oneshot_qwen_38_iq4_xs_on_dual_rtx_4060ti/",
+    "artifact_ext": "html",
+    "reddit_baselines": [
+      {
+        "model": "Qwen3.8 27B IQ4_XS",
+        "hardware": "Dual RTX 4060 Ti (llama.cpp)",
+        "wall_seconds": 1396,
+        "wall_human": "23m 16s",
+        "tokens": 61815,
+        "tps": 44.26
+      }
+    ],
+    "prompt": "Create me an HTML 5 Canvas graphics version of Galaga, add some cool effects and ensure the starfield looks amazing, the game should be complete from intro to game play loop to game over and restart, make it as close to the original arcade game as possible.",
+    "checks": ["<canvas", "requestAnimationFrame", "star", "game over", "</html>"]
+  },
+  {
+    "id": "super-mario-html",
+    "title": "Self-Contained Super Mario Clone (1 Short Level)",
+    "subreddit": "r/LocalLLaMA",
+    "date": "2026-09-01",
+    "author": "u/zannix",
+    "url": "https://www.reddit.com/r/LocalLLaMA/comments/1w4821c/qwen_38_27b_q4km_oneshot_a_super_mario_clone/",
+    "artifact_ext": "html",
+    "reddit_baselines": [
+      {
+        "model": "Qwen3.8 27B Q4_K_M",
+        "hardware": "RTX 4070 Ti 12GB + MacBook M5 Air RPC",
+        "wall_seconds": 7020,
+        "wall_human": "117m 00s",
+        "tokens": 53352,
+        "tps": 7.6
+      }
+    ],
+    "prompt": "please create a fully self-contained super mario game with only one short level, put everything inside a single self-contained HTML file (mario.html).",
+    "checks": ["<canvas", "requestAnimationFrame", "gravity", "jump", "</html>"]
+  },
+  {
+    "id": "retrocraft-go",
+    "title": "RetroCraft — 80s GeoCities Laser-Wave Minecraft Clone",
+    "subreddit": "r/LocalLLaMA",
+    "date": "2026-08-14",
+    "author": "u/No-Statement-0001",
+    "url": "https://www.reddit.com/r/LocalLLaMA/comments/1voj571/retrocraft_qwen_38_27b_q8_one_shot_with_exact/",
+    "artifact_ext": "html",
+    "reddit_baselines": [
+      {
+        "model": "Qwen3.8 27B Q8_K_XL",
+        "hardware": "Dual RTX 3090 (llama-swap + OpenCode)",
+        "wall_seconds": 475,
+        "wall_human": "7m 55s (initial burst)",
+        "tokens": 19361,
+        "tps": 40.89
+      }
+    ],
+    "prompt": "create me a single page, html/js/css GeoCities, Laser Wave, 80's retro, minecraft clone named RetroCraft. Return the complete self-contained HTML file (and optionally a Go main.go snippet that embeds and serves it).",
+    "checks": ["RetroCraft", "<canvas", "requestAnimationFrame", "</html>"]
+  },
+  {
+    "id": "tetris-flashy",
+    "title": "Flashy Single-File Tetris with Particle Effects",
+    "subreddit": "r/LocalLLaMA",
+    "date": "2026-04-22",
+    "author": "u/deadman87",
+    "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ssplvq/qwen36_one_shot_tetris_game/",
+    "artifact_ext": "html",
+    "reddit_baselines": [
+      {
+        "model": "Qwen3.6-35B-A3B UD-Q4_K_XL",
+        "hardware": "Local llama-server (--n-cpu-moe 18)",
+        "wall_seconds": 668,
+        "wall_human": "11m 08s",
+        "tokens": 9113,
+        "tps": 13.62
+      }
+    ],
+    "prompt": "Create a tetris game in a single html file. Include particle effects and make it flashy",
+    "checks": ["<canvas", "particle", "requestAnimationFrame", "</html>"]
+  },
+  {
+    "id": "cyberpunk-brick-breaker",
+    "title": "Retro Cyberpunk Brick Breaker (Single HTML)",
+    "subreddit": "r/LocalLLaMA",
+    "date": "2026-06-04",
+    "author": "u/devildip",
+    "url": "https://www.reddit.com/r/LocalLLaMA/comments/1twelo6/gemma_4_12b_8q_heretic_oneshot_coding/",
+    "artifact_ext": "html",
+    "reddit_baselines": [
+      {
+        "model": "H-gemma-4-12B-heretic Q8",
+        "hardware": "RX 6800 16GB Vulkan + Ryzen 9950X",
+        "wall_seconds": 233,
+        "wall_human": "3m 53s",
+        "tokens": 4372,
+        "tps": 18.76
+      }
+    ],
+    "prompt": "Act as an expert Senior Frontend Developer and Game Designer. Your task is to write a complete, fully functional, and visually polished \"Retro Cyberpunk Brick Breaker\" game contained within a single, self-contained HTML file. You must deliver the absolute final code without placeholders, ellipses (...), or missing implementations. The game must be fully playable the moment it is saved and opened in a browser.",
+    "checks": ["<canvas", "paddle", "brick", "requestAnimationFrame", "</html>"]
+  },
+  {
+    "id": "gpu-dashboard",
+    "title": "Premium GPU Monitoring Dashboard Frontend",
+    "subreddit": "r/LocalLLaMA",
+    "date": "2026-08-13",
+    "author": "u/AcanthisittaOk1699",
+    "url": "https://www.reddit.com/r/LocalLLaMA/comments/1vnf6hn/a_124b_emitted_15128_tokens_in_a_single_response/",
+    "artifact_ext": "html",
+    "reddit_baselines": [
+      {
+        "model": "Ling-3.0-Flash 124B Q5",
+        "hardware": "NVIDIA DGX Spark",
+        "wall_seconds": 424,
+        "wall_human": "7m 04s",
+        "tokens": 15128,
+        "tps": 35.68
+      }
+    ],
+    "prompt": "Build a GPU monitoring dashboard frontend with dummy data and a premium design in a single self-contained HTML file.",
+    "checks": ["<html", "GPU", "<script", "</html>"]
+  },
+  {
+    "id": "aerial-3d-flight",
+    "title": "Endless Low-Poly Aerial 3D Flight Game (HTML)",
+    "subreddit": "r/LocalLLaMA",
+    "date": "2026-09-05",
+    "author": "u/perelmanych",
+    "url": "https://www.reddit.com/r/LocalLLaMA/comments/1w7y0rw/all_popular_local_model_in_one_table_updated_and/",
+    "artifact_ext": "html",
+    "reddit_baselines": [
+      {
+        "model": "Qwen3.8-27B Q8 (dual 3090) vs DeepSeek-V4-Flash / GLM-5.3-Flash",
+        "hardware": "Dual RTX 3090 (30 t/s) / E5+3090 (3.3-10.8 t/s)",
+        "wall_seconds": 300,
+        "wall_human": "~5m (Qwen27B) to 12h+ (GLM-5.3 max)",
+        "tokens": 9000,
+        "tps": 30.0
+      }
+    ],
+    "prompt": "Create an endless low-poly aerial 3D flight game in a single self-contained HTML file.",
+    "checks": ["<canvas", "requestAnimationFrame", "</html>"]
+  }
+]

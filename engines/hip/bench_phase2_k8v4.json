@@ -1,0 +1,6 @@
+{
+  "model": "qwen4-w4nl-i8-k8v4",
+  "suite": "canary",
+  "c2_pass": true,
+  "c3_pass": true
+}

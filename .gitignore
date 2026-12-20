@@ -1,0 +1,51 @@
+# Build directories & compiled binaries
+/build/
+build/
+out/
+bin/
+*.exe
+*.dll
+*.lib
+*.exp
+*.obj
+*.o
+*.a
+*.so
+*.dylib
+*.pdb
+*.ilk
+
+# Python environments & caches
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+
+# Model weights, packs, and KV caches (never commit multi-GB weights)
+*.basalt
+*.rad
+*.gguf
+*.scout
+*.safetensors
+*.kv
+/cache/
+engines/hip/cache/
+
+# Logs & scratch outputs
+*.log
+*.err
+/logs/
+engines/hip/logs/
+docs/_crop_*
+docs/_orig_*
+docs/_qa_*
+docs/_strip_*
+
+# IDE & OS clutter
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

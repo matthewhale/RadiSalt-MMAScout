@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MMAScout 0.10.0 live</title>
+  <style>
+    :root {
+      --bg: #10141c;
+      --panel: #171d28;
+      --line: #2c384c;
+      --text: #e7edf6;
+      --muted: #93a0b5;
+      --blue: #6cb6ff;
+      --amber: #f0b429;
+      --green: #3dcc8a;
+      --red: #ef6b6b;
+      --violet: #c4a1ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 14px/1.35 "Segoe UI", sans-serif;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: end;
+      padding: 16px 18px 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    h1 { margin: 0; font-size: 22px; font-weight: 650; }
+    .sub { color: var(--muted); margin-top: 4px; }
+    .stamp { color: var(--muted); font-variant-numeric: tabular-nums; }
+    main { padding: 14px 18px 24px; display: grid; gap: 12px; }
+    .grid { display: grid; gap: 12px; }
+    .kpis { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .split { grid-template-columns: 1.3fr 1fr; }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      min-width: 0;
+    }
+    h2 { margin: 0 0 8px; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 650; }
+    .kpi .label { color: var(--muted); font-size: 12px; }
+    .kpi .value { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .kpi .hint { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .phase-prefill .value, .amber { color: var(--amber); }
+    .phase-decode .value, .green { color: var(--green); }
+    .phase-mixed .value, .violet { color: var(--violet); }
+    .phase-idle .value { color: var(--blue); }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    td.wrap { white-space: normal; }
+    .slots { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+    .slot {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px;
+      min-height: 74px;
+      background: #121821;
+    }
+    .slot.busy { border-color: #3d7ea6; }
+    .slot .n { color: var(--muted); font-size: 11px; }
+    .slot .who { font-weight: 650; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; }
+    .rounds { display: grid; gap: 6px; }
+    .round {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #121821;
+    }
+    .round.running { outline: 1px solid var(--amber); }
+    .round.pass .st { color: var(--green); }
+    .round.fail .st { color: var(--red); }
+    .round.running .st { color: var(--amber); }
+    .st { font-weight: 700; font-size: 12px; }
+    .peak { color: var(--muted); font-size: 12px; }
+    .log {
+      height: 180px;
+      overflow: auto;
+      font: 12px/1.4 Consolas, monospace;
+      color: #d5deea;
+      white-space: pre-wrap;
+    }
+    .bar { height: 8px; background: #0d1219; border-radius: 99px; overflow: hidden; margin-top: 8px; }
+    .bar > span { display: block; height: 100%; background: var(--blue); width: 0; }
+    @media (max-width: 1200px) {
+      .kpis, .split { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>MMAScout 0.10.0 live</h1>
+      <div class="sub" id="subtitle">Radiance engine, shared KV, and swarm rounds</div>
+    </div>
+    <div class="stamp" id="stamp">waiting</div>
+  </header>
+  <main>
+    <section class="grid kpis" id="engine-kpis"></section>
+    <section class="panel">
+      <h2>What the engine is processing</h2>
+      <div class="slots" id="slots"></div>
+      <div style="overflow:auto; margin-top:10px">
+        <table>
+          <thead>
+            <tr>
+              <th>slot</th><th>session</th><th>state</th><th>prompt</th><th>cached</th>
+              <th>computed</th><th>output</th><th>tok/s</th><th>age s</th>
+            </tr>
+          </thead>
+          <tbody id="requests"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="grid split">
+      <div class="panel">
+        <h2>Shared KV and cached conversations</h2>
+        <div class="grid kpis" id="kv-kpis" style="grid-template-columns: repeat(4, minmax(0, 1fr));"></div>
+        <div class="bar"><span id="kv-bar"></span></div>
+        <div class="sub" id="kv-note"></div>
+        <div style="overflow:auto; margin-top:10px">
+          <table>
+            <thead>
+              <tr>
+                <th>conversation</th><th>tokens</th><th>resume</th><th>on GPU</th>
+                <th>offloaded</th><th>moving</th><th>idle s</th>
+              </tr>
+            </thead>
+            <tbody id="sessions"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>CPU, RAM, GPU</h2>
+        <div class="grid kpis" id="res-kpis" style="grid-template-columns: repeat(2, minmax(0, 1fr));"></div>
+      </div>
+    </section>
+    <section class="grid split">
+      <div class="panel">
+        <h2>Test rounds</h2>
+        <div class="rounds" id="rounds"></div>
+      </div>
+      <div class="panel">
+        <h2>Live log</h2>
+        <div class="log" id="log"></div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const num = (v, d = 0) => (v === null || v === undefined || Number.isNaN(Number(v))) ? "—" : Number(v).toLocaleString(undefined, { maximumFractionDigits: d });
+    const gib = (bytes) => (bytes === null || bytes === undefined) ? "—" : (Number(bytes) / (1024 ** 3)).toFixed(2);
+    const pct = (v) => (v === null || v === undefined) ? "—" : (Number(v) * (Number(v) <= 1 ? 100 : 1)).toFixed(1) + "%";
+
+    function kpi(label, value, hint, cls) {
+      return `<div class="panel kpi ${cls || ""}"><div class="label">${label}</div><div class="value">${value}</div><div class="hint">${hint || ""}</div></div>`;
+    }
+
+    function render(data) {
+      const eng = data.engine || {};
+      const kv = data.kv || {};
+      const test = data.test || {};
+      const res = data.resources || {};
+      const reqs = eng.requests || [];
+      const sessions = (data.sessions && data.sessions.sessions) || [];
+      const phase = data.phase || "unknown";
+      $("stamp").textContent = data.engine_ok
+        ? `engine live · poll ${num(data.engine_age_ms)} ms · ${test.status || "no test yet"}`
+        : "engine not reachable";
+      $("subtitle").textContent = `${eng.model || "radiance"} ${eng.version || ""} · ${test.round_title || "waiting for a round"}`;
+
+      $("engine-kpis").innerHTML = [
+        kpi("phase", phase, `open ${num(eng.step_open_s, 2)} s`, "phase-" + phase),
+        kpi("running", num(eng.running), `${num(eng.in_flight)} in flight`),
+        kpi("waiting", num(eng.waiting), `cap ${num(eng.max_num_seqs)} slots`),
+        kpi("prefill", num(eng.prefill_tps, 1), "tok/s"),
+        kpi("decode", num(eng.decode_tps, 1), "tok/s"),
+        kpi("draft accept", pct(eng.draft_accept), `${num(eng.steps_prefill)} prefill steps`),
+        kpi("prefix hit", pct(eng.prefix_hit_rate), `linear ${pct(eng.linear_hit_rate)}`),
+        kpi("checks", `${num(test.passed)}/${num((test.passed || 0) + (test.failed || 0))}`, `${num(test.failed)} failed`),
+      ].join("");
+
+      const bySlot = {};
+      for (const r of reqs) bySlot[r.slot] = r;
+      let slots = "";
+      for (let i = 0; i < 8; i++) {
+        const r = bySlot[i];
+        slots += `<div class="slot ${r ? "busy" : ""}"><div class="n">slot ${i}</div><div class="who">${r ? (r.session_id || ("req " + r.id)) : "idle"}</div><div class="sub">${r ? (r.state + " · cached " + num(r.cached) + " / " + num(r.prompt)) : "no request"}</div></div>`;
+      }
+      $("slots").innerHTML = slots;
+      $("requests").innerHTML = reqs.length ? reqs.map((r) => `<tr>
+        <td>${r.slot ?? "—"}</td><td class="wrap">${r.session_id || r.id}</td><td>${r.state || ""}</td>
+        <td>${num(r.prompt)}</td><td>${num(r.cached)}</td><td>${num(r.computed)}</td>
+        <td>${num(r.output)}/${num(r.max)}</td><td>${num(r.tps, 1)}</td><td>${num(r.age_s, 2)}</td>
+      </tr>`).join("") : `<tr><td colspan="9">No request is running</td></tr>`;
+
+      $("kv-kpis").innerHTML = [
+        kpi("cached conversations", num(kv.cached_conversations), `${num(kv.named_conversations)} named`),
+        kpi("on GPU", num(kv.on_device_conversations), `${num(kv.device_blocks_named)} blocks named`),
+        kpi("offloaded", num(kv.offloaded_conversations), `${num(kv.host_blocks_named)} host blocks`),
+        kpi("moving now", num(kv.moving_conversations), kv.host_tier ? "host tier on" : "host tier off"),
+        kpi("shared tokens", num(kv.shared_tokens), "claimed minus unique pool"),
+        kpi("unique KV tokens", num(kv.unique_tokens), `${num(kv.claimed_tokens)} claimed by conversations`),
+        kpi("host cache", gib(kv.host_bytes) + " GiB", `cap ${gib(kv.host_cap_bytes)} GiB`),
+        kpi("tier moves", num(kv.moved_to_host), `${num(kv.promoted)} promoted back`),
+      ].join("");
+      const used = Number(kv.pool_bytes_used || 0);
+      const total = Number(kv.pool_bytes_total || 0);
+      $("kv-bar").style.width = total ? Math.min(100, used / total * 100).toFixed(2) + "%" : "0";
+      $("kv-note").textContent = `KV pool ${gib(used)} / ${gib(total)} GiB · unshared ${num(kv.unshared_tokens)} tokens · dropped ${num(kv.dropped)}`;
+
+      $("sessions").innerHTML = sessions.length ? sessions.map((s) => `<tr>
+        <td class="wrap">${s.label || ("id " + s.id)}</td>
+        <td>${num(s.tokens)}</td><td>${num(s.resume_tokens)}</td>
+        <td>${num(s.on_device)}</td><td>${num(s.on_host)}</td>
+        <td>${s.moving ? "yes" : "no"}</td><td>${num(s.idle_s, 1)}</td>
+      </tr>`).join("") : `<tr><td colspan="7">No cached conversation</td></tr>`;
+
+      $("res-kpis").innerHTML = [
+        kpi("CPU", res.cpu_pct == null ? "—" : num(res.cpu_pct, 1) + "%", "machine"),
+        kpi("RAM", res.ram_used_gib == null ? "—" : num(res.ram_used_gib, 2) + " GiB", `${num(res.ram_avail_gib, 2)} GiB free`),
+        kpi("GPU", res.gpu_pct == null ? "—" : num(Math.min(100, Number(res.gpu_pct)), 1) + "%", `dedicated ${num(res.gpu_dedicated_gib, 2)} GiB`),
+        kpi("radiance", res.radiance_ws_gib == null ? "—" : num(res.radiance_ws_gib, 2) + " GiB", `CPU ${num(res.radiance_cpu_pct, 1)}%`),
+      ].join("");
+
+      const rounds = test.rounds || [];
+      $("rounds").innerHTML = rounds.length ? rounds.map((r) => {
+        const peak = r.peak || {};
+        const gpuPeak = peak.gpu_pct == null ? null : Math.min(100, Number(peak.gpu_pct));
+        const peakText = peak.cpu_pct == null ? (r.detail || "") : `CPU ${num(peak.cpu_pct, 1)}% · RAM ${num(peak.ram_used_gib, 2)} GiB · GPU ${num(gpuPeak, 1)}%`;
+        return `<div class="round ${r.state || "pending"}"><div>${r.n}</div><div><div>${r.title}</div><div class="peak">${peakText}</div></div><div class="st">${(r.state || "pending").toUpperCase()}</div></div>`;
+      }).join("") : `<div class="sub">Rounds appear when the orchestrator starts.</div>`;
+
+      const log = $("log");
+      const atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 24;
+      log.textContent = (test.events || []).join("\n") || "Waiting for test output.";
+      if (atBottom) log.scrollTop = log.scrollHeight;
+    }
+
+    async function tick() {
+      try {
+        const res = await fetch("/api/live", { cache: "no-store" });
+        render(await res.json());
+      } catch (err) {
+        $("stamp").textContent = "dashboard server not reachable";
+      }
+    }
+    tick();
+    setInterval(tick, 200);
+  </script>
+</body>
+</html>

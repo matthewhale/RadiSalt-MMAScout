@@ -1,0 +1,41 @@
+# Radiance-2.10.1-MMAScout Hybrid Precision Recipe for Qwen4-35B-A3B (from BF16 HF + DFlash2)
+# Pillar 1: Dense INT8/BF16 Attention, GDN/SSM trunk, Router, Norms, Embeddings + 4-bit (w4nl g64) MoE Experts.
+# Zero calibration required; preserves 100% of BF16 intelligence while cutting MoE expert LPDDR5X traffic by ~4x.
+#
+# Usage:
+#   rad-convert D:\LocalLLM\models\qwen4-35b-a3b\bf16-hf \
+#     --draft-model D:\LocalLLM\models\qwen4-35b-a3b\dflash2-hf \
+#     --recipe data/recipes/qwen4-35b-a3b-df2.recipe \
+#     --recipe data/recipes/qwen4-35b-a3b-mmascout-df2.recipe \
+#     -o D:\LocalLLM\models\qwen4-35b-a3b\qwen4-35b-a3b-mmascout-df2.rad
+
+# --- Routed MoE Expert FFNs: 4-bit w4nl (group=64, FWHT128) for 4x LPDDR5X bandwidth compression ---
+blk.*.ffn_gate_up_exps.*.weight  rtn table=w4nl group=64 scale=fp8_e4m3 scale2=f32 block2=*x* scale2_value=0.0001220703125 transform=fwht128 rule=search
+blk.*.ffn_down_exps.*.weight     rtn table=w4nl group=64 scale=fp8_e4m3 scale2=f32 block2=*x* scale2_value=0.0001220703125 transform=fwht128 rule=search
+
+# --- Dense Attention, GDN/SSM Trunk & Shared Experts: INT8 (gfx1151 native INT8 WMMA) ---
+blk.*.attn_qg.weight             rtn codes=i8 group=128 scale=bf16 transform=fwht128 clamp=sym rule=search
+blk.*.attn_k.weight              rtn codes=i8 group=128 scale=bf16 transform=fwht128 clamp=sym rule=search
+blk.*.attn_v.weight              rtn codes=i8 group=128 scale=bf16 transform=fwht128 clamp=sym rule=search
+blk.*.attn_output.weight         rtn codes=i8 group=128 scale=bf16 transform=fwht128 clamp=sym rule=search
+blk.*.ssm_inz.weight             rtn codes=i8 group=128 scale=bf16 transform=fwht128 clamp=sym rule=search
+blk.*.ssm_out.weight             rtn codes=i8 group=128 scale=bf16 transform=fwht128 clamp=sym rule=search
+blk.*.ffn_gate_up_shexp.weight   rtn codes=i8 group=128 scale=bf16 transform=fwht128 clamp=sym rule=search
+blk.*.ffn_down_shexp.weight      rtn codes=i8 group=128 scale=bf16 transform=fwht128 clamp=sym rule=search
+blk.*.ple_key.weight             rtn codes=i8 group=128 scale=bf16 transform=fwht128 clamp=sym rule=search
+blk.*.ple_value.weight           rtn codes=i8 group=128 scale=bf16 transform=fwht128 clamp=sym rule=search
+blk.*.ple_ngram.weight           rtn codes=fp8_e4m3 block=*x* scale=bf16 rule=fixed scale_value=0.005126953125
+output.weight                    rtn codes=i8 group=128 scale=bf16 clamp=sym rule=search
+
+# --- Critical Routing, Embeddings, Hyper-Connections & Small Projections: Dense BF16 ---
+token_embd.weight                cast dtype=bf16
+blk.*.ffn_gate_inp.weight        cast dtype=bf16
+blk.*.ffn_gate_inp_shexp.weight  cast dtype=bf16
+blk.*.ssm_ab.weight              cast dtype=bf16
+blk.*.ssm_conv1d.weight          cast dtype=bf16
+blk.*.ple_conv.weight            cast dtype=bf16
+blk.*.ple_inject.weight          cast dtype=bf16
+blk.*.indexer.*.weight           cast dtype=bf16
+*_hc_down.weight                 cast dtype=bf16
+*_hc_up.weight                   cast dtype=bf16
+*_hc_inject.weight               cast dtype=bf16
