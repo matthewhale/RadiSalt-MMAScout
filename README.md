@@ -73,8 +73,9 @@ RadiSalt brings MMAScout Gen 1–6 to NVIDIA GPUs so `32–475 GiB` frontier MoE
 | Model Pack | Pack Size | Hardware | Verified Result | Throughput |
 |---|---|---|---|---|
 | `Qwen4-35B-A3B` NVFP4 (`--kv nvfp4`, 262k ctx) | `32.02 GiB` | Single RTX 5060 Ti 16 GB | **29 / 30 (96.7%) AIME 2026** (`14.6 GiB` VRAM) | **307–355 tok/s** (single-stream) |
-| `Qwen4-35B-A3B` NVFP4+MXFP8 (`0,1,38,39`) — **Long-Context Needle (`--kv nvfp4`)** | `35.19 GiB` | Single RTX 5060 Ti 16 GB | **3 / 3 (100%)** at **`43.7K` / `87.3K` / `174.6K`** actual prompt tokens | **7,969–8,627 tok/s** eff. prefill (`21.69 s` @ `174.6K`!) |
-| `Qwen4-35B-A3B` NVFP4+MXFP8 (`0,1,38,39`) — **GSM8K-16 / HumanEval-16 / IFEval+JSON** | `35.19 GiB` | Single RTX 5060 Ti 16 GB | **15/16 (93.8%)** · **15/16 (93.8%)** · **4/4 (100%)** | **160.1 tok/s** (1-slot) · **269.5 tok/s** (4-slot agg) |
+| `Qwen4-35B-A3B` NVFP4+MXFP8 (`0,1,38,39`) — **Long-Context Needle (`--kv nvfp4`)** | `35.19 GiB` | Single RTX 5060 Ti 16 GB | **4 / 4 (100%)** at **`43.7K` / `87.3K` / `174.6K` / `243.1K`** actual prompt tokens | **7,969–8,627 tok/s** eff. prefill (**`29.58 s` @ `243.1K`!**) |
+| `Qwen4-35B-A3B` NVFP4+MXFP8 (`0,1,38,39`) — **GSM8K-50 / HumanEval-50 / IFEval+JSON** | `35.19 GiB` | Single RTX 5060 Ti 16 GB | **49/50 (98.0%)** · **49/50 (98.0%)** · **4/4 (100%)** | **160.1 tok/s** (1-slot) · **269.5 tok/s** (4-slot agg) |
+| `Qwen4-35B-A3B` NVFP4+MXFP8 (`0,1,38,39`) — **4-Slot Shared-KV Charter Hit** | `35.19 GiB` | Single RTX 5060 Ti 16 GB | **`9,931 / 9,957` (`99.7%`)** cached on **all 4 parallel slots** | **`1.23 s`** total wall for 4 concurrent ~10K-tok agents |
 | `Qwen4-35B-A3B` NVFP4+MXFP8 (`0,1,38,39`) — **Uncapped AIME Stress (`aime-1-05`, `aime-1-07`)** | `35.19 GiB` | Single RTX 5060 Ti 16 GB | **`4/4` (100%)** on `aime-1-05` · **`4/4` (100%)** on `aime-1-07` | Up to `12,966` tok deep proof @ `174.7 tok/s` |
 | `Qwen4-35B-A3B` NVFP4 — 8-Bot One-Shot Race | `32.02 GiB` | Single RTX 5060 Ti 16 GB | **100 / 100** | **672.6 tok/s** aggregate |
 | `Qwen4-35B-A3B` NVFP4 — 32-Bot Swarm Sweep | `32.02 GiB` | Single RTX 5060 Ti 16 GB | **1.53M** effective swarm context | **492.7 tok/s** aggregate |
