@@ -66,7 +66,7 @@ function drawBench(c,d){
  const L=72;
  if(d.markImg)x.drawImage(d.markImg,L,63,65,62);
  x.fillStyle="#E9ECEE";x.textBaseline="alphabetic";
- x.font='700 66px Geist';x.fillText("Basalt",L+92,118);
+ x.font='700 66px Geist';x.fillText("RadiSalt",L+92,118);
  x.font='500 36px Geist';x.fillStyle="#E9ECEE";x.fillText(d.model,L,196);
  x.font='500 22px Geist';x.fillStyle="#A7B0B8";if(d.gpu)x.fillText(d.gpu,L,232);
  const n=(v,dp)=>v==null?"-":v.toLocaleString("en-US",{minimumFractionDigits:dp,maximumFractionDigits:dp});
@@ -79,7 +79,7 @@ function drawBench(c,d){
   x.font='400 24px "Geist Mono"';x.fillStyle="#7E8993";x.fillText("tok/s",L+404,y);});
  x.fillStyle="rgba(46,56,66,.9)";x.fillRect(L,560,W-2*L,1);
  x.font='400 16px "Geist Mono"';x.fillStyle="#7E8993";x.fillText(d.build?`${d.date}  \u00b7  ${d.build}`:d.date,L,592);
- x.textAlign="right";x.fillText("basaltllm.com",W-L,592);x.textAlign="left";
+ x.textAlign="right";x.fillText("radisalt · mmascout",W-L,592);x.textAlign="left";
 }
 
 function drawBest(c,d){
@@ -89,7 +89,7 @@ function drawBest(c,d){
  const L=72;
  if(d.markImg)x.drawImage(d.markImg,L,63,65,62);
  x.fillStyle="#E9ECEE";x.textBaseline="alphabetic";
- x.font='700 66px Geist';x.fillText("Basalt",L+92,118);x.fillStyle="#E9ECEE";
+ x.font='700 66px Geist';x.fillText("RadiSalt",L+92,118);x.fillStyle="#E9ECEE";
  x.font='500 40px Geist';x.fillStyle="#E9ECEE";x.fillText(d.model,L,214);
  const stat=(sx,label,val)=>{x.font='500 13px "Geist Mono"';x.fillStyle="#7E8993";x.fillText(label.toUpperCase().split("").join(String.fromCharCode(8202)),sx,318);
   x.font='500 84px "Geist Mono"';x.fillStyle="#E9ECEE";x.fillText(val,sx,398);
@@ -100,7 +100,7 @@ function drawBest(c,d){
  x.font='400 18px "Geist Mono"';x.fillStyle="#7E8993";if(d.cpu)x.fillText(d.cpu,L,522);
  x.fillStyle="rgba(46,56,66,.9)";x.fillRect(L,560,W-2*L,1);
  x.font='400 16px "Geist Mono"';x.fillStyle="#7E8993";x.fillText(d.build?`${d.date}  \u00b7  ${d.build}`:d.date,L,592);
- x.textAlign="right";x.fillText("basaltllm.com",W-L,592);x.textAlign="left";
+ x.textAlign="right";x.fillText("radisalt · mmascout",W-L,592);x.textAlign="left";
 }
 
 /* The playful Bench card, the Switch style button's other look: Salty on a trading card, one of six poses at random. Basalt colours
@@ -183,12 +183,12 @@ function drawSalty(c, d) {
  }
  x.font = 'italic 400 16px Geist'; x.fillStyle = "#A7B0B8"; x.fillText(`“${p.flavor}”`, L, 534, R - L);
  if (d.markImg) x.drawImage(d.markImg, L, 560, 32, 31);
- x.font = '700 30px Geist'; x.fillStyle = "#E9ECEE"; x.fillText("Basalt", L + 44, 587);
+ x.font = '700 30px Geist'; x.fillStyle = "#E9ECEE"; x.fillText("RadiSalt", L + 44, 587);
  // the build beside the wordmark, small and dim, on its baseline
- if (d.build) { const vx = L + 44 + x.measureText("Basalt").width + 14; x.font = '400 13px "Geist Mono"'; x.fillStyle = "#6B7682"; x.fillText(d.build, vx, 587); }
+ if (d.build) { const vx = L + 44 + x.measureText("RadiSalt").width + 14; x.font = '400 13px "Geist Mono"'; x.fillStyle = "#6B7682"; x.fillText(d.build, vx, 587); }
  // the site in the bottom-right corner, over the glow
  x.save(); x.textAlign = "right"; x.shadowColor = "rgba(0,0,0,.85)"; x.shadowBlur = 6; x.font = '400 15px "Geist Mono"'; x.fillStyle = "#E9ECEE";
- x.fillText("basaltllm.com", W - 40, 587); x.restore();
+ x.fillText("radisalt · mmascout", W - 40, 587); x.restore();
 }
 
 const drawCard=(c,d)=>d.pose?drawSalty(c,d):d.bench?drawBench(c,d):drawBest(c,d);
@@ -251,7 +251,7 @@ const BTShare = (function () {
     host.innerHTML = `<div class="shr" role="dialog" aria-modal="true" data-i18n-aria-label="${d.bench ? "topbar.bench" : "topbar.bestSession"}"><div class="cv"><canvas id="sh-card" width="1200" height="630"></canvas><div class="sc1"></div>`
       + `<button type="button" class="xb" id="sh-close" data-i18n-aria-label="topbar.close">${ICON.close}</button>`
       + `<div class="bs">${d.again?`<button type="button" class="btn q" id="sh-again" data-i18n="bench.again"></button>`:""}<button type="button" class="btn q" id="sh-style">${ICON.swap}<span data-i18n="topbar.switchStyle"></span></button><button type="button" class="btn" id="sh-copy">${ICON.copy}<span data-i18n="topbar.copyImage"></span></button>`
-      + `<a class="btn q" id="sh-dl" download="basalt-card.png" href="#">${ICON.down}<span data-i18n="topbar.download"></span></a></div></div><p class="note" id="sh-note" role="status"></p></div>`;
+      + `<a class="btn q" id="sh-dl" download="radisalt-card.png" href="#">${ICON.down}<span data-i18n="topbar.download"></span></a></div></div><p class="note" id="sh-note" role="status"></p></div>`;
     BTI18N.apply(host);
     document.body.append(host);
     host.addEventListener("mousedown", e => { if (e.target === host) close(); });

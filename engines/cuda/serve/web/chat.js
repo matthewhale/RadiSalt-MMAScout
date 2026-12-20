@@ -147,7 +147,7 @@ function chatSnapshot(v) {
   const n = (x, d = 0) => x.toFixed(d), gib = mib => `${(mib / 1024).toFixed(1)}`;
   const L = [`Live server state${chatTxt(v.time) ? ` (as of ${chatTxt(v.time)})` : ""}`];
   const ver = [chatTxt(v.version) && (/^v/.test(v.version) ? v.version : `v${v.version}`), chatTxt(v.commit) && `commit ${v.commit}`].filter(Boolean).join(", ");
-  if (ver) L.push(`Basalt: ${ver}`);
+  if (ver) L.push(`RadiSalt: ${ver}`);
   const gpus = Array.isArray(v.gpus) ? v.gpus : [];
   const gp = gpus.map(g => {
     const nm = `${chatOk(g && g.index) ? `GPU ${g.index} ` : ""}${chatTxt(g && g.name) || "GPU"}`;
@@ -198,7 +198,7 @@ function chatSnapshot(v) {
   return L.filter(Boolean).join("\n");
 }
 const SALTY_PROMPT = [
-  "You are Salty, the assistant built into Basalt's web console. Basalt is an LLM inference server.",
+  "You are Salty, the assistant built into RadiSalt's web console. RadiSalt-MMAScout is an LLM inference server.",
   "Be friendly and a little playful, without emoji.",
   "Use your tools. Call live_state before answering anything about this server, its model or its speed. Call search_docs and read_doc before explaining a feature or suggesting configuration, and do not answer those from memory.",
   "Suggest config changes as a JSON snippet of the model entry, using only keys you saw in the docs or in the server's config file and command line, which live_state shows.",
