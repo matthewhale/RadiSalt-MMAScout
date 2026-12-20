@@ -24,12 +24,16 @@ tags:
 
 **RadiSalt-MMAScout** is a unified, dual-backend local MoE inference platform built to run frontier-class Mixture-of-Experts models at **full 262K context** and **high concurrency** on consumer hardware — **without crushing model intelligence into lossy sub-4-bit quants (`IQ3_XXS` / `Q2_0`) just to fit in 16 GB VRAM**.
 
-This Hugging Face repository hosts ready-to-run, pre-converted model packs for both supported GPU ecosystems:
+This Hugging Face repository hosts **all 7 ready-to-run, pre-converted model packs (`619.10 GiB` total)** across both supported GPU ecosystems:
 
 | Pack File | Size | Backend / Format | Target Hardware |
 | --- | --- | --- | --- |
-| `nvidia/qwen4-35b-a3b-nvfp4-mx8/Qwen4-35B-A3B-NVFP4-MX8-MMAScout.basalt` | **35.19 GiB** | **CUDA `.basalt`** (BASALTMF) — NVFP4 routed experts + **MXFP8 bookend layers (`0, 1, 38, 39`)** + high-precision attention trunk + NVFP4 KV cache | NVIDIA Blackwell (`sm_120a`: RTX 5060 Ti 16 GB, 5070/5080/5090), Ampere (`sm_86`), Pascal (`sm_61`) |
-| `amd/qwen4-35b-a3b-mmascout-df2/Qwen4-35B-A3B-MMAScout-DF2.rad` | **39.58 GiB** | **HIP `.rad`** (RAD2) — 4-bit `w4nl` (g64, FWHT128) routed experts + INT8 FWHT128 attention/GDN/shared + FP8 N-gram + 2-bit DFlash2 draft + `k8v4` KV | AMD Strix Halo (`gfx1151`, Ryzen AI Max+ 395 128 GB unified memory), RDNA3/4 |
+| `nvidia/qwen4-35b-a3b-nvfp4-mx8/Qwen4-35B-A3B-NVFP4-MX8-MMAScout.basalt` | **35.19 GiB** | **CUDA `.basalt`** — NVFP4 routed experts + **MXFP8 bookends (`0, 1, 38, 39`)** + NVFP4 KV (`262K`) | NVIDIA Blackwell (`sm_120a`: RTX 5060 Ti 16 GB+), Ampere (`sm_86`), Pascal (`sm_61`) |
+| `nvidia/qwen4-35b-a3b-nvfp4/Qwen4-35B-A3B-NVFP4-MMAScout.basalt` | **32.02 GiB** | **CUDA `.basalt`** — NVFP4 routed experts + high-precision attention trunk + NVFP4 KV (`262K`) | NVIDIA Blackwell (`sm_120a`), Ampere (`sm_86`), Pascal (`sm_61`) |
+| `nvidia/inkling-2-mini-nvfp4-mx8/Inkling-2-Mini-NVFP4-MX8.basalt` | **18.26 GiB** | **CUDA `.basalt`** — NVFP4 + MXFP8 hybrid pack (`131K` ctx) | NVIDIA Blackwell (`sm_120a`) / Ampere (`sm_86`) |
+| `nvidia/inkling-2-mini-unbound-v3.1-nvfp4-q8/Inkling-2-Mini-Unbound-v3.1-NVFP4-q8.basalt` | **18.38 GiB** | **CUDA `.basalt`** — NVFP4 + Q8 hybrid pack (`131K` ctx) | NVIDIA Blackwell (`sm_120a`) / Ampere (`sm_86`) |
+| `nvidia/deepseek-v4.1-flash-1214/DeepSeek-V4.1-Flash-1214-MMAScout-01.basalt` + `-02.basalt` | **475.67 GiB** (`268.96` + `206.71`) | **CUDA `.basalt`** (2-part split pack) — 3-tier VRAM → RAM → NVMe DirectIO streaming (`fp8` KV) | NVIDIA Blackwell (`sm_120a`: 16 GB+ VRAM + 64 GB RAM + NVMe) |
+| `amd/qwen4-35b-a3b-mmascout-df2/Qwen4-35B-A3B-MMAScout-DF2.rad` | **39.58 GiB** | **HIP `.rad`** (RAD2) — 4-bit `w4nl` (g64, FWHT128) experts + INT8 attention/GDN + FP8 N-gram + 2-bit DFlash2 + `k8v4` KV | AMD Strix Halo (`gfx1151`, Ryzen AI Max+ 395 128 GB unified memory), RDNA3/4 |
 
 ---
 
