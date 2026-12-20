@@ -46,7 +46,7 @@
       "alias": "deepseek-v4.1-flash-1214",
       "max-context": 65536,
       "max-running": 1,
-      "kv": "int8"
+      "kv": "fp8"
     }
   ]
 }

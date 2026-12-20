@@ -76,6 +76,7 @@ OWN_PAGE_ROUTES = {
     "/models/unload": "the model can be loaded or unloaded",
     "/api/pricing": "pricing can be changed",
     "/api/totals-reset": "totals can be reset",
+    "/api/model/settings": "model settings can be changed",
     "/v1/vram": "the VRAM reserve can be changed",
     "/v1/trace": "a trace dump can be written",
     "/v1/cache/clear": "the conversation cache can be emptied",
@@ -102,7 +103,7 @@ V1_V1_ALIASES = {"/v1/v1/messages": "/v1/messages", "/v1/v1/messages/count_token
 WEB_PATHS = frozenset({
     "", "/api-monitor", "/status",
     "/api/state/stream", "/api/logs", "/api/logs/stream", "/api/monitor", "/api/monitor/clear",
-    "/api/pricing", "/api/totals-reset", "/api/docs/search", "/api/docs/read", "/api/salty/config",
+    "/api/pricing", "/api/totals-reset", "/api/model/settings", "/api/docs/search", "/api/docs/read", "/api/salty/config",
     "/load", "/unload", "/sleep", "/wake", "/pause", "/models/load", "/models/unload",
     "/v1/load", "/v1/unload", "/v1/vram", "/v1/trace", "/v1/cache/clear",
 })
@@ -485,6 +486,31 @@ def make_handler(target: Service | Router, surface=None, web_port=None, api_scri
             elif path in ("/api/docs/search", "/api/docs/read", "/api/salty/config"):
                 if self._authorized():
                     self._salty(path)
+            elif path == "/api/model/settings":
+                if self._authorized():
+                    from urllib.parse import parse_qs, urlparse
+                    from serve.engine.flags import flag_int, flag_value
+                    qs = parse_qs(urlparse(self.path).query)
+                    mid = (qs.get("model") or [None])[0]
+                    target = router.shown() if not mid else router.service_for(mid)
+                    if target is None:
+                        self._json(404, {"error": {"message": "model not found"}})
+                        return
+                    args = list(target.engine.spawn[1]) if hasattr(target.engine, "spawn") else []
+                    vm = target.v1_model()
+                    kv_sup = (vm.get("kv") or {}).get("supported") or ["fp16", "int8", "nvfp4", "fp8", "k8v4"]
+                    self._json(200, {
+                        "model": target.model,
+                        "loaded": bool(target.loaded),
+                        "max_context": flag_int(args, "--max-context") or target.max_context or 0,
+                        "kv": flag_value(args, "--kv") or (vm.get("basalt") or {}).get("kv") or "fp16",
+                        "max_running": flag_int(args, "--max-running") or (vm.get("basalt") or {}).get("slots") or 1,
+                        "vram_reserve_mib": flag_int(args, "--vram-reserve-mib") or 800,
+                        "ram_reserve_mib": flag_int(args, "--ram-reserve-mib") or 2048,
+                        "resident_experts": "--resident-experts" in args,
+                        "ple_io": flag_value(args, "--ple-io") or "auto",
+                        "kv_supported": kv_sup,
+                    })
             elif path == "/api/logs":
                 if self._authorized():
                     self._logs()
@@ -725,6 +751,107 @@ def make_handler(target: Service | Router, surface=None, web_port=None, api_scri
                         shown.totals_since = time.time()
                         shown._save_totals()
                     self._json(200, {"status": "reset", "previous": str(prev) if prev else None})
+                    return
+                if path == "/api/model/settings":
+                    from serve.engine.flags import flag_int, flag_value
+                    mid = req.get("model")
+                    if mid is not None:
+                        router.await_model(mid)
+                    target = router.shown() if mid is None else router.service_for(mid)
+                    if target is None:
+                        self._json(404, {"error": {"message": "model not found"}})
+                        return
+                    if not hasattr(target.engine, "spawn"):
+                        self._json(400, {"error": {"message": "engine does not support live settings"}})
+                        return
+                    engine_bin, old_args, cwd, log, env = target.engine.spawn
+                    new_args = list(old_args)
+
+                    def set_val_flag(args_list, flag, val):
+                        out = []
+                        i = 0
+                        replaced = False
+                        while i < len(args_list):
+                            if args_list[i] == flag and i + 1 < len(args_list):
+                                if not replaced:
+                                    out.extend([flag, str(val)])
+                                    replaced = True
+                                i += 2
+                                continue
+                            if args_list[i].startswith(flag + "="):
+                                if not replaced:
+                                    out.extend([flag, str(val)])
+                                    replaced = True
+                                i += 1
+                                continue
+                            out.append(args_list[i])
+                            i += 1
+                        if not replaced:
+                            out.extend([flag, str(val)])
+                        return out
+
+                    def set_bool_flag(args_list, flag, enabled):
+                        out = [a for a in args_list if a != flag]
+                        if enabled:
+                            out.append(flag)
+                        return out
+
+                    for key, flag, lo, hi in (
+                        ("max_context", "--max-context", 512, 2097152),
+                        ("max_running", "--max-running", 1, 64),
+                        ("vram_reserve_mib", "--vram-reserve-mib", 0, 131072),
+                        ("ram_reserve_mib", "--ram-reserve-mib", 0, 524288),
+                    ):
+                        if key in req and req[key] is not None:
+                            v = int(req[key])
+                            if v < lo or v > hi:
+                                raise ValueError(f"{key}: must be between {lo} and {hi}")
+                            new_args = set_val_flag(new_args, flag, v)
+                    if "kv" in req and req["kv"]:
+                        kv_v = str(req["kv"]).strip().lower()
+                        if kv_v not in ("fp16", "fp8", "int8", "nvfp4", "k8v4", "k8v5"):
+                            raise ValueError(f"kv: unsupported value '{kv_v}'")
+                        new_args = set_val_flag(new_args, "--kv", kv_v)
+                    if "ple_io" in req and req["ple_io"]:
+                        ple_v = str(req["ple_io"]).strip().lower()
+                        if ple_v not in ("direct", "auto", "mmap", "off"):
+                            raise ValueError(f"ple_io: unsupported value '{ple_v}'")
+                        new_args = set_val_flag(new_args, "--ple-io", ple_v)
+                    if "resident_experts" in req and req["resident_experts"] is not None:
+                        new_args = set_bool_flag(new_args, "--resident-experts", bool(req["resident_experts"]))
+
+                    target.engine.spawn = (engine_bin, new_args, cwd, log, env)
+                    new_ctx = flag_int(new_args, "--max-context")
+                    if new_ctx:
+                        target.engine.configured_ctx = new_ctx
+                    do_reload = bool(req.get("reload", False))
+                    reloaded = False
+                    if do_reload:
+                        if target.loaded:
+                            res = router.unload(target)
+                            if res == "busy":
+                                raise ModelBusy("a request is running or queued")
+                        self.svc = target
+                        self._take_turn()
+                        if not target.fifo.acquire(blocking=False):
+                            raise ModelBusy("a request is running or queued")
+                        try:
+                            target.ensure_loaded()
+                            target.last_request_at = time.time()
+                            reloaded = True
+                        finally:
+                            target.fifo.release()
+                    self._json(200, {
+                        "status": "reloaded" if reloaded else "saved",
+                        "model": target.model,
+                        "max_context": flag_int(new_args, "--max-context") or target.max_context or 0,
+                        "kv": flag_value(new_args, "--kv") or "fp16",
+                        "max_running": flag_int(new_args, "--max-running") or 1,
+                        "vram_reserve_mib": flag_int(new_args, "--vram-reserve-mib") or 800,
+                        "ram_reserve_mib": flag_int(new_args, "--ram-reserve-mib") or 2048,
+                        "resident_experts": "--resident-experts" in new_args,
+                        "ple_io": flag_value(new_args, "--ple-io") or "auto",
+                    })
                     return
                 if path == "/v1/answer_now":
                     rid = req.get("request_id")

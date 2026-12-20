@@ -77,6 +77,7 @@ const BTBar = (function () {
     film: `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="1.5"/><path d="m16 10.5 5-3v9l-5-3z"/></svg>`,   // and its Video icon
     globe: `<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2 8h12"/><path d="M8 2c1.9 1.8 2.6 3.8 2.6 6S9.9 12.2 8 14c-1.9-1.8-2.6-3.8-2.6-6S6.1 3.8 8 2z"/></svg>`,
     dots: `<svg width="16" height="4" viewBox="0 0 16 4" aria-hidden="true"><circle cx="2" cy="2" r="1.5" fill="currentColor"/><circle cx="8" cy="2" r="1.5" fill="currentColor"/><circle cx="14" cy="2" r="1.5" fill="currentColor"/></svg>`,
+    gear: `<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.4"/><path d="M8 1.7v1.7M8 12.6v1.7M1.7 8h1.7M12.6 8h1.7M3.5 3.5l1.2 1.2M11.3 11.3l1.2 1.2M12.5 3.5l-1.2 1.2M4.7 11.3l-1.2 1.2"/></svg>`,
   };
 
   let top = null, page = "console", M = null, locked = false, seen = false, lastName = "", last = "";
@@ -212,9 +213,10 @@ const BTBar = (function () {
       const done = cp ? `<span class="fx cp">${esc(t("topbar.copied"))}</span>` : "";
       const line = facts ? `<span class="fxw"><span class="fx${cp ? " gone" : ""}">${facts}</span>${done}</span>` : done;
       const power = ib(m.id, r.power, ICO.power);
+      const gear = ib(m.id, { act: "settings", title: "Model settings (context, KV, slots, VRAM/RAM)", on: false, off: false }, ICO.gear);
       return `<div class="mi md" role="group" title="${esc([m.id, tip, more].filter(Boolean).join("\n"))}" aria-label="${esc(`${m.id}, ${tip}`)}">`
         + `<button type="button" class="tx${cp ? " ok" : ""}" data-k="rcopy:${esc(m.id)}" data-act="rcopy" data-id="${esc(m.id)}" title="${esc(t("topbar.copyModelTitle"))}" aria-label="${esc(`${m.id}, ${t("topbar.copyModelTitle")}`)}">`
-        + `<span class="nm"><span>${esc(m.id)}</span><i class="ci">${cp ? ICO.check : ICO.copy}</i></span>${line}</button>${power}${ib(m.id, r.sleep, ICO.sleep)}</div>`;
+        + `<span class="nm"><span>${esc(m.id)}</span><i class="ci">${cp ? ICO.check : ICO.copy}</i></span>${line}</button>${gear}${power}${ib(m.id, r.sleep, ICO.sleep)}</div>`;
     }).join("");
     return pp(" mdl", rows, t("topbar.models"), "dialog");
   }
@@ -294,6 +296,7 @@ const BTBar = (function () {
     else if (a === "rcopy") {
       copyText(id).then(ok => { if (!ok) return; copiedModel = id; render(); clearTimeout(modelCopyTimer); modelCopyTimer = setTimeout(() => { copiedModel = null; render(); }, 1500); });
     }
+    else if (a === "settings") { open = null; render(); openModelSettings(id); }
     else if (a === "chat") { open = null; render(); BTChat.toggle(); }
     else if (a === "best") { const d = shareData(); if (d) { open = null; render(); BTShare.open(d); } }
     else if (a === "bench") { open = null; render(); BTBench.open(rig); }
@@ -307,6 +310,81 @@ const BTBar = (function () {
       e.preventDefault();
       items[(i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length].focus();
     }
+  }
+
+  function openModelSettings(modelId) {
+    let d = document.getElementById("mset-dlg");
+    if (!d) {
+      d = document.createElement("dialog");
+      d.id = "mset-dlg";
+      d.className = "mset";
+      d.addEventListener("click", e => { if (e.target === d) d.close(); });
+      document.body.appendChild(d);
+    }
+    d.innerHTML = `<div class="mset-box"><div class="mset-hd"><h3>Model Settings</h3><span class="mset-id">${esc(modelId)}</span></div><p class="mset-msg">Loading settings…</p></div>`;
+    d.showModal();
+    const hdr = key() ? { Authorization: `Bearer ${key()}` } : {};
+    fetch(`api/model/settings?model=${encodeURIComponent(modelId)}`, { headers: hdr, cache: "no-store" })
+      .then(r => r.json().then(j => ({ ok: r.ok, j })))
+      .then(({ ok, j }) => {
+        if (!ok) { d.querySelector(".mset-msg").textContent = (j.error && j.error.message) || "Could not load settings"; return; }
+        const kvOpts = (j.kv_supported || ["nvfp4", "fp8", "int8", "k8v4", "fp16"])
+          .map(k => `<option value="${esc(k)}"${k === j.kv ? " selected" : ""}>${esc(k.toUpperCase())}</option>`).join("");
+        const pleOpts = ["direct", "auto", "mmap", "off"]
+          .map(p => `<option value="${esc(p)}"${p === j.ple_io ? " selected" : ""}>${esc(p)}</option>`).join("");
+        d.innerHTML = `<form class="mset-box" id="mset-form">`
+          + `<div class="mset-hd"><div><h3>Model Settings</h3><span class="mset-id">${esc(j.model)}</span></div><span class="mset-pill ${j.loaded ? "on" : ""}">${j.loaded ? "Loaded" : "Unloaded"}</span></div>`
+          + `<div class="mset-grid">`
+          + `<label class="mset-full"><span>Context Length (--max-context)</span><input type="number" name="max_context" min="512" max="2097152" step="1024" value="${j.max_context || 32768}">`
+          + `<div class="mset-chips">${[32768, 65536, 131072, 262144].map(n => `<button type="button" class="mset-chip" data-ctx="${n}">${n / 1024}K</button>`).join("")}</div></label>`
+          + `<label><span>KV Cache Precision (--kv)</span><select name="kv">${kvOpts}</select></label>`
+          + `<label><span>Concurrent Slots (--max-running)</span><input type="number" name="max_running" min="1" max="64" value="${j.max_running || 1}"></label>`
+          + `<label><span>VRAM Reserve (MiB)</span><input type="number" name="vram_reserve_mib" min="0" max="131072" step="128" value="${j.vram_reserve_mib ?? 800}"></label>`
+          + `<label><span>RAM Reserve (MiB)</span><input type="number" name="ram_reserve_mib" min="0" max="524288" step="512" value="${j.ram_reserve_mib ?? 2048}"></label>`
+          + `<label><span>PLE / NVMe I/O (--ple-io)</span><select name="ple_io">${pleOpts}</select></label>`
+          + `<label class="mset-chk"><input type="checkbox" name="resident_experts"${j.resident_experts ? " checked" : ""}><span>Resident Experts in VRAM (--resident-experts)</span></label>`
+          + `</div>`
+          + `<p class="mset-msg" id="mset-status"></p>`
+          + `<div class="mset-foot"><button type="button" class="mset-btn ghost" id="mset-cancel">Cancel</button><span class="grow"></span>`
+          + `<button type="button" class="mset-btn" data-reload="0">Save Only</button>`
+          + `<button type="button" class="mset-btn pri" data-reload="1">${j.loaded ? "Save & Reload" : "Save & Load"}</button></div>`
+          + `</form>`;
+        const form = d.querySelector("#mset-form"), st = d.querySelector("#mset-status");
+        form.querySelectorAll(".mset-chip").forEach(b => b.addEventListener("click", () => { form.max_context.value = b.dataset.ctx; }));
+        d.querySelector("#mset-cancel").addEventListener("click", () => d.close());
+        form.querySelectorAll("[data-reload]").forEach(btn => btn.addEventListener("click", () => {
+          const reload = btn.dataset.reload === "1";
+          const payload = {
+            model: j.model,
+            max_context: Number(form.max_context.value),
+            kv: form.kv.value,
+            max_running: Number(form.max_running.value),
+            vram_reserve_mib: Number(form.vram_reserve_mib.value),
+            ram_reserve_mib: Number(form.ram_reserve_mib.value),
+            ple_io: form.ple_io.value,
+            resident_experts: !!form.resident_experts.checked,
+            reload,
+          };
+          form.querySelectorAll("button").forEach(x => x.disabled = true);
+          st.className = "mset-msg";
+          st.textContent = reload ? "Applying settings and reloading model… (may take ~30–50s)" : "Saving settings…";
+          fetch("api/model/settings", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", ...hdr },
+            body: JSON.stringify(payload),
+          }).then(r => r.json().then(res => ({ ok: r.ok, res }))).then(({ ok, res }) => {
+            form.querySelectorAll("button").forEach(x => x.disabled = false);
+            if (!ok) { st.className = "mset-msg err"; st.textContent = (res.error && res.error.message) || "Failed to update settings"; return; }
+            st.className = "mset-msg ok";
+            st.textContent = reload ? `Reloaded with ${res.max_context.toLocaleString()} ctx · ${res.kv.toUpperCase()} KV · ${res.max_running} slots` : "Saved! Takes effect on next load.";
+            setTimeout(() => d.close(), 1100);
+          }).catch(err => {
+            form.querySelectorAll("button").forEach(x => x.disabled = false);
+            st.className = "mset-msg err";
+            st.textContent = String(err.message || err);
+          });
+        }));
+      }).catch(err => { d.querySelector(".mset-msg").textContent = String(err.message || err); });
   }
 
   function init(el, which) {
