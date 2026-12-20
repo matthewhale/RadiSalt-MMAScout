@@ -95,8 +95,8 @@ const dur = ms => !num(ms) || ms <= 0 ? "-" : ms < 60000 ? BTI18N.t('ui.seconds'
 // the conversation cache, only when something is cached and a model is up
 const cached = (conv, live) => !["unloaded", "asleep", "loading"].includes(live.state) && conv && num(conv.parked) && conv.parked > 0;
 const usd = v => !num(v) || v === 0 ? "$0" : v < 0.01 ? `$${v.toFixed(4)}` : v < 1 ? `$${v.toFixed(3)}` : v < 100 ? `$${v.toFixed(2)}` : `$${fmt(v, 2)}`;
-/* ---- the heat scale: 0..400 tok/s and up; only the colour of the live decode and prefill numbers uses it ---- */
-const HEAT = [[0, [42, 51, 60]], [.30, [90, 42, 30]], [.48, [184, 64, 26]], [.64, [242, 102, 43]], [.82, [255, 181, 71]], [1, [255, 241, 214]]];
+/* ---- the heat scale: 0..400 tok/s and up; calm slate -> teal -> sky cyan -> warm gold peak ---- */
+const HEAT = [[0, [51, 65, 85]], [.30, [20, 118, 134]], [.52, [56, 189, 248]], [.76, [125, 211, 252]], [.90, [251, 191, 36]], [1, [254, 243, 199]]];
 function heatAt(t) {
   t = clamp(t, 0, 1);
   const i = HEAT.findIndex(s => s[0] >= t), b = HEAT[Math.max(1, i)], a = HEAT[Math.max(0, i - 1)];

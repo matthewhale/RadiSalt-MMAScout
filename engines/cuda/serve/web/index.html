@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Basalt</title>
+<title>RadiSalt · MMAScout</title>
 <link rel="icon" href="web/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="web/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="web/apple-touch-icon.png" sizes="180x180">
@@ -55,9 +55,9 @@
     </div>
     <div class="none" id="none" hidden></div>
     <div class="col exp">
-      <div class="k" id="exp-h" data-i18n="static.main.experts">Experts</div>
+      <div class="k" id="exp-h" data-i18n="static.main.experts">Memory &amp; Experts</div>
       <div class="hd"><div class="v mid" id="exp-v">-</div><div class="sub leg" id="exp-leg"></div></div>
-      <div class="mapw"><div class="map" id="exp-map"></div><div class="key" id="exp-key"></div></div>
+      <div class="mapw"><div class="map" id="exp-map"></div><div class="mem-tiers" id="mem-tiers"></div><div class="key" id="exp-key"></div></div>
     </div>
   </section>
 
@@ -75,6 +75,7 @@
       <section class="pane" id="p-req" role="tabpanel" hidden></section>
       <section class="pane" id="p-stats" role="tabpanel" hidden></section>
       <section class="pane" id="p-slots" role="tabpanel" hidden></section>
+      <section class="pane" id="p-kv" role="tabpanel" hidden></section>
       <section class="pane" id="p-hw" role="tabpanel" hidden></section>
       <section class="pane logs" id="p-logs" role="tabpanel" hidden>
         <div class="lstat" id="log-status" data-i18n="static.main.connecting">Connecting</div>

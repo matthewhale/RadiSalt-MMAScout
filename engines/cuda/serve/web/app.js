@@ -18,7 +18,7 @@ const ahead = (o, k) => o == null ? undefined : o[k];
 let gid = 0;
 // a hardware chart: filled line between lo and hi; `limit` draws a dashed line at the top
 function sbChart(a, lo, hi, accent, limit) {
-  const id = `sbg${++gid}`, tint = accent ? "255,122,61" : "154,164,173";
+  const id = `sbg${++gid}`, tint = accent ? "56,189,248" : "164,179,196";
   const segs = lines(a, v => clamp(100 - (v - lo) / (hi - lo) * 100, 1, 99));
   return `<div class="sb-ch"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">`
     + `<stop offset="0" stop-color="rgba(${tint},.16)"/><stop offset="1" stop-color="rgba(${tint},.02)"/></linearGradient></defs>${baseLine}`
@@ -55,7 +55,7 @@ function drawHero(live, hist, reqs, best, slots, total) {
   html($("#dec-v"), num(dec) ? `${dec.toFixed(1)}<small>tok/s</small>` : "-");
   $("#dec-v").classList.toggle("idle", !liveDec);
   $("#dec-v").style.color = liveDec ? heatAt(Math.max(.56, clamp(dec / heatTop(best.decode && best.decode.tok_s, dec), 0, 1))) : "";
-  html($("#dec-chart"), miniChart(tail(hist.tok_s), liveDec ? "var(--accent)" : "var(--fg-2)", liveDec ? "rgba(255,122,61,.14)" : "rgba(154,164,173,.08)", dec));
+  html($("#dec-chart"), miniChart(tail(hist.tok_s), liveDec ? "var(--accent)" : "var(--fg-2)", liveDec ? "rgba(56,189,248,.14)" : "rgba(164,179,196,.08)", dec));
   hoverChart($("#dec-chart"), tail(hist.tok_s));
   const bd = best.decode, bp = bestRead(best, reqs), conv = M.conversation;
   const act = slots.filter(x => x.is_processing).length;
@@ -86,27 +86,27 @@ function drawHero(live, hist, reqs, best, slots, total) {
    split drawn as cells: one cell per 1/N of the lookups, in tier order, static until the next request. A dense model's weights
    are drawn the same way, by bytes. With a map, each cell is a slice of the model's (layer, expert) pairs, 576 of them: colour for the slowest tier serving over a
    quarter of its lookups, a light outline for a lookup off the GPUs in the last second; the heat drawn over it is the routing. Cells change only when the data does. ---- */
-const T_VRAM = "var(--t-vram)", T_PEER = "var(--t-peer)", T_CPU = "var(--t-cpu)", T_SSD = "var(--warn)";
+const T_VRAM = "var(--t-vram)", T_PEER = "var(--t-peer)", T_CPU = "var(--t-cpu)", T_SSD = "var(--t-nvme)";
 const TIERS = ["t0", "t1", "t2", "t3"], SPLIT_CELLS = 640;
 let mapKey = "", easeSeq = 0;
-const MAP_CELLS = 576;   // the engine's map: every model's experts (or a dense model's weights) over 576 cells
-const MAP_SHAPES = [72, 64, 48, 36, 32, 24, 18, 16, 12];   // column counts that make a full block of 576
-let mapCols = 36;   // the drawn block's columns: each row is a band of layers, top to bottom
-function mapLayout(N, W, H, g = 2, pad = 0) {
-  if (N === MAP_CELLS) {   // a full block in the shape whose cells come out largest for the panel (pad: columns kept free on the left)
+const MAP_CELLS = 576;   // the engine's map: every model's experts (or a dense model's weights) over 576 rounded tiles
+const MAP_SHAPES = [72, 64, 48, 36, 32, 24, 18, 16, 12];
+let mapCols = 36;
+function mapLayout(N, W, H, g = 2.5, pad = 0) {
+  if (N === MAP_CELLS) {
     let best = null;
     for (const c of MAP_SHAPES) {
-      const r = N / c, wW = W / (c + .5 + pad) - g, wH = ((H - r * g * .87) / (r * .75 + .25)) / 1.1547, w = Math.max(3, Math.min(wW, wH));
-      if (!best || w > best.w + .01 || (Math.abs(w - best.w) <= .01 && c === 36)) best = { c, r, w, h: w * 1.1547 };
+      const r = N / c, wW = (W - (c + pad - 1) * g) / (c + pad), wH = (H - (r - 1) * g) / r, s = Math.max(3, Math.min(wW, wH));
+      if (!best || s > best.w + .01 || (Math.abs(s - best.w) <= .01 && c === 36)) best = { c, r, w: s, h: s };
     }
     return best;
   }
   let best = null;
   for (let c = 8; c <= 90; c++) {
-    const w = W / (c + .5) - g, r = Math.ceil(N / c), h = w * 1.1547, need = r * (h * .75 + g * .87) + h * .25;
-    if (w > 3 && need <= H && (!best || w > best.w)) best = { c, r, w, h };
+    const r = Math.ceil(N / c), s = Math.min((W - (c - 1) * g) / c, (H - (r - 1) * g) / r);
+    if (s > 3 && (!best || s > best.w)) best = { c, r, w: s, h: s };
   }
-  return best || { c: 40, r: Math.ceil(N / 40), w: 8, h: 9.2 };
+  return best || { c: 40, r: Math.ceil(N / 40), w: 8, h: 8 };
 }
 function snapMap() {
   easeSeq++;
@@ -131,27 +131,28 @@ function buildMap(N, pad = 0) {
   const key = `${N}|${W}x${H}|${pad}`;
   if (key === mapKey) return true;
   mapKey = key;
-  const { c, r, w, h } = mapLayout(N, W, H, 2, pad), g = 2, sx = w + g, sy = h * .75 + g * .87;
+  const g = 2.5, { c, r, w, h } = mapLayout(N, W, H, g, pad), sx = w + g, sy = h + g;
   mapCols = c;
-  const usedW = c * sx + sx / 2 - g, usedH = r * sy + h * .25, ox = 1 + pad * sx, oy = (H - usedH) / 2;   // flush left with the text above, centred in the height
-  const pts = (cx, cy) => [0, 1, 2, 3, 4, 5].map(k => { const a = Math.PI / 3 * k - Math.PI / 2; return `${(cx + Math.cos(a) * h / 2).toFixed(1)},${(cy + Math.sin(a) * h / 2).toFixed(1)}`; }).join(" ");
+  const usedH = r * sy - g, ox = 1 + pad * sx, oy = Math.max(0, (H - usedH) / 2);
+  const rad = Math.min(3, Math.max(1.2, w * .24)).toFixed(1);
   let p = "";
   const xs = new Float32Array(N), ys = new Float32Array(N);
   for (let i = 0; i < N; i++) {
     const row = Math.floor(i / c), col = i % c;
-    xs[i] = ox + w / 2 + col * sx + (row % 2 ? sx / 2 : 0); ys[i] = oy + h / 2 + row * sy;
-    p += `<polygon points="${pts(xs[i], ys[i])}"/>`;
+    const rx = ox + col * sx, ry = oy + row * sy;
+    xs[i] = rx + w / 2; ys[i] = ry + h / 2;
+    p += `<rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${rad}"/>`;
   }
-  snapMap();     // a rebuilt map paints at once; only later changes ease
+  snapMap();
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${p}</svg><canvas class="act" aria-hidden="true"></canvas>`;
-  actGeom(el.lastElementChild, W, H, xs, ys, h / 2, sx);
+  actGeom(el.lastElementChild, W, H, xs, ys, w / 2, sx);
   easeMap();
   return true;
 }
 // cls[i], op[i]: each cell's class and fill opacity ("" keeps the stylesheet's)
 function paintMap(cls, op, pad = 0) {
   if (document.hidden || !buildMap(cls.length, pad)) return;
-  $("#exp-map").querySelectorAll("polygon").forEach((el, i) => {
+  $("#exp-map").querySelectorAll("rect").forEach((el, i) => {
     if (el.getAttribute("class") !== cls[i]) el.setAttribute("class", cls[i]);
     if (el.style.fillOpacity !== op[i]) el.style.fillOpacity = op[i];
   });
@@ -228,8 +229,10 @@ function actLoop(now) {
   if (busy) XA.raf = requestAnimationFrame(actLoop);
 }
 function actHex(g, x, y, R) {
+  const s = R * 2, rad = Math.min(3.5, Math.max(1.2, R * .48));
   g.beginPath();
-  for (let k = 0; k < 6; k++) { const a = Math.PI / 3 * k - Math.PI / 2, px = x + Math.cos(a) * R, py = y + Math.sin(a) * R; k ? g.lineTo(px, py) : g.moveTo(px, py); }
+  if (typeof g.roundRect === "function") g.roundRect(x - R, y - R, s, s, rad);
+  else g.rect(x - R, y - R, s, s);
   g.closePath();
 }
 // one frame, dt seconds after the last (0: a still frame); true while anything is left to draw
@@ -365,8 +368,77 @@ function drawWeights(eng, wmap) {
   $("#exp-map").title = BTI18N.t('experts.weightsMapTitle');
 }
 
-/* ---- tabs: Requests | Stats | Slots | Hardware | Logs (keys 1-5 and L; #tab=req|stats|slots|hw|logs opens one) ---- */
-const TABS = ["req", "stats", "slots", "hw", "logs"];
+/* ---- 3-Tier Memory & Model Allocation Map (VRAM / System RAM / NVMe) ---- */
+function tierBar(label, summary, segs, totalBytes) {
+  const T = Math.max(1, totalBytes || segs.reduce((a, s) => a + s.b, 0) || 1);
+  const bars = segs.filter(s => s.b > 0).map(s => {
+    const pct = Math.max(0.4, Math.min(100, (s.b / T) * 100));
+    return `<i style="width:${pct.toFixed(2)}%;background:${s.c}" title="${esc(s.n)}: ${gib(s.b)} GiB (${(s.b / T * 100).toFixed(1)}%)"></i>`;
+  }).join("");
+  const leg = segs.filter(s => s.b > 0 && !s.free).map(s =>
+    `<span><i style="background:${s.c}"></i>${esc(s.n)} ${gib(s.b)}G</span>`
+  ).join("");
+  return `<div class="mt-row"><div class="mt-hd"><b>${esc(label)}</b><span>${esc(summary)}</span></div><div class="mt-bar">${bars}</div>${leg ? `<div class="mt-leg">${leg}</div>` : ""}</div>`;
+}
+function drawMemoryTiers(hw, eng, conv) {
+  const el = $("#mem-tiers");
+  if (!el) return;
+  const G = (hw && hw.gpus) || [], g0 = G[0];
+  let rows = "";
+
+  // Tier 1: GPU VRAM (Dense Trunk / Hot Experts / Active KV Cache / Other / Free)
+  if (g0 && num(g0.mem_total) && g0.mem_total > 0) {
+    const vp = g0.vram_parts || {};
+    const expB = num(vp.experts) ? vp.experts : 0;
+    const kvB = num(vp.kv) ? vp.kv : 0;
+    const denseB = num(eng.gpu_weight_bytes) ? Math.max(0, eng.gpu_weight_bytes - expB) : 0;
+    const used = num(g0.mem_used) ? g0.mem_used : (expB + kvB + denseB);
+    const otherB = Math.max(0, (num(vp.other) ? vp.other : (used - expB - kvB)) - denseB);
+    const freeB = Math.max(0, g0.mem_total - used);
+    rows += tierBar("VRAM (GPU)", `${gib(used)} / ${gib(g0.mem_total)} GiB`, [
+      { n: "Dense/Trunk", c: "var(--t-dense)", b: denseB },
+      { n: "Hot Experts", c: "var(--t-vram)", b: expB },
+      { n: "KV Cache", c: "var(--t-kv)", b: kvB },
+      { n: "Drafter/Other", c: "var(--t-other)", b: otherB },
+      { n: "Free", c: "transparent", b: freeB, free: true },
+    ], g0.mem_total);
+  }
+
+  // Tier 2: System RAM (Cold Experts / Parked Shared KV / Page Cache / Other / Free)
+  if (hw && num(hw.ram_total) && hw.ram_total > 0) {
+    const R = hw.ram_parts || {};
+    const ramExp = num(R.experts) ? R.experts : (num(eng.host_weight_bytes) ? eng.host_weight_bytes : 0);
+    const parkedKv = conv && num(conv.bytes) ? conv.bytes : 0;
+    const pageCache = num(R.page_cache) ? R.page_cache : 0;
+    const used = num(hw.ram_used) ? hw.ram_used : (ramExp + parkedKv);
+    const otherB = Math.max(0, (num(R.other) ? R.other : (used - ramExp)) - parkedKv);
+    const freeB = Math.max(0, hw.ram_total - used);
+    rows += tierBar("System RAM", `${gib(used)} / ${gib(hw.ram_total)} GiB`, [
+      { n: "Cold Experts", c: "var(--t-cpu)", b: ramExp },
+      { n: "Parked KV", c: "var(--t-kv-ram)", b: parkedKv },
+      { n: "Page Cache", c: "#334155", b: pageCache },
+      { n: "Other", c: "#1E293B", b: otherB },
+      { n: "Free", c: "transparent", b: freeB, free: true },
+    ], hw.ram_total);
+  }
+
+  // Tier 3: NVMe / SSD DirectIO (Spilled Experts + Live Read MB/s)
+  const spillB = eng && eng.spill && num(eng.spill.bytes) ? eng.spill.bytes : 0;
+  const diskMb = hw && num(hw.disk_read_mb) ? hw.disk_read_mb : 0;
+  const nvmeSummary = spillB > 0
+    ? `${gib(spillB)} GiB spilled (${fmt(eng.spill.experts || 0)} exp) · ${diskMb.toFixed(0)} MB/s`
+    : `DirectIO idle · ${diskMb.toFixed(1)} MB/s read`;
+  const nvmeScale = Math.max(spillB, 1024 ** 3);
+  rows += tierBar("NVMe / SSD", nvmeSummary, [
+    { n: "Spilled Experts", c: "var(--t-nvme)", b: spillB },
+    { n: "Standby", c: "transparent", b: Math.max(0, nvmeScale - spillB), free: true },
+  ], nvmeScale);
+
+  html(el, rows);
+}
+
+/* ---- tabs: Requests | Stats | Slots | Shared KV | Hardware | Logs (keys 1-6 and L; #tab=req|stats|slots|kv|hw|logs) ---- */
+const TABS = ["req", "stats", "slots", "kv", "hw", "logs"];
 const fromHash = (/tab=(\w+)/.exec(location.hash) || [])[1];
 let tab = (t => TABS.includes(t) ? t : "req")(fromHash || storeGet("basalt.tab3"));
 function setTab(t) {
@@ -378,16 +450,17 @@ $("#tabs").addEventListener("click", e => { const b = e.target.closest("button[d
 const onKey = e => {
   if (e.target.closest("input, textarea, .top") || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key.toLowerCase();
-  if (k >= "1" && k <= "5") setTab(TABS[+k - 1]);
+  if (k >= "1" && k <= "6") setTab(TABS[+k - 1]);
   else if (k === "l") setTab("logs");
 };
 $("#ticker").addEventListener("click", () => setTab("logs"));
 function drawTabs(live, reqs, slots, total, G) {
   const n = live.queued || 0, active = slots.filter(s => s.is_processing).length;
-  // while a slot runs, busy over all; otherwise the slot count, in grey
+  const conv = M.conversation || {}, parked = num(conv.parked) ? conv.parked : 0;
   const T = [["req", BTI18N.t('tabs.requests'), n ? BTI18N.t('tabs.queuedBadge', { n }) : reqs.length ? String(reqs.length) : "", n ? "hot" : ""],
     ["stats", BTI18N.t('tabs.stats'), "", ""],
     ["slots", BTI18N.t('tabs.slots'), active ? (total > 1 ? BTI18N.t('tabs.activeOf', { active, total }) : BTI18N.t('tabs.oneActive')) : total > 1 ? "" : BTI18N.t('tabs.oneSlot'), active ? "hot" : ""],
+    ["kv", "Shared KV", parked ? `${parked} parked` : "", parked ? "hot" : ""],
     ["hw", BTI18N.t('tabs.hardware'), G.length ? BTI18N.t(G.length === 1 ? 'tabs.gpuOne' : 'tabs.gpus', { n: G.length }) : "", ""],
     ["logs", BTI18N.t('tabs.logs'), warnCount ? BTI18N.t('tabs.warnBadge', { n: warnCount }) : logCount ? fmt(logCount) : "", warnCount ? "warn" : ""]];
   html($("#tabs"), T.map(t => `<button type="button" role="tab" data-t="${t[0]}" aria-selected="${t[0] === tab}">`
@@ -397,7 +470,80 @@ function drawTabs(live, reqs, slots, total, G) {
 function drawPanes() {
   TABS.forEach(t => { $(`#p-${t}`).hidden = t !== tab; });
   $("#lfilter").hidden = tab !== "logs"; if (tab !== "logs") $("#jump").hidden = true;
-  if (tab === "logs" && follow) logEl.scrollTop = logEl.scrollHeight;   // a hidden log cannot scroll; catch up when shown
+  if (tab === "logs" && follow) logEl.scrollTop = logEl.scrollHeight;
+}
+
+/* ---- Shared KV & Cache Pane (unifies MMAScout live.html Shared KV telemetry into the singular UI) ---- */
+function drawSharedKv(live, slots, reqs, hw, eng) {
+  const conv = M.conversation || {}, tot = M.totals || {}, kvInfo = live.kv || {};
+  const g0 = ((hw && hw.gpus) || [])[0] || {};
+  const kvVramB = g0.vram_parts && num(g0.vram_parts.kv) ? g0.vram_parts.kv : 0;
+  const usedTok = num(kvInfo.used_tokens) ? kvInfo.used_tokens : slots.reduce((a, s) => a + (s.ctx_used || 0), 0);
+  const capTok = num(kvInfo.capacity_tokens) ? kvInfo.capacity_tokens : slots.reduce((a, s) => a + (s.n_ctx || 0), 0);
+  const reusedTot = num(tot.reused) ? tot.reused : 0;
+  const promptTot = num(tot.prompt) ? tot.prompt : 0;
+  const hitRate = promptTot > 0 ? (reusedTot / promptTot * 100).toFixed(1) + "%" : "-";
+  const parked = num(conv.parked) ? conv.parked : 0;
+  const parkedB = num(conv.bytes) ? conv.bytes : 0;
+  const activeCount = slots.filter(s => s.is_processing).length;
+
+  let cachedSum = 0, readSum = 0, genSum = 0;
+  slots.forEach(s => {
+    const c = clamp(s.reused || 0, 0, s.prompt_tokens || 0);
+    cachedSum += c;
+    readSum += Math.max(0, (s.prompt_tokens || 0) - c);
+    genSum += (s.generated || 0);
+  });
+
+  const card = (label, val, hint, cls = "") =>
+    `<div class="kv-card ${cls}"><div class="kl">${esc(label)}</div><div class="kvv">${val}</div><div class="kh">${esc(hint)}</div></div>`;
+
+  const kpis = `<div class="kv-kpis">`
+    + card("Cached Conversations", fmt(parked), `${activeCount} active / ${slots.length || 1} slots`, parked > 0 ? "accent" : "")
+    + card("KV Pool Used", `${big(usedTok)} <span class="u">/ ${big(capTok)}</span>`, kvVramB > 0 ? `${gib(kvVramB)} GiB in GPU VRAM` : "tokens across active slots", "indigo")
+    + card("Prefix Cache Hit", hitRate, `${big(reusedTot)} shared tokens reused`, "ok")
+    + card("RAM Parked KV Cache", parkedB > 0 ? `${gib(parkedB)} GiB` : "0.0 GiB", `${fmt(conv.evictions || 0)} evicted · ${fmt(conv.refused || 0)} refused`, parkedB > 0 ? "indigo" : "")
+    + card("Last KV Restore", num(conv.restored) && conv.restored > 0 ? `${big(conv.restored)} tok` : "-", num(conv.restored_ms) ? `restored in ${Math.round(conv.restored_ms)} ms` : "no restore yet")
+    + card("Active Context (VRAM)", big(cachedSum + readSum + genSum), `${big(cachedSum)} cached · ${big(genSum)} generated`, "accent")
+    + card("Elastic KV Ceiling", num(kvInfo.elastic_kv_ceiling) ? big(kvInfo.elastic_kv_ceiling) : big(capTok), "max dynamic context tokens")
+    + card("NVMe Spill Tier", eng && eng.spill && num(eng.spill.bytes) ? `${gib(eng.spill.bytes)} GiB` : "0.0 GiB", eng && eng.spill ? `${fmt(eng.spill.experts || 0)} experts on SSD` : "all hot weights in VRAM/RAM", eng && eng.spill ? "warn" : "")
+    + `</div>`;
+
+  const poolDenom = Math.max(1, capTok || (cachedSum + readSum + genSum) || 1);
+  const poolBar = `<div class="kv-pool">`
+    + `<div class="kv-pool-hd"><span>KV Context Pool Breakdown</span><span>${fmt(usedTok)} / ${fmt(capTok)} tokens (${capTok ? (usedTok / capTok * 100).toFixed(1) : "0.0"}%)</span></div>`
+    + `<div class="mt-bar">`
+    + `<i style="width:${(cachedSum / poolDenom * 100).toFixed(2)}%;background:var(--t-dense)" title="Shared / Cached Prefix: ${fmt(cachedSum)} tok"></i>`
+    + `<i style="width:${(readSum / poolDenom * 100).toFixed(2)}%;background:var(--t-kv)" title="Prompt Read: ${fmt(readSum)} tok"></i>`
+    + `<i style="width:${(genSum / poolDenom * 100).toFixed(2)}%;background:var(--accent)" title="Generated: ${fmt(genSum)} tok"></i>`
+    + `</div>`
+    + `<div class="mt-leg">`
+    + `<span><i style="background:var(--t-dense)"></i>Shared / Cached Prefix (${big(cachedSum)})</span>`
+    + `<span><i style="background:var(--t-kv)"></i>Prompt Read (${big(readSum)})</span>`
+    + `<span><i style="background:var(--accent)"></i>Generated (${big(genSum)})</span>`
+    + `<span><i style="background:var(--t-kv-ram)"></i>RAM Parked (${gib(parkedB)} GiB)</span>`
+    + `</div></div>`;
+
+  const rowsHtml = slots.length ? slots.map(s => {
+    const run = s.is_processing;
+    const hit = num(s.reused) && s.prompt_tokens > 0 ? `${Math.round(s.reused / s.prompt_tokens * 100)}%` : "-";
+    const tierPill = run ? `<span class="kv-pill vram">GPU VRAM</span>`
+      : (s.ctx_used > 0 ? `<span class="kv-pill ram">Cached / Warm</span>` : `<span class="dim">Idle</span>`);
+    return `<tr${run ? ` class="live"` : ""}><td>Slot ${s.id + 1}</td><td>${esc(s.api || "-")}</td>`
+      + `<td>${run ? (s.state === "prefill" ? "Reading" : "Decoding") : "Idle"}</td>`
+      + `<td class="r">${fmt(s.ctx_used || 0)} <span class="u">/ ${fmt(s.n_ctx || 0)}</span></td>`
+      + `<td class="r">${fmt(s.reused || 0)} <span class="u">(${hit})</span></td>`
+      + `<td class="r">${fmt(s.generated || 0)}</td>`
+      + `<td>${tierPill}</td>`
+      + `<td class="r">${run && num(s.tok_s) ? s.tok_s.toFixed(1) : "-"}</td></tr>`;
+  }).join("") : `<tr><td colspan="8" class="dim">No active slots reported yet.</td></tr>`;
+
+  const tbl = `<div class="kv-tbl-wrap"><h3>Active Slot Contexts &amp; Shared KV Residency</h3>`
+    + `<table><thead><tr><th>Slot</th><th>API</th><th>State</th><th class="r">Context Used / Max</th>`
+    + `<th class="r">Cached Prefix (Hit %)</th><th class="r">Output</th><th>KV Tier</th><th class="r">tok/s</th></tr></thead>`
+    + `<tbody>${rowsHtml}</tbody></table></div>`;
+
+  html($("#p-kv"), `<div class="kv-tab">${kpis}${poolBar}${tbl}</div>`);
 }
 
 function sessionList(t) {
@@ -479,7 +625,7 @@ function labelledBar(parts, T, px) {
     + `<div class="lb">${segs.filter(c => c.show || c.right).map(c => `<span style="${c.right ? "right:0;align-items:flex-end" : `left:${c.x.toFixed(2)}%`}"><em>${esc(c[0])}</em><b>${gib(c[2])}</b></span>`).join("")}</div></div>`;
 }
 // the expert slots, the KV cache (when the engine says) and the rest in use: weights, workspaces, other processes
-const VP = () => [["experts", BTI18N.t('ui.experts'), "var(--t-vram)"], ["kv", "KV", "var(--glass)"], ["other", BTI18N.t('ui.other'), "var(--fg-2)"]];
+const VP = () => [["experts", BTI18N.t('ui.experts'), "var(--t-vram)"], ["kv", "KV Cache", "var(--t-kv)"], ["other", "Dense / Other", "var(--t-dense)"]];
 function vramSplit(g, px) {
   const v = g.vram_parts, T = g.mem_total || 1;
   if (!v) return bar(g.mem_used / T);
@@ -533,36 +679,34 @@ function drawHw(hw, st, hist, eng) {
   html($("#p-hw"), `<div class="hw"><div class="hw-g">${gpus}</div><div class="hw-s">${sys}</div></div>`);
 }
 
-/* ---- the no-model screen saver: a field of basalt column tops seen from above, on its own. A soft band of light crosses it every ~40 s,
-   and now and then one column flares ember and cools back to stone over ~9 s. The mark's seven columns sit at the centre, its
-   middle one ember. Canvas at 8 frames a second, skipped while the tab is hidden and stopped when a model loads;
-   prefers-reduced-motion draws one still frame. ---- */
-const SS = { on: false, timer: 0, cells: [], hot: [], mark: [], W: 0, H: 0, R: 19, t0: 0 };
-const STONE = [[26, 32, 37], [34, 42, 49], [40, 49, 58], [44, 53, 62], [31, 38, 44]];
+/* ---- the no-model screen saver: a calm grid of rounded memory tiles in slate-navy with a soft sky-cyan sweep ---- */
+const SS = { on: false, timer: 0, cells: [], hot: [], mark: [], W: 0, H: 0, R: 18, t0: 0 };
+const STONE = [[20, 27, 36], [24, 33, 44], [29, 39, 52], [33, 45, 60], [22, 30, 40]];
 const mix = (a, b, f) => a.map((x, k) => Math.round(x + (b[k] - x) * f));
 function saverLayout() {
   const c = $("#ss"), r = c.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
   SS.W = r.width; SS.H = r.height; c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
   c.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
-  const R = SS.R, w = R * Math.sqrt(3), sy = R * 1.5;
+  const step = SS.R * 2 + 6;
   SS.cells = [];
-  for (let y = 0, row = 0; y < SS.H + R; y += sy, row++)
-    for (let x = row % 2 ? w / 2 : 0; x < SS.W + w; x += w) SS.cells.push({ x, y, base: STONE[(row * 7 + Math.round(x / w) * 13) % STONE.length] });
+  for (let y = SS.R + 4, row = 0; y < SS.H + SS.R; y += step, row++)
+    for (let x = SS.R + 4, col = 0; x < SS.W + SS.R; x += step, col++)
+      SS.cells.push({ x, y, base: STONE[(row * 7 + col * 13) % STONE.length] });
   if (!SS.cells.length) return;
-  // the mark: the cell nearest the centre and its six neighbours
   const near = (px, py) => SS.cells.reduce((b, c, i) => Math.hypot(c.x - px, c.y - py) < Math.hypot(SS.cells[b].x - px, SS.cells[b].y - py) ? i : b, 0);
   const m = SS.cells[near(SS.W / 2, SS.H * .44)];
-  SS.mark = [near(m.x, m.y)].concat([0, 1, 2, 3, 4, 5].map(k => near(m.x + Math.cos(Math.PI / 3 * k) * w, m.y + Math.sin(Math.PI / 3 * k) * w)));
+  SS.mark = [near(m.x, m.y), near(m.x + step, m.y), near(m.x, m.y + step), near(m.x + step, m.y + step)];
 }
 function hexPath(g, x, y, R) {
+  const s = (R - 1.5) * 2;
   g.beginPath();
-  for (let k = 0; k < 6; k++) { const a = Math.PI / 3 * k - Math.PI / 2, px = x + Math.cos(a) * (R - 1.2), py = y + Math.sin(a) * (R - 1.2); k ? g.lineTo(px, py) : g.moveTo(px, py); }
+  if (typeof g.roundRect === "function") g.roundRect(x - s / 2, y - s / 2, s, s, 5);
+  else g.rect(x - s / 2, y - s / 2, s, s);
   g.closePath();
 }
 function saverFrame(still) {
   const g = $("#ss").getContext("2d"), t = (performance.now() - SS.t0) / 1000;
   g.clearRect(0, 0, SS.W, SS.H);
-  // the light band: along the diagonal, one crossing every 40 s
   const span = SS.W + SS.H, pos = still ? span * .35 : ((t / 40 + .3) % 1) * (span + 600) - 300;
   if (!still && SS.cells.length && Math.random() < .08 && SS.hot.length < 5) {
     const i = Math.floor(Math.random() * SS.cells.length);
@@ -570,13 +714,14 @@ function saverFrame(still) {
   }
   SS.hot = SS.hot.filter(h => t - h.t < 9);
   const heat = new Map(SS.hot.map(h => [h.i, 1 - (t - h.t) / 9]));
+  const markCols = [[56, 189, 248], [52, 211, 153], [129, 140, 248], [245, 158, 11]];
   SS.cells.forEach((c, i) => {
-    const d = (c.x + c.y) - pos, band = Math.exp(-(d * d) / (2 * 200 * 200));
-    let col = mix(c.base, [92, 104, 116], band * .7);
-    if (SS.mark.includes(i)) col = mix(col, [70, 82, 94], .75);
+    const d = (c.x + c.y) - pos, band = Math.exp(-(d * d) / (2 * 220 * 220));
+    let col = mix(c.base, [64, 86, 110], band * .65);
     const h = heat.get(i);
-    if (h != null) col = h > .7 ? mix([242, 102, 43], [255, 181, 71], (h - .7) / .3) : mix(col, h > .35 ? [242, 102, 43] : [184, 64, 26], Math.min(1, h / .35));
-    if (i === SS.mark[0]) col = [242, 102, 43];
+    if (h != null) col = h > .65 ? mix([56, 189, 248], [125, 211, 252], (h - .65) / .35) : mix(col, [56, 189, 248], Math.min(1, h / .65) * .7);
+    const mi = SS.mark.indexOf(i);
+    if (mi >= 0) col = markCols[mi];
     hexPath(g, c.x, c.y, SS.R); g.fillStyle = `rgb(${col})`; g.fill();
   });
 }
@@ -612,12 +757,16 @@ function draw() {
   if (none && !$("#ss")) html($("#none"), `<canvas id="ss" aria-hidden="true"></canvas>`);
   saver(none);
   drawHero(live, hist, reqs, M.best || {}, slots, total);
-  if (!none) drawExperts(eng, reqs[0], Math.max(0, ((M.hardware || {}).gpus || []).length - 1));
+  if (!none) {
+    drawExperts(eng, reqs[0], Math.max(0, ((M.hardware || {}).gpus || []).length - 1));
+    drawMemoryTiers(M.hardware || {}, eng, M.conversation || {});
+  }
   drawTabs(live, listed, slots, total, (M.hardware || {}).gpus || []);
   // only the open pane is drawn; the others are drawn when opened
   if (tab === "req") drawReq(live, listed, total);
   else if (tab === "stats") drawStats(live, reqs);
   else if (tab === "slots") drawSlots(slots, slots.map(s => tail((hist.slot_tok_s || [])[s.id])), reqs, total);
+  else if (tab === "kv") drawSharedKv(live, slots, reqs, M.hardware || {}, eng);
   else if (tab === "hw") drawHw(M.hardware || {}, M.hardware_static || {}, hist, eng);
 }
 
