@@ -497,14 +497,20 @@ def make_handler(target: Service | Router, surface=None, web_port=None, api_scri
                         self._json(404, {"error": {"message": "model not found"}})
                         return
                     args = list(target.engine.spawn[1]) if hasattr(target.engine, "spawn") else []
-                    vm = target.v1_model()
-                    kv_sup = (vm.get("kv") or {}).get("supported") or ["fp16", "int8", "nvfp4", "fp8", "k8v4"]
+                    kv_sup = ["nvfp4", "fp8", "int8", "k8v4", "fp16"]
+                    try:
+                        for row in (router.v1_models().get("data") or []):
+                            if row.get("id") == target.model and (row.get("kv") or {}).get("supported"):
+                                kv_sup = list(row["kv"]["supported"])
+                                break
+                    except Exception:
+                        pass
                     self._json(200, {
                         "model": target.model,
                         "loaded": bool(target.loaded),
                         "max_context": flag_int(args, "--max-context") or target.max_context or 0,
-                        "kv": flag_value(args, "--kv") or (vm.get("basalt") or {}).get("kv") or "fp16",
-                        "max_running": flag_int(args, "--max-running") or (vm.get("basalt") or {}).get("slots") or 1,
+                        "kv": flag_value(args, "--kv") or "fp16",
+                        "max_running": flag_int(args, "--max-running") or 1,
                         "vram_reserve_mib": flag_int(args, "--vram-reserve-mib") or 800,
                         "ram_reserve_mib": flag_int(args, "--ram-reserve-mib") or 2048,
                         "resident_experts": "--resident-experts" in args,
