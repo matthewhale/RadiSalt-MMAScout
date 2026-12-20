@@ -68,7 +68,8 @@ Most local runners force an ugly tradeoff on 16 GB GPUs: either crush a 35B MoE 
 | Benchmark / Workload | Pack | Result | Throughput | Memory Footprint |
 | --- | --- | --- | --- | --- |
 | **Long-Context Needle-in-a-Haystack (`--kv nvfp4`)** | `NVFP4+MXFP8` (`35.19 GiB`) | **4 / 4 (100%)** at **`43.7K` / `87.3K` / `174.6K` / `243.1K`** actual prompt tokens | **`7,969–8,627 tok/s`** eff. prefill (**`29.58 s` @ `243.1K`!**) | `14.5 GiB` VRAM |
-| **GSM8K-50 / HumanEval-50 / Strict IFEval+JSON** | `NVFP4+MXFP8` (`35.19 GiB`) | **49/50 (98.0%)** · **49/50 (98.0%)** · **4/4 (100%)** | **`160.1 tok/s`** (1-slot) · **`269.5 tok/s`** (4-slot agg) | `14.5 GiB` VRAM |
+| **Full HumanEval-164 (Pass@1, Greedy)** | `NVFP4+MXFP8` (`35.19 GiB`) | **158 / 164 (`96.34%`)** *(entire 164-problem benchmark)* | **`377.4 tok/s` agg** (`214.7 s` wall across 4 slots) | `14.5 GiB` VRAM |
+| **GSM8K-50 / Strict IFEval+JSON** | `NVFP4+MXFP8` (`35.19 GiB`) | **49/50 (98.0%)** · **4/4 (100%)** | **`160.1 tok/s`** (1-slot) · **`269.5 tok/s`** (4-slot agg) | `14.5 GiB` VRAM |
 | **4-Slot Shared-KV Prefix Cache Hit (`~10K` Charter)** | `NVFP4+MXFP8` (`35.19 GiB`) | **`9,931 / 9,957` (`99.7%`)** cached on **all 4 concurrent slots** | **`1.23 s`** total wall for 4 parallel agents (`39.8K` prompt tok) | `14.5 GiB` VRAM |
 | **Uncapped AIME Stress (`aime-1-05` / `aime-1-07`)** | `NVFP4+MXFP8` (`35.19 GiB`) | **`4/4` (100%)** · **`4/4` (100%)** | Up to `12,966` tok deep proof @ `174.7 tok/s` | `14.5 GiB` VRAM |
 | **AIME 2026 (Uncapped 128K)** | `NVFP4` (`32.02 GiB`) | **29 / 30 (96.7%)** | `307–355 tok/s` (1-slot) | `14.6 GiB` VRAM |

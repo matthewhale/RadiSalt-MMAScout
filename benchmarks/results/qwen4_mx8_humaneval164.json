@@ -1,0 +1,1332 @@
+{
+  "model": "qwen4-35b-a3b-nvfp4-mx8-mmascout",
+  "benchmark": "HumanEval-164 (full)",
+  "passed": 158,
+  "total": 164,
+  "pass_at_1_pct": 96.34,
+  "wall_s": 214.71,
+  "total_completion_tokens": 81033,
+  "aggregate_tok_s": 377.4,
+  "fails": [
+    "HumanEval/38",
+    "HumanEval/55",
+    "HumanEval/108",
+    "HumanEval/116",
+    "HumanEval/132",
+    "HumanEval/145"
+  ],
+  "items": [
+    {
+      "id": "HumanEval/0",
+      "ok": true,
+      "tok": 213,
+      "finish": "stop",
+      "s": 2.81,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/1",
+      "ok": true,
+      "tok": 347,
+      "finish": "stop",
+      "s": 3.78,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/2",
+      "ok": true,
+      "tok": 134,
+      "finish": "stop",
+      "s": 2.28,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/3",
+      "ok": true,
+      "tok": 161,
+      "finish": "stop",
+      "s": 1.94,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/4",
+      "ok": true,
+      "tok": 241,
+      "finish": "stop",
+      "s": 2.73,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/5",
+      "ok": true,
+      "tok": 208,
+      "finish": "stop",
+      "s": 2.43,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/6",
+      "ok": true,
+      "tok": 219,
+      "finish": "stop",
+      "s": 2.44,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/7",
+      "ok": true,
+      "tok": 116,
+      "finish": "stop",
+      "s": 0.94,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/8",
+      "ok": true,
+      "tok": 159,
+      "finish": "stop",
+      "s": 1.54,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/9",
+      "ok": true,
+      "tok": 160,
+      "finish": "stop",
+      "s": 1.51,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/10",
+      "ok": true,
+      "tok": 441,
+      "finish": "stop",
+      "s": 5.85,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/11",
+      "ok": true,
+      "tok": 243,
+      "finish": "stop",
+      "s": 2.83,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/12",
+      "ok": true,
+      "tok": 160,
+      "finish": "stop",
+      "s": 1.43,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/13",
+      "ok": true,
+      "tok": 121,
+      "finish": "stop",
+      "s": 1.17,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/14",
+      "ok": true,
+      "tok": 123,
+      "finish": "stop",
+      "s": 1.4,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/15",
+      "ok": true,
+      "tok": 131,
+      "finish": "stop",
+      "s": 1.73,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/16",
+      "ok": true,
+      "tok": 115,
+      "finish": "stop",
+      "s": 1.29,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/17",
+      "ok": true,
+      "tok": 277,
+      "finish": "stop",
+      "s": 2.65,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/18",
+      "ok": true,
+      "tok": 194,
+      "finish": "stop",
+      "s": 2.16,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/19",
+      "ok": true,
+      "tok": 403,
+      "finish": "stop",
+      "s": 3.72,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/20",
+      "ok": true,
+      "tok": 299,
+      "finish": "stop",
+      "s": 2.55,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/21",
+      "ok": true,
+      "tok": 211,
+      "finish": "stop",
+      "s": 2.17,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/22",
+      "ok": true,
+      "tok": 199,
+      "finish": "stop",
+      "s": 3.05,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/23",
+      "ok": true,
+      "tok": 57,
+      "finish": "stop",
+      "s": 0.8,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/24",
+      "ok": true,
+      "tok": 209,
+      "finish": "stop",
+      "s": 3.44,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/25",
+      "ok": true,
+      "tok": 238,
+      "finish": "stop",
+      "s": 2.2,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/26",
+      "ok": true,
+      "tok": 142,
+      "finish": "stop",
+      "s": 1.47,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/27",
+      "ok": true,
+      "tok": 138,
+      "finish": "stop",
+      "s": 1.73,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/28",
+      "ok": true,
+      "tok": 88,
+      "finish": "stop",
+      "s": 0.98,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/29",
+      "ok": true,
+      "tok": 111,
+      "finish": "stop",
+      "s": 1.34,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/30",
+      "ok": true,
+      "tok": 143,
+      "finish": "stop",
+      "s": 1.48,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/31",
+      "ok": true,
+      "tok": 213,
+      "finish": "stop",
+      "s": 2.26,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/32",
+      "ok": true,
+      "tok": 3828,
+      "finish": "stop",
+      "s": 47.61,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/33",
+      "ok": true,
+      "tok": 352,
+      "finish": "stop",
+      "s": 3.42,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/34",
+      "ok": true,
+      "tok": 91,
+      "finish": "stop",
+      "s": 0.78,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/35",
+      "ok": true,
+      "tok": 139,
+      "finish": "stop",
+      "s": 1.26,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/36",
+      "ok": true,
+      "tok": 3211,
+      "finish": "stop",
+      "s": 46.44,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/37",
+      "ok": true,
+      "tok": 275,
+      "finish": "stop",
+      "s": 2.2,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/38",
+      "ok": false,
+      "tok": 366,
+      "finish": "stop",
+      "s": 3.89,
+      "err": "NameError(\"name 'encode_cyclic' is not defined\")"
+    },
+    {
+      "id": "HumanEval/39",
+      "ok": true,
+      "tok": 629,
+      "finish": "stop",
+      "s": 4.73,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/40",
+      "ok": true,
+      "tok": 566,
+      "finish": "stop",
+      "s": 5.48,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/41",
+      "ok": true,
+      "tok": 269,
+      "finish": "stop",
+      "s": 2.43,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/42",
+      "ok": true,
+      "tok": 136,
+      "finish": "stop",
+      "s": 1.11,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/43",
+      "ok": true,
+      "tok": 326,
+      "finish": "stop",
+      "s": 2.37,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/44",
+      "ok": true,
+      "tok": 432,
+      "finish": "stop",
+      "s": 4.0,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/45",
+      "ok": true,
+      "tok": 62,
+      "finish": "stop",
+      "s": 0.6,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/46",
+      "ok": true,
+      "tok": 495,
+      "finish": "stop",
+      "s": 4.02,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/47",
+      "ok": true,
+      "tok": 199,
+      "finish": "stop",
+      "s": 1.84,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/48",
+      "ok": true,
+      "tok": 117,
+      "finish": "stop",
+      "s": 1.3,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/49",
+      "ok": true,
+      "tok": 294,
+      "finish": "stop",
+      "s": 2.28,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/50",
+      "ok": true,
+      "tok": 197,
+      "finish": "stop",
+      "s": 2.19,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/51",
+      "ok": true,
+      "tok": 237,
+      "finish": "stop",
+      "s": 2.58,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/52",
+      "ok": true,
+      "tok": 114,
+      "finish": "stop",
+      "s": 0.79,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/53",
+      "ok": true,
+      "tok": 67,
+      "finish": "stop",
+      "s": 0.6,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/54",
+      "ok": true,
+      "tok": 922,
+      "finish": "stop",
+      "s": 11.53,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/55",
+      "ok": false,
+      "tok": 232,
+      "finish": "stop",
+      "s": 1.87,
+      "err": "AssertionError()"
+    },
+    {
+      "id": "HumanEval/56",
+      "ok": true,
+      "tok": 161,
+      "finish": "stop",
+      "s": 1.27,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/57",
+      "ok": true,
+      "tok": 346,
+      "finish": "stop",
+      "s": 2.01,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/58",
+      "ok": true,
+      "tok": 146,
+      "finish": "stop",
+      "s": 1.02,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/59",
+      "ok": true,
+      "tok": 154,
+      "finish": "stop",
+      "s": 1.26,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/60",
+      "ok": true,
+      "tok": 142,
+      "finish": "stop",
+      "s": 0.97,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/61",
+      "ok": true,
+      "tok": 160,
+      "finish": "stop",
+      "s": 1.08,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/62",
+      "ok": true,
+      "tok": 634,
+      "finish": "stop",
+      "s": 8.79,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/63",
+      "ok": true,
+      "tok": 425,
+      "finish": "stop",
+      "s": 2.75,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/64",
+      "ok": true,
+      "tok": 592,
+      "finish": "stop",
+      "s": 5.43,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/65",
+      "ok": true,
+      "tok": 299,
+      "finish": "stop",
+      "s": 3.28,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/66",
+      "ok": true,
+      "tok": 331,
+      "finish": "stop",
+      "s": 3.38,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/67",
+      "ok": true,
+      "tok": 277,
+      "finish": "stop",
+      "s": 2.81,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/68",
+      "ok": true,
+      "tok": 359,
+      "finish": "stop",
+      "s": 3.07,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/69",
+      "ok": true,
+      "tok": 321,
+      "finish": "stop",
+      "s": 3.6,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/70",
+      "ok": true,
+      "tok": 355,
+      "finish": "stop",
+      "s": 4.38,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/71",
+      "ok": true,
+      "tok": 275,
+      "finish": "stop",
+      "s": 2.78,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/72",
+      "ok": true,
+      "tok": 294,
+      "finish": "stop",
+      "s": 2.88,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/73",
+      "ok": true,
+      "tok": 337,
+      "finish": "stop",
+      "s": 3.09,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/74",
+      "ok": true,
+      "tok": 357,
+      "finish": "stop",
+      "s": 3.28,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/75",
+      "ok": true,
+      "tok": 3311,
+      "finish": "stop",
+      "s": 32.63,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/76",
+      "ok": true,
+      "tok": 678,
+      "finish": "stop",
+      "s": 8.13,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/77",
+      "ok": true,
+      "tok": 422,
+      "finish": "stop",
+      "s": 3.81,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/78",
+      "ok": true,
+      "tok": 416,
+      "finish": "stop",
+      "s": 2.83,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/79",
+      "ok": true,
+      "tok": 210,
+      "finish": "stop",
+      "s": 2.03,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/80",
+      "ok": true,
+      "tok": 310,
+      "finish": "stop",
+      "s": 2.9,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/81",
+      "ok": true,
+      "tok": 1161,
+      "finish": "stop",
+      "s": 10.56,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/82",
+      "ok": true,
+      "tok": 219,
+      "finish": "stop",
+      "s": 1.82,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/83",
+      "ok": true,
+      "tok": 755,
+      "finish": "stop",
+      "s": 8.15,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/84",
+      "ok": true,
+      "tok": 367,
+      "finish": "stop",
+      "s": 3.25,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/85",
+      "ok": true,
+      "tok": 165,
+      "finish": "stop",
+      "s": 1.32,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/86",
+      "ok": true,
+      "tok": 381,
+      "finish": "stop",
+      "s": 4.38,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/87",
+      "ok": true,
+      "tok": 475,
+      "finish": "stop",
+      "s": 4.3,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/88",
+      "ok": true,
+      "tok": 415,
+      "finish": "stop",
+      "s": 3.36,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/89",
+      "ok": true,
+      "tok": 419,
+      "finish": "stop",
+      "s": 4.52,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/90",
+      "ok": true,
+      "tok": 186,
+      "finish": "stop",
+      "s": 1.59,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/91",
+      "ok": true,
+      "tok": 410,
+      "finish": "stop",
+      "s": 4.2,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/92",
+      "ok": true,
+      "tok": 661,
+      "finish": "stop",
+      "s": 8.62,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/93",
+      "ok": true,
+      "tok": 562,
+      "finish": "stop",
+      "s": 7.6,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/94",
+      "ok": true,
+      "tok": 1916,
+      "finish": "stop",
+      "s": 15.63,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/95",
+      "ok": true,
+      "tok": 795,
+      "finish": "stop",
+      "s": 9.98,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/96",
+      "ok": true,
+      "tok": 480,
+      "finish": "stop",
+      "s": 4.17,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/97",
+      "ok": true,
+      "tok": 249,
+      "finish": "stop",
+      "s": 2.24,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/98",
+      "ok": true,
+      "tok": 263,
+      "finish": "stop",
+      "s": 2.31,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/99",
+      "ok": true,
+      "tok": 866,
+      "finish": "stop",
+      "s": 10.76,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/100",
+      "ok": true,
+      "tok": 236,
+      "finish": "stop",
+      "s": 2.11,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/101",
+      "ok": true,
+      "tok": 177,
+      "finish": "stop",
+      "s": 2.05,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/102",
+      "ok": true,
+      "tok": 290,
+      "finish": "stop",
+      "s": 2.86,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/103",
+      "ok": true,
+      "tok": 963,
+      "finish": "stop",
+      "s": 12.57,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/104",
+      "ok": true,
+      "tok": 192,
+      "finish": "stop",
+      "s": 1.58,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/105",
+      "ok": true,
+      "tok": 540,
+      "finish": "stop",
+      "s": 4.37,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/106",
+      "ok": true,
+      "tok": 477,
+      "finish": "stop",
+      "s": 4.05,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/107",
+      "ok": true,
+      "tok": 305,
+      "finish": "stop",
+      "s": 2.91,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/108",
+      "ok": false,
+      "tok": 519,
+      "finish": "stop",
+      "s": 5.44,
+      "err": "AssertionError()"
+    },
+    {
+      "id": "HumanEval/109",
+      "ok": true,
+      "tok": 509,
+      "finish": "stop",
+      "s": 4.49,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/110",
+      "ok": true,
+      "tok": 337,
+      "finish": "stop",
+      "s": 2.48,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/111",
+      "ok": true,
+      "tok": 340,
+      "finish": "stop",
+      "s": 3.55,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/112",
+      "ok": true,
+      "tok": 237,
+      "finish": "stop",
+      "s": 2.1,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/113",
+      "ok": true,
+      "tok": 433,
+      "finish": "stop",
+      "s": 4.26,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/114",
+      "ok": true,
+      "tok": 379,
+      "finish": "stop",
+      "s": 4.71,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/115",
+      "ok": true,
+      "tok": 456,
+      "finish": "stop",
+      "s": 3.72,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/116",
+      "ok": false,
+      "tok": 3378,
+      "finish": "stop",
+      "s": 48.76,
+      "err": "AssertionError()"
+    },
+    {
+      "id": "HumanEval/117",
+      "ok": true,
+      "tok": 508,
+      "finish": "stop",
+      "s": 5.86,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/118",
+      "ok": true,
+      "tok": 686,
+      "finish": "stop",
+      "s": 8.26,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/119",
+      "ok": true,
+      "tok": 396,
+      "finish": "stop",
+      "s": 2.49,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/120",
+      "ok": true,
+      "tok": 291,
+      "finish": "stop",
+      "s": 2.26,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/121",
+      "ok": true,
+      "tok": 357,
+      "finish": "stop",
+      "s": 3.66,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/122",
+      "ok": true,
+      "tok": 279,
+      "finish": "stop",
+      "s": 2.02,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/123",
+      "ok": true,
+      "tok": 380,
+      "finish": "stop",
+      "s": 3.56,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/124",
+      "ok": true,
+      "tok": 859,
+      "finish": "stop",
+      "s": 7.33,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/125",
+      "ok": true,
+      "tok": 463,
+      "finish": "stop",
+      "s": 5.14,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/126",
+      "ok": true,
+      "tok": 470,
+      "finish": "stop",
+      "s": 3.91,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/127",
+      "ok": true,
+      "tok": 801,
+      "finish": "stop",
+      "s": 7.17,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/128",
+      "ok": true,
+      "tok": 383,
+      "finish": "stop",
+      "s": 3.0,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/129",
+      "ok": true,
+      "tok": 1473,
+      "finish": "stop",
+      "s": 14.6,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/130",
+      "ok": true,
+      "tok": 2649,
+      "finish": "stop",
+      "s": 20.78,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/131",
+      "ok": true,
+      "tok": 262,
+      "finish": "stop",
+      "s": 1.97,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/132",
+      "ok": false,
+      "tok": 3337,
+      "finish": "stop",
+      "s": 51.91,
+      "err": "AssertionError()"
+    },
+    {
+      "id": "HumanEval/133",
+      "ok": true,
+      "tok": 332,
+      "finish": "stop",
+      "s": 2.3,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/134",
+      "ok": true,
+      "tok": 689,
+      "finish": "stop",
+      "s": 7.27,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/135",
+      "ok": true,
+      "tok": 283,
+      "finish": "stop",
+      "s": 2.18,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/136",
+      "ok": true,
+      "tok": 279,
+      "finish": "stop",
+      "s": 1.99,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/137",
+      "ok": true,
+      "tok": 326,
+      "finish": "stop",
+      "s": 3.03,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/138",
+      "ok": true,
+      "tok": 233,
+      "finish": "stop",
+      "s": 2.12,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/139",
+      "ok": true,
+      "tok": 204,
+      "finish": "stop",
+      "s": 1.78,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/140",
+      "ok": true,
+      "tok": 502,
+      "finish": "stop",
+      "s": 4.51,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/141",
+      "ok": true,
+      "tok": 626,
+      "finish": "stop",
+      "s": 5.84,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/142",
+      "ok": true,
+      "tok": 461,
+      "finish": "stop",
+      "s": 3.96,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/143",
+      "ok": true,
+      "tok": 374,
+      "finish": "stop",
+      "s": 3.19,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/144",
+      "ok": true,
+      "tok": 376,
+      "finish": "stop",
+      "s": 3.5,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/145",
+      "ok": false,
+      "tok": 3325,
+      "finish": "stop",
+      "s": 35.78,
+      "err": "AssertionError()"
+    },
+    {
+      "id": "HumanEval/146",
+      "ok": true,
+      "tok": 424,
+      "finish": "stop",
+      "s": 3.67,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/147",
+      "ok": true,
+      "tok": 801,
+      "finish": "stop",
+      "s": 7.02,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/148",
+      "ok": true,
+      "tok": 544,
+      "finish": "stop",
+      "s": 3.78,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/149",
+      "ok": true,
+      "tok": 275,
+      "finish": "stop",
+      "s": 2.06,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/150",
+      "ok": true,
+      "tok": 153,
+      "finish": "stop",
+      "s": 1.32,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/151",
+      "ok": true,
+      "tok": 608,
+      "finish": "stop",
+      "s": 7.34,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/152",
+      "ok": true,
+      "tok": 261,
+      "finish": "stop",
+      "s": 1.65,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/153",
+      "ok": true,
+      "tok": 409,
+      "finish": "stop",
+      "s": 2.67,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/154",
+      "ok": true,
+      "tok": 529,
+      "finish": "stop",
+      "s": 5.61,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/155",
+      "ok": true,
+      "tok": 204,
+      "finish": "stop",
+      "s": 1.43,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/156",
+      "ok": true,
+      "tok": 291,
+      "finish": "stop",
+      "s": 2.33,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/157",
+      "ok": true,
+      "tok": 400,
+      "finish": "stop",
+      "s": 4.93,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/158",
+      "ok": true,
+      "tok": 333,
+      "finish": "stop",
+      "s": 3.2,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/159",
+      "ok": true,
+      "tok": 493,
+      "finish": "stop",
+      "s": 4.12,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/160",
+      "ok": true,
+      "tok": 331,
+      "finish": "stop",
+      "s": 2.79,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/161",
+      "ok": true,
+      "tok": 199,
+      "finish": "stop",
+      "s": 2.35,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/162",
+      "ok": true,
+      "tok": 460,
+      "finish": "stop",
+      "s": 3.99,
+      "err": ""
+    },
+    {
+      "id": "HumanEval/163",
+      "ok": true,
+      "tok": 1119,
+      "finish": "stop",
+      "s": 8.37,
+      "err": ""
+    }
+  ]
+}
