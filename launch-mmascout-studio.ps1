@@ -1,0 +1,53 @@
+$ErrorActionPreference = "Stop"
+# MMAScout Unified Studio Launcher (v0.1.3) - Zero Git & Zero Python Pre-Install Required
+# Works on ANY Windows PC (GTX 1080, RTX 2080 Ti, RTX 3080 Ti, RTX 50-series, CPU-only).
+# Usage:
+#   irm https://raw.githubusercontent.com/matthewhale/RadiSalt-MMAScout/main/launch-mmascout-studio.ps1 | iex
+
+$StudioDir = if ($env:MMASCOUT_STUDIO_DIR) { $env:MMASCOUT_STUDIO_DIR } else { "$env:USERPROFILE\MMAScout-Studio" }
+$Port      = if ($env:MMASCOUT_STUDIO_PORT) { [int]$env:MMASCOUT_STUDIO_PORT } else { 8088 }
+
+Write-Host "`n=== MMAScout Unified Studio v0.1.3 ===" -ForegroundColor Cyan
+Write-Host "Studio Dir : $StudioDir"
+Write-Host "Studio UI  : http://127.0.0.1:$Port/studio`n"
+
+New-Item -ItemType Directory -Force -Path (Join-Path $StudioDir "tools") | Out-Null
+New-Item -ItemType Directory -Force -Path (Join-Path $StudioDir "models") | Out-Null
+
+# 1. Fetch latest Studio scripts & preset catalog directly from GitHub (no Git needed)
+$BaseRaw = "https://raw.githubusercontent.com/matthewhale/RadiSalt-MMAScout/main"
+$Files = @(
+    @{ Remote = "$BaseRaw/tools/mmascout_pack.py";        Local = Join-Path $StudioDir "tools\mmascout_pack.py" },
+    @{ Remote = "$BaseRaw/tools/mmascout_studio.py";      Local = Join-Path $StudioDir "tools\mmascout_studio.py" },
+    @{ Remote = "$BaseRaw/models/bookend_presets.json";   Local = Join-Path $StudioDir "models\bookend_presets.json" }
+)
+Write-Host "[1/2] Updating MMAScout Studio & preset catalog..." -ForegroundColor Yellow
+foreach ($f in $Files) {
+    Invoke-WebRequest -UseBasicParsing -Uri $f.Remote -OutFile $f.Local
+}
+
+# 2. Locate Python (or auto-download official 11 MB Python 3.12 embeddable zip if missing)
+$PyExe = $null
+$EmbedPy = Join-Path $StudioDir "python\python.exe"
+if (Test-Path $EmbedPy) {
+    $PyExe = $EmbedPy
+} elseif (Get-Command "python" -ErrorAction SilentlyContinue) {
+    $cand = (Get-Command "python").Source
+    if ($cand -notlike "*WindowsApps*") { $PyExe = $cand }
+}
+
+if (-not $PyExe) {
+    Write-Host "[2/2] Python not found - downloading official Python 3.12 embeddable (~11 MB, no admin needed)..." -ForegroundColor Yellow
+    $pyDir = Join-Path $StudioDir "python"
+    $pyZip = Join-Path $env:TEMP "python-3.12.8-embed-amd64.zip"
+    New-Item -ItemType Directory -Force -Path $pyDir | Out-Null
+    Invoke-WebRequest -UseBasicParsing -Uri "https://www.python.org/ftp/python/3.12.8/python-3.12.8-embed-amd64.zip" -OutFile $pyZip
+    Expand-Archive -Path $pyZip -DestinationPath $pyDir -Force
+    Remove-Item $pyZip -Force -ErrorAction SilentlyContinue
+    $PyExe = $EmbedPy
+} else {
+    Write-Host "[2/2] Using Python: $PyExe" -ForegroundColor Green
+}
+
+Write-Host "`nLaunching MMAScout Studio at http://127.0.0.1:$Port/studio (press Ctrl+C to stop)..." -ForegroundColor Green
+& $PyExe (Join-Path $StudioDir "tools\mmascout_studio.py") --port $Port --open

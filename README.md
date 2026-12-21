@@ -6,16 +6,22 @@
 
 Its core mission is simple: **run higher-precision, higher-intelligence frontier MoE models on accessible hardware, and share one unified KV cache across 16+ concurrent coding agent sessions.**
 
-### Quick Install (Windows 11 / NVIDIA CUDA)
+### Quick Install (Windows 11 — Zero Git Required)
 
-Choose whichever install method you prefer — all three clone `RadiSalt-MMAScout`, fetch the latest Windows x64 Basalt CUDA engine, let you pick published models from [`FlopSterStudios/RadiSalt-MMAScout`](https://huggingface.co/FlopSterStudios/RadiSalt-MMAScout) over 16 parallel streams, and launch the web console on `http://127.0.0.1:8081`:
+Two separate native Windows `.exe` launchers are published on [**GitHub Releases**](https://github.com/matthewhale/RadiSalt-MMAScout/releases/latest) (no Git required):
 
-1. **Windows `.exe` Installer (Easiest — double-click):** Download [**`RadiSalt-MMAScout-Setup.exe`**](https://github.com/matthewhale/RadiSalt-MMAScout/releases/latest/download/RadiSalt-MMAScout-Setup.exe) and double-click it.
-2. **PowerShell 1-Liner (Windows PowerShell 5.1 & PowerShell 7):**
+1. **[`MMAScout-Studio.exe`](https://github.com/matthewhale/RadiSalt-MMAScout/releases/latest/download/MMAScout-Studio.exe) *(Works on ANY GPU — GTX 1080, RTX 2080 Ti, RTX 3080 Ti, RTX 50-series, CPU)*:**
+   Double-click to launch the **Unified MMAScout Studio Web UI** (`http://127.0.0.1:8088/studio`) — browse & download published presets, inspect any `.gguf` / `.basalt` model, and splice low-quant bases + high-quant bookends (auto-fetches embeddable Python if missing, zero Git needed).
+2. **[`RadiSalt-MMAScout-Engine-Setup.exe`](https://github.com/matthewhale/RadiSalt-MMAScout/releases/latest/download/RadiSalt-MMAScout-Engine-Setup.exe) *(Blackwell RTX 50-Series / CUDA 13 Serving Engine)*:**
+   Double-click to install the full **RadiSalt-MMAScout** CUDA serving engine (`basalt.exe`), download published `.basalt` models from [`FlopSterStudios/RadiSalt-MMAScout`](https://huggingface.co/FlopSterStudios/RadiSalt-MMAScout) over 16 parallel streams, and auto-open the web console on `http://127.0.0.1:8081` (includes `MMAScout Studio` built in at `/studio`).
+3. **PowerShell 1-Liners (PS 5.1 & PS 7):**
    ```powershell
+   # MMAScout Studio (any GPU — GGUF & Basalt bookend splicer + model hub):
+   irm https://raw.githubusercontent.com/matthewhale/RadiSalt-MMAScout/main/launch-mmascout-studio.ps1 | iex
+
+   # Full RadiSalt Engine Installer (Blackwell RTX 50-series):
    irm https://raw.githubusercontent.com/matthewhale/RadiSalt-MMAScout/main/install-radisalt.ps1 | iex
    ```
-3. **Batch File (`.bat` — double-click):** Download [`install-radisalt.bat`](https://raw.githubusercontent.com/matthewhale/RadiSalt-MMAScout/main/install-radisalt.bat) and double-click it.
 
 - **AMD Strix Halo (`gfx1151`, 128 GB Unified Memory)** — *Radiance 2.10.1 + MMAScout-Strix-Halo v0.7.0–v0.10.0*:
   - Hybrid high-precision `.rad` (RAD2) packs (`w4nl` routed experts + INT8 attention/GDN/shared + BF16 routers/HC + `k8v4` KV + DFlash2 K=7)

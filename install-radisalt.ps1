@@ -11,7 +11,7 @@ $InstallDir = if ($env:RADISALT_DIR)    { $env:RADISALT_DIR }    else { "$env:US
 $ModelsDir  = if ($env:RADISALT_MODELS) { $env:RADISALT_MODELS } else { "$env:USERPROFILE\RadiSalt-Models" }
 $Port       = if ($env:RADISALT_PORT)   { [int]$env:RADISALT_PORT } else { 8081 }
 
-Write-Host "`n=== RadiSalt-MMAScout Windows Installer v0.1.2 ===" -ForegroundColor Cyan
+Write-Host "`n=== RadiSalt-MMAScout Engine Installer v0.1.3 ===" -ForegroundColor Cyan
 Write-Host "Install Dir : $InstallDir"
 Write-Host "Models Dir  : $ModelsDir"
 Write-Host "Server Port : $Port`n"
@@ -46,20 +46,28 @@ if (Get-Command "nvidia-smi" -ErrorAction SilentlyContinue) {
     }
 }
 
-# 1. Check prerequisites
-foreach ($cmd in @("git", "python")) {
-    if (-not (Get-Command $cmd -ErrorAction SilentlyContinue)) {
-        Write-Warning "'$cmd' not found on PATH. Install it (e.g. 'winget install Git.Git' / 'winget install Python.Python.3.12') and re-run."
-    }
-}
+# 1. Check prerequisites (git is optional - falls back to GitHub zip download)
+$hasGit = [bool](Get-Command "git" -ErrorAction SilentlyContinue)
 
-# 2. Clone or update RadiSalt-MMAScout
-if (Test-Path (Join-Path $InstallDir ".git")) {
+# 2. Clone or download RadiSalt-MMAScout (works with or without git)
+if ($hasGit -and (Test-Path (Join-Path $InstallDir ".git"))) {
     Write-Host "[1/4] Updating existing RadiSalt-MMAScout repo..." -ForegroundColor Yellow
     git -C $InstallDir pull --ff-only
-} else {
+} elseif ($hasGit -and -not (Test-Path (Join-Path $InstallDir "engines"))) {
     Write-Host "[1/4] Cloning RadiSalt-MMAScout from GitHub..." -ForegroundColor Yellow
     git clone https://github.com/matthewhale/RadiSalt-MMAScout.git $InstallDir
+} else {
+    Write-Host "[1/4] Downloading RadiSalt-MMAScout archive from GitHub (no git required)..." -ForegroundColor Yellow
+    New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
+    $repoZip = Join-Path $env:TEMP "RadiSalt-MMAScout-main.zip"
+    $repoTmp = Join-Path $env:TEMP "RadiSalt-MMAScout-extract"
+    if (Test-Path $repoTmp) { Remove-Item $repoTmp -Recurse -Force }
+    Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/matthewhale/RadiSalt-MMAScout/archive/refs/heads/main.zip" -OutFile $repoZip
+    Expand-Archive -Path $repoZip -DestinationPath $repoTmp -Force
+    $inner = Join-Path $repoTmp "RadiSalt-MMAScout-main"
+    Copy-Item -Path (Join-Path $inner "*") -Destination $InstallDir -Recurse -Force
+    Remove-Item $repoZip -Force -ErrorAction SilentlyContinue
+    Remove-Item $repoTmp -Recurse -Force -ErrorAction SilentlyContinue
 }
 
 # 3. Download latest Windows x64 Basalt CUDA engine release
