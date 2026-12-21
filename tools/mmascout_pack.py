@@ -15,9 +15,11 @@ Examples:
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import os
 import re
+import ssl
 import struct
 import subprocess
 import sys
@@ -25,6 +27,7 @@ import tempfile
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -206,7 +209,7 @@ def read_gguf_header(source: str) -> tuple[bytes, dict]:
     raise RuntimeError(f"GGUF header exceeded 64 MiB for {source}")
 
 
-def download_parallel(url: str, out_path: Path, workers: int = 16, start: int = 0, length: int | None = None):
+def download_parallel(url: str, out_path: Path, workers: int = 32, start: int = 0, length: int | None = None):
     url = normalize_url(url)
     req = urllib.request.Request(url, method="HEAD")
     try:
@@ -226,46 +229,97 @@ def download_parallel(url: str, out_path: Path, workers: int = 16, start: int = 
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     tmp = out_path.with_suffix(out_path.suffix + ".part")
+    prog_path = out_path.parent / ".mmascout_progress.json"
     with open(tmp, "wb") as f:
         f.truncate(total)
 
-    chunk = 8 * 1024 * 1024 if total < 2 * 1024**3 else 16 * 1024 * 1024
+    parsed = urllib.parse.urlsplit(final_url)
+    host = parsed.hostname or ""
+    port = parsed.port or (443 if parsed.scheme == "https" else 80)
+    req_path = parsed.path + (f"?{parsed.query}" if parsed.query else "")
+    use_https = parsed.scheme == "https"
+    ssl_ctx = ssl.create_default_context() if use_https else None
+
+    chunk = 8 * 1024 * 1024 if total < 2 * 1024**3 else 32 * 1024 * 1024
     done = 0
     lock = threading.Lock()
+    tls_local = threading.local()
     t0 = time.time()
     last = 0.0
+
+    def _get_conn():
+        conn = getattr(tls_local, "conn", None)
+        if conn is None:
+            conn = (
+                http.client.HTTPSConnection(host, port, timeout=60, context=ssl_ctx)
+                if use_https
+                else http.client.HTTPConnection(host, port, timeout=60)
+            )
+            tls_local.conn = conn
+        return conn
+
+    def _reset_conn():
+        conn = getattr(tls_local, "conn", None)
+        if conn is not None:
+            try:
+                conn.close()
+            except Exception:
+                pass
+            tls_local.conn = None
 
     def fetch(rel_s: int, rel_e: int):
         nonlocal done, last
         abs_s, abs_e = start + rel_s, start + rel_e
-        for attempt in range(5):
+        expected = rel_e - rel_s + 1
+        for attempt in range(6):
             try:
-                r = urllib.request.Request(final_url, headers={"Range": f"bytes={abs_s}-{abs_e}"})
-                with urllib.request.urlopen(r, timeout=60) as resp:
-                    buf = resp.read()
-                if len(buf) != (rel_e - rel_s + 1):
-                    raise IOError(f"short read {len(buf)}")
+                conn = _get_conn()
+                conn.request(
+                    "GET",
+                    req_path,
+                    headers={"Range": f"bytes={abs_s}-{abs_e}", "Connection": "keep-alive"},
+                )
+                resp = conn.getresponse()
+                buf = resp.read()
+                if resp.status not in (200, 206) or len(buf) != expected:
+                    raise IOError(f"HTTP {resp.status} / short read {len(buf)} != {expected}")
                 with open(tmp, "r+b") as f:
                     f.seek(rel_s)
                     f.write(buf)
                 with lock:
                     done += len(buf)
                     now = time.time()
-                    if now - last >= 3.0 or done == total:
+                    if now - last >= 1.5 or done == total:
                         last = now
                         dt = max(now - t0, 0.1)
                         mbps = done / 1048576 / dt
-                        eta = (total - done) / max(done / dt, 1) / 60
+                        eta_s = (total - done) / max(done / dt, 1)
                         print(
                             f"    {out_path.name}: {done / 1024**3:5.2f}/{total / 1024**3:.2f} GiB "
-                            f"({100 * done / total:5.1f}%) | {mbps:5.1f} MB/s | ETA {eta:4.1f}m",
+                            f"({100 * done / total:5.1f}%) | {mbps:5.1f} MB/s | ETA {eta_s / 60:4.1f}m",
                             flush=True,
                         )
+                        try:
+                            prog_path.write_text(
+                                json.dumps({
+                                    "file": out_path.name,
+                                    "done_bytes": done,
+                                    "total_bytes": total,
+                                    "pct": round(100.0 * done / total, 1),
+                                    "mbps": round(mbps, 1),
+                                    "eta_s": round(eta_s, 1),
+                                    "updated": time.strftime("%H:%M:%S"),
+                                }),
+                                encoding="utf-8",
+                            )
+                        except OSError:
+                            pass
                 return
             except Exception:
-                if attempt == 4:
+                _reset_conn()
+                if attempt == 5:
                     raise
-                time.sleep(1.5 * (attempt + 1))
+                time.sleep(0.5 * (attempt + 1))
 
     ranges = [(s, min(s + chunk - 1, total - 1)) for s in range(0, total, chunk)]
     with ThreadPoolExecutor(max_workers=workers) as ex:
