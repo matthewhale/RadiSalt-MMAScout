@@ -21,8 +21,9 @@ Choose whichever install method you prefer — all three clone `RadiSalt-MMAScou
   - Hybrid high-precision `.rad` (RAD2) packs (`w4nl` routed experts + INT8 attention/GDN/shared + BF16 routers/HC + `k8v4` KV + DFlash2 K=7)
   - **Swarm-KV Unified Shared KV Cache**: byte-identical charter reuse, additive checkpoint matching, session garbage collection, and prefix save/reload—maximizing unified-memory utilization across **16+ concurrent agent sessions** at `262,144` context
   - Verified **14 / 14** on AIME 2026 problems 1–14 on `Qwen4-35B-A3B` hybrid RAD2 (`39.58 GiB`)
-- **NVIDIA Hardware (`RadiSalt` CUDA — Blackwell `sm_120a`, Ampere `sm_86`, Pascal `sm_61`)** — *Basalt v0.9 + MMAScout Gen 1–6*:
-  - Brings the same higher-quant, higher-intelligence capability to **16 GB VRAM hardware** (such as a single RTX 5060 Ti 16 GB, plus 12 GB RTX 3060 and 11 GB GTX 1080 Ti) at practical-to-blazing speeds
+- **NVIDIA Hardware (`RadiSalt` CUDA — Blackwell `sm_120a` serving; Ampere `sm_86` & Pascal `sm_61` standalone kernel benches)** — *Basalt v0.9 + MMAScout Gen 1–6*:
+  - Full `.basalt` OpenAI/Anthropic serving (`basalt.exe`) targets **Blackwell (`sm_120`, RTX 50-series) + CUDA 13**, bringing higher-quant, higher-intelligence frontier MoE models to **16 GB VRAM hardware** (such as a single RTX 5060 Ti 16 GB) at practical-to-blazing speeds
+  - Standalone `sm_86` (RTX 3060 12 GB) and `sm_61` (GTX 1080 Ti 11 GB, CUDA 12.x) CUDA kernel + Gen 6 Shared-KV benchmarks live under `packages/ampere-3060/` and `packages/pascal-1080ti/` *(note: these are standalone kernel benches, not a `.basalt` HTTP serving engine)*
   - 3-tier **VRAM → Pinned Host RAM → DirectIO NVMe** `ScoutExpertStore` + NVFP4/MXFP8 bookend splicing + `--kv nvfp4` (`262,144` context in `14.6 GiB` VRAM)
   - **Gen 6 `SharedKvRadixCache` + Multi-Swarm PCIe DMA Hot-Swap** (`26.96 GB/s`, `468x` faster than cold prefill, `0` leaked pages)
   - Verified **29 / 30 (96.7%) AIME 2026** on `Qwen4-35B-A3B` NVFP4 (`32.02 GiB`) on a single **RTX 5060 Ti 16 GB** (`307–355 tok/s` single-stream, `672.6 tok/s` 8-bot race, `492.7 tok/s` 32-bot swarm)
@@ -75,9 +76,9 @@ RadiSalt brings MMAScout Gen 1–6 to NVIDIA GPUs so `32–475 GiB` frontier MoE
   - Routed experts in **NVFP4 (`E2M1 g16`)** paired with a high-precision attention trunk and optional **MXFP8 bookend layer splicing** (`--experts-mxfp8 0,1,38,39` from BF16) to preserve reasoning accuracy without blowing up VRAM.
   - **NVFP4 KV Cache (`--kv nvfp4`)** packs up to `262,144` context tokens into `14.6 GiB` VRAM on a single 16 GB GPU.
 - **Multi-Generation NVIDIA Kernel Coverage**:
-  - **Blackwell (`sm_120a`, RTX 5060 Ti 16 GB+):** Native 2:4 sparse MMA (`sparse24_mma.cuh`) + NVFP4 TMA pipelines.
-  - **Ampere (`sm_86`, RTX 3060 12 GB):** 3-tier VRAM/RAM/NVMe execution (`packages/ampere-3060/build_and_test_3060.ps1`).
-  - **Pascal (`sm_61`, GTX 1080 Ti 11 GB):** Tensor-Core-free NVFP4 GEMV (shared-memory E2M1 LUT + branchless IEEE E4M3 decode) & `__dp4a` INT8 GEMV (`packages/pascal-1080ti/build_and_test_1080ti.ps1`).
+  - **Blackwell (`sm_120a`, RTX 5060 Ti 16 GB+ — Full `.basalt` Serving Engine):** Native 2:4 sparse MMA (`sparse24_mma.cuh`) + NVFP4 TMA pipelines + OpenAI/Anthropic HTTP server (`basalt.exe`, requires CUDA 13).
+  - **Ampere (`sm_86`, RTX 3060 12 GB — Standalone Kernel & Shared-KV Bench):** 3-tier VRAM/RAM/NVMe execution benchmark (`packages/ampere-3060/build_and_test_3060.ps1`, not a `.basalt` HTTP server).
+  - **Pascal (`sm_61`, GTX 1080 Ti 11 GB — Standalone Kernel & Shared-KV Bench, CUDA 12.x):** Tensor-Core-free NVFP4 GEMV (shared-memory E2M1 LUT + branchless IEEE E4M3 decode) & `__dp4a` INT8 GEMV benchmark (`packages/pascal-1080ti/build_and_test_1080ti.ps1`, not a `.basalt` HTTP server).
 
 #### Verified NVIDIA 16 GB Benchmarks (`RTX 5060 Ti 16 GB` + `64 GB RAM`)
 

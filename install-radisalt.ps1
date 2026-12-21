@@ -11,10 +11,40 @@ $InstallDir = if ($env:RADISALT_DIR)    { $env:RADISALT_DIR }    else { "$env:US
 $ModelsDir  = if ($env:RADISALT_MODELS) { $env:RADISALT_MODELS } else { "$env:USERPROFILE\RadiSalt-Models" }
 $Port       = if ($env:RADISALT_PORT)   { [int]$env:RADISALT_PORT } else { 8081 }
 
-Write-Host "`n=== RadiSalt-MMAScout Windows Installer ===" -ForegroundColor Cyan
+Write-Host "`n=== RadiSalt-MMAScout Windows Installer v0.1.2 ===" -ForegroundColor Cyan
 Write-Host "Install Dir : $InstallDir"
 Write-Host "Models Dir  : $ModelsDir"
 Write-Host "Server Port : $Port`n"
+
+# 0. Early GPU architecture check (basalt.exe serving requires Blackwell sm_120 / compute_cap >= 12.0)
+if (Get-Command "nvidia-smi" -ErrorAction SilentlyContinue) {
+    $gpuLines = & nvidia-smi --query-gpu=name,compute_cap --format=csv,noheader 2>$null
+    if ($gpuLines) {
+        $hasBlackwell = $false
+        foreach ($line in $gpuLines) {
+            $parts = $line -split ","
+            $gName = $parts[0].Trim()
+            $gCap  = $parts[1].Trim()
+            Write-Host "Detected GPU : $gName (compute capability $gCap)" -ForegroundColor DarkGray
+            $capNum = 0.0
+            if ([double]::TryParse($gCap, [System.Globalization.CultureInfo]::InvariantCulture, [ref]$capNum)) {
+                if ($capNum -ge 12.0) { $hasBlackwell = $true }
+            }
+        }
+        if (-not $hasBlackwell) {
+            Write-Host ""
+            Write-Warning "No NVIDIA Blackwell GPU (compute capability 12.0+ / RTX 50-series) was detected."
+            Write-Host "  - The Basalt CUDA serving engine (basalt.exe) requires Blackwell (sm_120) + CUDA 13 and will refuse to serve on older GPUs (e.g. GTX 1080 Ti 6.1 / RTX 3060 8.6)." -ForegroundColor Yellow
+            Write-Host "  - For GTX 1080 Ti (sm_61) or RTX 3060 (sm_86), this repo currently provides standalone kernel & Shared-KV benchmarks under packages\pascal-1080ti\ and packages\ampere-3060\ (not a .basalt HTTP server)." -ForegroundColor Yellow
+            Write-Host ""
+            $cont = Read-Host "Continue anyway (e.g. to clone the repo or download AMD .rad files)? (y/N)"
+            if ($cont -ne "y" -and $cont -ne "Y") {
+                Write-Host "Aborted before downloading engine or models." -ForegroundColor Cyan
+                exit 0
+            }
+        }
+    }
+}
 
 # 1. Check prerequisites
 foreach ($cmd in @("git", "python")) {
