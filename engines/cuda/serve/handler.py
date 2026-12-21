@@ -441,6 +441,26 @@ def make_handler(target: Service | Router, surface=None, web_port=None, api_scri
                 return self._json(200, openapi_spec(str(version) if version else None))
             if path in ("/docs", "/redoc"):
                 return self._html(docs_page(path).encode())
+            if path in ("/studio", "/studio/") or path.startswith("/api/mmascout/"):
+                import importlib.util
+                _sp = ROOT.parent.parent / "tools" / "mmascout_studio.py"
+                if _sp.is_file():
+                    _spec = importlib.util.spec_from_file_location("_mmascout_studio", str(_sp))
+                    _mod = sys.modules.get("_mmascout_studio")
+                    if _mod is None and _spec and _spec.loader:
+                        _mod = importlib.util.module_from_spec(_spec)
+                        sys.modules["_mmascout_studio"] = _mod
+                        _spec.loader.exec_module(_mod)
+                    if _mod is not None:
+                        _res = _mod.handle_api_request("GET", path)
+                        if _res is not None:
+                            _code, _ct, _data = _res
+                            self.send_response(_code)
+                            self.send_header("Content-Type", _ct)
+                            self.send_header("Content-Length", str(len(_data)))
+                            self.end_headers()
+                            self.wfile.write(_data)
+                            return
             if path in ("", "/api-monitor"):                # one shell serves both views; it is inert without the data, so it needs no key
                 body = (ROOT / "serve" / "web" / "index.html").read_bytes()
                 if api_script:                              # split ports: before any script, where the client APIs are
@@ -624,6 +644,28 @@ def make_handler(target: Service | Router, surface=None, web_port=None, api_scri
                 return
             if path == "/api/monitor/clear":
                 return self._json(200, clear_monitor(router.services))
+            if path.startswith("/api/mmascout/"):
+                import importlib.util
+                _sp = ROOT.parent.parent / "tools" / "mmascout_studio.py"
+                if _sp.is_file():
+                    _spec = importlib.util.spec_from_file_location("_mmascout_studio", str(_sp))
+                    _mod = sys.modules.get("_mmascout_studio")
+                    if _mod is None and _spec and _spec.loader:
+                        _mod = importlib.util.module_from_spec(_spec)
+                        sys.modules["_mmascout_studio"] = _mod
+                        _spec.loader.exec_module(_mod)
+                    if _mod is not None:
+                        _ln = int(self.headers.get("Content-Length", "0") or "0")
+                        _raw = self.rfile.read(_ln) if _ln > 0 else b""
+                        _res = _mod.handle_api_request("POST", path, _raw)
+                        if _res is not None:
+                            _code, _ct, _data = _res
+                            self.send_response(_code)
+                            self.send_header("Content-Type", _ct)
+                            self.send_header("Content-Length", str(len(_data)))
+                            self.end_headers()
+                            self.wfile.write(_data)
+                            return
             if path == "/unload":                            # unload between requests
                 try:
                     r = router.unload(router.shown())
