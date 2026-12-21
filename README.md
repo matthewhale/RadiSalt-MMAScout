@@ -6,6 +6,14 @@
 
 Its core mission is simple: **run higher-precision, higher-intelligence frontier MoE models on accessible hardware, and share one unified KV cache across 16+ concurrent coding agent sessions.**
 
+### Quick Install (Windows 11 / NVIDIA CUDA)
+
+Run in PowerShell to clone `RadiSalt-MMAScout`, fetch the latest Windows x64 Basalt CUDA engine, interactively download published models from [`FlopSterStudios/RadiSalt-MMAScout`](https://huggingface.co/FlopSterStudios/RadiSalt-MMAScout) over 16 parallel streams, and launch the web console on `http://127.0.0.1:8081`:
+
+```powershell
+irm https://raw.githubusercontent.com/matthewhale/RadiSalt-MMAScout/main/install-radisalt.ps1 | iex
+```
+
 - **AMD Strix Halo (`gfx1151`, 128 GB Unified Memory)** — *Radiance 2.10.1 + MMAScout-Strix-Halo v0.7.0–v0.10.0*:
   - Hybrid high-precision `.rad` (RAD2) packs (`w4nl` routed experts + INT8 attention/GDN/shared + BF16 routers/HC + `k8v4` KV + DFlash2 K=7)
   - **Swarm-KV Unified Shared KV Cache**: byte-identical charter reuse, additive checkpoint matching, session garbage collection, and prefix save/reload—maximizing unified-memory utilization across **16+ concurrent agent sessions** at `262,144` context
