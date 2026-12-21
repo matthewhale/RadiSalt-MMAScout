@@ -383,8 +383,9 @@ def hardware_view(now: dict, static: dict, info: dict, cards: dict, l3: list[lis
         loads = [[cores[i] for i in g if i < len(cores)] for g in l3]
         hw["cpu_ccd"] = [round(sum(v) / len(v), 1) if v else None for v in loads]
     cached, used = hw.pop("ram_cached", None), hw.get("ram_used")
+    ram_exp_mib = info.get("ram_experts_mib")
     hw["ram_parts"] = None
-    if isinstance(cached, int) and isinstance(used, int):
-        experts = min(used, int(info.get("ram_experts_mib") or 0) << 20)
-        hw["ram_parts"] = {"experts": experts, "page_cache": cached, "other": used - experts}
+    if isinstance(used, int) and (isinstance(cached, int) or isinstance(ram_exp_mib, int)):
+        experts = min(used, int(ram_exp_mib or 0) << 20)
+        hw["ram_parts"] = {"experts": experts, "page_cache": cached if isinstance(cached, int) else 0, "other": used - experts}
     return hw

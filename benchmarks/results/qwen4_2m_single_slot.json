@@ -1,0 +1,43 @@
+[
+  {
+    "tier": "2M",
+    "ctx": 2097152,
+    "pack": "NVFP4_MX8",
+    "booted": true,
+    "load_s": 190.2,
+    "boot_vram_mib": 14915,
+    "needles": [
+      {
+        "target_k": 1100,
+        "prompt_tokens": 1100072,
+        "completion_tokens": 98,
+        "wall_s": 211.64,
+        "eff_prefill_tps": 5197.9,
+        "prompt_tps": 5328.0,
+        "decode_tps": 28.1,
+        "needle": "RADISALT-2M-1100K-731",
+        "answer": "RADISALT-2M-1100K-731",
+        "ok": true,
+        "vram_mib": 15025
+      },
+      {
+        "target_k": 1250,
+        "prompt_tokens": 1250068,
+        "completion_tokens": 43,
+        "wall_s": 281.31,
+        "eff_prefill_tps": 4443.8,
+        "prompt_tps": 4459.7,
+        "decode_tps": 61.1,
+        "needle": "RADISALT-2M-1250K-842",
+        "answer": "RADISALT-2M-1250K-842",
+        "ok": true,
+        "vram_mib": 15021
+      },
+      {
+        "target_k": 1500,
+        "ok": false,
+        "error": "HTTP 400: {\"error\": {\"type\": \"invalid_request_error\", \"message\": \"request exceeds the context window: prompt (1500080 tokens) exceeds the context the KV pool has room for (elastic KV: 1500168 cells of KV (+1716 MiB) would take the expert cache below the 623 slots the next prompt chunk needs (1374 now, 4 MiB free above the reserve)); requests are never truncated\"}}"
+      }
+    ]
+  }
+]

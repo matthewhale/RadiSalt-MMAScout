@@ -365,7 +365,7 @@ function drawExperts(eng, r, peers) {
   const expVram = num(vp.experts) ? vp.experts : 0;
   const kvVram = num(vp.kv) ? vp.kv : 0;
   const denseVram = num(eng.gpu_weight_bytes) ? Math.max(0, eng.gpu_weight_bytes - expVram) : (num(vp.other) ? vp.other : 0);
-  const expRam = num(rp.experts) ? rp.experts : (num(eng.host_weight_bytes) ? eng.host_weight_bytes : 0);
+  const expRam = num(rp.experts) ? rp.experts : (num(eng.ram_experts_mib) ? eng.ram_experts_mib * 1048576 : (num(eng.host_weight_bytes) ? eng.host_weight_bytes : 0));
   const kvRam = num(conv.bytes) ? conv.bytes : 0;
   const nvmeB = spill && num(spill.bytes) ? spill.bytes : 0;
   const memTiers = [
@@ -448,7 +448,7 @@ function drawMemoryTiers(hw, eng, conv) {
   // Tier 2: System RAM (Cold Experts / Parked Shared KV / Page Cache / Other / Free)
   if (hw && num(hw.ram_total) && hw.ram_total > 0) {
     const R = hw.ram_parts || {};
-    const ramExp = num(R.experts) ? R.experts : (num(eng.host_weight_bytes) ? eng.host_weight_bytes : 0);
+    const ramExp = num(R.experts) ? R.experts : (num(eng.ram_experts_mib) ? eng.ram_experts_mib * 1048576 : (num(eng.host_weight_bytes) ? eng.host_weight_bytes : 0));
     const parkedKv = conv && num(conv.bytes) ? conv.bytes : 0;
     const pageCache = num(R.page_cache) ? R.page_cache : 0;
     const used = num(hw.ram_used) ? hw.ram_used : (ramExp + parkedKv);

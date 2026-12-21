@@ -317,7 +317,8 @@ class CheckpointExperts:
 
     ROLES = ("gate_proj", "up_proj", "down_proj")
 
-    def __init__(self, ck: Checkpoint, stats: str | None = None, device: str = "cpu", batch: int = 32):
+    def __init__(self, ck: Checkpoint, stats: str | None = None, device: str = "cpu", batch: int = 32,
+                 only_layers: frozenset[int] | None = None):
         tc = ck.text
         self.ck = ck
         self.n_layers, self.n_expert = int(tc["num_hidden_layers"]), int(tc["num_experts"])
@@ -334,10 +335,14 @@ class CheckpointExperts:
                 raise S.ConvertError(f"unexpected expert tensor {k} (the model has {self.n_layers} layers of "
                                      f"{self.n_expert} experts)")
         self.entries, self.csf = [], False
-        self.quantized = self._bf16_source(shapes)
-        self.source_form = None if not self.quantized else \
-            "fp8" if any(ex[r][0] == "fp8b" for ex in self.quantized[0] for r in self.ROLES) else "bf16"
+        self.quantized = self._bf16_source(shapes, only_layers=only_layers)
+        first_q = next((ly for ly in (self.quantized or ()) if ly), None)
+        self.source_form = None if not first_q else \
+            "fp8" if any(ex[r][0] == "fp8b" for ex in first_q for r in self.ROLES) else "bf16"
         for l in range(self.n_layers):
+            if only_layers is not None and l not in only_layers:
+                self.entries.append([])
+                continue
             layer = []
             for e in range(self.n_expert):
                 ex = []
@@ -364,7 +369,7 @@ class CheckpointExperts:
         if device == "cuda" and not self.quantized:
             raise S.ConvertError("--expert-device cuda rounds BF16 or FP8 experts; these experts are NVFP4 already")
 
-    def _bf16_source(self, shapes):
+    def _bf16_source(self, shapes, only_layers: frozenset[int] | None = None):
         """The experts of a BF16 checkpoint, to be quantized to NVFP4 here: per-expert `{e}.{role}.weight` BF16 matrices,
         or transformers' fused `experts.gate_up_proj` [E, 2 ff, h] (gate rows, then up rows) and `experts.down_proj`
         [E, h, ff].  Returns None when the checkpoint's experts are NVFP4; else [layer][expert][role] = ("bf16",
@@ -372,6 +377,9 @@ class CheckpointExperts:
         ck, ff = self.ck, shapes["gate_proj"][0]
         out = []
         for l in range(self.n_layers):
+            if only_layers is not None and l not in only_layers:
+                out.append([])
+                continue
             p = f"model.language_model.layers.{l}.mlp.experts."
             fused = p + "gate_up_proj" in ck.t
             per = p + "0.gate_proj.weight" in ck.t and ck.t[p + "0.gate_proj.weight"][2] == "BF16"
@@ -393,7 +401,7 @@ class CheckpointExperts:
                 out.append(layer)
                 continue
             if not fused and not per:
-                if out:
+                if any(out):
                     raise S.ConvertError(f"layer {l} has NVFP4 experts after BF16 ones")
                 return None
             layer = []
@@ -539,7 +547,7 @@ class ExpertsMxfp8:
     def __init__(self, ck: Checkpoint, layers: list[int], base_layout: list[tuple[int, int, int, int, int]] | None = None,
                  base: tuple | None = None):
         """`base_layout` and `base` (see above) are None for a pack whose every layer is MXFP8, with no other pack to keep."""
-        ce = CheckpointExperts(ck)
+        ce = CheckpointExperts(ck, only_layers=frozenset(layers) if base_layout is not None else None)
         if not ce.quantized or ce.source_form != "bf16":
             raise S.ConvertError("--experts-mxfp8 rounds a BF16 checkpoint's experts; this checkpoint's are not BF16")
         tc = ck.text
@@ -560,21 +568,29 @@ class ExpertsMxfp8:
         self.entries = [[[ex[r] for r in range(3)] for ex in layer] for layer in ce.entries]
         self.base_path, self.base_off = base
         self.blob = mxfp8_expert_bytes(self.h, self.ff)
+        self.has_up_type = any(len(row) == 6 for row in base_layout)
         self.layout, off = [], 0
-        for l, gt, dt, boff, bb in base_layout:
+        for row in base_layout:
+            l, gt, dt, boff, bb = row[:5]
+            ut = row[5] if len(row) == 6 else gt
             if l in self.layers:
-                gt, dt, bb = MXFP8, MXFP8, self.blob
-            self.layout.append((l, gt, dt, off, bb, boff))
+                gt, dt, ut, bb = MXFP8, MXFP8, MXFP8, self.blob
+            self.layout.append((l, gt, dt, off, bb, boff, ut))
             off += bb * self.n_expert
         self.total = off
 
     def layout_text(self) -> bytes:
+        if self.has_up_type:
+            head = ("# experts v7: layer gu_type d_type offset blob_bytes up_type (n_expert %d, total %d)\n"
+                    % (self.n_expert, self.total))
+            return (head + "".join("%d %d %d %d %d %d\n" % (l, gt, dt, off, bb, ut)
+                                   for l, gt, dt, off, bb, _, ut in self.layout)).encode("utf-8")
         return S.nvfp4_layout_text(self.n_expert, self.total, [x[:5] for x in self.layout])
 
     def parts(self, pool, depth: int = 16):
         """The experts section as add_parts parts: a layer's MXFP8 blobs streamed, another layer's base bytes copied."""
         from model_file import Stream
-        for l, _, _, _, bb, boff in self.layout:
+        for l, _, _, _, bb, boff, _ in self.layout:
             if l not in self.layers:
                 yield (self.base_path, self.base_off + boff, bb * self.n_expert)
                 continue

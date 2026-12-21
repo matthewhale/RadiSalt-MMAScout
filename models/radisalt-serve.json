@@ -16,8 +16,8 @@
     {
       "model": "E:\\Models\\basalt\\Qwen4-35B-A3B-NVFP4-MX8-MMAScout.basalt",
       "alias": "qwen4-35b-a3b-nvfp4-mx8-mmascout",
-      "max-context": 262144,
-      "max-running": 4,
+      "max-context": 1048576,
+      "max-running": 1,
       "kv": "nvfp4"
     },
     {

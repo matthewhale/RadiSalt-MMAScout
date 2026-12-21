@@ -1,0 +1,64 @@
+[
+  {
+    "tier": "1M",
+    "ctx": 1048576,
+    "pack": "NVFP4_MX8",
+    "booted": true,
+    "load_s": 176.2,
+    "boot_vram_mib": 14836,
+    "needles": [
+      {
+        "target_k": 256,
+        "prompt_tokens": 256067,
+        "completion_tokens": 36,
+        "wall_s": 31.24,
+        "eff_prefill_tps": 8195.8,
+        "prompt_tps": 8436.7,
+        "decode_tps": 104.0,
+        "needle": "RADISALT-1M-256K-731",
+        "answer": "RADISALT-1M-256K-731",
+        "ok": true,
+        "vram_mib": 14946
+      },
+      {
+        "target_k": 512,
+        "prompt_tokens": 512071,
+        "completion_tokens": 101,
+        "wall_s": 71.55,
+        "eff_prefill_tps": 7156.4,
+        "prompt_tps": 7326.0,
+        "decode_tps": 72.6,
+        "needle": "RADISALT-1M-512K-842",
+        "answer": "RADISALT-1M-512K-842",
+        "ok": true,
+        "vram_mib": 14944
+      },
+      {
+        "target_k": 900,
+        "prompt_tokens": 900067,
+        "completion_tokens": 36,
+        "wall_s": 150.3,
+        "eff_prefill_tps": 5988.6,
+        "prompt_tps": 6018.1,
+        "decode_tps": 113.7,
+        "needle": "RADISALT-1M-900K-953",
+        "answer": "RADISALT-1M-900K-953",
+        "ok": true,
+        "vram_mib": 14922
+      },
+      {
+        "target_k": 980,
+        "prompt_tokens": 980092,
+        "completion_tokens": 38,
+        "wall_s": 171.69,
+        "eff_prefill_tps": 5708.3,
+        "prompt_tps": 5723.8,
+        "decode_tps": 137.5,
+        "needle": "RADISALT-1M-980K-1064",
+        "answer": "RADISALT-1M-980K-1064",
+        "ok": true,
+        "vram_mib": 14979
+      }
+    ]
+  }
+]

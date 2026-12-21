@@ -73,6 +73,7 @@ RadiSalt brings MMAScout Gen 1–6 to NVIDIA GPUs so `32–475 GiB` frontier MoE
 | Model Pack | Pack Size | Hardware | Verified Result | Throughput |
 |---|---|---|---|---|
 | `Qwen4-35B-A3B` NVFP4 (`--kv nvfp4`, 262k ctx) | `32.02 GiB` | Single RTX 5060 Ti 16 GB | **29 / 30 (96.7%) AIME 2026** (`14.6 GiB` VRAM) | **307–355 tok/s** (single-stream) |
+| `Qwen4-35B-A3B` NVFP4+MXFP8 (`0,1,38,39`) — **Mega-Context Needle (`1M` native → `1.25M` YaRN, `--kv nvfp4`)** | `35.19 GiB` | Single RTX 5060 Ti 16 GB | **6 / 6 (100%)** at **`256K` / `512K` / `900K` / `980K` / `1.10M` / `1.25M`** actual prompt tokens | **`5,724 tok/s` pp · `137.5 tok/s` tg @ `980K`** (`4,460` pp · `61.1` tg @ `1.25M`) |
 | `Qwen4-35B-A3B` NVFP4+MXFP8 (`0,1,38,39`) — **Long-Context Needle (`--kv nvfp4`)** | `35.19 GiB` | Single RTX 5060 Ti 16 GB | **4 / 4 (100%)** at **`43.7K` / `87.3K` / `174.6K` / `243.1K`** actual prompt tokens | **7,969–8,627 tok/s** eff. prefill (**`29.58 s` @ `243.1K`!**) |
 | `Qwen4-35B-A3B` NVFP4+MXFP8 (`0,1,38,39`) — **Full HumanEval-164 (Pass@1)** | `35.19 GiB` | Single RTX 5060 Ti 16 GB | **158 / 164 (`96.34%`)** *(entire benchmark, `temp=0`)* | **377.4 tok/s** aggregate (`214.7 s` total) |
 | `Qwen4-35B-A3B` NVFP4+MXFP8 (`0,1,38,39`) — **Full AIME 2026 (30, uncapped 131K, `temp=1`)** | `35.19 GiB` | Single RTX 5060 Ti 16 GB | **28 / 30 (93.33%)** *(fails: `#08`, `#15`)* | **~41 min** wall sequential (`2,481 s`) |
@@ -84,6 +85,20 @@ RadiSalt brings MMAScout Gen 1–6 to NVIDIA GPUs so `32–475 GiB` frontier MoE
 | `Qwen4-35B-A3B` NVFP4 — 32-Bot Swarm Sweep | `32.02 GiB` | Single RTX 5060 Ti 16 GB | **1.53M** effective swarm context | **492.7 tok/s** aggregate |
 | Gen 6 Multi-Swarm PCIe DMA Hot-Swap (16k ctx) | `32.02 GiB` | Single RTX 5060 Ti 16 GB | `4.38 ms` restore (**468x** vs cold prefill, `0` leaked pages) | **26.96 GB/s** DMA |
 | `DeepSeek-V4.1-Flash-1214` (2-part split pack) | `475.67 GiB` | Single RTX 5060 Ti 16 GB + RAM + NVMe | Stage 4 verified 3-tier streaming | Interactive 16 GB execution |
+
+#### Verified Single-Slot Mega-Context Needle-in-a-Haystack (`256K → 1.25M` on Single 16 GB RTX 5060 Ti)
+
+Reproducible via [`benchmarks/run_megactx_test.py`](benchmarks/run_megactx_test.py) (`Qwen4-35B-A3B-NVFP4-MX8-MMAScout.basalt`, `--max-running 1 --kv nvfp4`, `temp=0.0`, needle at 50% depth; raw JSON in [`qwen4_1m_single_slot.json`](benchmarks/results/qwen4_1m_single_slot.json) and [`qwen4_2m_single_slot.json`](benchmarks/results/qwen4_2m_single_slot.json)):
+
+| Context Depth | RoPE | Exact Prompt Tokens | Needle Recall | Wall Time | Prompt Prefill (`pp`) | Decode (`tg`) | Peak VRAM |
+|---|---|---:|---|---:|---:|---:|---:|
+| **`256K`** | Native (`1M`) | `256,067` | **PASS** | `31.24 s` | `8,436.7 tok/s` | `104.0 tok/s` | `14,946 MiB` (`14.60 GiB`) |
+| **`512K`** | Native (`1M`) | `512,071` | **PASS** | `71.55 s` | `7,326.0 tok/s` | `72.6 tok/s` | `14,944 MiB` (`14.59 GiB`) |
+| **`900K`** | Native (`1M`) | `900,067` | **PASS** | `150.30 s` | `6,018.1 tok/s` | `113.7 tok/s` | `14,922 MiB` (`14.57 GiB`) |
+| **`980K` (~1M)** | Native (`1M`) | `980,092` | **PASS** | `171.69 s` | `5,723.8 tok/s` | `137.5 tok/s` | `14,979 MiB` (`14.63 GiB`) |
+| **`1.10M`** | YaRN `2×` (`2M`) | `1,100,072` | **PASS** | `211.64 s` | `5,328.0 tok/s` | `28.1 tok/s` | `15,025 MiB` (`14.67 GiB`) |
+| **`1.25M`** | YaRN `2×` (`2M`) | **`1,250,068`** | **PASS** | **`281.31 s`** | **`4,459.7 tok/s`** | **`61.1 tok/s`** | **`15,021 MiB` (`14.67 GiB`)** |
+| **`1.50M`** | YaRN `2×` (`2M`) | `1,500,080` | Elastic KV cap | — | — | — | Clean reject (`+1,716 MiB` over floor; physical ceiling `~1.35M–1.40M`) |
 
 #### Why NVFP4 / NVFP4+MXFP8 Beats 16 GB-Fit `IQ3_XXS` & Sub-4-Bit Quants *(Truncations Excluded)*
 

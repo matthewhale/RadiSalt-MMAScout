@@ -315,16 +315,18 @@ def splice_ple(a) -> None:
     print(f"done: {len(job.rows)} sections, {out.stat().st_size / (1 << 30):.3f} GiB, {time.time() - job.t0:.1f} s -> {out}")
 
 
-def base_expert_layout(text: str) -> list[tuple[int, int, int, int, int]]:
-    """A v5 / v6 `experts.layout` as (layer, gu_type, d_type, offset, blob_bytes) lines."""
+def base_expert_layout(text: str) -> list[tuple[int, ...]]:
+    """A v5 / v6 / v7 `experts.layout` as (layer, gu_type, d_type, offset, blob_bytes[, up_type]) lines."""
     head = text.splitlines()[0] if text else ""
     m = re.match(r"# experts v(\d+):", head)
-    if not m or int(m.group(1)) not in (5, 6):
-        die(f"the base pack's expert layout is not v5 or v6: {head!r}")
+    if not m or int(m.group(1)) not in (5, 6, 7):
+        die(f"the base pack's expert layout is not v5, v6 or v7: {head!r}")
+    ver = int(m.group(1))
+    cols = 6 if ver == 7 else 5
     out = []
     for line in text.splitlines()[1:]:
         if line.strip():
-            out.append(tuple(int(v) for v in line.split()[:5]))
+            out.append(tuple(int(v) for v in line.split()[:cols]))
     return out
 
 
