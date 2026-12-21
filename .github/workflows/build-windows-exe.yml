@@ -1,0 +1,34 @@
+name: Build Windows EXEs
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC Developer Environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Compile MMAScout-Studio.exe and RadiSalt-MMAScout-Engine-Setup.exe
+        shell: cmd
+        run: |
+          cd tools\setup_exe
+          cl /nologo /O2 /MT /EHsc setup_main.cpp /Fe:RadiSalt-MMAScout-Engine-Setup.exe urlmon.lib
+          cl /nologo /O2 /MT /EHsc studio_main.cpp /Fe:MMAScout-Studio.exe urlmon.lib
+
+      - name: Upload unsigned Windows EXE artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-exes
+          path: |
+            tools/setup_exe/MMAScout-Studio.exe
+            tools/setup_exe/RadiSalt-MMAScout-Engine-Setup.exe

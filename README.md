@@ -23,6 +23,8 @@ Two separate native Windows `.exe` launchers are published on [**GitHub Releases
    irm https://raw.githubusercontent.com/matthewhale/RadiSalt-MMAScout/main/install-radisalt.ps1 | iex
    ```
 
+> **Code Signing:** Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). See [`PRIVACY.md`](PRIVACY.md) for our privacy and code signing policy.
+
 - **AMD Strix Halo (`gfx1151`, 128 GB Unified Memory)** — *Radiance 2.10.1 + MMAScout-Strix-Halo v0.7.0–v0.10.0*:
   - Hybrid high-precision `.rad` (RAD2) packs (`w4nl` routed experts + INT8 attention/GDN/shared + BF16 routers/HC + `k8v4` KV + DFlash2 K=7)
   - **Swarm-KV Unified Shared KV Cache**: byte-identical charter reuse, additive checkpoint matching, session garbage collection, and prefix save/reload—maximizing unified-memory utilization across **16+ concurrent agent sessions** at `262,144` context
