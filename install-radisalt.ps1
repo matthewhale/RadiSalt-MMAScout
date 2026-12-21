@@ -1,12 +1,11 @@
-﻿# RadiSalt-MMAScout One-Click Windows Installer & Hugging Face Model Downloader
+$ErrorActionPreference = "Stop"
+# RadiSalt-MMAScout One-Click Windows Installer and Hugging Face Model Downloader
 # Usage (1-liner in PowerShell):
 #   irm https://raw.githubusercontent.com/matthewhale/RadiSalt-MMAScout/main/install-radisalt.ps1 | iex
 # Optional overrides via environment variables:
 #   $env:RADISALT_DIR    = "D:\RadiSalt-MMAScout"
 #   $env:RADISALT_MODELS = "D:\RadiSalt-Models"
 #   $env:RADISALT_PORT   = "8081"
-
-$ErrorActionPreference = "Stop"
 
 $InstallDir = if ($env:RADISALT_DIR)    { $env:RADISALT_DIR }    else { "$env:USERPROFILE\RadiSalt-MMAScout" }
 $ModelsDir  = if ($env:RADISALT_MODELS) { $env:RADISALT_MODELS } else { "$env:USERPROFILE\RadiSalt-Models" }
@@ -68,11 +67,11 @@ if (-not $VenvPy) {
 # 4. Published model catalog from https://huggingface.co/FlopSterStudios/RadiSalt-MMAScout
 $HFRepo = "FlopSterStudios/RadiSalt-MMAScout"
 $Catalog = @(
-    @{ Id = 1; Name = "Qwen4-35B-A3B NVFP4 + 2L MXFP8 (Recommended · 16GB VRAM, 98.98% LQG)"; Size = "35.19 GiB"; Alias = "qwen4-35b-a3b-nvfp4-mx8-mmascout"; Ctx = 262144; Slots = 4; Kv = "nvfp4"; Path = "nvidia/qwen4-35b-a3b-nvfp4-mx8/Qwen4-35B-A3B-NVFP4-MX8-MMAScout.basalt" },
-    @{ Id = 2; Name = "Qwen4-35B-A3B NVFP4 (Fastest · 16GB VRAM, 29/30 AIME 2026)";            Size = "32.02 GiB"; Alias = "qwen4-35b-a3b-nvfp4-mmascout";     Ctx = 262144; Slots = 4; Kv = "nvfp4"; Path = "nvidia/qwen4-35b-a3b-nvfp4/Qwen4-35B-A3B-NVFP4-MMAScout.basalt" },
+    @{ Id = 1; Name = "Qwen4-35B-A3B NVFP4 + 2L MXFP8 (Recommended - 16GB VRAM, 98.98% LQG)"; Size = "35.19 GiB"; Alias = "qwen4-35b-a3b-nvfp4-mx8-mmascout"; Ctx = 262144; Slots = 4; Kv = "nvfp4"; Path = "nvidia/qwen4-35b-a3b-nvfp4-mx8/Qwen4-35B-A3B-NVFP4-MX8-MMAScout.basalt" },
+    @{ Id = 2; Name = "Qwen4-35B-A3B NVFP4 (Fastest - 16GB VRAM, 29/30 AIME 2026)";            Size = "32.02 GiB"; Alias = "qwen4-35b-a3b-nvfp4-mmascout";     Ctx = 262144; Slots = 4; Kv = "nvfp4"; Path = "nvidia/qwen4-35b-a3b-nvfp4/Qwen4-35B-A3B-NVFP4-MMAScout.basalt" },
     @{ Id = 3; Name = "Inkling-2-Mini NVFP4 + MXFP8";                                          Size = "18.26 GiB"; Alias = "inkling-2-mini-nvfp4-mx8";          Ctx = 131072; Slots = 4; Kv = "int8";  Path = "nvidia/inkling-2-mini-nvfp4-mx8/Inkling-2-Mini-NVFP4-MX8.basalt" },
     @{ Id = 4; Name = "Inkling-2-Mini Unbound v3.1 NVFP4 + Q8";                                Size = "18.38 GiB"; Alias = "inkling-2-mini-unbound-v3.1";       Ctx = 131072; Slots = 4; Kv = "int8";  Path = "nvidia/inkling-2-mini-unbound-v3.1-nvfp4-q8/Inkling-2-Mini-Unbound-v3.1-NVFP4-q8.basalt" },
-    @{ Id = 5; Name = "DeepSeek-V4.1-Flash-1214 (Part 1 of 2 · 3-tier NVMe streaming)";        Size = "268.96 GiB"; Alias = "deepseek-v4.1-flash-1214";         Ctx = 65536;  Slots = 1; Kv = "fp8";   Path = "nvidia/deepseek-v4.1-flash-1214/DeepSeek-V4.1-Flash-1214-MMAScout-01.basalt" },
+    @{ Id = 5; Name = "DeepSeek-V4.1-Flash-1214 (Part 1 of 2 - 3-tier NVMe streaming)";        Size = "268.96 GiB"; Alias = "deepseek-v4.1-flash-1214";         Ctx = 65536;  Slots = 1; Kv = "fp8";   Path = "nvidia/deepseek-v4.1-flash-1214/DeepSeek-V4.1-Flash-1214-MMAScout-01.basalt" },
     @{ Id = 6; Name = "DeepSeek-V4.1-Flash-1214 (Part 2 of 2)";                                Size = "206.71 GiB"; Alias = "deepseek-v4.1-flash-1214-p2";      Ctx = 65536;  Slots = 1; Kv = "fp8";   Path = "nvidia/deepseek-v4.1-flash-1214/DeepSeek-V4.1-Flash-1214-MMAScout-02.basalt" },
     @{ Id = 7; Name = "[AMD Strix Halo .rad] Qwen4-35B-A3B DF2 Hybrid (14/14 AIME 2026)";      Size = "39.58 GiB"; Alias = "amd-qwen4-df2";                    Ctx = 262144; Slots = 4; Kv = "k8v4";  Path = "amd/qwen4-35b-a3b-mmascout-df2/Qwen4-35B-A3B-MMAScout-DF2.rad" },
     @{ Id = 8; Name = "[AMD Strix Halo .rad] Qwen3.8-Flash-Next MMAScout";                     Size = "111.18 GiB"; Alias = "amd-qfn";                         Ctx = 262144; Slots = 4; Kv = "k8v4";  Path = "amd/qwen38-flash-next-mmascout/Qwen3.8-Flash-Next-MMAScout.rad" }

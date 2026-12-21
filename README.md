@@ -8,11 +8,14 @@ Its core mission is simple: **run higher-precision, higher-intelligence frontier
 
 ### Quick Install (Windows 11 / NVIDIA CUDA)
 
-Run in PowerShell to clone `RadiSalt-MMAScout`, fetch the latest Windows x64 Basalt CUDA engine, interactively download published models from [`FlopSterStudios/RadiSalt-MMAScout`](https://huggingface.co/FlopSterStudios/RadiSalt-MMAScout) over 16 parallel streams, and launch the web console on `http://127.0.0.1:8081`:
+Choose whichever install method you prefer — all three clone `RadiSalt-MMAScout`, fetch the latest Windows x64 Basalt CUDA engine, let you pick published models from [`FlopSterStudios/RadiSalt-MMAScout`](https://huggingface.co/FlopSterStudios/RadiSalt-MMAScout) over 16 parallel streams, and launch the web console on `http://127.0.0.1:8081`:
 
-```powershell
-irm https://raw.githubusercontent.com/matthewhale/RadiSalt-MMAScout/main/install-radisalt.ps1 | iex
-```
+1. **Windows `.exe` Installer (Easiest — double-click):** Download [**`RadiSalt-MMAScout-Setup.exe`**](https://github.com/matthewhale/RadiSalt-MMAScout/releases/latest/download/RadiSalt-MMAScout-Setup.exe) and double-click it.
+2. **PowerShell 1-Liner (Windows PowerShell 5.1 & PowerShell 7):**
+   ```powershell
+   irm https://raw.githubusercontent.com/matthewhale/RadiSalt-MMAScout/main/install-radisalt.ps1 | iex
+   ```
+3. **Batch File (`.bat` — double-click):** Download [`install-radisalt.bat`](https://raw.githubusercontent.com/matthewhale/RadiSalt-MMAScout/main/install-radisalt.bat) and double-click it.
 
 - **AMD Strix Halo (`gfx1151`, 128 GB Unified Memory)** — *Radiance 2.10.1 + MMAScout-Strix-Halo v0.7.0–v0.10.0*:
   - Hybrid high-precision `.rad` (RAD2) packs (`w4nl` routed experts + INT8 attention/GDN/shared + BF16 routers/HC + `k8v4` KV + DFlash2 K=7)
