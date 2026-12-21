@@ -184,22 +184,44 @@ $ConfigObj = [ordered]@{
 }
 $ConfigObj | ConvertTo-Json -Depth 6 | Set-Content -Path $ConfigPath -Encoding UTF8
 
-# 6. Create a one-click launcher script
+# 6. Create a one-click launcher script (auto-opens browser once ready + saves logs)
 $LauncherPath = Join-Path $InstallDir "start-radisalt.ps1"
+$LogsDir = Join-Path $InstallDir "logs"
 $Launcher = @"
+`$ErrorActionPreference = "Stop"
+New-Item -ItemType Directory -Force -Path "$LogsDir" | Out-Null
+`$LogFile = Join-Path "$LogsDir" "server.log"
 Set-Location "$InstallDir\engines\cuda"
 Write-Host "Starting RadiSalt-MMAScout on http://127.0.0.1:$Port ..." -ForegroundColor Green
-& "$PythonExe" -m serve.server --engine-bin "$($BasaltExe.FullName)" --config "$ConfigPath"
+Write-Host "Server log : `$LogFile" -ForegroundColor DarkGray
+Write-Host "Engine log : `$env:USERPROFILE\.cache\basalt\<hash>\engine.log" -ForegroundColor DarkGray
+
+# Open browser automatically once the server is listening
+Start-Job -ScriptBlock {
+    param(`$url)
+    for (`$i = 0; `$i -lt 90; `$i++) {
+        try {
+            `$r = Invoke-WebRequest -UseBasicParsing -Uri "`$url/v1/models" -TimeoutSec 2
+            if (`$r.StatusCode -eq 200) {
+                Start-Process `$url
+                break
+            }
+        } catch {}
+        Start-Sleep -Milliseconds 500
+    }
+} -ArgumentList "http://127.0.0.1:$Port" | Out-Null
+
+& "$PythonExe" -m serve.server --engine-bin "$($BasaltExe.FullName)" --config "$ConfigPath" 2>&1 | Tee-Object -FilePath `$LogFile
 "@
 Set-Content -Path $LauncherPath -Value $Launcher -Encoding UTF8
 
 Write-Host "`n[4/4] Install complete!" -ForegroundColor Green
 Write-Host "  Config   : $ConfigPath"
 Write-Host "  Launcher : $LauncherPath"
-Write-Host "  Web UI   : http://127.0.0.1:$Port`n"
+Write-Host "  Logs     : $LogsDir\server.log"
+Write-Host "  Web UI   : http://127.0.0.1:$Port (auto-opens when ready)`n"
 
 $launchNow = Read-Host "Start RadiSalt-MMAScout server now? (Y/n)"
 if ($launchNow -ne "n" -and $launchNow -ne "N") {
-    Start-Process "http://127.0.0.1:$Port"
     & $LauncherPath
 }

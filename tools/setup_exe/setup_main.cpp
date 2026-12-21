@@ -11,9 +11,9 @@
 #pragma comment(lib, "urlmon.lib")
 
 int main() {
-    SetConsoleTitleA("RadiSalt-MMAScout Setup");
+    SetConsoleTitleA("RadiSalt-MMAScout Setup v0.1.1");
     std::printf("\n==================================================\n");
-    std::printf("  RadiSalt-MMAScout Windows Installer\n");
+    std::printf("  RadiSalt-MMAScout Windows Installer v0.1.1\n");
     std::printf("  https://github.com/matthewhale/RadiSalt-MMAScout\n");
     std::printf("==================================================\n\n");
 
