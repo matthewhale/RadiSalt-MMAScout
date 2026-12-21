@@ -24,6 +24,7 @@ import sys
 import tempfile
 import threading
 import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -518,26 +519,143 @@ def splice_gguf_core(
     print(f"DONE in {time.time() - t_all:.1f}s -> {out_path}", flush=True)
 
 
+SHARD_RE = re.compile(r"^(.*)-(\d{5})-of-(\d{5})\.gguf$", re.IGNORECASE)
+
+
+def expand_gguf_shards(sources: list[str]) -> list[str]:
+    """Expand any single -0000X-of-0000N.gguf shard (URL or local path) into all 1..N sibling shards."""
+    out: list[str] = []
+    seen: set[str] = set()
+    for raw in sources:
+        s = normalize_url(raw) if is_url(raw) else raw.strip()
+        if not s:
+            continue
+        base_part, q_part = (s.split("?", 1)[0], "?" + s.split("?", 1)[1]) if "?" in s else (s, "")
+        m = SHARD_RE.match(base_part)
+        if m:
+            prefix, _idx, total_s = m.group(1), int(m.group(2)), m.group(3)
+            total = int(total_s)
+            if 1 < total <= 64:
+                for i in range(1, total + 1):
+                    cand = f"{prefix}-{i:05d}-of-{total:05d}.gguf{q_part}"
+                    if cand not in seen:
+                        seen.add(cand)
+                        out.append(cand)
+                continue
+        if s not in seen:
+            seen.add(s)
+            out.append(s)
+    return out
+
+
+def _shard_out_path(out_p: Path, idx: int, total: int) -> Path:
+    """Turn an output path into <stem>-0000i-of-0000N.gguf (stripping any existing shard suffix)."""
+    name = out_p.name
+    m = SHARD_RE.match(name)
+    if m:
+        stem = m.group(1)
+    elif name.lower().endswith(".gguf"):
+        stem = name[:-5]
+    else:
+        stem = name
+    return out_p.parent / f"{stem}-{idx:05d}-of-{total:05d}.gguf"
+
+
 def cmd_splice_gguf(args):
-    donors = [normalize_url(d.strip()) if is_url(d.strip()) else d.strip() for d in args.donor.split(",") if d.strip()]
-    base = normalize_url(args.base) if is_url(args.base) else args.base
+    raw_donors = [d.strip() for d in args.donor.split(",") if d.strip()]
+    donors = expand_gguf_shards(raw_donors)
+    raw_bases = [b.strip() for b in args.base.split(",") if b.strip()]
+    bases = expand_gguf_shards(raw_bases)
+    if not bases:
+        raise RuntimeError("No base GGUF specified.")
     layers = [int(x.strip()) for x in args.layers.split(",") if x.strip()] if args.layers else None
+
     out_p = Path(args.out)
+    first_name = Path(bases[0].split("?")[0]).name
+    m_first = SHARD_RE.match(first_name)
+    base_stem = m_first.group(1) if m_first else Path(first_name).stem
     if out_p.exists() and out_p.is_dir():
-        stem = Path(base.split("?")[0]).stem
-        out_p = out_p / f"{stem}-MMAScout-{args.bookends}L.gguf"
+        out_p = out_p / f"{base_stem}-MMAScout-{args.bookends}L.gguf"
     cache_dir = Path(args.cache_dir) if args.cache_dir else out_p.parent / ".mmascout_cache"
-    splice_gguf_core(
-        base_path=base,
-        donor_sources=donors,
-        out_path=out_p,
-        bookends=args.bookends,
-        explicit_layers=layers,
-        scope=args.scope,
-        upgrade_embed=args.upgrade_embed,
-        cache_dir=cache_dir,
-        workers=args.workers,
+
+    if len(bases) == 1:
+        splice_gguf_core(
+            base_path=bases[0],
+            donor_sources=donors,
+            out_path=out_p,
+            bookends=args.bookends,
+            explicit_layers=layers,
+            scope=args.scope,
+            upgrade_embed=args.upgrade_embed,
+            cache_dir=cache_dir,
+            workers=args.workers,
+        )
+        return
+
+    # Multi-shard GGUF base: compute global layer pool across all shards, then splice each shard!
+    import shutil
+    print(f"Detected {len(bases)}-shard split GGUF base -> computing global bookends across all shards...", flush=True)
+    local_bases: list[str] = []
+    all_tensors: list[dict] = []
+    shard_tensor_sets: list[set[str]] = []
+    for idx, bsrc in enumerate(bases, 1):
+        if is_url(bsrc):
+            local_b = cache_dir / Path(bsrc.split("?")[0]).name
+            print(f"  [Base shard {idx}/{len(bases)}] Downloading -> {local_b}...", flush=True)
+            download_parallel(bsrc, local_b, workers=args.workers)
+            bsrc_local = str(local_b)
+        else:
+            bsrc_local = bsrc
+        local_bases.append(bsrc_local)
+        _, binfo = read_gguf_header(bsrc_local)
+        all_tensors.extend(binfo["tensors"])
+        shard_tensor_sets.append({t["name"] for t in binfo["tensors"]})
+
+    an = analyze_gguf_layers(all_tensors)
+    eff_scope = args.scope
+    if eff_scope == "auto":
+        eff_scope = "moe" if an["is_moe"] else "ffn"
+    if layers is not None:
+        chosen_layers = sorted(set(layers))
+    else:
+        pool = an["moe_layers"] if (eff_scope == "moe" and an["is_moe"]) else an["all_layers"]
+        chosen_layers = pick_bookend_layers(pool, args.bookends)
+
+    global_targets = select_target_tensors(all_tensors, set(chosen_layers), eff_scope, args.upgrade_embed)
+    print(
+        f"Global bookend layers across {len(bases)} shards: {chosen_layers} ({len(global_targets)} target tensors)",
+        flush=True,
     )
+
+    out_paths: list[Path] = []
+    for idx, (b_local, tset) in enumerate(zip(local_bases, shard_tensor_sets), 1):
+        shard_out = _shard_out_path(out_p, idx, len(bases))
+        out_paths.append(shard_out)
+        shard_targets = global_targets & tset
+        if not shard_targets:
+            print(f"\n=== Shard {idx}/{len(bases)}: no bookend tensors -> copying unchanged to {shard_out.name} ===", flush=True)
+            shard_out.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(b_local, shard_out)
+        else:
+            shard_layers = sorted({
+                int(m.group(1))
+                for name in shard_targets
+                if (m := BLK_RE.match(name))
+            })
+            shard_embed = args.upgrade_embed and bool(shard_targets & {"token_embd.weight", "output.weight"})
+            print(f"\n=== Shard {idx}/{len(bases)}: splicing layers {shard_layers} ({len(shard_targets)} tensors) -> {shard_out.name} ===", flush=True)
+            splice_gguf_core(
+                base_path=b_local,
+                donor_sources=donors,
+                out_path=shard_out,
+                bookends=args.bookends,
+                explicit_layers=shard_layers,
+                scope=eff_scope,
+                upgrade_embed=shard_embed,
+                cache_dir=cache_dir,
+                workers=args.workers,
+            )
+    print(f"\nALL {len(bases)} SHARDS READY! Load shard 1 in llama-server:\n  {out_paths[0]}", flush=True)
 
 
 def cmd_splice_basalt(args):

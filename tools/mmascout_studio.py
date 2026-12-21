@@ -13,11 +13,14 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import threading
 import time
+import urllib.error
 import urllib.parse
+import urllib.request
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -251,6 +254,103 @@ def scan_local_models(extra_dirs: list[str] | None = None, max_results: int = 25
     }
 
 
+_HF_SHARD_RE = re.compile(r"^(.*)-(\d{5})-of-(\d{5})\.gguf$", re.IGNORECASE)
+
+
+def list_hf_repo_ggufs(url_or_repo: str) -> dict:
+    """Given any Hugging Face repo/folder/file URL (or org/repo), list & group all .gguf / .basalt files."""
+    raw = url_or_repo.strip()
+    if not raw:
+        return {"ok": False, "error": "Enter a Hugging Face repo URL (e.g. https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)"}
+
+    branch = "main"
+    subpath = ""
+    if raw.startswith(("http://", "https://")):
+        u = urllib.parse.urlsplit(raw)
+        parts = [p for p in u.path.strip("/").split("/") if p]
+        if len(parts) < 2:
+            return {"ok": False, "error": f"Could not parse org/repo from URL: {raw}"}
+        repo_id = f"{parts[0]}/{parts[1]}"
+        if len(parts) >= 4 and parts[2] in ("tree", "blob", "resolve"):
+            branch = parts[3]
+            if len(parts) > 4:
+                rest = parts[4:]
+                if parts[2] in ("blob", "resolve") and rest and "." in rest[-1]:
+                    rest = rest[:-1]
+                subpath = "/".join(rest)
+    else:
+        parts = [p for p in raw.strip("/").split("/") if p]
+        if len(parts) < 2:
+            return {"ok": False, "error": f"Expected org/repo, got: {raw}"}
+        repo_id = f"{parts[0]}/{parts[1]}"
+        if len(parts) > 2:
+            subpath = "/".join(parts[2:])
+
+    api_url = f"https://huggingface.co/api/models/{repo_id}/tree/{urllib.parse.quote(branch)}"
+    if subpath:
+        api_url += "/" + urllib.parse.quote(subpath)
+    api_url += "?recursive=true"
+
+    req = urllib.request.Request(api_url, headers={"User-Agent": "MMAScout-Studio/0.1.3"})
+    try:
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            entries = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        return {"ok": False, "error": f"Hugging Face API returned HTTP {e.code} for {repo_id} ({api_url})"}
+    except Exception as e:
+        return {"ok": False, "error": f"Failed to reach Hugging Face API: {e}"}
+
+    groups: dict[str, dict] = {}
+    for item in entries:
+        if item.get("type") != "file":
+            continue
+        rpath = item.get("path", "")
+        low = rpath.lower()
+        if not (low.endswith(".gguf") or low.endswith(".basalt")):
+            continue
+        if "mmproj" in low:
+            continue
+        size = int(item.get("size") or (item.get("lfs") or {}).get("size") or 0)
+        resolve_url = f"https://huggingface.co/{repo_id}/resolve/{branch}/{urllib.parse.quote(rpath)}"
+        fname = rpath.rsplit("/", 1)[-1]
+        fmt = "basalt" if low.endswith(".basalt") else "gguf"
+        m = _HF_SHARD_RE.match(fname) if fmt == "gguf" else None
+        if m:
+            folder = rpath.rsplit("/", 1)[0] + "/" if "/" in rpath else ""
+            gkey = f"{folder}{m.group(1)}"
+            display = m.group(1)
+            shard_idx = int(m.group(2))
+        else:
+            gkey = rpath
+            display = fname[:-5] if low.endswith(".gguf") else fname[:-7]
+            shard_idx = 1
+
+        if gkey not in groups:
+            groups[gkey] = {
+                "name": display,
+                "format": fmt,
+                "shards": [],
+                "total_bytes": 0,
+            }
+        groups[gkey]["shards"].append((shard_idx, resolve_url, fname))
+        groups[gkey]["total_bytes"] += size
+
+    results = []
+    for g in groups.values():
+        g["shards"].sort(key=lambda x: x[0])
+        urls = [s[1] for s in g["shards"]]
+        results.append({
+            "name": g["name"],
+            "format": g["format"],
+            "shard_count": len(urls),
+            "size_gib": round(g["total_bytes"] / (1024 ** 3), 2),
+            "urls": urls,
+            "joined_urls": ", ".join(urls),
+        })
+    results.sort(key=lambda x: (x["size_gib"], x["name"].lower()))
+    return {"ok": True, "repo_id": repo_id, "branch": branch, "models": results}
+
+
 def run_inspect(path: str) -> dict:
     p = subprocess.run(
         [sys.executable, str(PACK_PY), "inspect", path],
@@ -416,8 +516,23 @@ STUDIO_HTML = r"""<!doctype html>
     <div id="preset-grid" class="grid"></div>
   </section>
 
-  <!-- TAB 2: CUSTOM SPLICER -->
+  <!-- TAB 3: CUSTOM SPLICER -->
   <section id="tab-splice" class="hidden">
+    <div class="card" style="margin-bottom:16px;">
+      <h3>Import Any Hugging Face Repo (Auto-Groups Split Shards!)</h3>
+      <div class="row" style="align-items:flex-end;">
+        <div>
+          <label>Paste Hugging Face Repo or Folder Link Once (e.g. https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)</label>
+          <input id="hf-repo-url" placeholder="https://huggingface.co/org/model-GGUF (or org/model-GGUF)" />
+        </div>
+        <div style="flex:0 0 160px;">
+          <button class="btn" id="hf-fetch-btn" style="width:100%;" onclick="fetchHfRepo()">Fetch Repo Files</button>
+        </div>
+      </div>
+      <div id="hf-status" class="meta" style="margin-top:6px;">Paste any Hugging Face GGUF repo link — multi-part shards (00001-of-00002, etc.) are automatically grouped into 1 click for Base or Donor.</div>
+      <div id="hf-grid" class="grid" style="margin-top:10px;"></div>
+    </div>
+
     <div class="card" style="margin-bottom:16px;">
       <h3>Inspect Any Model (.gguf local/URL or .basalt local)</h3>
       <div class="row" style="align-items:flex-end;">
@@ -494,6 +609,7 @@ STUDIO_HTML = r"""<!doctype html>
 <script>
 let PRESETS = [];
 let LOCAL_MODELS = [];
+let HF_MODELS = [];
 
 function esc(s) {
   return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -629,6 +745,63 @@ function renderPresets() {
   `).join('');
 }
 
+async function fetchHfRepo() {
+  const url = document.getElementById('hf-repo-url').value.trim();
+  const btn = document.getElementById('hf-fetch-btn');
+  const st = document.getElementById('hf-status');
+  const grid = document.getElementById('hf-grid');
+  if (!url) return;
+  btn.disabled = true;
+  btn.textContent = 'Fetching...';
+  st.textContent = 'Querying Hugging Face file tree...';
+  grid.innerHTML = '';
+  try {
+    const r = await fetch('/api/mmascout/hf-list', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ url })
+    }).then(x => x.json());
+    if (!r.ok) {
+      st.innerHTML = `<span style="color:#f85149">${esc(r.error || 'Failed to fetch repo')}</span>`;
+      return;
+    }
+    HF_MODELS = r.models || [];
+    st.innerHTML = `Loaded <b>${HF_MODELS.length}</b> quant(s) from <b>${esc(r.repo_id)}</b> — click <b>Use as Base</b> or <b>Use as Donor</b> (multi-part shards are handled automatically!).`;
+    grid.innerHTML = HF_MODELS.map((m, idx) => `
+      <div class="card" style="padding:12px;">
+        <div class="row" style="justify-content:space-between; align-items:center;">
+          <span class="pill ${m.format === 'basalt' ? 'acc' : 'ok'}">${esc(m.format.toUpperCase())}</span>
+          <span class="meta">${m.size_gib} GiB · ${m.shard_count > 1 ? m.shard_count + ' shards' : '1 file'}</span>
+        </div>
+        <h3 style="word-break:break-word; font-size:14px;">${esc(m.name)}</h3>
+        <div class="row" style="margin-top:auto; padding-top:6px; gap:6px;">
+          <button class="btn" style="flex:1; min-width:85px; padding:6px 10px;" onclick="pickHf(${idx}, 'base')">Use as Base</button>
+          <button class="btn sec" style="flex:1; min-width:85px; padding:6px 10px;" onclick="pickHf(${idx}, 'donor')">Use as Donor</button>
+        </div>
+      </div>
+    `).join('');
+  } catch (e) {
+    st.textContent = 'Error: ' + e;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Fetch Repo Files';
+  }
+}
+
+function pickHf(idx, role) {
+  const m = HF_MODELS[idx];
+  if (!m) return;
+  const fmt = m.format === 'basalt' ? 'basalt' : 'gguf';
+  document.getElementById('sp-fmt').value = fmt;
+  toggleFmt();
+  if (role === 'base') {
+    document.getElementById('sp-base').value = m.joined_urls;
+    const outDir = (document.getElementById('preset-out-dir').value || 'C:\\Models').trim().replace(/[\\/]+$/, '');
+    document.getElementById('sp-out').value = `${outDir}\\${m.name}-MMAScout-2L.${fmt}`;
+  } else {
+    document.getElementById('sp-donor').value = m.joined_urls;
+  }
+}
+
 async function doInspect() {
   const path = document.getElementById('inspect-path').value.trim();
   if (!path) return;
@@ -720,6 +893,9 @@ def handle_api_request(method: str, path: str, body_bytes: bytes = b"") -> tuple
         payload = json.loads(body_bytes.decode("utf-8") or "{}")
         if path == "/api/mmascout/scan":
             res = scan_local_models(payload.get("extra_dirs") or None)
+            return 200, "application/json", json.dumps(res).encode("utf-8")
+        if path == "/api/mmascout/hf-list":
+            res = list_hf_repo_ggufs(payload.get("url", ""))
             return 200, "application/json", json.dumps(res).encode("utf-8")
         if path == "/api/mmascout/inspect":
             res = run_inspect(payload.get("path", ""))
