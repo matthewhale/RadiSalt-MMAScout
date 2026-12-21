@@ -173,13 +173,29 @@ def parse_gguf_header_bytes(data: bytes) -> dict:
     }
 
 
+def normalize_url(url: str) -> str:
+    """Convert Hugging Face web /blob/ URLs to /resolve/ download URLs."""
+    u = url.strip()
+    if "huggingface.co/" in u and "/blob/" in u:
+        u = u.replace("/blob/", "/resolve/", 1)
+    return u
+
+
 def read_gguf_header(source: str) -> tuple[bytes, dict]:
     """Read GGUF header from a local path or HTTP URL, growing buffer if vocab is large."""
+    if is_url(source):
+        source = normalize_url(source)
     for nbytes in (4_000_000, 24_000_000, 64_000_000):
         try:
             if is_url(source):
                 req = urllib.request.Request(source, headers={"Range": f"bytes=0-{nbytes - 1}"})
-                buf = urllib.request.urlopen(req, timeout=60).read()
+                try:
+                    buf = urllib.request.urlopen(req, timeout=60).read()
+                except urllib.error.HTTPError as e:
+                    raise RuntimeError(
+                        f"HTTP {e.code} fetching GGUF header from:\n  {source}\n"
+                        "Check that the URL points to an exact .gguf file (on Hugging Face, Unsloth quants are often inside a subfolder like UD-IQ1_S/...)."
+                    ) from e
             else:
                 with open(source, "rb") as f:
                     buf = f.read(nbytes)
@@ -190,10 +206,18 @@ def read_gguf_header(source: str) -> tuple[bytes, dict]:
 
 
 def download_parallel(url: str, out_path: Path, workers: int = 16, start: int = 0, length: int | None = None):
+    url = normalize_url(url)
     req = urllib.request.Request(url, method="HEAD")
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        final_url = resp.geturl()
-        full_len = int(resp.headers["Content-Length"])
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            final_url = resp.geturl()
+            full_len = int(resp.headers["Content-Length"])
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(
+            f"HTTP {e.code} downloading:\n  {url}\n"
+            "Verify the exact Hugging Face file URL (click the download arrow on HF -> Copy link address), "
+            "or select a local .gguf file from Tab 1 (Find My Models)."
+        ) from e
     total = full_len if length is None else length
     if out_path.exists() and out_path.stat().st_size == total:
         print(f"  [cache hit] {out_path.name} ({total / 1024**3:.2f} GiB)", flush=True)
@@ -495,13 +519,18 @@ def splice_gguf_core(
 
 
 def cmd_splice_gguf(args):
-    donors = [d.strip() for d in args.donor.split(",") if d.strip()]
+    donors = [normalize_url(d.strip()) if is_url(d.strip()) else d.strip() for d in args.donor.split(",") if d.strip()]
+    base = normalize_url(args.base) if is_url(args.base) else args.base
     layers = [int(x.strip()) for x in args.layers.split(",") if x.strip()] if args.layers else None
-    cache_dir = Path(args.cache_dir) if args.cache_dir else Path(args.out).parent / ".mmascout_cache"
+    out_p = Path(args.out)
+    if out_p.exists() and out_p.is_dir():
+        stem = Path(base.split("?")[0]).stem
+        out_p = out_p / f"{stem}-MMAScout-{args.bookends}L.gguf"
+    cache_dir = Path(args.cache_dir) if args.cache_dir else out_p.parent / ".mmascout_cache"
     splice_gguf_core(
-        base_path=args.base,
+        base_path=base,
         donor_sources=donors,
-        out_path=Path(args.out),
+        out_path=out_p,
         bookends=args.bookends,
         explicit_layers=layers,
         scope=args.scope,
