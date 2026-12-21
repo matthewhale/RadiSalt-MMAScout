@@ -11,9 +11,11 @@ and splice low-quant bases + high-quant bookends from one unified browser UI.
 from __future__ import annotations
 
 import argparse
+import glob
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import threading
@@ -22,6 +24,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import webbrowser
+import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -32,6 +35,260 @@ PACK_PY = REPO_ROOT / "tools" / "mmascout_pack.py"
 _JOBS_LOCK = threading.Lock()
 _JOBS: dict[str, dict] = {}
 _JOB_SEQ = 0
+
+_SRV_LOCK = threading.Lock()
+_SRV_STATE: dict = {
+    "proc": None,
+    "status": "stopped",  # stopped | downloading | starting | running | error
+    "model": "",
+    "model_name": "",
+    "port": 8095,
+    "url": "http://127.0.0.1:8095",
+    "engine_path": "",
+    "lines": [],
+    "error": "",
+}
+
+
+def find_llama_server() -> str | None:
+    """Locate an existing llama-server executable on PATH or common tool folders."""
+    exe_name = "llama-server.exe" if os.name == "nt" else "llama-server"
+    found = shutil.which(exe_name)
+    if found:
+        return found
+    home = Path.home()
+    candidates = [
+        home / "MMAScout-Studio" / "bin" / exe_name,
+        REPO_ROOT / "bin" / exe_name,
+        Path(os.environ.get("LOCALAPPDATA", str(home))) / "llama.cpp" / exe_name,
+    ]
+    for p in candidates:
+        if p.exists():
+            return str(p)
+    if os.name == "nt":
+        for pat in (r"E:\Tools\llama*\llama-server.exe", r"C:\Tools\llama*\llama-server.exe", r"D:\Tools\llama*\llama-server.exe"):
+            matches = sorted(glob.glob(pat), reverse=True)
+            if matches:
+                return matches[0]
+    return None
+
+
+def _srv_log(msg: str):
+    with _SRV_LOCK:
+        _SRV_STATE["lines"].append(msg)
+        if len(_SRV_STATE["lines"]) > 200:
+            _SRV_STATE["lines"] = _SRV_STATE["lines"][-200:]
+
+
+def _install_llama_server_win() -> str:
+    """Auto-download latest official llama.cpp Windows x64 CUDA 12.4 release + cudart into ~/MMAScout-Studio/bin."""
+    bin_dir = Path.home() / "MMAScout-Studio" / "bin"
+    bin_dir.mkdir(parents=True, exist_ok=True)
+    exe_path = bin_dir / "llama-server.exe"
+    if exe_path.exists():
+        return str(exe_path)
+
+    _srv_log("llama-server.exe not found locally — fetching latest official llama.cpp CUDA 12.4 release from GitHub...")
+    req = urllib.request.Request(
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases/latest",
+        headers={"User-Agent": "MMAScout-Studio/0.1.3"},
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        rel = json.loads(resp.read().decode("utf-8"))
+    assets = rel.get("assets") or []
+
+    # Prefer CUDA 12.4 (works on Pascal 1080 Ti, Turing 2080 Ti, Ampere 3060/3080 Ti, Ada 40xx, and Blackwell 50xx!)
+    bin_asset = None
+    rt_asset = None
+    for a in assets:
+        n = a.get("name", "").lower()
+        if "bin-win-cuda-12.4-x64.zip" in n and not n.startswith("cudart"):
+            bin_asset = a
+        elif "cudart-llama-bin-win-cuda-12.4-x64.zip" in n:
+            rt_asset = a
+    if not bin_asset:
+        for a in assets:
+            n = a.get("name", "").lower()
+            if "bin-win-vulkan-x64.zip" in n or "bin-win-cpu-x64.zip" in n:
+                bin_asset = a
+                break
+    if not bin_asset:
+        raise RuntimeError("Could not find a Windows x64 llama.cpp release asset on GitHub.")
+
+    for label, asset in [("CUDA runtime", rt_asset), ("llama.cpp binaries", bin_asset)]:
+        if not asset:
+            continue
+        url = asset["browser_download_url"]
+        zpath = bin_dir / asset["name"]
+        _srv_log(f"Downloading {label}: {asset['name']}...")
+        urllib.request.urlretrieve(url, zpath)
+        _srv_log(f"Extracting {asset['name']}...")
+        with zipfile.ZipFile(zpath, "r") as zf:
+            for member in zf.infolist():
+                if member.is_dir():
+                    continue
+                target = bin_dir / Path(member.filename).name
+                with zf.open(member) as src, open(target, "wb") as dst:
+                    shutil.copyfileobj(src, dst)
+        try:
+            zpath.unlink()
+        except OSError:
+            pass
+
+    if not exe_path.exists():
+        raise RuntimeError(f"Extraction finished but {exe_path} was not found.")
+    _srv_log(f"Installed llama-server.exe -> {exe_path}")
+    return str(exe_path)
+
+
+def stop_local_server() -> dict:
+    with _SRV_LOCK:
+        proc = _SRV_STATE.get("proc")
+        if proc is not None:
+            try:
+                proc.terminate()
+                proc.wait(timeout=5)
+            except Exception:
+                try:
+                    proc.kill()
+                except Exception:
+                    pass
+        _SRV_STATE["proc"] = None
+        _SRV_STATE["status"] = "stopped"
+        _SRV_STATE["error"] = ""
+    return get_server_status()
+
+
+def get_server_status() -> dict:
+    with _SRV_LOCK:
+        proc = _SRV_STATE.get("proc")
+        if proc is not None and proc.poll() is not None and _SRV_STATE["status"] in ("starting", "running"):
+            _SRV_STATE["status"] = "error"
+            _SRV_STATE["error"] = f"Server exited with code {proc.returncode}"
+            _SRV_STATE["proc"] = None
+        return {
+            "status": _SRV_STATE["status"],
+            "model": _SRV_STATE["model"],
+            "model_name": _SRV_STATE["model_name"],
+            "port": _SRV_STATE["port"],
+            "url": _SRV_STATE["url"],
+            "api_url": _SRV_STATE["url"] + "/v1",
+            "engine_path": _SRV_STATE["engine_path"] or (find_llama_server() or ""),
+            "error": _SRV_STATE["error"],
+            "tail": "\n".join(_SRV_STATE["lines"][-40:]),
+        }
+
+
+def start_local_server(model_path: str, port: int = 8095, ctx: int = 32768, slots: int = 4, open_browser: bool = True) -> dict:
+    """Start llama-server for any local .gguf (auto-installing llama-server CUDA 12.4 on Windows if missing)."""
+    mp = Path(model_path)
+    if not mp.exists():
+        return {"ok": False, "error": f"Model file not found: {model_path}"}
+    # If user clicked shard 2+ of a split GGUF, automatically switch to shard 1 for llama-server
+    m_shard = re.match(r"^(.*)-(\d{5})-of-(\d{5})\.gguf$", mp.name, re.IGNORECASE)
+    if m_shard and int(m_shard.group(2)) > 1:
+        cand1 = mp.parent / f"{m_shard.group(1)}-00001-of-{m_shard.group(3)}.gguf"
+        if cand1.exists():
+            mp = cand1
+
+    stop_local_server()
+    with _SRV_LOCK:
+        _SRV_STATE["status"] = "starting"
+        _SRV_STATE["model"] = str(mp)
+        _SRV_STATE["model_name"] = mp.name
+        _SRV_STATE["port"] = int(port)
+        _SRV_STATE["url"] = f"http://127.0.0.1:{int(port)}"
+        _SRV_STATE["lines"] = [f"Preparing to launch {mp.name} on http://127.0.0.1:{int(port)} ..."]
+        _SRV_STATE["error"] = ""
+
+    def _runner():
+        try:
+            exe = find_llama_server()
+            if not exe:
+                if os.name == "nt":
+                    with _SRV_LOCK:
+                        _SRV_STATE["status"] = "downloading"
+                    exe = _install_llama_server_win()
+                else:
+                    raise RuntimeError("llama-server not found on PATH. Install llama.cpp and retry.")
+
+            hw = detect_hardware()
+            gpus = hw.get("gpus") or []
+            max_cap = max((float(g.get("compute_cap") or 0) for g in gpus), default=0.0)
+            use_fa = max_cap >= 7.5  # Turing / Ampere / Ada / Blackwell
+
+            cmd = [
+                exe,
+                "-m", str(mp),
+                "--host", "127.0.0.1",
+                "--port", str(int(port)),
+                "-ngl", "99",
+                "-c", str(int(ctx)),
+                "-np", str(int(slots)),
+                "-ctk", "q8_0",
+                "-ctv", "q8_0",
+                "--fit", "on",
+                "--jinja",
+                "--alias", mp.stem,
+            ]
+            if use_fa:
+                cmd += ["-fa", "on"]
+
+            _srv_log("CMD: " + " ".join(cmd))
+            proc = subprocess.Popen(
+                cmd,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+                bufsize=1,
+            )
+            with _SRV_LOCK:
+                _SRV_STATE["proc"] = proc
+                _SRV_STATE["engine_path"] = exe
+                _SRV_STATE["status"] = "starting"
+
+            def _wait_health():
+                health_url = f"http://127.0.0.1:{int(port)}/health"
+                t0 = time.time()
+                while time.time() - t0 < 240:
+                    if proc.poll() is not None:
+                        return
+                    try:
+                        with urllib.request.urlopen(health_url, timeout=2) as r:
+                            if r.status == 200:
+                                with _SRV_LOCK:
+                                    if _SRV_STATE.get("proc") is proc:
+                                        _SRV_STATE["status"] = "running"
+                                _srv_log(f"READY! Chat UI: http://127.0.0.1:{int(port)}  |  OpenAI API: http://127.0.0.1:{int(port)}/v1")
+                                if open_browser:
+                                    webbrowser.open(f"http://127.0.0.1:{int(port)}")
+                                return
+                    except Exception:
+                        pass
+                    time.sleep(1.0)
+
+            threading.Thread(target=_wait_health, daemon=True).start()
+
+            assert proc.stdout is not None
+            for line in proc.stdout:
+                _srv_log(line.rstrip("\r\n"))
+            rc = proc.wait()
+            with _SRV_LOCK:
+                if _SRV_STATE.get("proc") is proc:
+                    _SRV_STATE["proc"] = None
+                    if _SRV_STATE["status"] != "stopped":
+                        _SRV_STATE["status"] = "error" if rc != 0 else "stopped"
+                        if rc != 0:
+                            _SRV_STATE["error"] = f"llama-server exited with code {rc}"
+        except Exception as exc:
+            _srv_log(f"ERROR: {exc}")
+            with _SRV_LOCK:
+                _SRV_STATE["status"] = "error"
+                _SRV_STATE["error"] = str(exc)
+                _SRV_STATE["proc"] = None
+
+    threading.Thread(target=_runner, daemon=True).start()
+    return {"ok": True, "server": get_server_status()}
 
 
 def detect_hardware() -> dict:
@@ -469,6 +726,43 @@ STUDIO_HTML = r"""<!doctype html>
 <div class="wrap">
   <div id="hw-banner" class="banner">Detecting local GPU hardware...</div>
 
+  <!-- LIVE MODEL SERVER MANAGER BAR -->
+  <div id="srv-bar" class="card" style="margin-bottom:16px; border-color:rgba(47,129,247,.35);">
+    <div class="row" style="align-items:center; justify-content:space-between;">
+      <div style="flex:2; min-width:260px;">
+        <span class="pill" id="srv-pill">STOPPED</span>
+        <b id="srv-title" style="margin-left:8px;">Local Model Server (llama-server CUDA)</b>
+        <div id="srv-sub" class="meta" style="margin-top:4px;">Click <b>Serve &amp; Chat</b> on any local .gguf below — auto-installs llama-server CUDA 12.4 if missing and opens the Chat UI + OpenAI API for OpenCode.</div>
+      </div>
+      <div style="flex:0 0 110px;">
+        <label style="margin:0 0 3px;">Port</label>
+        <input id="srv-port" type="number" value="8095" />
+      </div>
+      <div style="flex:0 0 115px;">
+        <label style="margin:0 0 3px;">Context</label>
+        <select id="srv-ctx">
+          <option value="16384">16K</option>
+          <option value="32768" selected>32K</option>
+          <option value="65536">64K</option>
+        </select>
+      </div>
+      <div style="flex:0 0 95px;">
+        <label style="margin:0 0 3px;">Slots</label>
+        <select id="srv-slots">
+          <option value="1">1 slot</option>
+          <option value="2">2 slots</option>
+          <option value="4" selected>4 slots</option>
+        </select>
+      </div>
+      <div style="flex:0 0 auto; display:flex; gap:8px; align-items:flex-end; padding-top:16px;">
+        <a id="srv-open-btn" href="http://127.0.0.1:8095" target="_blank" class="hidden"><button class="btn" type="button" style="background:#238636;">Open Chat UI</button></a>
+        <button id="srv-stop-btn" class="btn sec hidden" type="button" onclick="stopServer()">Stop</button>
+        <button class="btn sec" type="button" onclick="document.getElementById('srv-logs').classList.toggle('hidden')">Logs</button>
+      </div>
+    </div>
+    <pre id="srv-logs" class="hidden"></pre>
+  </div>
+
   <div class="tabs">
     <button class="tab active" onclick="showTab('local', this)">1. Find My Models (<span id="local-count">0</span>)</button>
     <button class="tab" onclick="showTab('presets', this)">2. Ready-Made Presets &amp; Downloads</button>
@@ -642,7 +936,74 @@ async function init() {
   renderPresets();
   scanModels();
   pollJobs();
+  pollServer();
   setInterval(pollJobs, 2500);
+  setInterval(pollServer, 2000);
+}
+
+async function serveLocal(idx) {
+  const q = (document.getElementById('local-filter').value || '').trim().toLowerCase();
+  const items = LOCAL_MODELS.filter(m => !q || m.name.toLowerCase().includes(q) || m.source.toLowerCase().includes(q) || m.path.toLowerCase().includes(q));
+  const m = items[idx];
+  if (!m) return;
+  document.getElementById('srv-logs').classList.remove('hidden');
+  const payload = {
+    model: m.path,
+    port: parseInt(document.getElementById('srv-port').value || '8095', 10),
+    ctx: parseInt(document.getElementById('srv-ctx').value || '32768', 10),
+    slots: parseInt(document.getElementById('srv-slots').value || '4', 10),
+    open_browser: true,
+  };
+  await fetch('/api/mmascout/server/start', {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(payload)
+  });
+  pollServer();
+}
+
+async function stopServer() {
+  await fetch('/api/mmascout/server/stop', { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{}' });
+  pollServer();
+}
+
+async function pollServer() {
+  try {
+    const s = await fetch('/api/mmascout/server/status').then(r => r.json());
+    const pill = document.getElementById('srv-pill');
+    const title = document.getElementById('srv-title');
+    const sub = document.getElementById('srv-sub');
+    const openBtn = document.getElementById('srv-open-btn');
+    const stopBtn = document.getElementById('srv-stop-btn');
+    const logs = document.getElementById('srv-logs');
+    const st = (s.status || 'stopped').toUpperCase();
+    pill.textContent = st;
+    pill.className = 'pill ' + (s.status === 'running' ? 'ok' : (s.status === 'error' ? 'warn' : (s.status === 'stopped' ? '' : 'acc')));
+    if (s.status === 'running') {
+      title.textContent = 'LIVE: ' + s.model_name;
+      sub.innerHTML = `Chat UI: <a href="${esc(s.url)}" target="_blank">${esc(s.url)}</a> · OpenAI API (for OpenCode): <code>${esc(s.api_url)}</code>`;
+      openBtn.href = s.url;
+      openBtn.classList.remove('hidden');
+      stopBtn.classList.remove('hidden');
+    } else if (s.status === 'starting' || s.status === 'downloading') {
+      title.textContent = (s.status === 'downloading' ? 'Installing llama-server CUDA 12.4...' : 'Loading ' + s.model_name + '...');
+      sub.textContent = 'Will auto-open ' + s.url + ' once model is ready.';
+      openBtn.classList.add('hidden');
+      stopBtn.classList.remove('hidden');
+    } else if (s.status === 'error') {
+      title.textContent = 'Server Error';
+      sub.innerHTML = `<span style="color:#f85149">${esc(s.error || 'Failed to start')}</span>`;
+      openBtn.classList.add('hidden');
+      stopBtn.classList.add('hidden');
+    } else {
+      title.textContent = 'Local Model Server (llama-server CUDA)';
+      sub.innerHTML = s.engine_path
+        ? `Engine ready: <code>${esc(s.engine_path)}</code> — click <b>Serve &amp; Chat</b> on any .gguf model below.`
+        : 'Click <b>Serve &amp; Chat</b> on any local .gguf below — auto-installs llama-server CUDA 12.4 if missing and opens the Chat UI + OpenAI API for OpenCode.';
+      openBtn.classList.add('hidden');
+      stopBtn.classList.add('hidden');
+    }
+    if (s.tail) logs.textContent = s.tail;
+  } catch {}
 }
 
 async function scanModels() {
@@ -689,6 +1050,7 @@ function renderLocalModels() {
       <h3 style="word-break:break-word;">${esc(m.name)}</h3>
       <div class="meta" style="word-break:break-all; font-size:11px;">${esc(m.path)}</div>
       <div class="row" style="margin-top:auto; padding-top:8px; gap:6px;">
+        ${m.format === 'gguf' ? `<button class="btn" style="flex:1; min-width:95px; padding:6px 10px; background:#238636;" onclick="serveLocal(${idx})">Serve &amp; Chat</button>` : ''}
         ${m.format !== 'safetensors' ? `<button class="btn" style="flex:1; min-width:90px; padding:6px 10px;" onclick="pickLocal(${idx}, 'base')">Use as Base</button>` : ''}
         <button class="btn sec" style="flex:1; min-width:90px; padding:6px 10px;" onclick="pickLocal(${idx}, 'donor')">Use as Donor</button>
         ${m.format !== 'safetensors' ? `<button class="btn sec" style="flex:0 0 auto; min-width:70px; padding:6px 10px;" onclick="pickLocal(${idx}, 'inspect')">Inspect</button>` : ''}
@@ -888,9 +1250,22 @@ def handle_api_request(method: str, path: str, body_bytes: bytes = b"") -> tuple
         return 200, "application/json", json.dumps(list_jobs()).encode("utf-8")
     if method == "GET" and path == "/api/mmascout/scan":
         return 200, "application/json", json.dumps(scan_local_models()).encode("utf-8")
+    if method == "GET" and path == "/api/mmascout/server/status":
+        return 200, "application/json", json.dumps(get_server_status()).encode("utf-8")
 
     if method == "POST" and path.startswith("/api/mmascout/"):
         payload = json.loads(body_bytes.decode("utf-8") or "{}")
+        if path == "/api/mmascout/server/start":
+            res = start_local_server(
+                model_path=payload.get("model", ""),
+                port=int(payload.get("port", 8095)),
+                ctx=int(payload.get("ctx", 32768)),
+                slots=int(payload.get("slots", 4)),
+                open_browser=bool(payload.get("open_browser", True)),
+            )
+            return 200, "application/json", json.dumps(res).encode("utf-8")
+        if path == "/api/mmascout/server/stop":
+            return 200, "application/json", json.dumps(stop_local_server()).encode("utf-8")
         if path == "/api/mmascout/scan":
             res = scan_local_models(payload.get("extra_dirs") or None)
             return 200, "application/json", json.dumps(res).encode("utf-8")
