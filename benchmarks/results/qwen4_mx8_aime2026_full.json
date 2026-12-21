@@ -1,0 +1,286 @@
+{
+  "model": "qwen4-35b-a3b-nvfp4-mx8-mmascout",
+  "benchmark": "AIME 2026 full (30)",
+  "max_tokens": 131072,
+  "temperature": 1.0,
+  "passed": 28,
+  "total": 30,
+  "pct": 93.33,
+  "wall_s": 2481.47,
+  "fails": [
+    "aime2026-08",
+    "aime2026-15"
+  ],
+  "items": [
+    {
+      "id": "aime2026-01",
+      "ok": true,
+      "exp": "277",
+      "got": "277",
+      "tok": 1346,
+      "finish": "stop",
+      "s": 5.23
+    },
+    {
+      "id": "aime2026-02",
+      "ok": true,
+      "exp": "62",
+      "got": "62",
+      "tok": 1508,
+      "finish": "stop",
+      "s": 6.82
+    },
+    {
+      "id": "aime2026-03",
+      "ok": true,
+      "exp": "79",
+      "got": "79",
+      "tok": 5177,
+      "finish": "stop",
+      "s": 25.95
+    },
+    {
+      "id": "aime2026-04",
+      "ok": true,
+      "exp": "70",
+      "got": "70",
+      "tok": 1377,
+      "finish": "stop",
+      "s": 6.17
+    },
+    {
+      "id": "aime2026-05",
+      "ok": true,
+      "exp": "65",
+      "got": "65",
+      "tok": 3109,
+      "finish": "stop",
+      "s": 13.38
+    },
+    {
+      "id": "aime2026-06",
+      "ok": true,
+      "exp": "441",
+      "got": "441",
+      "tok": 2588,
+      "finish": "stop",
+      "s": 10.16
+    },
+    {
+      "id": "aime2026-07",
+      "ok": true,
+      "exp": "396",
+      "got": "396",
+      "tok": 12117,
+      "finish": "stop",
+      "s": 56.98
+    },
+    {
+      "id": "aime2026-08",
+      "ok": false,
+      "exp": "244",
+      "got": "32",
+      "tok": 1903,
+      "finish": "stop",
+      "s": 6.88
+    },
+    {
+      "id": "aime2026-09",
+      "ok": true,
+      "exp": "29",
+      "got": "29",
+      "tok": 14020,
+      "finish": "stop",
+      "s": 66.36
+    },
+    {
+      "id": "aime2026-10",
+      "ok": true,
+      "exp": "156",
+      "got": "156",
+      "tok": 16169,
+      "finish": "stop",
+      "s": 64.5
+    },
+    {
+      "id": "aime2026-11",
+      "ok": true,
+      "exp": "896",
+      "got": "896",
+      "tok": 85989,
+      "finish": "stop",
+      "s": 402.4
+    },
+    {
+      "id": "aime2026-12",
+      "ok": true,
+      "exp": "161",
+      "got": "161",
+      "tok": 7950,
+      "finish": "stop",
+      "s": 37.12
+    },
+    {
+      "id": "aime2026-13",
+      "ok": true,
+      "exp": "39",
+      "got": "39",
+      "tok": 16335,
+      "finish": "stop",
+      "s": 66.81
+    },
+    {
+      "id": "aime2026-14",
+      "ok": true,
+      "exp": "681",
+      "got": "681",
+      "tok": 5649,
+      "finish": "stop",
+      "s": 23.31
+    },
+    {
+      "id": "aime2026-15",
+      "ok": false,
+      "exp": "83",
+      "got": "126",
+      "tok": 98691,
+      "finish": "stop",
+      "s": 504.41
+    },
+    {
+      "id": "aime2026-16",
+      "ok": true,
+      "exp": "178",
+      "got": "178",
+      "tok": 2539,
+      "finish": "stop",
+      "s": 12.28
+    },
+    {
+      "id": "aime2026-17",
+      "ok": true,
+      "exp": "243",
+      "got": "243",
+      "tok": 13219,
+      "finish": "stop",
+      "s": 59.8
+    },
+    {
+      "id": "aime2026-18",
+      "ok": true,
+      "exp": "503",
+      "got": "503",
+      "tok": 14647,
+      "finish": "stop",
+      "s": 66.36
+    },
+    {
+      "id": "aime2026-19",
+      "ok": true,
+      "exp": "279",
+      "got": "279",
+      "tok": 2443,
+      "finish": "stop",
+      "s": 10.37
+    },
+    {
+      "id": "aime2026-20",
+      "ok": true,
+      "exp": "190",
+      "got": "190",
+      "tok": 4299,
+      "finish": "stop",
+      "s": 16.88
+    },
+    {
+      "id": "aime2026-21",
+      "ok": true,
+      "exp": "50",
+      "got": "50",
+      "tok": 5270,
+      "finish": "stop",
+      "s": 24.75
+    },
+    {
+      "id": "aime2026-22",
+      "ok": true,
+      "exp": "754",
+      "got": "754",
+      "tok": 10949,
+      "finish": "stop",
+      "s": 42.79
+    },
+    {
+      "id": "aime2026-23",
+      "ok": true,
+      "exp": "245",
+      "got": "245",
+      "tok": 10887,
+      "finish": "stop",
+      "s": 47.03
+    },
+    {
+      "id": "aime2026-24",
+      "ok": true,
+      "exp": "669",
+      "got": "669",
+      "tok": 9305,
+      "finish": "stop",
+      "s": 36.7
+    },
+    {
+      "id": "aime2026-25",
+      "ok": true,
+      "exp": "850",
+      "got": "850",
+      "tok": 1855,
+      "finish": "stop",
+      "s": 7.08
+    },
+    {
+      "id": "aime2026-26",
+      "ok": true,
+      "exp": "132",
+      "got": "132",
+      "tok": 8435,
+      "finish": "stop",
+      "s": 38.62
+    },
+    {
+      "id": "aime2026-27",
+      "ok": true,
+      "exp": "223",
+      "got": "223",
+      "tok": 4018,
+      "finish": "stop",
+      "s": 15.31
+    },
+    {
+      "id": "aime2026-28",
+      "ok": true,
+      "exp": "107",
+      "got": "107",
+      "tok": 35951,
+      "finish": "stop",
+      "s": 180.58
+    },
+    {
+      "id": "aime2026-29",
+      "ok": true,
+      "exp": "157",
+      "got": "157",
+      "tok": 99528,
+      "finish": "stop",
+      "s": 415.16
+    },
+    {
+      "id": "aime2026-30",
+      "ok": true,
+      "exp": "393",
+      "got": "393",
+      "tok": 49458,
+      "finish": "stop",
+      "s": 211.26
+    }
+  ]
+}
