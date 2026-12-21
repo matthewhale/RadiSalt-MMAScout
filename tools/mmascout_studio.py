@@ -67,6 +67,190 @@ def load_presets() -> dict:
     return json.loads(PRESETS_PATH.read_text(encoding="utf-8"))
 
 
+def default_output_dir() -> str:
+    home = Path.home()
+    for cand in [Path(r"E:\Models\mmascout"), home / "MMAScout-Models", home / "Models"]:
+        if cand.parent.exists():
+            return str(cand)
+    return str(home / "MMAScout-Models")
+
+
+def _candidate_scan_roots(extra_dirs: list[str] | None = None) -> list[tuple[str, Path]]:
+    """Build a prioritized list of (source_label, Path) directories where LLM tools store models."""
+    home = Path.home()
+    local_app = Path(os.environ.get("LOCALAPPDATA", str(home / "AppData" / "Local")))
+    roots: list[tuple[str, Path]] = []
+
+    if extra_dirs:
+        for d in extra_dirs:
+            d = d.strip()
+            if d:
+                roots.append(("Custom", Path(d).expanduser()))
+
+    # Env-configured caches first
+    for env_key, label in [
+        ("HF_HUB_CACHE", "HuggingFace Cache"),
+        ("HF_HOME", "HuggingFace Home"),
+        ("OLLAMA_MODELS", "Ollama"),
+        ("LMSTUDIO_MODELS_DIR", "LM Studio"),
+    ]:
+        val = os.environ.get(env_key)
+        if val:
+            roots.append((label, Path(val).expanduser()))
+
+    # Standard cross-platform tool caches
+    roots += [
+        ("HuggingFace / Unsloth Cache", home / ".cache" / "huggingface" / "hub"),
+        ("Unsloth Cache", home / ".cache" / "unsloth"),
+        ("Unsloth", home / "unsloth"),
+        ("LM Studio", home / ".lmstudio" / "models"),
+        ("LM Studio Cache", home / ".cache" / "lm-studio" / "models"),
+        ("Ollama", home / ".ollama" / "models" / "blobs"),
+        ("llama.cpp Cache", home / ".cache" / "llama.cpp"),
+        ("llama.cpp", local_app / "llama.cpp"),
+        ("HuggingFace Local", local_app / "huggingface" / "hub"),
+        ("Jan", home / "jan" / "data" / "models"),
+        ("GPT4All", local_app / "nomic.ai" / "GPT4All"),
+        ("RadiSalt Models", home / "RadiSalt-MMAScout" / "models"),
+        ("MMAScout Studio", home / "MMAScout-Studio" / "models"),
+        ("User Models", home / "Models"),
+        ("User models", home / "models"),
+        ("Downloads", home / "Downloads"),
+    ]
+
+    # Scan common top-level model folders across fixed local Windows drives only (avoids slow network/optical drives)
+    if os.name == "nt":
+        import ctypes
+        for code in range(ord("C"), ord("Z") + 1):
+            drive_str = f"{chr(code)}:\\"
+            try:
+                if ctypes.windll.kernel32.GetDriveTypeW(drive_str) != 3:  # DRIVE_FIXED
+                    continue
+            except Exception:
+                continue
+            drive = Path(drive_str)
+            for sub in ("Models", "models", "LLM", "LLMs", "AI\\Models", "gguf", "GGUF", "basalt", "unsloth"):
+                roots.append((f"{chr(code)}:\\{sub}", drive / sub))
+    else:
+        for p in ("/models", "/mnt/models", "/data/models", "/workspace/models", "/opt/models", "/usr/share/ollama/.ollama/models/blobs"):
+            roots.append((p, Path(p)))
+
+    # Deduplicate existing directories while preserving order
+    seen: set[str] = set()
+    out: list[tuple[str, Path]] = []
+    for label, p in roots:
+        try:
+            if not p.exists() or not p.is_dir():
+                continue
+            key = str(p.resolve()).lower()
+            if key not in seen:
+                seen.add(key)
+                out.append((label, p))
+        except OSError:
+            continue
+    return out
+
+
+_SKIP_DIR_NAMES = {
+    ".git", "node_modules", "__pycache__", ".venv", "venv", "site-packages", "blobs", ".no_exist", "refs",
+    "Windows", "Program Files", "Program Files (x86)", "$Recycle.Bin", "System Volume Information",
+}
+
+
+def scan_local_models(extra_dirs: list[str] | None = None, max_results: int = 250) -> dict:
+    """Fast bounded scan across common LLM model folders & caches (GGUF, Basalt, RAD, Ollama, HF/Unsloth)."""
+    t0 = time.perf_counter()
+    roots = _candidate_scan_roots(extra_dirs)
+    found: list[dict] = []
+    seen_files: set[str] = set()
+    scanned_dirs: list[str] = []
+
+    def _add_item(path: Path, fmt: str, source: str, size_bytes: int, display_name: str | None = None):
+        try:
+            key = str(path.resolve()).lower()
+        except OSError:
+            key = str(path).lower()
+        if key in seen_files:
+            return
+        seen_files.add(key)
+        found.append({
+            "name": display_name or path.name,
+            "path": str(path),
+            "format": fmt,
+            "source": source,
+            "size_gib": round(size_bytes / (1024 ** 3), 2),
+        })
+
+    for source, root in roots:
+        if len(found) >= max_results or (time.perf_counter() - t0) > 6.0:
+            break
+        scanned_dirs.append(str(root))
+        base_depth = len(root.parts)
+        max_depth = 1 if source == "Downloads" else 4
+        root_t0 = time.perf_counter()
+        for cur, dirs, files in os.walk(root):
+            if (time.perf_counter() - root_t0) > 1.5 or (time.perf_counter() - t0) > 6.0:
+                break
+            cur_p = Path(cur)
+            depth = len(cur_p.parts) - base_depth
+            # Prune noisy dirs & bound depth to keep scans snappy (<1s)
+            skip = _SKIP_DIR_NAMES - ({"blobs"} if source == "Ollama" else set())
+            dirs[:] = [d for d in dirs if d not in skip and not d.startswith(".tmp")]
+            if depth >= max_depth:
+                dirs[:] = []
+
+            # Detect HF / Unsloth safetensors checkpoint folders (for Basalt MXFP8 bookends)
+            if "config.json" in files:
+                st_files = [f for f in files if f.endswith(".safetensors")]
+                if st_files:
+                    total_sz = 0
+                    for sf in st_files:
+                        try:
+                            total_sz += (cur_p / sf).stat().st_size
+                        except OSError:
+                            pass
+                    if total_sz >= 200 * 1024 * 1024:
+                        _add_item(cur_p, "safetensors", source, total_sz, display_name=f"{cur_p.name} (HF Safetensors)")
+
+            for fname in files:
+                if len(found) >= max_results:
+                    break
+                low = fname.lower()
+                fp = cur_p / fname
+                if low.endswith((".gguf", ".basalt", ".rad")):
+                    try:
+                        sz = fp.stat().st_size
+                    except OSError:
+                        continue
+                    if sz < 50 * 1024 * 1024:
+                        continue
+                    fmt = low.rsplit(".", 1)[-1]
+                    # Tag unsloth / HF repo name if inside HF cache
+                    nice_source = source
+                    if "unsloth" in str(fp).lower() and "unsloth" not in nice_source.lower():
+                        nice_source = f"{source} (Unsloth)"
+                    _add_item(fp, fmt, nice_source, sz)
+                elif low.startswith("sha256-") and source == "Ollama":
+                    try:
+                        sz = fp.stat().st_size
+                        if sz < 100 * 1024 * 1024:
+                            continue
+                        with open(fp, "rb") as fh:
+                            magic = fh.read(4)
+                        if magic == b"GGUF":
+                            _add_item(fp, "gguf", "Ollama GGUF Blob", sz, display_name=f"ollama:{fname[:19]}...")
+                    except OSError:
+                        continue
+
+    found.sort(key=lambda x: (x["format"] != "gguf", x["format"] != "basalt", -x["size_gib"], x["name"].lower()))
+    return {
+        "models": found,
+        "scanned_dirs": scanned_dirs,
+        "elapsed_ms": int((time.perf_counter() - t0) * 1000),
+        "default_out_dir": default_output_dir(),
+    }
+
+
 def run_inspect(path: str) -> dict:
     p = subprocess.run(
         [sys.executable, str(PACK_PY), "inspect", path],
@@ -186,17 +370,39 @@ STUDIO_HTML = r"""<!doctype html>
   <div id="hw-banner" class="banner">Detecting local GPU hardware...</div>
 
   <div class="tabs">
-    <button class="tab active" onclick="showTab('presets', this)">1. Published Presets &amp; Downloads</button>
-    <button class="tab" onclick="showTab('splice', this)">2. Convert &amp; Splice Any Model</button>
-    <button class="tab" onclick="showTab('jobs', this)">3. Live Jobs &amp; Logs (<span id="job-count">0</span>)</button>
+    <button class="tab active" onclick="showTab('local', this)">1. Find My Models (<span id="local-count">0</span>)</button>
+    <button class="tab" onclick="showTab('presets', this)">2. Ready-Made Presets &amp; Downloads</button>
+    <button class="tab" onclick="showTab('splice', this)">3. Splice Bookends</button>
+    <button class="tab" onclick="showTab('jobs', this)">4. Jobs &amp; Progress (<span id="job-count">0</span>)</button>
   </div>
 
-  <!-- TAB 1: PRESETS -->
-  <section id="tab-presets">
+  <!-- TAB 1: DEAD-SIMPLE LOCAL MODEL SCANNER -->
+  <section id="tab-local">
+    <div class="card" style="margin-bottom:14px;">
+      <div class="row" style="align-items:flex-end;">
+        <div style="flex:0 0 auto;">
+          <button class="btn" id="scan-btn" onclick="scanModels()">Scan My PC for Models</button>
+        </div>
+        <div>
+          <label style="margin-top:0;">Optional Extra Folder to Scan (auto-scans C:-Z:\Models, Unsloth, HF Cache, LM Studio, Ollama, llama.cpp, Downloads)</label>
+          <input id="scan-extra" placeholder="e.g. D:\AI\MyModels or /mnt/models (leave blank for automatic scan)" />
+        </div>
+        <div style="flex:0 0 180px;">
+          <label style="margin-top:0;">Filter</label>
+          <input id="local-filter" placeholder="Search name or source..." oninput="renderLocalModels()" />
+        </div>
+      </div>
+      <div id="scan-status" class="meta" style="margin-top:6px;">Click <b>Scan My PC for Models</b> to automatically find GGUF, Basalt, Ollama, LM Studio, and Unsloth / HuggingFace models across your drives.</div>
+    </div>
+    <div id="local-grid" class="grid"></div>
+  </section>
+
+  <!-- TAB 2: PRESETS -->
+  <section id="tab-presets" class="hidden">
     <div class="row" style="margin-bottom:14px; align-items:flex-end;">
       <div>
         <label>Default Output Folder</label>
-        <input id="preset-out-dir" value="E:\Models\mmascout" />
+        <input id="preset-out-dir" value="" />
       </div>
       <div style="flex:0 0 220px;">
         <label>Filter Engine Format</label>
@@ -287,6 +493,11 @@ STUDIO_HTML = r"""<!doctype html>
 
 <script>
 let PRESETS = [];
+let LOCAL_MODELS = [];
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
 
 function showTab(id, btn) {
   document.querySelectorAll('section[id^="tab-"]').forEach(s => s.classList.add('hidden'));
@@ -311,10 +522,91 @@ async function init() {
   PRESETS = pr.presets || [];
   const gpus = (hw.gpus || []).map(g => `${g.name} (sm_${g.compute_cap.replace('.','')}, ${g.vram})`).join(' · ') || 'None detected';
   document.getElementById('hw-banner').innerHTML =
-    `<b>Detected Hardware:</b> ${gpus}<br><span style="color:${hw.has_blackwell ? '#3fb950' : '#d29922'}">${hw.recommendation}</span>`;
+    `<b>Detected Hardware:</b> ${esc(gpus)}<br><span style="color:${hw.has_blackwell ? '#3fb950' : '#d29922'}">${esc(hw.recommendation)}</span>`;
   renderPresets();
+  scanModels();
   pollJobs();
   setInterval(pollJobs, 2500);
+}
+
+async function scanModels() {
+  const btn = document.getElementById('scan-btn');
+  const st = document.getElementById('scan-status');
+  btn.disabled = true;
+  btn.textContent = 'Scanning...';
+  st.textContent = 'Scanning drives, Unsloth, HuggingFace, LM Studio, Ollama, and llama.cpp caches...';
+  try {
+    const extra = document.getElementById('scan-extra').value.trim();
+    const res = await fetch('/api/mmascout/scan', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ extra_dirs: extra ? extra.split(';').map(s => s.trim()).filter(Boolean) : [] })
+    }).then(r => r.json());
+    LOCAL_MODELS = res.models || [];
+    document.getElementById('local-count').textContent = LOCAL_MODELS.length;
+    const outInput = document.getElementById('preset-out-dir');
+    if (!outInput.value && res.default_out_dir) outInput.value = res.default_out_dir;
+    st.innerHTML = `Found <b>${LOCAL_MODELS.length}</b> model(s) across <b>${(res.scanned_dirs || []).length}</b> locations in ${res.elapsed_ms} ms.`;
+    renderLocalModels();
+  } catch (e) {
+    st.textContent = 'Scan error: ' + e;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Scan My PC for Models';
+  }
+}
+
+function renderLocalModels() {
+  const q = (document.getElementById('local-filter').value || '').trim().toLowerCase();
+  const grid = document.getElementById('local-grid');
+  const items = LOCAL_MODELS.filter(m => !q || m.name.toLowerCase().includes(q) || m.source.toLowerCase().includes(q) || m.path.toLowerCase().includes(q));
+  if (!items.length) {
+    grid.innerHTML = '<div class="card"><div class="meta">No local models found yet. Click <b>2. Ready-Made Presets &amp; Downloads</b> to download a verified MMAScout model, or add a custom folder above and re-scan.</div></div>';
+    return;
+  }
+  grid.innerHTML = items.map((m, idx) => `
+    <div class="card">
+      <div class="row" style="justify-content:space-between; align-items:center;">
+        <span class="pill ${m.format === 'basalt' ? 'acc' : (m.format === 'gguf' ? 'ok' : 'warn')}">${esc(m.format.toUpperCase())}</span>
+        <span class="meta">${m.size_gib} GiB · ${esc(m.source)}</span>
+      </div>
+      <h3 style="word-break:break-word;">${esc(m.name)}</h3>
+      <div class="meta" style="word-break:break-all; font-size:11px;">${esc(m.path)}</div>
+      <div class="row" style="margin-top:auto; padding-top:8px; gap:6px;">
+        ${m.format !== 'safetensors' ? `<button class="btn" style="flex:1; min-width:90px; padding:6px 10px;" onclick="pickLocal(${idx}, 'base')">Use as Base</button>` : ''}
+        <button class="btn sec" style="flex:1; min-width:90px; padding:6px 10px;" onclick="pickLocal(${idx}, 'donor')">Use as Donor</button>
+        ${m.format !== 'safetensors' ? `<button class="btn sec" style="flex:0 0 auto; min-width:70px; padding:6px 10px;" onclick="pickLocal(${idx}, 'inspect')">Inspect</button>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function pickLocal(idx, role) {
+  const q = (document.getElementById('local-filter').value || '').trim().toLowerCase();
+  const items = LOCAL_MODELS.filter(m => !q || m.name.toLowerCase().includes(q) || m.source.toLowerCase().includes(q) || m.path.toLowerCase().includes(q));
+  const m = items[idx];
+  if (!m) return;
+  showTab('splice', document.querySelectorAll('.tab')[2]);
+  if (role === 'inspect') {
+    document.getElementById('inspect-path').value = m.path;
+    doInspect();
+    return;
+  }
+  if (role === 'base') {
+    const fmt = m.format === 'basalt' ? 'basalt' : 'gguf';
+    document.getElementById('sp-fmt').value = fmt;
+    toggleFmt();
+    document.getElementById('sp-base').value = m.path;
+    const dot = m.path.lastIndexOf('.');
+    const stem = dot > 0 ? m.path.slice(0, dot) : m.path;
+    document.getElementById('sp-out').value = `${stem}-MMAScout-2L.${fmt}`;
+  } else if (role === 'donor') {
+    if (m.format === 'safetensors') {
+      document.getElementById('sp-fmt').value = 'basalt';
+      toggleFmt();
+    }
+    document.getElementById('sp-donor').value = m.path;
+  }
 }
 
 function renderPresets() {
@@ -357,7 +649,7 @@ async function buildPreset(id, fmt) {
     method: 'POST', headers: {'Content-Type':'application/json'},
     body: JSON.stringify({ preset: id, out })
   });
-  showTab('jobs', document.querySelectorAll('.tab')[2]);
+  showTab('jobs', document.querySelectorAll('.tab')[3]);
   pollJobs();
 }
 
@@ -381,7 +673,7 @@ async function startSplice() {
     method: 'POST', headers: {'Content-Type':'application/json'},
     body: JSON.stringify(payload)
   });
-  showTab('jobs', document.querySelectorAll('.tab')[2]);
+  showTab('jobs', document.querySelectorAll('.tab')[3]);
   pollJobs();
 }
 
@@ -421,9 +713,14 @@ def handle_api_request(method: str, path: str, body_bytes: bytes = b"") -> tuple
         return 200, "application/json", json.dumps(load_presets()).encode("utf-8")
     if method == "GET" and path == "/api/mmascout/jobs":
         return 200, "application/json", json.dumps(list_jobs()).encode("utf-8")
+    if method == "GET" and path == "/api/mmascout/scan":
+        return 200, "application/json", json.dumps(scan_local_models()).encode("utf-8")
 
     if method == "POST" and path.startswith("/api/mmascout/"):
         payload = json.loads(body_bytes.decode("utf-8") or "{}")
+        if path == "/api/mmascout/scan":
+            res = scan_local_models(payload.get("extra_dirs") or None)
+            return 200, "application/json", json.dumps(res).encode("utf-8")
         if path == "/api/mmascout/inspect":
             res = run_inspect(payload.get("path", ""))
             return 200, "application/json", json.dumps(res).encode("utf-8")
