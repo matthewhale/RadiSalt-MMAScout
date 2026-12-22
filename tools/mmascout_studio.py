@@ -533,20 +533,19 @@ def detect_hardware() -> dict:
     hw_tags.append("cpu")
 
     has_blackwell = any(g.get("blackwell") for g in gpus)
+    has_nvidia = any(g.get("vendor") == "nvidia" for g in gpus)
     supported_formats: list[str] = []
-    if has_blackwell:
+    if has_nvidia:
         supported_formats.append("basalt")
     if has_amd_rocm:
         supported_formats.append("rad")
     supported_formats.append("gguf")
 
-    if has_blackwell:
-        rec = "Blackwell (sm_120/sm_121) detected — showing compatible RadiSalt CUDA (.basalt) and GGUF (.gguf) models."
-    elif has_amd_rocm and not any(g.get("vendor") == "nvidia" for g in gpus):
-        rec = "AMD ROCm / Strix Halo detected — showing compatible Radiance (.rad) and GGUF (.gguf) models."
-    elif any(g.get("vendor") == "nvidia" for g in gpus):
+    if has_nvidia:
         tiers = ", ".join(t for t in hw_tags if t.startswith("nvidia-"))
-        rec = f"NVIDIA ({tiers}) detected — showing compatible GGUF (.gguf) models for llama-server CUDA (Blackwell .basalt and AMD .rad packs are hidden)."
+        rec = f"NVIDIA CUDA ({tiers}) detected — unified RadiSalt CUDA (.basalt) and llama.cpp (.gguf) models ready (AMD .rad hidden)."
+    elif has_amd_rocm:
+        rec = "AMD ROCm / Strix Halo detected — showing compatible Radiance (.rad) and GGUF (.gguf) models (NVIDIA .basalt hidden)."
     else:
         rec = "No supported GPU detected — showing compatible GGUF (.gguf) CPU models."
 
