@@ -1,0 +1,223 @@
+{
+  "timestamp_utc": "2026-12-22T22:22:29.473346+00:00",
+  "benchmark": "MMAScout Hard Gauntlet v1 (8 problems: combinatorics, lipogram acrostic, interval sweep, recurrence, logic, parser, rotating mirrors, prime checksum)",
+  "results": [
+    {
+      "model": "Claude Opus 5.6 (High)",
+      "provider": "Anthropic",
+      "passed": 8,
+      "total": 8,
+      "pct": 100.0,
+      "checks": {
+        "q1": {
+          "pass": true,
+          "detail": "got=13333 exp=13333"
+        },
+        "q2": {
+          "pass": true,
+          "detail": "n=9 acro=MMASCOUTS has_e=False bad_len=[]"
+        },
+        "q3": {
+          "pass": true,
+          "detail": "all 5 interval edge-cases passed"
+        },
+        "q4": {
+          "pass": true,
+          "detail": "got=402646198 exp=402646198"
+        },
+        "q5": {
+          "pass": true,
+          "detail": "got={'A': 'Knight', 'B': 'Knave', 'C': 'Spy'}"
+        },
+        "q6": {
+          "pass": true,
+          "detail": "passed nested/string/escape/comment tests"
+        },
+        "q7": {
+          "pass": true,
+          "detail": "got=17 exp=17"
+        },
+        "q8": {
+          "pass": true,
+          "detail": "items=[5, 7, 11, 37] prod=14245 pbits=1001 hint=200"
+        }
+      }
+    },
+    {
+      "model": "Claude Sonnet 5.6 (High)",
+      "provider": "Anthropic",
+      "passed": 8,
+      "total": 8,
+      "pct": 100.0,
+      "checks": {
+        "q1": {
+          "pass": true,
+          "detail": "got=13333 exp=13333"
+        },
+        "q2": {
+          "pass": true,
+          "detail": "n=9 acro=MMASCOUTS has_e=False bad_len=[]"
+        },
+        "q3": {
+          "pass": true,
+          "detail": "all 5 interval edge-cases passed"
+        },
+        "q4": {
+          "pass": true,
+          "detail": "got=402646198 exp=402646198"
+        },
+        "q5": {
+          "pass": true,
+          "detail": "got={'A': 'Knight', 'B': 'Knave', 'C': 'Spy'}"
+        },
+        "q6": {
+          "pass": true,
+          "detail": "passed nested/string/escape/comment tests"
+        },
+        "q7": {
+          "pass": true,
+          "detail": "got=17 exp=17"
+        },
+        "q8": {
+          "pass": true,
+          "detail": "items=[11, 13, 17, 19] prod=46189 pbits=0110 hint=164"
+        }
+      }
+    },
+    {
+      "model": "OpenAI GPT-6.3 Astra (High)",
+      "provider": "OpenAI",
+      "passed": 7,
+      "total": 8,
+      "pct": 87.5,
+      "checks": {
+        "q1": {
+          "pass": true,
+          "detail": "got=13333 exp=13333"
+        },
+        "q2": {
+          "pass": false,
+          "detail": "n=9 acro=MMASCOUTS has_e=True bad_len=[]"
+        },
+        "q3": {
+          "pass": true,
+          "detail": "all 5 interval edge-cases passed"
+        },
+        "q4": {
+          "pass": true,
+          "detail": "got=402646198 exp=402646198"
+        },
+        "q5": {
+          "pass": true,
+          "detail": "got={'A': 'Knight', 'B': 'Knave', 'C': 'Spy'}"
+        },
+        "q6": {
+          "pass": true,
+          "detail": "passed nested/string/escape/comment tests"
+        },
+        "q7": {
+          "pass": true,
+          "detail": "got=17 exp=17"
+        },
+        "q8": {
+          "pass": true,
+          "detail": "items=[5, 7, 17, 31] prod=18445 pbits=1010 hint=194"
+        }
+      }
+    },
+    {
+      "model": "xAI Grok 4.7 (High)",
+      "provider": "xAI",
+      "passed": 7,
+      "total": 8,
+      "pct": 87.5,
+      "checks": {
+        "q1": {
+          "pass": true,
+          "detail": "got=13333 exp=13333"
+        },
+        "q2": {
+          "pass": false,
+          "detail": "n=9 acro=MMASCOUTS has_e=True bad_len=[]"
+        },
+        "q3": {
+          "pass": true,
+          "detail": "all 5 interval edge-cases passed"
+        },
+        "q4": {
+          "pass": true,
+          "detail": "got=402646198 exp=402646198"
+        },
+        "q5": {
+          "pass": true,
+          "detail": "got={'A': 'Knight', 'B': 'Knave', 'C': 'Spy'}"
+        },
+        "q6": {
+          "pass": true,
+          "detail": "passed nested/string/escape/comment tests"
+        },
+        "q7": {
+          "pass": true,
+          "detail": "got=17 exp=17"
+        },
+        "q8": {
+          "pass": true,
+          "detail": "items=[3, 5, 11, 41] prod=6765 pbits=0101 hint=210"
+        }
+      }
+    },
+    {
+      "model": "MMAScout \u00b7 Mistral-5-Nano IQ2_XS+2L (Local 16 GB)",
+      "provider": "Local (MMAScout)",
+      "elapsed_s": 149.9,
+      "usage": {
+        "prompt_tokens": 689,
+        "completion_tokens": 13072,
+        "total_tokens": 13761,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 12291
+        }
+      },
+      "passed": 3,
+      "total": 8,
+      "pct": 37.5,
+      "checks": {
+        "q1": {
+          "pass": false,
+          "detail": "got=27334 exp=13333"
+        },
+        "q2": {
+          "pass": true,
+          "detail": "n=9 acro=MMASCOUTS has_e=False bad_len=[]"
+        },
+        "q3": {
+          "pass": true,
+          "detail": "all 5 interval edge-cases passed"
+        },
+        "q4": {
+          "pass": false,
+          "detail": "got=434103418 exp=402646198"
+        },
+        "q5": {
+          "pass": true,
+          "detail": "got={'A': 'Knight', 'B': 'Knave', 'C': 'Spy'}"
+        },
+        "q6": {
+          "pass": false,
+          "detail": "SyntaxError: unexpected character after line continuation character (<string>, line 18)"
+        },
+        "q7": {
+          "pass": false,
+          "detail": "got=14 exp=17"
+        },
+        "q8": {
+          "pass": false,
+          "detail": "AssertionError: prod 12439 != 29029"
+        }
+      }
+    }
+  ]
+}
