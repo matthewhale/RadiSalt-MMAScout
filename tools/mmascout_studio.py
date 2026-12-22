@@ -709,15 +709,40 @@ _SKIP_DIR_NAMES = {
 }
 
 
-def scan_local_models(extra_dirs: list[str] | None = None, max_results: int = 250) -> dict:
-    """Fast bounded scan across common LLM model folders & caches (GGUF, Basalt, RAD, Ollama, HF/Unsloth)."""
+_LOCAL_SHARD_RE = re.compile(
+    r"^(.*?)(?:-(\d{5})-of-(\d{5})|-(\d{2})(?=\.basalt$)|\.part(\d+)(?:of\d+)?)\.(gguf|basalt|rad)$",
+    re.IGNORECASE,
+)
+
+
+def _engine_for_format(fmt: str, hw: dict) -> str:
+    if fmt == "basalt":
+        return "RadiSalt CUDA (basalt)"
+    if fmt == "rad":
+        return "RadiSalt HIP (ROCm)"
+    if fmt == "gguf":
+        tags = set(hw.get("hw_tags") or [])
+        if any(t.startswith("nvidia") for t in tags):
+            return "llama.cpp (CUDA)"
+        if "amd-rocm" in tags:
+            return "llama.cpp (ROCm)"
+        return "llama.cpp (CPU)"
+    return "Donor / Reference"
+
+
+def scan_local_models(extra_dirs: list[str] | None = None, max_results: int = 250, include_incompatible: bool = False) -> dict:
+    """Fast bounded scan across common LLM model folders & caches — collapses multi-shard files
+    (e.g. 00001-of-00002, -01/-02) into a single clean model entry and filters to models
+    compatible with the detected hardware & engine by default."""
     t0 = time.perf_counter()
+    hw = detect_hardware()
+    supported = set(hw.get("supported_formats") or ["gguf"])
     roots = _candidate_scan_roots(extra_dirs)
-    found: list[dict] = []
+    groups: dict[str, dict] = {}
     seen_files: set[str] = set()
     scanned_dirs: list[str] = []
 
-    def _add_item(path: Path, fmt: str, source: str, size_bytes: int, display_name: str | None = None):
+    def _add_shard(path: Path, fmt: str, source: str, size_bytes: int, display_name: str | None = None):
         try:
             key = str(path.resolve()).lower()
         except OSError:
@@ -725,16 +750,47 @@ def scan_local_models(extra_dirs: list[str] | None = None, max_results: int = 25
         if key in seen_files:
             return
         seen_files.add(key)
-        found.append({
-            "name": display_name or path.name,
-            "path": str(path),
-            "format": fmt,
-            "source": source,
-            "size_gib": round(size_bytes / (1024 ** 3), 2),
-        })
+
+        fname = path.name
+        m = _LOCAL_SHARD_RE.match(fname) if fmt in ("gguf", "basalt", "rad") else None
+        if m:
+            stem = m.group(1)
+            shard_idx = int(m.group(2) or m.group(4) or m.group(5) or 1)
+            gkey = f"{str(path.parent).lower()}|{stem.lower()}|{fmt}"
+            clean_name = display_name or stem
+        else:
+            shard_idx = 1
+            gkey = key
+            if display_name:
+                clean_name = display_name
+            elif fmt in ("gguf", "basalt", "rad") and fname.lower().endswith("." + fmt):
+                clean_name = fname[: -(len(fmt) + 1)]
+            else:
+                clean_name = fname
+
+        g = groups.get(gkey)
+        if g is None:
+            g = {
+                "name": clean_name,
+                "path": str(path),
+                "format": fmt,
+                "engine": _engine_for_format(fmt, hw),
+                "compatible": fmt in supported,
+                "source": source,
+                "size_bytes": size_bytes,
+                "shards": 1,
+                "_first_shard": shard_idx,
+            }
+            groups[gkey] = g
+        else:
+            g["size_bytes"] += size_bytes
+            g["shards"] += 1
+            if shard_idx < g["_first_shard"]:
+                g["_first_shard"] = shard_idx
+                g["path"] = str(path)
 
     for source, root in roots:
-        if len(found) >= max_results or (time.perf_counter() - t0) > 6.0:
+        if len(groups) >= max_results or (time.perf_counter() - t0) > 6.0:
             break
         scanned_dirs.append(str(root))
         base_depth = len(root.parts)
@@ -751,8 +807,8 @@ def scan_local_models(extra_dirs: list[str] | None = None, max_results: int = 25
             if depth >= max_depth:
                 dirs[:] = []
 
-            # Detect HF / Unsloth safetensors checkpoint folders (for Basalt MXFP8 bookends)
-            if "config.json" in files:
+            # Detect HF / Unsloth safetensors checkpoint folders (donor-only, hidden by default)
+            if include_incompatible and "config.json" in files:
                 st_files = [f for f in files if f.endswith(".safetensors")]
                 if st_files:
                     total_sz = 0
@@ -762,12 +818,14 @@ def scan_local_models(extra_dirs: list[str] | None = None, max_results: int = 25
                         except OSError:
                             pass
                     if total_sz >= 200 * 1024 * 1024:
-                        _add_item(cur_p, "safetensors", source, total_sz, display_name=f"{cur_p.name} (HF Safetensors)")
+                        _add_shard(cur_p, "safetensors", source, total_sz, display_name=f"{cur_p.name} (HF Safetensors)")
 
             for fname in files:
-                if len(found) >= max_results:
+                if len(groups) >= max_results:
                     break
                 low = fname.lower()
+                if "mmproj" in low or low.endswith(".tmp") or low.endswith(".incomplete"):
+                    continue
                 fp = cur_p / fname
                 if low.endswith((".gguf", ".basalt", ".rad")):
                     try:
@@ -777,11 +835,10 @@ def scan_local_models(extra_dirs: list[str] | None = None, max_results: int = 25
                     if sz < 50 * 1024 * 1024:
                         continue
                     fmt = low.rsplit(".", 1)[-1]
-                    # Tag unsloth / HF repo name if inside HF cache
                     nice_source = source
                     if "unsloth" in str(fp).lower() and "unsloth" not in nice_source.lower():
                         nice_source = f"{source} (Unsloth)"
-                    _add_item(fp, fmt, nice_source, sz)
+                    _add_shard(fp, fmt, nice_source, sz)
                 elif low.startswith("sha256-") and source == "Ollama":
                     try:
                         sz = fp.stat().st_size
@@ -790,20 +847,32 @@ def scan_local_models(extra_dirs: list[str] | None = None, max_results: int = 25
                         with open(fp, "rb") as fh:
                             magic = fh.read(4)
                         if magic == b"GGUF":
-                            _add_item(fp, "gguf", "Ollama GGUF Blob", sz, display_name=f"ollama:{fname[:19]}...")
+                            _add_shard(fp, "gguf", "Ollama GGUF Blob", sz, display_name=f"ollama:{fname[:19]}")
                     except OSError:
                         continue
 
-    found.sort(key=lambda x: (x["format"] != "gguf", x["format"] != "basalt", -x["size_gib"], x["name"].lower()))
+    all_models = []
+    hidden_count = 0
+    for g in groups.values():
+        g["size_gib"] = round(g.pop("size_bytes") / (1024 ** 3), 2)
+        g.pop("_first_shard", None)
+        if not include_incompatible and not g["compatible"]:
+            hidden_count += 1
+            continue
+        all_models.append(g)
+
+    all_models.sort(key=lambda x: (not x["compatible"], x["format"] != "basalt", x["format"] != "gguf", -x["size_gib"], x["name"].lower()))
     return {
-        "models": found,
+        "models": all_models,
+        "hidden_incompatible": hidden_count,
+        "supported_formats": sorted(supported),
         "scanned_dirs": scanned_dirs,
         "elapsed_ms": int((time.perf_counter() - t0) * 1000),
         "default_out_dir": default_output_dir(),
     }
 
 
-_HF_SHARD_RE = re.compile(r"^(.*)-(\d{5})-of-(\d{5})\.gguf$", re.IGNORECASE)
+_HF_SHARD_RE = re.compile(r"^(.*?)(?:-(\d{5})-of-(\d{5})|-(\d{2})(?=\.basalt$))\.(gguf|basalt|rad)$", re.IGNORECASE)
 
 
 def list_hf_repo_ggufs(url_or_repo: str) -> dict:
@@ -863,12 +932,12 @@ def list_hf_repo_ggufs(url_or_repo: str) -> dict:
         resolve_url = f"https://huggingface.co/{repo_id}/resolve/{branch}/{urllib.parse.quote(rpath)}"
         fname = rpath.rsplit("/", 1)[-1]
         fmt = "basalt" if low.endswith(".basalt") else ("rad" if low.endswith(".rad") else "gguf")
-        m = _HF_SHARD_RE.match(fname) if fmt == "gguf" else None
+        m = _HF_SHARD_RE.match(fname)
         if m:
             folder = rpath.rsplit("/", 1)[0] + "/" if "/" in rpath else ""
-            gkey = f"{folder}{m.group(1)}"
+            gkey = f"{folder}{m.group(1)}|{fmt}"
             display = m.group(1)
-            shard_idx = int(m.group(2))
+            shard_idx = int(m.group(2) or m.group(4) or 1)
         else:
             gkey = rpath
             display = fname[:-5] if low.endswith(".gguf") else (fname[:-4] if low.endswith(".rad") else fname[:-7])
@@ -1582,12 +1651,13 @@ function renderLocalModels() {
   }
   grid.innerHTML = items.map((m, idx) => `
     <div class="card">
-      <div class="row" style="justify-content:space-between; align-items:center;">
-        <span class="pill ${m.format === 'basalt' ? 'acc' : (m.format === 'gguf' ? 'ok' : 'warn')}">${esc(m.format.toUpperCase())}</span>
-        <span class="meta">${m.size_gib} GiB · ${esc(m.source)}</span>
+      <div class="row" style="justify-content:space-between; align-items:center; gap:6px;">
+        <div>
+          <span class="pill ${m.format === 'basalt' ? 'acc' : (m.format === 'gguf' ? 'ok' : 'warn')}">${esc(m.engine || m.format.toUpperCase())}</span>
+        </div>
+        <span class="meta">${m.size_gib} GiB${m.shards > 1 ? ` · ${m.shards} shards` : ''}</span>
       </div>
-      <h3 style="word-break:break-word;">${esc(m.name)}</h3>
-      <div class="meta" style="word-break:break-all; font-size:11px;">${esc(m.path)}</div>
+      <h3 style="word-break:break-word; margin-top:6px;">${esc(m.name)}</h3>
       <div class="row" style="margin-top:auto; padding-top:8px; gap:6px;">
         ${m.format === 'gguf' ? `<button class="btn" style="flex:1; min-width:95px; padding:6px 10px; background:#238636;" onclick="serveLocal(${idx})">Serve &amp; Chat</button>` : ''}
         ${m.format !== 'safetensors' ? `<button class="btn" style="flex:1; min-width:90px; padding:6px 10px;" onclick="pickLocal(${idx}, 'base')">Use as Base</button>` : ''}
