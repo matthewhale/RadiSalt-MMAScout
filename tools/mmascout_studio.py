@@ -29,7 +29,7 @@ import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-STUDIO_VERSION = "v0.1.7"
+STUDIO_VERSION = "v0.1.8"
 
 
 def _urlopen_resilient(req_or_url, timeout: int = 30):
@@ -942,7 +942,7 @@ STUDIO_HTML = r"""<!doctype html>
 <body>
 <header>
   <h1>RadiSalt · MMAScout Studio</h1>
-  <span class="pill ok">v0.1.7</span>
+  <span class="pill ok">v0.1.8</span>
   <span class="pill acc">Basalt (.basalt) + llama.cpp (.gguf) + Strix Halo (.rad)</span>
   <span style="flex:1"></span>
   <a href="/engine/" class="btn" style="background:#238636; color:#fff; padding:6px 12px; border-radius:6px; font-size:13px; font-weight:600; margin-right:10px;">Open Basalt Engine UI</a>
@@ -2122,7 +2122,7 @@ class StudioHandler(BaseHTTPRequestHandler):
 def main():
     ap = argparse.ArgumentParser(description="MMAScout Unified Studio Web UI")
     ap.add_argument("--host", default="127.0.0.1")
-    ap.add_argument("--port", type=int, default=8088)
+    ap.add_argument("--port", type=int, default=8089)
     ap.add_argument("--open", action="store_true", help="Open browser automatically")
     args = ap.parse_args()
     srv = ThreadingHTTPServer((args.host, args.port), StudioHandler)
