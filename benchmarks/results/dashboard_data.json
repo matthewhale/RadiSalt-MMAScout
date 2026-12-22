@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-22T22:27:39.833348+00:00",
+  "generated_utc": "2026-12-22T22:31:34.756487+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -515,6 +515,88 @@
         }
       },
       {
+        "model": "DeepSeek V4.1 Flash (High)",
+        "provider": "Open-Weight (DeepSeek)",
+        "passed": 8,
+        "total": 8,
+        "pct": 100.0,
+        "checks": {
+          "q1": {
+            "pass": true,
+            "detail": "got=13333 exp=13333"
+          },
+          "q2": {
+            "pass": true,
+            "detail": "n=9 acro=MMASCOUTS has_e=False bad_len=[]"
+          },
+          "q3": {
+            "pass": true,
+            "detail": "all 5 interval edge-cases passed"
+          },
+          "q4": {
+            "pass": true,
+            "detail": "got=402646198 exp=402646198"
+          },
+          "q5": {
+            "pass": true,
+            "detail": "got={'A': 'Knight', 'B': 'Knave', 'C': 'Spy'}"
+          },
+          "q6": {
+            "pass": true,
+            "detail": "passed nested/string/escape/comment tests"
+          },
+          "q7": {
+            "pass": true,
+            "detail": "got=17 exp=17"
+          },
+          "q8": {
+            "pass": true,
+            "detail": "items=[5, 7, 17, 31] prod=18445 pbits=1010 hint=194"
+          }
+        }
+      },
+      {
+        "model": "Google Gemini 4 Neon (High)",
+        "provider": "Google",
+        "passed": 8,
+        "total": 8,
+        "pct": 100.0,
+        "checks": {
+          "q1": {
+            "pass": true,
+            "detail": "got=13333 exp=13333"
+          },
+          "q2": {
+            "pass": true,
+            "detail": "n=9 acro=MMASCOUTS has_e=False bad_len=[]"
+          },
+          "q3": {
+            "pass": true,
+            "detail": "all 5 interval edge-cases passed"
+          },
+          "q4": {
+            "pass": true,
+            "detail": "got=402646198 exp=402646198"
+          },
+          "q5": {
+            "pass": true,
+            "detail": "got={'A': 'Knight', 'B': 'Knave', 'C': 'Spy'}"
+          },
+          "q6": {
+            "pass": true,
+            "detail": "passed nested/string/escape/comment tests"
+          },
+          "q7": {
+            "pass": true,
+            "detail": "got=17 exp=17"
+          },
+          "q8": {
+            "pass": true,
+            "detail": "items=[3, 5, 11, 41] prod=6765 pbits=0101 hint=210"
+          }
+        }
+      },
+      {
         "model": "OpenAI GPT-6.3 Astra (High)",
         "provider": "OpenAI",
         "passed": 7,
@@ -729,6 +811,12 @@
       "tag": "HARBOR",
       "title": "Terminal-Bench 2.0 \u00b7 tb20_mmascout_m5_iq2xs_2l_high_10t \u00b7 4/10 PASSED (50%)",
       "detail": "Completed 10/10 trials (0 running, 5 errors)."
+    },
+    {
+      "ts": "2026-12-22 22:30 UTC",
+      "tag": "HARBOR",
+      "title": "Terminal-Bench 2.0 \u00b7 tb20_mmascout_m5_128k_1slot_rerun5",
+      "detail": "Completed 0/5 trials (1 running, 0 errors)."
     },
     {
       "ts": "2026-12-22 19:41 UTC",
