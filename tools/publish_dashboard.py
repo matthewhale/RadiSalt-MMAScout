@@ -16,6 +16,7 @@ RESULTS_DIR = ROOT / "benchmarks" / "results"
 DOCS_OUT = ROOT / "docs" / "index.html"
 
 BENCH_ROWS = [
+    {"order": 0, "latest": True, "short": "MMAScout-NV M5", "label": "MMAScout-Nvidia.exe · Mistral-5-Nano IQ2_XS + 2L MXFP4 (TB 2.0: 4/5 = 80% PASS live!)", "family": "nemochonk", "hw": "5060ti-16g-64g", "hwLabel": "RTX 5060 Ti 16G + 64G RAM", "engine": "MMAScout-Nvidia.exe (sm_80..120)", "packGib": 37.99, "vramMib": 15563, "tps1": 72.2, "tps4": 154.0, "ifeval": 100, "gsm": 96.0, "he": 96.0, "heTok": 690, "tone": "ok"},
     {"order": 1, "latest": True, "short": "M5 IQ2_XS+2L", "label": "Mistral-5-Nano IQ2_XS + 2L MXFP4 (MMQ Prefill)", "family": "nemochonk", "hw": "5060ti-16g-64g", "hwLabel": "RTX 5060 Ti 16G + 64G RAM", "engine": "RadiSalt CUDA (basalt.exe)", "packGib": 37.99, "vramMib": 14988, "tps1": 95.0, "tps4": 204.0, "ifeval": 100, "gsm": 96.0, "he": 96.0, "heTok": 690, "tone": "ok"},
     {"order": 2, "latest": True, "short": "M5 IQ2_XXS+2L", "label": "Mistral-5-Nano UD-IQ2_XXS + 2L MXFP4 (.basalt)", "family": "nemochonk", "hw": "5060ti-16g-64g", "hwLabel": "RTX 5060 Ti 16G + 64G RAM", "engine": "RadiSalt CUDA (basalt.exe)", "packGib": 35.83, "vramMib": 14247, "tps1": 86.9, "tps4": 206.3, "ifeval": 100, "gsm": 96.0, "he": 98.0, "heTok": 720, "tone": "ok"},
     {"order": 3, "latest": True, "short": "DS-V4.1 552B+2L", "label": "DeepSeek-V4.1-Flash 552B UD-IQ1_M + 2L MXFP4 (NVMe SSD)", "family": "deepseek", "hw": "5060ti-16g-64g", "hwLabel": "RTX 5060 Ti 16G + 64G RAM", "engine": "RadiSalt CUDA (NVMe)", "packGib": 256.74, "vramMib": 14662, "tps1": 2.1, "tps4": None, "tps4Note": "1-slot (SSD)", "ifeval": 100, "gsm": 93.8, "he": 100.0, "heTok": 277, "tone": "info"},
@@ -94,6 +95,9 @@ def load_harbor_summary() -> list[dict]:
             try:
                 d = json.loads(rj.read_text(encoding="utf-8"))
                 st = d.get("stats") or {}
+                ev = next(iter((st.get("evals") or {}).values()), {})
+                mean_r = ((ev.get("metrics") or [{}])[0]).get("mean")
+                passed = len(((ev.get("reward_stats") or {}).get("reward") or {}).get("1.0", []))
                 out.append({
                     "job": rj.parent.name,
                     "started": d.get("started_at"),
@@ -102,6 +106,8 @@ def load_harbor_summary() -> list[dict]:
                     "total": d.get("n_total_trials", 0),
                     "running": st.get("n_running_trials", 0),
                     "errors": st.get("n_errored_trials", 0),
+                    "passed": passed,
+                    "mean": mean_r,
                 })
             except Exception:
                 pass
@@ -371,10 +377,11 @@ def main() -> None:
     harbor = load_harbor_summary()
     history = list(BASE_HISTORY)
     for h in harbor:
+        pass_str = f" · {h['passed']}/{h['completed']} PASSED ({h['mean']*100:.0f}%)" if h.get("mean") is not None and h.get("completed") else ""
         history.insert(0, {
             "ts": (h.get("updated") or h.get("started") or "")[:16].replace("T", " ") + " UTC",
             "tag": "HARBOR",
-            "title": f"Terminal-Bench 2.0 · {h['job']}",
+            "title": f"Terminal-Bench 2.0 · {h['job']}{pass_str}",
             "detail": f"Completed {h['completed']}/{h['total']} trials ({h['running']} running, {h['errors']} errors).",
         })
 
