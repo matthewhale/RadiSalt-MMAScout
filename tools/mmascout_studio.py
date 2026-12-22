@@ -245,7 +245,7 @@ def get_server_status() -> dict:
             "port": _SRV_STATE["port"],
             "url": _SRV_STATE["url"],
             "api_url": _SRV_STATE["url"] + "/v1",
-            "engine_path": _SRV_STATE["engine_path"] or (find_llama_server() or ""),
+            "engine_path": _SRV_STATE["engine_path"] or (find_basalt_engine()[0] or find_llama_server() or ""),
             "error": _SRV_STATE["error"],
             "tail": "\n".join(_SRV_STATE["lines"][-200:]),
             "version": STUDIO_VERSION,
@@ -859,16 +859,16 @@ def _has_mmascout_bookends(name: str) -> bool:
 
 def _engine_for_format(fmt: str, hw: dict) -> str:
     if fmt == "basalt":
-        return "MMAScout Engine (.basalt)"
+        return "MMAScout (.basalt)"
     if fmt == "rad":
         return "MMAScout-AMD (.rad)"
     if fmt == "gguf":
         tags = set(hw.get("hw_tags") or [])
         if any(t.startswith("nvidia") for t in tags):
-            return "MMAScout Engine (.gguf)"
+            return "MMAScout (.gguf)"
         if "amd-rocm" in tags:
             return "MMAScout-AMD (.gguf)"
-        return "MMAScout Engine (CPU)"
+        return "MMAScout (CPU)"
     return "Donor / Reference"
 
 
@@ -1199,7 +1199,7 @@ STUDIO_HTML = r"""<!doctype html>
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); line-height:1.45; }
   header { padding:16px 24px; border-bottom:1px solid var(--bd); display:flex; align-items:center; gap:14px; flex-wrap:wrap; background:#0b0f14; }
   header h1 { margin:0; font-size:18px; font-weight:650; }
-  .pill { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid var(--bd); color:var(--muted); }
+  .pill { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid var(--bd); color:var(--muted); white-space:nowrap; }
   .pill.ok { color:var(--ok); border-color:rgba(63,185,80,.4); background:rgba(63,185,80,.1); }
   .pill.warn { color:var(--warn); border-color:rgba(210,153,34,.4); background:rgba(210,153,34,.1); }
   .pill.acc { color:#79c0ff; border-color:rgba(47,129,247,.4); background:rgba(47,129,247,.1); }
@@ -1255,10 +1255,10 @@ STUDIO_HTML = r"""<!doctype html>
   <!-- LIVE MODEL SERVER MANAGER BAR -->
   <div id="srv-bar" class="card" style="margin-bottom:16px; border-color:rgba(47,129,247,.35);">
     <div class="row" style="align-items:center; justify-content:space-between;">
-      <div style="flex:2; min-width:260px;">
+      <div style="flex:2 1 320px; min-width:0; overflow:hidden;">
         <span class="pill" id="srv-pill">STOPPED</span>
         <b id="srv-title" style="margin-left:8px;">Local Model Server (MMAScout-Nvidia)</b>
-        <div id="srv-sub" class="meta" style="margin-top:4px;">Click <b>Serve &amp; Chat</b> on any local .basalt or .gguf below — runs natively on the unified MMAScout-Nvidia engine with live Expert Swarm + OpenAI API.</div>
+        <div id="srv-sub" class="meta" style="margin-top:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Click <b>Serve &amp; Chat</b> on any local .basalt or .gguf below — runs natively on the unified MMAScout-Nvidia engine.</div>
       </div>
       <div style="flex:0 0 95px;">
         <label style="margin:0 0 3px;">Port</label>
@@ -1749,8 +1749,9 @@ async function pollServer() {
       stopBtn.classList.add('hidden');
     } else {
       title.textContent = 'Local Model Server (MMAScout-Nvidia)';
-      sub.innerHTML = s.engine_path
-        ? `Engine ready: <code>${esc(s.engine_path)}</code> — click <b>Serve &amp; Chat</b> on any .basalt or .gguf model below.`
+      const engName = s.engine_path ? s.engine_path.split(/[\\/]/).pop() : '';
+      sub.innerHTML = engName
+        ? `Engine ready: <code title="${esc(s.engine_path)}">${esc(engName)}</code> — click <b>Serve &amp; Chat</b> on any .basalt or .gguf model below.`
         : 'Click <b>Serve &amp; Chat</b> on any local .basalt or .gguf below to launch the unified MMAScout-Nvidia engine.';
       openBtn.classList.add('hidden');
       benchBtn.classList.add('hidden');
