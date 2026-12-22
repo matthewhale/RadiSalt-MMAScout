@@ -225,6 +225,27 @@ def build_html(data: dict) -> str:
   </div>
 
   <div class="section">
+    <div class="row" style="margin-bottom:10px;">
+      <h2>Real-World Cost &amp; Power Calculator (Local Wall kWh vs. Cloud API + Idle PC)</h2>
+      <span class="spacer"></span>
+      <span class="sub">Measured live: RTX 5060 Ti 153 W GPU (~250 W wall) · Idle PC ~75 W while cloud API runs</span>
+    </div>
+    <div class="card">
+      <div class="row" style="gap:14px;margin-bottom:12px;">
+        <label class="sub">Electricity ($/kWh): <input id="c-kwh" type="number" step="0.01" min="0.01" value="0.34" oninput="renderCost()" style="width:76px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:4px 7px;margin-left:4px;" /></label>
+        <label class="sub">Output (M tok): <input id="c-out" type="number" step="0.1" min="0.1" value="1.0" oninput="renderCost()" style="width:72px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:4px 7px;margin-left:4px;" /></label>
+        <label class="sub">Input (M tok, 75% cached): <input id="c-in" type="number" step="0.1" min="0" value="1.0" oninput="renderCost()" style="width:72px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:4px 7px;margin-left:4px;" /></label>
+        <label class="sub">Local Wall (W): <input id="c-locw" type="number" step="5" min="30" value="250" oninput="renderCost()" style="width:72px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:4px 7px;margin-left:4px;" /></label>
+        <label class="sub">Cloud Idle PC (W): <input id="c-idlew" type="number" step="5" min="0" value="75" oninput="renderCost()" style="width:72px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:4px 7px;margin-left:4px;" /></label>
+        <button class="btn" onclick="document.getElementById('c-out').value='0.32';document.getElementById('c-in').value='0.30';renderCost()">TB 2.0 (Current)</button>
+        <button class="btn" onclick="document.getElementById('c-out').value='1.0';document.getElementById('c-in').value='1.0';renderCost()">1M Out</button>
+        <button class="btn" onclick="document.getElementById('c-out').value='10.0';document.getElementById('c-in').value='10.0';renderCost()">10M Out</button>
+      </div>
+      <div class="tbl-wrap"><table id="cost-table"></table></div>
+    </div>
+  </div>
+
+  <div class="section">
     <h2 style="margin-bottom:8px;">4-System Distributed Test &amp; Bookend Matrix</h2>
     <div class="tbl-wrap"><table id="hw-table"></table></div>
   </div>
@@ -363,8 +384,44 @@ function renderStaticTables() {{
     </div>`).join("");
 }}
 
+function renderCost() {{
+  const rate = Math.max(0, parseFloat(document.getElementById("c-kwh").value) || 0.34);
+  const outM = Math.max(0.01, parseFloat(document.getElementById("c-out").value) || 1.0);
+  const inM = Math.max(0, parseFloat(document.getElementById("c-in").value) || 1.0);
+  const locW = Math.max(10, parseFloat(document.getElementById("c-locw").value) || 250);
+  const idleW = Math.max(0, parseFloat(document.getElementById("c-idlew").value) || 75);
+
+  const models = [
+    {{ name: "MMAScout · Mistral-5 IQ2_XS+2L (4-Slot)", type: "Local", watts: locW, tps: 154, inP: 0, cacheP: 0, outP: 0, tone: "ok" }},
+    {{ name: "MMAScout · Mistral-5 IQ2_XS+2L (1-Slot)", type: "Local", watts: Math.round(locW * 0.92), tps: 95, inP: 0, cacheP: 0, outP: 0, tone: "ok" }},
+    {{ name: "MMAScout · Qwen4-35B NVFP4+2L (4-Slot)", type: "Local", watts: locW, tps: 250, inP: 0, cacheP: 0, outP: 0, tone: "ok" }},
+    {{ name: "AMD Strix Halo · Qwen4-35B RAD2 (4-Slot)", type: "Local", watts: 115, tps: 145, inP: 0, cacheP: 0, outP: 0, tone: "ok" }},
+    {{ name: "Anthropic · Claude Opus 4.6 / 5.6", type: "Cloud API", watts: idleW, tps: 65, inP: 15.0, cacheP: 1.50, outP: 75.0, tone: "bad" }},
+    {{ name: "Anthropic · Claude Sonnet 4.6 / 5.6", type: "Cloud API", watts: idleW, tps: 85, inP: 3.0, cacheP: 0.30, outP: 15.0, tone: "info" }},
+    {{ name: "OpenAI · GPT-5.2 / 6.3 Astra", type: "Cloud API", watts: idleW, tps: 90, inP: 1.75, cacheP: 0.18, outP: 14.0, tone: "info" }},
+    {{ name: "xAI · Grok 4 / 4.7", type: "Cloud API", watts: idleW, tps: 95, inP: 3.0, cacheP: 0.75, outP: 15.0, tone: "info" }},
+  ];
+
+  const baseLocal = ((outM * 1e6) / (154 * 3600)) * (locW / 1000) * rate;
+  let tb = models.map(m => {{
+    const hrs = (outM * 1e6) / (m.tps * 3600);
+    const kwh = (m.watts / 1000) * hrs;
+    const pwrCost = kwh * rate;
+    const apiCost = (inM * 0.25 * m.inP) + (inM * 0.75 * m.cacheP) + (outM * m.outP);
+    const total = pwrCost + apiCost;
+    const mult = baseLocal > 0 ? total / baseLocal : 1;
+    return `<tr class="${{m.tone ? 'tone-'+m.tone : ''}}">
+      <td>${{esc(m.name)}}</td><td>${{m.type}}</td><td class="num">${{m.watts}} W</td><td class="num">${{hrs.toFixed(2)}} h</td>
+      <td class="num">${{kwh.toFixed(3)}} kWh</td><td class="num">$${{pwrCost.toFixed(2)}}</td>
+      <td class="num">$${{apiCost.toFixed(2)}}</td><td class="num"><b>$${{total.toFixed(2)}}</b></td>
+      <td class="num">${{mult <= 1.05 ? '1.0x (Base)' : mult.toFixed(1) + 'x'}}</td></tr>`;
+  }}).join("");
+  document.getElementById("cost-table").innerHTML = `<thead><tr><th>Model / Runtime</th><th>Mode</th><th class="num">Avg Power</th><th class="num">Run Time</th><th class="num">Energy (kWh)</th><th class="num">Power Cost</th><th class="num">API Cost</th><th class="num">Total Cost</th><th class="num">vs Local 4-Slot</th></tr></thead><tbody>${{tb}}</tbody>`;
+}}
+
 renderFrontier();
 renderBench();
+renderCost();
 renderStaticTables();
 </script>
 </body>
