@@ -28,7 +28,7 @@ def main() -> None:
     ap.add_argument("--port", type=int, default=8097)
     ap.add_argument("--vram-reserve", type=int, default=350)
     ap.add_argument("--effort", default="high")
-    ap.add_argument("--timeout-multiplier", type=float, default=3.0)
+    ap.add_argument("--timeout-multiplier", type=float, default=6.0)
     args = ap.parse_args()
 
     cfg_path = RESULTS_DIR / f"tb_{args.tag}_serve.json"
