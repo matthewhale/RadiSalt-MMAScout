@@ -605,7 +605,7 @@ def detect_hardware() -> dict:
 
     if has_nvidia:
         tiers = ", ".join(t for t in hw_tags if t.startswith("nvidia-"))
-        rec = f"NVIDIA CUDA ({tiers}) detected — unified MMAScout-Nvidia (.basalt/.gguf) and llama.cpp (.gguf) models ready (AMD .rad hidden)."
+        rec = f"NVIDIA CUDA ({tiers}) detected — unified MMAScout Engine (.basalt & .gguf) ready (AMD .rad hidden)."
     elif has_amd_rocm:
         rec = "AMD ROCm / Strix Halo detected — showing compatible Radiance (.rad) and GGUF (.gguf) models (NVIDIA .basalt hidden)."
     else:
@@ -859,16 +859,16 @@ def _has_mmascout_bookends(name: str) -> bool:
 
 def _engine_for_format(fmt: str, hw: dict) -> str:
     if fmt == "basalt":
-        return "MMAScout-Nvidia"
+        return "MMAScout Engine (.basalt)"
     if fmt == "rad":
-        return "MMAScout-AMD (HIP)"
+        return "MMAScout-AMD (.rad)"
     if fmt == "gguf":
         tags = set(hw.get("hw_tags") or [])
         if any(t.startswith("nvidia") for t in tags):
-            return "llama.cpp (CUDA)"
+            return "MMAScout Engine (.gguf)"
         if "amd-rocm" in tags:
-            return "llama.cpp (ROCm)"
-        return "llama.cpp (CPU)"
+            return "MMAScout-AMD (.gguf)"
+        return "MMAScout Engine (CPU)"
     return "Donor / Reference"
 
 
@@ -1283,7 +1283,7 @@ STUDIO_HTML = r"""<!doctype html>
         </select>
       </div>
       <div style="flex:0 0 auto; display:flex; gap:8px; align-items:flex-end; padding-top:16px;">
-        <a id="srv-open-btn" class="btn hidden" href="/engine/" style="background:#238636; color:#fff; padding:8px 14px; border-radius:6px; font-weight:600; font-size:13px;">Open Basalt Engine UI</a>
+        <a id="srv-open-btn" class="btn hidden" href="/engine/" style="background:#238636; color:#fff; padding:8px 14px; border-radius:6px; font-weight:600; font-size:13px;">Open MMAScout Engine UI</a>
         <button id="srv-bench-btn" class="btn sec hidden" type="button" onclick="runSpeedBench()">4-Slot Speed Test</button>
         <button id="srv-stop-btn" class="btn sec hidden" type="button" onclick="stopServer()">Stop</button>
         <button class="btn sec" type="button" onclick="document.getElementById('srv-logs').classList.toggle('hidden')">Logs</button>
@@ -1353,7 +1353,7 @@ STUDIO_HTML = r"""<!doctype html>
           <input id="local-filter" placeholder="Search name or source..." oninput="renderLocalModels()" />
         </div>
       </div>
-      <div id="scan-status" class="meta" style="margin-top:6px;">Click <b>Scan My PC for Models</b> to automatically find GGUF, Basalt, Ollama, LM Studio, and Unsloth / HuggingFace models across your drives.</div>
+      <div id="scan-status" class="meta" style="margin-top:6px;">Click <b>Scan My PC for Models</b> to automatically find GGUF, MMAScout (.basalt), Ollama, LM Studio, and Unsloth / HuggingFace models across your drives.</div>
     </div>
     <div id="local-grid" class="grid"></div>
   </section>
@@ -1369,7 +1369,7 @@ STUDIO_HTML = r"""<!doctype html>
         <label>Filter Engine Format</label>
         <select id="preset-filter" onchange="renderPresets()">
           <option value="compatible" selected>Compatible with This Hardware (Recommended)</option>
-          <option value="basalt">Basalt CUDA (.basalt — Blackwell / DGX Spark)</option>
+          <option value="basalt">MMAScout Engine (.basalt — Blackwell / Ada / Ampere)</option>
           <option value="rad">Radiance HIP (.rad — AMD Strix Halo / ROCm)</option>
           <option value="gguf">GGUF (.gguf — Any NVIDIA / AMD / CPU)</option>
           <option value="all">Show All Formats (Includes Incompatible)</option>
@@ -1417,8 +1417,8 @@ STUDIO_HTML = r"""<!doctype html>
         <div>
           <label>Target Format</label>
           <select id="sp-fmt" onchange="toggleFmt()">
-            <option value="gguf">GGUF (.gguf — works on 1080 / 2080 Ti / 3080 Ti / 50-series / llama.cpp)</option>
-            <option value="basalt">Basalt (.basalt — MMAScout-Nvidia CUDA)</option>
+            <option value="gguf">GGUF (.gguf — unified MMAScout Engine / GGUF v3)</option>
+            <option value="basalt">MMAScout Pack (.basalt — MMAScout-Nvidia)</option>
           </select>
         </div>
         <div>
@@ -1731,7 +1731,7 @@ async function pollServer() {
     pill.className = 'pill ' + (s.status === 'running' ? 'ok' : (s.status === 'error' ? 'warn' : (s.status === 'stopped' ? '' : 'acc')));
     if (s.status === 'running') {
       title.textContent = 'LIVE: ' + s.model_name;
-      sub.innerHTML = `OpenAI API (for OpenCode): <code>${esc(s.api_url)}</code> · <a href="${esc(s.url)}" target="_blank">Raw llama.cpp UI</a>`;
+      sub.innerHTML = `OpenAI API (for OpenCode): <code>${esc(s.api_url)}</code> · <a href="${esc(s.url)}" target="_blank">Direct Engine UI</a>`;
       openBtn.classList.remove('hidden');
       benchBtn.classList.remove('hidden');
       stopBtn.classList.remove('hidden');
@@ -2177,7 +2177,7 @@ def _probe_backend_8095(port: int = 8095) -> dict | None:
                             "tok_s": None,
                         })
                     return {
-                        "backend": "MMAScout GGUF (llama.cpp)",
+                        "backend": "MMAScout Engine",
                         "model": model_id or "GGUF Model (port 8095)",
                         "ctx": int(raw_slots[0].get("n_ctx") or 32768) if raw_slots else 32768,
                         "slots": slots,
@@ -2243,7 +2243,7 @@ def _build_basalt_state() -> dict:
 
     srv_status = st.get("status", "stopped")
     model_name = st.get("model_name") or "No model loaded"
-    backend_name = "MMAScout GGUF (llama.cpp)"
+    backend_name = "MMAScout Engine"
     probe = _probe_backend_8095(int(st.get("port") or 8095))
     if probe is not None:
         srv_status = "running"
@@ -2358,7 +2358,7 @@ class StudioHandler(BaseHTTPRequestHandler):
         web_dir = _find_engine_web_dir()
         if not web_dir:
             self._send(503, "text/html; charset=utf-8",
-                       b"<h2>Basalt Engine UI assets not found yet.</h2><p>Relaunch MMAScout-Studio.exe to sync <code>web/</code>, or return to <a href='/studio'>Studio</a>.</p>")
+                       b"<h2>MMAScout Engine UI assets not found yet.</h2><p>Relaunch MMAScout-Studio.exe to sync <code>web/</code>, or return to <a href='/studio'>Studio</a>.</p>")
             return
         safe_rel = rel.lstrip("/")
         if not safe_rel or safe_rel == "index.html":
