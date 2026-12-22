@@ -28,7 +28,7 @@ import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-STUDIO_VERSION = "v0.1.4"
+STUDIO_VERSION = "v0.1.5"
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PRESETS_PATH = REPO_ROOT / "models" / "bookend_presets.json"
 PACK_PY = REPO_ROOT / "tools" / "mmascout_pack.py"
@@ -263,14 +263,14 @@ def start_local_server(model_path: str, port: int = 8095, ctx: int = 32768, slot
             eff_slots = int(slots)
             eff_ctx = int(ctx)
             kv_type = "q8_0"
-            if 0 < total_vram_gb <= 10.5:
-                # 8 GB GPUs (RTX 3060 Ti, etc.): keep VRAM free for hot MoE experts and avoid OpenCode dual-slot thrash
-                eff_slots = min(eff_slots, 2)
-                kv_type = "q4_0"
-                _srv_log(f"Auto-tuned for {total_vram_gb:.1f} GB GPU: -np {eff_slots}, KV={kv_type}, --kv-unified, --moe-cache-fit")
-            elif 0 < total_vram_gb <= 13.0:
-                eff_slots = min(eff_slots, 2)
-                _srv_log(f"Auto-tuned for {total_vram_gb:.1f} GB GPU: -np {eff_slots}, KV={kv_type}, --kv-unified, --moe-cache-fit")
+            if 0 < total_vram_gb <= 13.5:
+                # 8-12 GB GPUs (RTX 3060 / 3060 Ti / GTX 1080 Ti):
+                # 1) -np 1 eliminates llama-server's Qwen4 GDN multi-slot prompt-copy deadlock (n_have=0, n_wait=N)
+                # 2) -ub 512 -b 2048 avoids 2.2 GiB compute buffer bloat so ~7.5+ GiB stays free for hot GPU MoE experts!
+                eff_slots = 1
+                if total_vram_gb <= 10.5:
+                    kv_type = "q4_0"
+                _srv_log(f"Auto-tuned for {total_vram_gb:.1f} GB GPU: -np {eff_slots}, -b 2048 -ub 512, KV={kv_type}, --moe-cache-fit")
 
             with _METRICS_LOCK:
                 _ENGINE_METRICS["ctx"] = eff_ctx
@@ -284,14 +284,17 @@ def start_local_server(model_path: str, port: int = 8095, ctx: int = 32768, slot
                 "-ngl", "99",
                 "-c", str(eff_ctx),
                 "-np", str(eff_slots),
+                "-b", "2048",
+                "-ub", "512",
                 "-ctk", kv_type,
                 "-ctv", kv_type,
                 "--fit", "on",
                 "--moe-cache-fit",
-                "--kv-unified",
                 "--jinja",
                 "--alias", mp.stem,
             ]
+            if eff_slots > 1:
+                cmd += ["--kv-unified"]
             if use_fa:
                 cmd += ["-fa", "on"]
 
@@ -909,7 +912,7 @@ STUDIO_HTML = r"""<!doctype html>
 <body>
 <header>
   <h1>RadiSalt · MMAScout Studio</h1>
-  <span class="pill ok">v0.1.4</span>
+  <span class="pill ok">v0.1.5</span>
   <span class="pill acc">Basalt (.basalt) + llama.cpp (.gguf) + Strix Halo (.rad)</span>
   <span style="flex:1"></span>
   <a href="/engine/" class="btn" style="background:#238636; color:#fff; padding:6px 12px; border-radius:6px; font-size:13px; font-weight:600; margin-right:10px;">Open Basalt Engine UI</a>
@@ -1571,7 +1574,7 @@ function pickHf(idx, role) {
 
 async function copyServerLogs(btn) {
   try {
-    const r = await fetch('/api/mmascout/server').then(x => x.json());
+    const r = await fetch('/api/mmascout/server/status').then(x => x.json());
     const text = (r.tail || '').trim() || '(no engine logs yet)';
     if (navigator.clipboard && navigator.clipboard.writeText) {
       await navigator.clipboard.writeText(text);
@@ -1871,7 +1874,7 @@ _ENGINE_OVERLAY_HTML = f"""
 <div id="mmascout-bar" style="position:fixed;bottom:12px;right:14px;z-index:99999;display:flex;gap:8px;align-items:center;background:rgba(13,17,23,.92);border:1px solid #30363d;border-radius:999px;padding:6px 12px;font-family:system-ui,-apple-system,sans-serif;font-size:12px;color:#e6edf3;box-shadow:0 6px 20px rgba(0,0,0,.45);backdrop-filter:blur(8px);">
   <span style="color:#3fb950;font-weight:700;">RadiSalt · MMAScout {STUDIO_VERSION}</span>
   <a href="/studio" style="color:#79c0ff;text-decoration:none;font-weight:600;padding:2px 8px;border:1px solid #30363d;border-radius:999px;">Studio / Models</a>
-  <button type="button" onclick="(async(b)=>{{try{{const r=await fetch('/api/mmascout/server').then(x=>x.json());await navigator.clipboard.writeText((r.tail||'').trim()||'(no logs)');const o=b.textContent;b.textContent='Copied!';setTimeout(()=>b.textContent=o,1400);}}catch(e){{alert(e);}}}})(this)" style="background:#21262d;color:#e6edf3;border:1px solid #30363d;border-radius:999px;padding:2px 10px;cursor:pointer;font-size:12px;font-weight:600;">Copy Logs</button>
+  <button type="button" onclick="(async(b)=>{{try{{const r=await fetch('/api/mmascout/server/status').then(x=>x.json());await navigator.clipboard.writeText((r.tail||'').trim()||'(no logs)');const o=b.textContent;b.textContent='Copied!';setTimeout(()=>b.textContent=o,1400);}}catch(e){{alert(e);}}}})(this)" style="background:#21262d;color:#e6edf3;border:1px solid #30363d;border-radius:999px;padding:2px 10px;cursor:pointer;font-size:12px;font-weight:600;">Copy Logs</button>
 </div>
 """
 
