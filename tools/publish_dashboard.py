@@ -16,16 +16,17 @@ RESULTS_DIR = ROOT / "benchmarks" / "results"
 DOCS_OUT = ROOT / "docs" / "index.html"
 
 BENCH_ROWS = [
-    {"order": 1, "latest": True, "short": "M5 IQ2_XS+2L", "label": "Mistral-5-Nano IQ2_XS + 2L MXFP4 (MMQ Prefill)", "family": "nemochonk", "engine": "RadiSalt CUDA (basalt.exe)", "packGib": 37.99, "vramMib": 14988, "tps1": 95.0, "tps4": 204.0, "ifeval": 100, "gsm": 96.0, "he": 96.0, "heTok": 690, "tone": "ok"},
-    {"order": 2, "latest": True, "short": "M5 IQ2_XXS+2L", "label": "Mistral-5-Nano UD-IQ2_XXS + 2L MXFP4 (.basalt)", "family": "nemochonk", "engine": "RadiSalt CUDA (basalt.exe)", "packGib": 35.83, "vramMib": 14247, "tps1": 86.9, "tps4": 206.3, "ifeval": 100, "gsm": 96.0, "he": 98.0, "heTok": 720, "tone": "ok"},
-    {"order": 3, "latest": True, "short": "DS-V4.1 552B+2L", "label": "DeepSeek-V4.1-Flash 552B UD-IQ1_M + 2L MXFP4 (NVMe SSD)", "family": "deepseek", "engine": "RadiSalt CUDA (NVMe)", "packGib": 256.74, "vramMib": 14662, "tps1": 2.1, "tps4": None, "tps4Note": "1-slot (SSD)", "ifeval": 100, "gsm": 93.8, "he": 100.0, "heTok": 277, "tone": "info"},
-    {"order": 4, "latest": True, "short": "Q4-35B NVFP4+2L", "label": "Qwen4-35B NVFP4 + 2L MXFP8 (0,1,38,39)", "family": "qwen4-35b", "engine": "RadiSalt CUDA (basalt.exe)", "packGib": 35.19, "vramMib": 14872, "tps1": 136.6, "tps4": 250.1, "ifeval": 100, "gsm": 98.0, "he": 98.0, "heTok": 343, "tone": "ok"},
-    {"order": 5, "latest": True, "short": "QFN IQ1_S+2L", "label": "Qwen4-Flash-Next UD-IQ1_S + 2L MXFP8 (0,1,46,47)", "family": "qfn", "engine": "RadiSalt CUDA (basalt.exe)", "packGib": 71.00, "vramMib": 14850, "tps1": 56.7, "tps4": 88.0, "ifeval": 100, "gsm": 98.0, "he": 98.0, "heTok": 591, "tone": "ok"},
-    {"order": 6, "latest": True, "short": "Mistral-5 MXFP4", "label": "Mistral-5-Nano Native MXFP4 (Reference)", "family": "nemochonk", "engine": "RadiSalt CUDA (basalt.exe)", "packGib": 55.15, "vramMib": 13632, "tps1": 29.3, "tps4": 100.9, "ifeval": 100, "gsm": 98.0, "he": 100.0, "heTok": 665, "tone": "ok"},
-    {"order": 7, "latest": False, "short": "Q4-35B NVFP4 0L", "label": "Qwen4-35B NVFP4 (0L Baseline)", "family": "qwen4-35b", "engine": "RadiSalt CUDA (basalt.exe)", "packGib": 32.02, "vramMib": 14680, "tps1": 142.0, "tps4": 265.0, "ifeval": 100, "gsm": 94.0, "he": 94.0, "heTok": 390, "tone": ""},
-    {"order": 8, "latest": False, "short": "Q4-35B IQ1_S+2L", "label": "Qwen4-35B UD-IQ1_S + 2L MXFP8 Bookends", "family": "qwen4-35b", "engine": "RadiSalt CUDA (basalt.exe)", "packGib": 24.21, "vramMib": 14410, "tps1": 118.4, "tps4": 238.0, "ifeval": 100, "gsm": 96.0, "he": 96.0, "heTok": 385, "tone": "ok"},
-    {"order": 9, "latest": False, "short": "Q4-35B IQ1_S 0L", "label": "Qwen4-35B UD-IQ1_S (0L Plain Baseline)", "family": "qwen4-35b", "engine": "RadiSalt CUDA (basalt.exe)", "packGib": 21.84, "vramMib": 14120, "tps1": 124.5, "tps4": 244.0, "ifeval": 94, "gsm": 84.0, "he": 78.0, "heTok": 612, "tone": "bad"},
-    {"order": 10, "latest": False, "short": "M5 IQ1_S 0L", "label": "Mistral-5-Nano Plain IQ1_S (0L Overthinking Tax)", "family": "nemochonk", "engine": "llama.cpp (CUDA GGUF)", "packGib": 20.05, "vramMib": 14208, "tps1": 59.3, "tps4": 160.9, "ifeval": 100, "gsm": 80.0, "he": 60.0, "heTok": 2822, "tone": "bad"},
+    {"order": 1, "latest": True, "short": "M5 IQ2_XS+2L", "label": "Mistral-5-Nano IQ2_XS + 2L MXFP4 (MMQ Prefill)", "family": "nemochonk", "hw": "5060ti-16g-64g", "hwLabel": "RTX 5060 Ti 16G + 64G RAM", "engine": "RadiSalt CUDA (basalt.exe)", "packGib": 37.99, "vramMib": 14988, "tps1": 95.0, "tps4": 204.0, "ifeval": 100, "gsm": 96.0, "he": 96.0, "heTok": 690, "tone": "ok"},
+    {"order": 2, "latest": True, "short": "M5 IQ2_XXS+2L", "label": "Mistral-5-Nano UD-IQ2_XXS + 2L MXFP4 (.basalt)", "family": "nemochonk", "hw": "5060ti-16g-64g", "hwLabel": "RTX 5060 Ti 16G + 64G RAM", "engine": "RadiSalt CUDA (basalt.exe)", "packGib": 35.83, "vramMib": 14247, "tps1": 86.9, "tps4": 206.3, "ifeval": 100, "gsm": 96.0, "he": 98.0, "heTok": 720, "tone": "ok"},
+    {"order": 3, "latest": True, "short": "DS-V4.1 552B+2L", "label": "DeepSeek-V4.1-Flash 552B UD-IQ1_M + 2L MXFP4 (NVMe SSD)", "family": "deepseek", "hw": "5060ti-16g-64g", "hwLabel": "RTX 5060 Ti 16G + 64G RAM", "engine": "RadiSalt CUDA (NVMe)", "packGib": 256.74, "vramMib": 14662, "tps1": 2.1, "tps4": None, "tps4Note": "1-slot (SSD)", "ifeval": 100, "gsm": 93.8, "he": 100.0, "heTok": 277, "tone": "info"},
+    {"order": 4, "latest": True, "short": "Q4-35B NVFP4+2L", "label": "Qwen4-35B NVFP4 + 2L MXFP8 (0,1,38,39)", "family": "qwen4-35b", "hw": "5060ti-16g-64g", "hwLabel": "RTX 5060 Ti 16G + 64G RAM", "engine": "RadiSalt CUDA (basalt.exe)", "packGib": 35.19, "vramMib": 14872, "tps1": 136.6, "tps4": 250.1, "ifeval": 100, "gsm": 98.0, "he": 98.0, "heTok": 343, "tone": "ok"},
+    {"order": 5, "latest": True, "short": "QFN IQ1_S+2L", "label": "Qwen4-Flash-Next UD-IQ1_S + 2L MXFP8 (0,1,46,47)", "family": "qfn", "hw": "5060ti-16g-64g", "hwLabel": "RTX 5060 Ti 16G + 64G RAM", "engine": "RadiSalt CUDA (basalt.exe)", "packGib": 71.00, "vramMib": 14850, "tps1": 56.7, "tps4": 88.0, "ifeval": 100, "gsm": 98.0, "he": 98.0, "heTok": 591, "tone": "ok"},
+    {"order": 6, "latest": True, "short": "Mistral-5 MXFP4", "label": "Mistral-5-Nano Native MXFP4 (Reference)", "family": "nemochonk", "hw": "5060ti-16g-64g", "hwLabel": "RTX 5060 Ti 16G + 64G RAM", "engine": "RadiSalt CUDA (basalt.exe)", "packGib": 55.15, "vramMib": 13632, "tps1": 29.3, "tps4": 100.9, "ifeval": 100, "gsm": 98.0, "he": 100.0, "heTok": 665, "tone": "ok"},
+    {"order": 7, "latest": True, "short": "Strix Q4-35B RAD2", "label": "Qwen4-35B-A3B Hybrid RAD2 (w4nl+I8+BF16, 14/14 AIME 2026)", "family": "qwen4-35b", "hw": "strix-halo-128g", "hwLabel": "AMD Strix Halo 128G Unified", "engine": "Radiance HIP (Win Port)", "packGib": 39.58, "vramMib": 40530, "tps1": 62.0, "tps4": 145.0, "ifeval": 100, "gsm": 98.0, "he": 98.0, "heTok": 340, "tone": "info"},
+    {"order": 8, "latest": False, "short": "Q4-35B NVFP4 0L", "label": "Qwen4-35B NVFP4 (0L Baseline)", "family": "qwen4-35b", "hw": "5060ti-16g-64g", "hwLabel": "RTX 5060 Ti 16G + 64G RAM", "engine": "RadiSalt CUDA (basalt.exe)", "packGib": 32.02, "vramMib": 14680, "tps1": 142.0, "tps4": 265.0, "ifeval": 100, "gsm": 94.0, "he": 94.0, "heTok": 390, "tone": ""},
+    {"order": 9, "latest": False, "short": "Q4-35B IQ1_S+2L", "label": "Qwen4-35B UD-IQ1_S + 2L MXFP8 Bookends", "family": "qwen4-35b", "hw": "5060ti-16g-64g", "hwLabel": "RTX 5060 Ti 16G + 64G RAM", "engine": "RadiSalt CUDA (basalt.exe)", "packGib": 24.21, "vramMib": 14410, "tps1": 118.4, "tps4": 238.0, "ifeval": 100, "gsm": 96.0, "he": 96.0, "heTok": 385, "tone": "ok"},
+    {"order": 10, "latest": False, "short": "Q4-35B IQ1_S 0L", "label": "Qwen4-35B UD-IQ1_S (0L Plain Baseline)", "family": "qwen4-35b", "hw": "5060ti-16g-64g", "hwLabel": "RTX 5060 Ti 16G + 64G RAM", "engine": "RadiSalt CUDA (basalt.exe)", "packGib": 21.84, "vramMib": 14120, "tps1": 124.5, "tps4": 244.0, "ifeval": 94, "gsm": 84.0, "he": 78.0, "heTok": 612, "tone": "bad"},
+    {"order": 11, "latest": False, "short": "M5 IQ1_S 0L", "label": "Mistral-5-Nano Plain IQ1_S (0L Overthinking Tax)", "family": "nemochonk", "hw": "5060ti-16g-64g", "hwLabel": "RTX 5060 Ti 16G + 64G RAM", "engine": "llama.cpp (CUDA GGUF)", "packGib": 20.05, "vramMib": 14208, "tps1": 59.3, "tps4": 160.9, "ifeval": 100, "gsm": 80.0, "he": 60.0, "heTok": 2822, "tone": "bad"},
 ]
 
 FRONTIER_CARDS = [
@@ -206,6 +207,10 @@ def build_html(data: dict) -> str:
       <div class="spacer"></div>
       <div class="row" id="family-filters"></div>
     </div>
+    <div class="row" style="margin-bottom:8px;">
+      <span class="sub" style="font-weight:600;">Card / Memory:</span>
+      <div class="row" id="hw-filters"></div>
+    </div>
     <div class="tbl-wrap"><table id="bench-table"></table></div>
     <div class="grid2">
       <div class="card"><h2 style="margin-bottom:8px;">Throughput: 1-Slot vs 4-Slot Aggregate (tok/s)</h2><div id="chart-speed"></div></div>
@@ -239,6 +244,7 @@ document.getElementById("updated-pill").textContent = "Updated " + DATA.generate
 
 let frontierMode = "gauntlet";
 let curFamily = "latest";
+let curHw = "all";
 let sortKey = "order";
 let sortAsc = true;
 
@@ -290,7 +296,16 @@ function renderBench() {{
     `<button class="btn ${{curFamily===k?'active':''}}" onclick="curFamily='${{k}}';renderBench()">${{lbl}}</button>`
   ).join("");
 
-  let rows = DATA.bench_rows.filter(r => curFamily === "latest" ? r.latest : (curFamily === "all" ? true : r.family === curFamily));
+  const hwMap = new Map([["all", "All Hardware"]]);
+  for (const r of DATA.bench_rows) {{ if (r.hw) hwMap.set(r.hw, r.hwLabel || r.hw); }}
+  document.getElementById("hw-filters").innerHTML = Array.from(hwMap.entries()).map(([k, lbl]) =>
+    `<button class="btn ${{curHw===k?'active':''}}" onclick="curHw='${{k}}';renderBench()">${{esc(lbl)}}</button>`
+  ).join("");
+
+  let rows = DATA.bench_rows.filter(r =>
+    (curFamily === "latest" ? r.latest : (curFamily === "all" ? true : r.family === curFamily)) &&
+    (curHw === "all" ? true : r.hw === curHw)
+  );
   rows.sort((a, b) => {{
     let va = a[sortKey], vb = b[sortKey];
     if (va == null) return 1; if (vb == null) return -1;
@@ -298,10 +313,10 @@ function renderBench() {{
     return sortAsc ? d : -d;
   }});
 
-  const cols = [["label","Model / Variant",false],["engine","Engine",false],["packGib","Pack (GiB)",true],["vramMib","VRAM (MiB)",true],["tps1","1-Slot (t/s)",true],["tps4","4-Slot (t/s)",true],["gsm","GSM8K-50",true],["he","HumanEval-50",true],["heTok","Mean HE Tok",true]];
+  const cols = [["label","Model / Variant",false],["hwLabel","Card / Memory",false],["engine","Engine",false],["packGib","Pack (GiB)",true],["vramMib","VRAM (MiB)",true],["tps1","1-Slot (t/s)",true],["tps4","4-Slot (t/s)",true],["gsm","GSM8K-50",true],["he","HumanEval-50",true],["heTok","Mean HE Tok",true]];
   let th = cols.map(([k, lbl, num]) => `<th class="${{num?'num':''}}" onclick="toggleSort('${{k}}')">${{lbl}}${{sortKey===k ? (sortAsc?' ▲':' ▼') : ''}}</th>`).join("");
   let tb = rows.map(r => `<tr class="${{r.tone ? 'tone-'+r.tone : ''}}">
-    <td>${{esc(r.label)}}</td><td>${{esc(r.engine)}}</td><td class="num">${{r.packGib.toFixed(2)}}</td><td class="num">${{r.vramMib}}</td>
+    <td>${{esc(r.label)}}</td><td>${{esc(r.hwLabel || r.hw || '—')}}</td><td>${{esc(r.engine)}}</td><td class="num">${{r.packGib.toFixed(2)}}</td><td class="num">${{r.vramMib}}</td>
     <td class="num">${{r.tps1.toFixed(1)}}</td><td class="num">${{r.tps4 != null ? r.tps4.toFixed(1) : esc(r.tps4Note || '—')}}</td>
     <td class="num">${{r.gsm.toFixed(1)}}%</td><td class="num">${{r.he.toFixed(1)}}%</td><td class="num">${{r.heTok}}</td></tr>`).join("");
   document.getElementById("bench-table").innerHTML = `<thead><tr>${{th}}</tr></thead><tbody>${{tb}}</tbody>`;
