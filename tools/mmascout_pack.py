@@ -327,7 +327,7 @@ def download_parallel(url: str, out_path: Path, workers: int = 32, start: int = 
     os.replace(tmp, out_path)
 
 
-def analyze_gguf_layers(tensors: list[dict]) -> dict:
+def analyze_gguf_layers(tensors: list[dict], max_blocks: int | None = None) -> dict:
     all_layers: set[int] = set()
     moe_layers: set[int] = set()
     ffn_layers: set[int] = set()
@@ -337,6 +337,8 @@ def analyze_gguf_layers(tensors: list[dict]) -> dict:
         if not m:
             continue
         L = int(m.group(1))
+        if max_blocks is not None and L >= max_blocks:
+            continue
         sub = m.group(2)
         all_layers.add(L)
         if "_exps." in sub or "exps.weight" in sub:
@@ -459,7 +461,10 @@ def splice_gguf_core(
 
     print(f"1. Reading base GGUF header: {base_path}", flush=True)
     hdr_buf, base_info = read_gguf_header(base_path)
-    an = analyze_gguf_layers(base_info["tensors"])
+    arch = base_info["kv"].get("general.architecture", "")
+    block_count = base_info["kv"].get(f"{arch}.block_count") if arch else None
+    max_blocks = int(block_count) if isinstance(block_count, int) and block_count > 0 else None
+    an = analyze_gguf_layers(base_info["tensors"], max_blocks=max_blocks)
     eff_scope = scope
     if eff_scope == "auto":
         eff_scope = "moe" if an["is_moe"] else "ffn"
@@ -652,6 +657,7 @@ def cmd_splice_gguf(args):
     local_bases: list[str] = []
     all_tensors: list[dict] = []
     shard_tensor_sets: list[set[str]] = []
+    max_blocks: int | None = None
     for idx, bsrc in enumerate(bases, 1):
         if is_url(bsrc):
             local_b = cache_dir / Path(bsrc.split("?")[0]).name
@@ -662,10 +668,15 @@ def cmd_splice_gguf(args):
             bsrc_local = bsrc
         local_bases.append(bsrc_local)
         _, binfo = read_gguf_header(bsrc_local)
+        if max_blocks is None:
+            arch = binfo["kv"].get("general.architecture", "")
+            bc = binfo["kv"].get(f"{arch}.block_count") if arch else None
+            if isinstance(bc, int) and bc > 0:
+                max_blocks = bc
         all_tensors.extend(binfo["tensors"])
         shard_tensor_sets.append({t["name"] for t in binfo["tensors"]})
 
-    an = analyze_gguf_layers(all_tensors)
+    an = analyze_gguf_layers(all_tensors, max_blocks=max_blocks)
     eff_scope = args.scope
     if eff_scope == "auto":
         eff_scope = "moe" if an["is_moe"] else "ffn"

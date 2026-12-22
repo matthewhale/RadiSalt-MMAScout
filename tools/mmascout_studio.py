@@ -235,6 +235,8 @@ def start_local_server(model_path: str, port: int = 8095, ctx: int = 32768, slot
                 "-ctk", "q8_0",
                 "-ctv", "q8_0",
                 "--fit", "on",
+                "--moe-cache-fit",
+                "--kv-unified",
                 "--jinja",
                 "--alias", mp.stem,
             ]
