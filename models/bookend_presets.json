@@ -113,23 +113,27 @@
     },
     {
       "id": "nemochonk-95b-iq2xxs-2l-mxfp4",
-      "name": "NemoChonk-Nano-95B IQ2_XXS + 2L MXFP4 Bookends (blk.3,4,36,37)",
+      "name": "NemoChonk-Nano-95B UD-IQ2_XXS + 2L Native BF16/MXFP4 (blk.3,4,36,37 + embed)",
       "format": "gguf",
       "arch": "nemochonk",
-      "base_quant": "IQ2_XXS",
-      "bookend_quant": "MXFP4",
+      "base_quant": "UD-IQ2_XXS",
+      "bookend_quant": "BF16/MXFP4",
       "bookends_per_end": 2,
       "layers": [3, 4, 36, 37],
-      "scope": "moe",
-      "est_size_gib": 29.8,
+      "scope": "all",
+      "est_size_gib": 27.7,
+      "prebuilt_hf": {
+        "repo": "FlopSterStudios/RadiSalt-MMAScout",
+        "path": "gguf/nemochonk-95b-ud-iq2xxs-2l/NemoChonk-Nano-95B-A7B-Preview-UD-IQ2_XXS-MXFP4-2L-MMAScout.gguf"
+      },
       "build": {
-        "base_url": "https://huggingface.co/Xylolabs/NemoChonk-Nano-95B-A7B-Preview-GGUF/resolve/main/NemoChonk-Nano-95B-A7B-Preview-IQ2_XXS.gguf",
+        "base_url": "https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF/resolve/main/NemoChonk-Nano-95B-A7B-Preview-UD-IQ2_XXS.gguf",
         "donor_urls": [
           "https://huggingface.co/Xylolabs/NemoChonk-Nano-95B-A7B-Preview-GGUF/resolve/main/MXFP4_MOE/NemoChonk-Nano-95B-A7B-Preview-MXFP4_MOE-00001-of-00002.gguf",
           "https://huggingface.co/Xylolabs/NemoChonk-Nano-95B-A7B-Preview-GGUF/resolve/main/MXFP4_MOE/NemoChonk-Nano-95B-A7B-Preview-MXFP4_MOE-00002-of-00002.gguf"
         ]
       },
-      "verified": "Higher-capacity 2.37 bpw base + native MXFP4 bookends (ready to build via 16-stream Range fetch)"
+      "verified": "98.0% GSM8K-50 (49/50) | 94.0% HumanEval-50 (47/50) | 100% IFEval | 43.9/123.5 t/s in 14.2 GiB VRAM (half size & 1.5x faster than 55 GiB MXFP4)"
     },
     {
       "id": "nemochonk-95b-iq2xs-2l-mxfp4",
