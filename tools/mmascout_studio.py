@@ -81,37 +81,44 @@ def _srv_log(msg: str):
 
 
 def _install_llama_server_win() -> str:
-    """Auto-download latest official llama.cpp Windows x64 CUDA 12.4 release + cudart into ~/MMAScout-Studio/bin."""
+    """Auto-download latest official llama.cpp Windows x64 CUDA release + cudart into ~/MMAScout-Studio/bin."""
     bin_dir = Path.home() / "MMAScout-Studio" / "bin"
     bin_dir.mkdir(parents=True, exist_ok=True)
     exe_path = bin_dir / "llama-server.exe"
     if exe_path.exists():
         return str(exe_path)
 
-    _srv_log("llama-server.exe not found locally — fetching latest official llama.cpp CUDA 12.4 release from GitHub...")
+    hw = detect_hardware()
+    prefer_cuda = "cuda-13.5" if hw.get("has_blackwell") else "cuda-12.4"
+    _srv_log(f"llama-server.exe not found locally — fetching latest official llama.cpp ({prefer_cuda}) from GitHub...")
     req = urllib.request.Request(
-        "https://api.github.com/repos/ggml-org/llama.cpp/releases/latest",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=10",
         headers={"User-Agent": "MMAScout-Studio/0.1.3"},
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
-        rel = json.loads(resp.read().decode("utf-8"))
-    assets = rel.get("assets") or []
+        rels = json.loads(resp.read().decode("utf-8"))
 
-    # Prefer CUDA 12.4 (works on Pascal 1080 Ti, Turing 2080 Ti, Ampere 3060/3080 Ti, Ada 40xx, and Blackwell 50xx!)
     bin_asset = None
     rt_asset = None
-    for a in assets:
-        n = a.get("name", "").lower()
-        if "bin-win-cuda-12.4-x64.zip" in n and not n.startswith("cudart"):
-            bin_asset = a
-        elif "cudart-llama-bin-win-cuda-12.4-x64.zip" in n:
-            rt_asset = a
-    if not bin_asset:
-        for a in assets:
-            n = a.get("name", "").lower()
-            if "bin-win-vulkan-x64.zip" in n or "bin-win-cpu-x64.zip" in n:
-                bin_asset = a
+    for rel in rels:
+        assets = rel.get("assets") or []
+        b_cand = None
+        r_cand = None
+        for tag in (prefer_cuda, "cuda-12.4", "vulkan"):
+            b_cand = None
+            r_cand = None
+            for a in assets:
+                n = a.get("name", "").lower()
+                if f"bin-win-{tag}-x64.zip" in n and not n.startswith("cudart"):
+                    b_cand = a
+                elif f"cudart-llama-bin-win-{tag}-x64.zip" in n:
+                    r_cand = a
+            if b_cand:
                 break
+        if b_cand:
+            bin_asset = b_cand
+            rt_asset = r_cand
+            break
     if not bin_asset:
         raise RuntimeError("Could not find a Windows x64 llama.cpp release asset on GitHub.")
 

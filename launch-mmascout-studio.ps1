@@ -57,7 +57,20 @@ if (-not $PyExe) {
     Remove-Item $pyZip -Force -ErrorAction SilentlyContinue
     $PyExe = $EmbedPy
 } else {
-    Write-Host "[2/2] Using Python: $PyExe" -ForegroundColor Green
+    Write-Host "[2/3] Using Python: $PyExe" -ForegroundColor Green
+}
+
+# 3. Auto-install llama-server.exe CUDA (12.4 for Pascal/Turing/Ampere/Ada, 13.5 for Blackwell) if missing
+$LlamaExe = Join-Path $StudioDir "bin\llama-server.exe"
+if (-not (Test-Path $LlamaExe) -and -not (Get-Command "llama-server.exe" -ErrorAction SilentlyContinue)) {
+    Write-Host "[3/3] Installing llama-server.exe CUDA engine into $StudioDir\bin ..." -ForegroundColor Yellow
+    try {
+        & $PyExe -c "import sys; sys.path.insert(0, r'$StudioDir\tools'); import mmascout_studio as s; p = s._install_llama_server_win(); print('Ready:', p)"
+    } catch {
+        Write-Host "  (Skipped auto-install of llama-server; Studio will retry on first Serve click)" -ForegroundColor DarkYellow
+    }
+} else {
+    Write-Host "[3/3] llama-server.exe ready." -ForegroundColor Green
 }
 
 Write-Host "`nLaunching MMAScout Studio at http://127.0.0.1:$Port/studio (press Ctrl+C to stop)..." -ForegroundColor Green
