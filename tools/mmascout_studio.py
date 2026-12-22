@@ -264,8 +264,21 @@ def find_basalt_engine() -> tuple[str | None, str | None]:
     return (w, str(Path(w).parent.parent)) if w else (None, None)
 
 
+def find_radiance_engine() -> str | None:
+    """Locate Radiance HIP binary (radiance.exe / radiance) for AMD Strix Halo / ROCm .rad models."""
+    candidates = [
+        REPO_ROOT / "engines" / "hip" / "build" / "bin" / ("radiance.exe" if os.name == "nt" else "radiance"),
+        REPO_ROOT / "engines" / "hip" / "bin" / ("radiance.exe" if os.name == "nt" else "radiance"),
+        Path(r"C:\Projects\MMAScout-Strix-Halo\build\bin\radiance.exe"),
+    ]
+    for p in candidates:
+        if p.exists():
+            return str(p)
+    return shutil.which("radiance") or shutil.which("radiance.exe")
+
+
 def start_local_server(model_path: str, port: int = 8095, ctx: int = 32768, slots: int = 4, open_browser: bool = True) -> dict:
-    """Start RadiSalt CUDA (for .basalt) or llama-server (for .gguf) on any stock OR MMAScout bookend model."""
+    """Start RadiSalt CUDA (.basalt), Radiance HIP (.rad), or llama-server (.gguf) on any stock OR MMAScout bookend model."""
     mp = Path(model_path)
     if not mp.exists():
         return {"ok": False, "error": f"Model file not found: {model_path}"}
@@ -277,6 +290,7 @@ def start_local_server(model_path: str, port: int = 8095, ctx: int = 32768, slot
             mp = cand1
 
     is_basalt = mp.suffix.lower() == ".basalt"
+    is_rad = mp.suffix.lower() == ".rad"
     stop_local_server()
     with _SRV_LOCK:
         _SRV_STATE["status"] = "starting"
@@ -285,12 +299,56 @@ def start_local_server(model_path: str, port: int = 8095, ctx: int = 32768, slot
         _SRV_STATE["port"] = int(port)
         _SRV_STATE["url"] = f"http://127.0.0.1:{int(port)}"
         mode_txt = "MMAScout Bookends" if _has_mmascout_bookends(mp.stem) else "Stock Quant (Engine Only)"
-        eng_txt = "RadiSalt CUDA (basalt)" if is_basalt else "llama.cpp (CUDA)"
+        eng_txt = "RadiSalt CUDA (basalt)" if is_basalt else ("RadiSalt HIP (Radiance)" if is_rad else "llama.cpp (CUDA)")
         _SRV_STATE["lines"] = [f"Preparing to launch {mp.stem} [{eng_txt} · {mode_txt}] on http://127.0.0.1:{int(port)} ..."]
         _SRV_STATE["error"] = ""
 
     def _runner():
         try:
+            if is_rad:
+                r_exe = find_radiance_engine()
+                if not r_exe:
+                    raise RuntimeError("radiance binary not found. Build engines/hip or place radiance on PATH.")
+                eff_slots = int(slots)
+                eff_ctx = int(ctx)
+                with _METRICS_LOCK:
+                    _ENGINE_METRICS["ctx"] = eff_ctx
+                    _ENGINE_METRICS["slots"] = eff_slots
+                cmd = [
+                    r_exe,
+                    "--model", str(mp),
+                    "--host", "127.0.0.1",
+                    "--port", str(int(port)),
+                    "--served-model-name", mp.stem,
+                ]
+                _srv_log(f"Launching RadiSalt HIP (Radiance): {' '.join(cmd)}")
+                proc = subprocess.Popen(
+                    cmd,
+                    cwd=str(Path(r_exe).parent),
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.STDOUT,
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                )
+                with _SRV_LOCK:
+                    _SRV_STATE["proc"] = proc
+                for line in proc.stdout:  # type: ignore[union-attr]
+                    s = line.rstrip()
+                    if s:
+                        _srv_log(s)
+                        if "listening" in s.lower() or "ready" in s.lower() or "loaded" in s.lower():
+                            with _SRV_LOCK:
+                                if _SRV_STATE["status"] == "starting":
+                                    _SRV_STATE["status"] = "running"
+                rc = proc.wait()
+                with _SRV_LOCK:
+                    if _SRV_STATE["proc"] is proc:
+                        _SRV_STATE["status"] = "stopped" if rc == 0 else "error"
+                        if rc != 0:
+                            _SRV_STATE["error"] = f"Radiance HIP exited with code {rc}"
+                return
+
             if is_basalt:
                 b_exe, b_root = find_basalt_engine()
                 if not b_exe:
@@ -1743,7 +1801,7 @@ function renderLocalModels() {
       </div>
       <h3 style="word-break:break-word; margin-top:6px;">${esc(m.name)}</h3>
       <div class="row" style="margin-top:auto; padding-top:8px; gap:6px;">
-        ${(m.format === 'gguf' || m.format === 'basalt') ? `<button class="btn" style="flex:1; min-width:95px; padding:6px 10px; background:#238636;" onclick="serveLocal(${idx})">Serve &amp; Chat</button>` : ''}
+        ${(m.format === 'gguf' || m.format === 'basalt' || m.format === 'rad') ? `<button class="btn" style="flex:1; min-width:95px; padding:6px 10px; background:#238636;" onclick="serveLocal(${idx})">Serve &amp; Chat</button>` : ''}
         ${!m.has_bookends && m.format !== 'safetensors' ? `<button class="btn sec" style="flex:1; min-width:95px; padding:6px 10px;" onclick="pickLocal(${idx}, 'base')">Add Bookends</button>` : ''}
         ${m.format !== 'safetensors' ? `<button class="btn sec" style="flex:0 0 auto; min-width:70px; padding:6px 10px;" onclick="pickLocal(${idx}, 'inspect')">Inspect</button>` : ''}
       </div>

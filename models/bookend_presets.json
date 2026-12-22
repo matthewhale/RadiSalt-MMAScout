@@ -3,6 +3,23 @@
   "description": "Verified MMAScout low-quant base + high-quant bookend presets for .basalt (RadiSalt CUDA), .rad (Strix Halo / ROCm), and .gguf (llama.cpp) models, tagged with hardware compatibility.",
   "presets": [
     {
+      "id": "qwen4-35b-df2-strix-halo-rad",
+      "name": "Qwen4-35B-A3B DF2 Hybrid (.rad — AMD Strix Halo / ROCm)",
+      "format": "rad",
+      "arch": "qwen4",
+      "supported_hw": ["amd-rocm"],
+      "base_quant": "DF2 Hybrid",
+      "bookend_quant": "MMAScout DF2",
+      "bookend_layers": "k8v4 KV + DFlash2 K=7",
+      "size_gib": 39.58,
+      "recommended_vram_gb": 48,
+      "verified": "14/14 AIME 2026 (problems 1-14) · Swarm-KV 262k ctx · Native Radiance HIP (libhalo WMMA)",
+      "published": {
+        "repo": "FlopSterStudios/RadiSalt-MMAScout",
+        "path": "amd/qwen4-35b-a3b-mmascout-df2/Qwen4-35B-A3B-MMAScout-DF2.rad"
+      }
+    },
+    {
       "id": "mistral5-nano-iq2xxs-2l-mxfp4-basalt",
       "name": "Mistral-5-Nano / NemoChonk 95B UD-IQ2_XXS + 2L MXFP4 (RadiSalt CUDA)",
       "format": "basalt",
