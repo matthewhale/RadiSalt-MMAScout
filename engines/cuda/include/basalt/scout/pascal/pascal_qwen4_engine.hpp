@@ -20,6 +20,8 @@ struct PascalEngineConfig {
     uint32_t kv_vram_pages     = 256;    // 256 * 64 = 16,384 tokens (~320 MiB FP16 KV)
     uint32_t vram_reserve_mib  = 1024;   // WDDM / driver safety margin on 11 GiB GTX 1080 Ti
     uint32_t max_expert_slots  = 0;      // 0 = auto-size from remaining free VRAM
+    bool     enable_mtp        = true;   // Native 1-layer Qwen4 MTP speculative decoding
+    int      mtp_draft_k       = 1;      // Speculative draft tokens per verify step (1..3, default: 1)
     bool     verbose           = true;
 };
 
@@ -40,6 +42,8 @@ struct PascalRunStats {
     uint64_t expert_vram_miss = 0;
     uint32_t kv_matched_pages = 0;
     uint32_t kv_new_pages     = 0;
+    uint64_t mtp_drafted      = 0;
+    uint64_t mtp_accepted     = 0;
 };
 
 struct DevTensor {
@@ -98,8 +102,21 @@ public:
     uint64_t expert_vram_slots() const { return expert_slots_.size(); }
     uint64_t expert_hits() const { return expert_hits_; }
     uint64_t expert_misses() const { return expert_misses_; }
+    bool     has_mtp() const { return mtp_ready_; }
 
 private:
+    struct MtpWeights {
+        DevTensor pre_fc_norm_emb, pre_fc_norm_hidden;
+        DevTensor fc_embedding, fc_hidden;
+        DevTensor hc_attn_norm, hc_attn_down, hc_attn_up, hc_attn_inject;
+        DevTensor hc_mlp_norm,  hc_mlp_down,  hc_mlp_up,  hc_mlp_inject;
+        DevTensor hc_mixer_norm, hc_mixer_down, hc_mixer_up;
+        DevTensor attn_q, attn_k, attn_v, attn_o;
+        DevTensor attn_q_norm, attn_k_norm;
+        DevTensor mlp_gate, mlp_sh_gate_inp;
+        DevTensor mlp_sh_gate, mlp_sh_up, mlp_sh_down;
+    };
+
     struct LayerWeights {
         bool is_qsa = false;
         // Hyper-connections (attn + ffn)
@@ -124,10 +141,20 @@ private:
     };
 
     bool upload_tensor(const std::string& name, DevTensor& dst, std::string& err);
+    bool load_mtp(std::string& err);
     bool init_expert_cache(std::string& err);
     bool ensure_expert_resident(int layer, int expert_id, int stage_slot, uint8_t*& d_blob_out, float nvfp4_scales_out[3], std::string& err);
     bool prepare_ple_token(int32_t token_id, std::string& err);
-    bool prepare_ple_batch(const int32_t* token_ids, int T, std::string& err);
+    bool prepare_ple_batch(const int32_t* token_ids, int T, bool save_spec_ckpts, std::string& err);
+    bool forward_batch_internal(const int32_t* token_ids, int start_pos, int T,
+                                const std::vector<uint32_t>& page_table,
+                                bool compute_last_logits,
+                                bool compute_all_logits,
+                                bool save_spec_ckpts,
+                                std::string& err);
+    void rollback_to_spec_ckpt(int ckpt_idx);
+    int32_t mtp_step(const float* d_R_in, int32_t next_tok, int pos, bool full_draft);
+    int32_t sample_from_logits(const float* d_logits_row, const SamplingParams& sp);
 
     PascalEngineConfig cfg_{};
     BasaltReader reader_;
@@ -247,6 +274,30 @@ private:
     std::unordered_map<uint64_t, std::pair<int, std::list<int>::iterator>> expert_map_;
     uint64_t expert_hits_   = 0;
     uint64_t expert_misses_ = 0;
+
+    // Native MTP Drafter + Multi-Step Speculative Verification Checkpoints (K = 1..3)
+    static constexpr int kMaxMtpK = 3;
+    bool       mtp_ready_             = false;
+    MtpWeights mtp_{};
+    uint8_t*   d_mtp_experts_         = nullptr; // All 256 Q2_0 experts resident in VRAM (~216 MiB)
+    uint64_t   mtp_expert_blob_bytes_ = 0;
+    uint16_t*  d_mtp_k_cache_         = nullptr; // [mtp_max_ctx_, n_head_kv, head_dim] FP16
+    uint16_t*  d_mtp_v_cache_         = nullptr;
+    int        mtp_max_ctx_           = 0;
+    float*     d_mtp_hn_              = nullptr; // [8192]
+    float*     d_mtp_h2_              = nullptr; // [8192]
+    float*     d_mtp_emb_             = nullptr; // [2048]
+    float*     d_mtp_en_              = nullptr; // [2048]
+    float*     d_mtp_e2_              = nullptr; // [2048]
+    float*     d_mtp_R_               = nullptr; // [8192]
+    float*     d_mtp_R_chain_         = nullptr; // [8192] previous chain step's R_mtp
+    float*     d_R_last_              = nullptr; // [8192] saved main-model post-L39 R
+    float*     d_R_prev_chunk_        = nullptr; // [8192] saved last R from previous prefill chunk
+    float*     d_logits_spec_         = nullptr; // [(kMaxMtpK + 1) * n_vocab] for T=K+1 verify
+    std::vector<float*> d_gdn_state_ckpt_[kMaxMtpK]; // kMaxMtpK checkpoints x 30 layers
+    std::vector<float*> d_gdn_conv_ckpt_[kMaxMtpK];
+    float*     d_ple_hist_ckpt_[kMaxMtpK] = {};
+    int32_t    ple_prev_ckpt_[kMaxMtpK][2] = {};
 };
 
 } // namespace basalt::scout::pascal

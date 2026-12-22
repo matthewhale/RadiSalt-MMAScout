@@ -188,4 +188,13 @@ void launch_moe_combine_sm61(const float* parts, const float* weights, const flo
 // Fast GPU Argmax for greedy decoding
 void launch_argmax_sm61(const float* logits, int32_t* out_id, int n_vocab, cudaStream_t stream = nullptr);
 
+// Native MTP drafter kernels (Q2_0 planar experts, HC broadcast add, linear FP16 KV cache)
+void launch_add_broadcast_hc_sm61(const float* h2, const float* e2, float* R_out, int hc, int n_embd, cudaStream_t stream = nullptr);
+void launch_q2_0_gate_up_swiglu_sm61(const uint8_t* expert_blob, const float* x, float* act, int H, int FF, cudaStream_t stream = nullptr);
+void launch_q2_0_down_sm61(const uint8_t* expert_blob, const float* act, float* out, int H, int FF, cudaStream_t stream = nullptr);
+void launch_linear_kv_append_sm61(uint16_t* k_cache, uint16_t* v_cache, const float* k_cur, const float* v_cur,
+                                  int pos, int n_head_kv, int head_dim, cudaStream_t stream = nullptr);
+void launch_linear_gqa_attn_sm61(const float* q, const uint16_t* k_cache, const uint16_t* v_cache,
+                                 int seq_len, int n_head, int n_head_kv, int head_dim, float* out, cudaStream_t stream = nullptr);
+
 } // namespace basalt::scout::pascal

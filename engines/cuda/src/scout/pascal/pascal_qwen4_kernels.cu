@@ -1720,4 +1720,212 @@ void launch_argmax_sm61(const float* logits, int32_t* out_id, int n_vocab, cudaS
     argmax_kernel<<<1, 512, 0, stream>>>(logits, out_id, n_vocab);
 }
 
+// ============================================================================
+// Native MTP Drafter Kernels (Q2_0 planar experts, HC broadcast, linear KV)
+// ============================================================================
+__global__ void add_broadcast_hc_kernel(const float* __restrict__ h2,
+                                        const float* __restrict__ e2,
+                                        float* __restrict__ R_out,
+                                        int hc, int n_embd) {
+    const int idx = blockIdx.x * blockDim.x + threadIdx.x;
+    const int total = hc * n_embd;
+    if (idx >= total) return;
+    R_out[idx] = h2[idx] + e2[idx % n_embd];
+}
+
+// Fused Q2_0 planar gate + up + SwiGLU: 1 warp per output row j in [0..FF-1].
+// Planar layout: [gate_codes(FF*H/4), up_codes(FF*H/4), down_codes(H*FF/4),
+//                 gate_scales(FF*H/64 u16), up_scales(FF*H/64 u16), down_scales(H*FF/64 u16)]
+__global__ void q2_0_gate_up_swiglu_kernel(const uint8_t* __restrict__ blob,
+                                           const float* __restrict__ x,
+                                           float* __restrict__ act,
+                                           int H, int FF) {
+    const int warp_id = (blockIdx.x * blockDim.x + threadIdx.x) >> 5;
+    const int lane    = threadIdx.x & 31;
+    if (warp_id >= FF) return;
+
+    const size_t row_gu = static_cast<size_t>(H) / 4;
+    const size_t row_d  = static_cast<size_t>(FF) / 4;
+    const size_t sc_gu  = static_cast<size_t>(H) / 64;
+
+    const uint8_t* gate_codes = blob + static_cast<size_t>(2 * warp_id)     * row_gu;
+    const uint8_t* up_codes   = blob + static_cast<size_t>(2 * warp_id + 1) * row_gu;
+    const size_t o_gu_scales  = static_cast<size_t>(2) * FF * row_gu + static_cast<size_t>(H) * row_d;
+    const uint16_t* gate_sc   = reinterpret_cast<const uint16_t*>(blob + o_gu_scales) + static_cast<size_t>(2 * warp_id)     * sc_gu;
+    const uint16_t* up_sc     = reinterpret_cast<const uint16_t*>(blob + o_gu_scales) + static_cast<size_t>(2 * warp_id + 1) * sc_gu;
+
+    float g_acc = 0.0f;
+    float u_acc = 0.0f;
+    // Each lane processes 64-weight blocks (16 code bytes = 1 fp16 scale) strided by 32
+    for (int blk = lane; blk < static_cast<int>(sc_gu); blk += 32) {
+        const float dg = f16_to_f32(gate_sc[blk]);
+        const float du = f16_to_f32(up_sc[blk]);
+        const uint8_t* gc = gate_codes + blk * 16;
+        const uint8_t* uc = up_codes   + blk * 16;
+        const float*   xb = x          + blk * 64;
+        float gs = 0.0f;
+        float us = 0.0f;
+        #pragma unroll
+        for (int j = 0; j < 16; ++j) {
+            const uint8_t gb = gc[j];
+            const uint8_t ub = uc[j];
+            const float x0 = xb[4 * j + 0];
+            const float x1 = xb[4 * j + 1];
+            const float x2 = xb[4 * j + 2];
+            const float x3 = xb[4 * j + 3];
+            gs += (static_cast<float>((gb >> 0) & 3) - 1.0f) * x0
+                + (static_cast<float>((gb >> 2) & 3) - 1.0f) * x1
+                + (static_cast<float>((gb >> 4) & 3) - 1.0f) * x2
+                + (static_cast<float>((gb >> 6) & 3) - 1.0f) * x3;
+            us += (static_cast<float>((ub >> 0) & 3) - 1.0f) * x0
+                + (static_cast<float>((ub >> 2) & 3) - 1.0f) * x1
+                + (static_cast<float>((ub >> 4) & 3) - 1.0f) * x2
+                + (static_cast<float>((ub >> 6) & 3) - 1.0f) * x3;
+        }
+        g_acc += dg * gs;
+        u_acc += du * us;
+    }
+    g_acc = warp_sum(g_acc);
+    u_acc = warp_sum(u_acc);
+    if (lane == 0) {
+        const float silu_g = g_acc / (1.0f + expf(-g_acc));
+        act[warp_id] = silu_g * u_acc;
+    }
+}
+
+// Q2_0 planar down projection: 1 warp per output row i in [0..H-1].
+// With FF = 512, sc_d = 8 blocks of 64 weights; each lane processes 16 weights (4 code bytes) = 2 lanes per 32-weight half-block.
+__global__ void q2_0_down_kernel(const uint8_t* __restrict__ blob,
+                                 const float* __restrict__ act,
+                                 float* __restrict__ out,
+                                 int H, int FF) {
+    const int warp_id = (blockIdx.x * blockDim.x + threadIdx.x) >> 5;
+    const int lane    = threadIdx.x & 31;
+    if (warp_id >= H) return;
+
+    const size_t row_gu = static_cast<size_t>(H) / 4;
+    const size_t row_d  = static_cast<size_t>(FF) / 4;
+    const size_t sc_gu  = static_cast<size_t>(H) / 64;
+    const size_t sc_d   = static_cast<size_t>(FF) / 64;
+
+    const size_t o_d_codes  = static_cast<size_t>(2) * FF * row_gu;
+    const size_t o_d_scales = o_d_codes + static_cast<size_t>(H) * row_d + static_cast<size_t>(2) * FF * sc_gu * 2;
+
+    const uint8_t*  dcodes = blob + o_d_codes + static_cast<size_t>(warp_id) * row_d;
+    const uint16_t* dsc    = reinterpret_cast<const uint16_t*>(blob + o_d_scales) + static_cast<size_t>(warp_id) * sc_d;
+
+    float acc = 0.0f;
+    // Process in 16-element sub-chunks (4 code bytes each): FF/16 = 32 sub-chunks -> 1 per lane!
+    const int n_sub = FF / 16;
+    for (int s = lane; s < n_sub; s += 32) {
+        const float d = f16_to_f32(dsc[s >> 2]);
+        const uint8_t* cb = dcodes + s * 4;
+        const float*   ab = act    + s * 16;
+        float partial = 0.0f;
+        #pragma unroll
+        for (int j = 0; j < 4; ++j) {
+            const uint8_t b = cb[j];
+            partial += (static_cast<float>((b >> 0) & 3) - 1.0f) * ab[4 * j + 0]
+                     + (static_cast<float>((b >> 2) & 3) - 1.0f) * ab[4 * j + 1]
+                     + (static_cast<float>((b >> 4) & 3) - 1.0f) * ab[4 * j + 2]
+                     + (static_cast<float>((b >> 6) & 3) - 1.0f) * ab[4 * j + 3];
+        }
+        acc += d * partial;
+    }
+    acc = warp_sum(acc);
+    if (lane == 0) {
+        out[warp_id] = acc;
+    }
+}
+
+__global__ void linear_kv_append_kernel(uint16_t* __restrict__ k_cache,
+                                        uint16_t* __restrict__ v_cache,
+                                        const float* __restrict__ k_cur,
+                                        const float* __restrict__ v_cur,
+                                        int pos, int n_head_kv, int head_dim) {
+    const int i = blockIdx.x * blockDim.x + threadIdx.x;
+    const int total = n_head_kv * head_dim;
+    if (i >= total) return;
+    const size_t dst = static_cast<size_t>(pos) * total + i;
+    k_cache[dst] = __half_as_ushort(__float2half(k_cur[i]));
+    v_cache[dst] = __half_as_ushort(__float2half(v_cur[i]));
+}
+
+__global__ void linear_gqa_attn_kernel(const float* __restrict__ q,
+                                       const uint16_t* __restrict__ k_cache,
+                                       const uint16_t* __restrict__ v_cache,
+                                       int seq_len, int n_head, int n_head_kv, int head_dim,
+                                       float* __restrict__ out) {
+    const int h = blockIdx.x;
+    const int d = threadIdx.x;
+    const int kv_h = h / (n_head / n_head_kv);
+    const float scale = rsqrtf(static_cast<float>(head_dim));
+    const float q_val = (d < head_dim) ? q[h * head_dim + d] * scale : 0.0f;
+    const int kv_stride_tok = n_head_kv * head_dim;
+
+    float m_max = -FLT_MAX;
+    float l_sum = 0.0f;
+    float o_acc = 0.0f;
+
+    __shared__ float s_reduce[32];
+    __shared__ float s_dot;
+
+    for (int t = 0; t < seq_len; ++t) {
+        const size_t base = static_cast<size_t>(t) * kv_stride_tok + static_cast<size_t>(kv_h) * head_dim;
+        const float k_val = (d < head_dim) ? f16_to_f32(k_cache[base + d]) : 0.0f;
+        float partial = warp_sum(q_val * k_val);
+        const int lane = d & 31;
+        if (lane == 0) s_reduce[d >> 5] = partial;
+        __syncthreads();
+        if (d < 32) {
+            float s = (d < 8) ? s_reduce[d] : 0.0f;
+            s = warp_sum(s);
+            if (d == 0) s_dot = s;
+        }
+        __syncthreads();
+
+        const float score   = s_dot;
+        const float new_max = fmaxf(m_max, score);
+        const float alpha   = expf(m_max - new_max);
+        const float p_wt    = expf(score - new_max);
+        const float v_val   = (d < head_dim) ? f16_to_f32(v_cache[base + d]) : 0.0f;
+
+        o_acc = o_acc * alpha + p_wt * v_val;
+        l_sum = l_sum * alpha + p_wt;
+        m_max = new_max;
+    }
+
+    if (d < head_dim) {
+        out[h * head_dim + d] = (l_sum > 0.0f) ? (o_acc / l_sum) : 0.0f;
+    }
+}
+
+void launch_add_broadcast_hc_sm61(const float* h2, const float* e2, float* R_out, int hc, int n_embd, cudaStream_t stream) {
+    const int total = hc * n_embd;
+    add_broadcast_hc_kernel<<<(total + 255) / 256, 256, 0, stream>>>(h2, e2, R_out, hc, n_embd);
+}
+
+void launch_q2_0_gate_up_swiglu_sm61(const uint8_t* expert_blob, const float* x, float* act, int H, int FF, cudaStream_t stream) {
+    constexpr int kWarpsPerBlock = 8;
+    const int blocks = (FF + kWarpsPerBlock - 1) / kWarpsPerBlock;
+    q2_0_gate_up_swiglu_kernel<<<blocks, kWarpsPerBlock * 32, 0, stream>>>(expert_blob, x, act, H, FF);
+}
+
+void launch_q2_0_down_sm61(const uint8_t* expert_blob, const float* act, float* out, int H, int FF, cudaStream_t stream) {
+    constexpr int kWarpsPerBlock = 8;
+    const int blocks = (H + kWarpsPerBlock - 1) / kWarpsPerBlock;
+    q2_0_down_kernel<<<blocks, kWarpsPerBlock * 32, 0, stream>>>(expert_blob, act, out, H, FF);
+}
+
+void launch_linear_kv_append_sm61(uint16_t* k_cache, uint16_t* v_cache, const float* k_cur, const float* v_cur,
+                                  int pos, int n_head_kv, int head_dim, cudaStream_t stream) {
+    const int total = n_head_kv * head_dim;
+    linear_kv_append_kernel<<<(total + 255) / 256, 256, 0, stream>>>(k_cache, v_cache, k_cur, v_cur, pos, n_head_kv, head_dim);
+}
+
+void launch_linear_gqa_attn_sm61(const float* q, const uint16_t* k_cache, const uint16_t* v_cache,
+                                 int seq_len, int n_head, int n_head_kv, int head_dim, float* out, cudaStream_t stream) {
+    linear_gqa_attn_kernel<<<n_head, 256, 0, stream>>>(q, k_cache, v_cache, seq_len, n_head, n_head_kv, head_dim, out);
+}
+
 } // namespace basalt::scout::pascal

@@ -349,11 +349,14 @@ int run_http_server(PascalQwen4Engine& engine, const std::string& host, int port
                 }
                 std::string text = engine.tokenizer().decode(out_ids);
                 double tok_s = st.decode_ms > 0.0 ? (st.generated_tokens * 1000.0 / st.decode_ms) : 0.0;
-                printf("[HTTP] prompt=%d tok (%.1f ms) | gen=%d tok (%.1f ms, %.2f tok/s) | exp_hit=%.1f%%\n",
+                printf("[HTTP] prompt=%d tok (%.1f ms) | gen=%d tok (%.1f ms, %.2f tok/s) | exp_hit=%.1f%% | mtp=%llu/%llu (%.1f%%)\n",
                        st.prompt_tokens, st.prefill_ms, st.generated_tokens, st.decode_ms, tok_s,
                        (st.expert_vram_hits + st.expert_vram_miss) > 0
                            ? (100.0 * st.expert_vram_hits / (st.expert_vram_hits + st.expert_vram_miss))
-                           : 0.0);
+                           : 0.0,
+                       (unsigned long long)st.mtp_accepted,
+                       (unsigned long long)st.mtp_drafted,
+                       st.mtp_drafted > 0 ? (100.0 * st.mtp_accepted / st.mtp_drafted) : 0.0);
                 fflush(stdout);
 
                 const char* fin_reason = (!out_ids.empty() && engine.tokenizer().is_stop_token(out_ids.back()))
@@ -400,6 +403,8 @@ void print_usage() {
            "  --temp <F>                   Sampling temperature (default: 0.0 greedy)\n"
            "  --kv-pages <N>               VRAM KV pages of 64 tokens (default: 256 = 16k ctx)\n"
            "  --vram-reserve <MiB>         VRAM reserve in MiB (default: 1024)\n"
+           "  --no-mtp                     Disable native 1-layer MTP speculative decoding\n"
+           "  --mtp-k <1..3>               MTP speculative draft depth K (default: 1)\n"
            "  --serve                      Start OpenAI-compatible HTTP server\n"
            "  --host <ip>                  HTTP host (default: 127.0.0.1)\n"
            "  --port <N>                   HTTP port (default: 8080)\n");
@@ -437,6 +442,8 @@ int main(int argc, char** argv) {
         else if (a == "--temp" && i + 1 < argc) sp.temperature = static_cast<float>(std::atof(argv[++i]));
         else if (a == "--kv-pages" && i + 1 < argc) cfg.kv_vram_pages = static_cast<uint32_t>(std::atoi(argv[++i]));
         else if (a == "--vram-reserve" && i + 1 < argc) cfg.vram_reserve_mib = static_cast<uint32_t>(std::atoi(argv[++i]));
+        else if (a == "--no-mtp") cfg.enable_mtp = false;
+        else if (a == "--mtp-k" && i + 1 < argc) cfg.mtp_draft_k = std::atoi(argv[++i]);
         else if (a == "-h" || a == "--help") { print_usage(); return 0; }
     }
 
@@ -514,5 +521,12 @@ int main(int argc, char** argv) {
            (unsigned long long)st.expert_vram_hits,
            (unsigned long long)(st.expert_vram_hits + st.expert_vram_miss),
            hit_pct, st.kv_matched_pages, st.kv_new_pages);
+    if (st.mtp_drafted > 0) {
+        printf("[MTP]   Accepted: %llu / %llu (%.1f%%) | Avg tokens/step: %.2f\n",
+               (unsigned long long)st.mtp_accepted,
+               (unsigned long long)st.mtp_drafted,
+               100.0 * st.mtp_accepted / st.mtp_drafted,
+               1.0 + static_cast<double>(st.mtp_accepted) / st.mtp_drafted);
+    }
     return 0;
 }

@@ -124,9 +124,14 @@ public:
     uint64_t expert_file_offset(int layer, int expert_id) const;
     uint64_t expert_blob_bytes(int layer) const;
 
+    // Native MTP drafter sections (mtp/dense, mtp/dense.index, mtp/experts)
+    bool has_mtp() const { return has_mtp_; }
+    const BasaltSection* mtp_experts_section() const { return find_section("mtp/experts"); }
+
 private:
     bool parse_meta_json(const std::string& json_str, std::string& err);
     bool parse_dense_index(const std::string& text, std::string& err);
+    bool parse_mtp_dense_index(const std::string& text, std::string& err);
     bool parse_experts_layout(const std::string& text, std::string& err);
 
     std::string path_;
@@ -134,6 +139,7 @@ private:
     void* file_handle_   = nullptr; // Windows HANDLE or FILE*
     void* map_handle_    = nullptr; // Windows FileMapping HANDLE
     const uint8_t* mapped_base_ = nullptr; // MapViewOfFile / mmap base pointer
+    bool has_mtp_        = false;
 
     std::vector<BasaltSection> sections_;
     std::unordered_map<std::string, size_t> section_map_;

@@ -419,6 +419,18 @@ bool BasaltReader::open(const std::string& path, std::string& err) {
         if (!parse_dense_index(didx_str, err)) return false;
     }
 
+    // Parse mtp/dense.index if present (native 1-layer Qwen4 MTP drafter)
+    has_mtp_ = false;
+    if (find_section("mtp/dense.index") && find_section("mtp/dense") && find_section("mtp/experts")) {
+        std::vector<uint8_t> midx_raw;
+        if (read_section("mtp/dense.index", midx_raw, err)) {
+            std::string midx_str(reinterpret_cast<const char*>(midx_raw.data()), midx_raw.size());
+            if (parse_mtp_dense_index(midx_str, err)) {
+                has_mtp_ = true;
+            }
+        }
+    }
+
     // Parse experts.layout if present
     if (find_section("experts.layout")) {
         std::vector<uint8_t> lay_raw;
@@ -753,6 +765,53 @@ bool BasaltReader::parse_dense_index(const std::string& text, std::string& err) 
         bt.file_offset = dense_sec->offset + file_off;
         bt.bytes       = file_bytes;
         tensors_[name] = std::move(bt);
+    }
+    return true;
+}
+
+bool BasaltReader::parse_mtp_dense_index(const std::string& text, std::string& err) {
+    const BasaltSection* mtp_sec = find_section("mtp/dense");
+    if (!mtp_sec) {
+        err = "mtp/dense.index present without mtp/dense section";
+        return false;
+    }
+    std::istringstream iss(text);
+    std::string line;
+    while (std::getline(iss, line)) {
+        if (line.empty() || line[0] == '#') continue;
+        std::istringstream ls(line);
+        std::string name, dtype;
+        uint64_t rows = 0, cols = 0, off = 0, bytes = 0;
+        if (!(ls >> name >> dtype >> rows >> cols >> off >> bytes)) continue;
+        if (bytes == 0) continue;
+        const std::string full_name = "mtp." + name;
+        if (tensors_.find(full_name) != tensors_.end()) continue;
+
+        uint32_t tid = GGML_F32;
+        std::string tname = "F32";
+        if (dtype == "q8_0") {
+            tid = GGML_Q8_0;
+            tname = "Q8_0";
+        } else if (dtype == "bf16") {
+            tid = GGML_BF16;
+            tname = "BF16";
+        } else if (dtype == "f16") {
+            tid = GGML_F16;
+            tname = "F16";
+        } else if (dtype == "f32") {
+            tid = GGML_F32;
+            tname = "F32";
+        } else {
+            continue;
+        }
+        BasaltTensor bt;
+        bt.name        = full_name;
+        bt.type_id     = tid;
+        bt.type_name   = tname;
+        bt.shape       = {cols, rows};
+        bt.file_offset = mtp_sec->offset + off;
+        bt.bytes       = bytes;
+        tensors_[full_name] = std::move(bt);
     }
     return true;
 }
