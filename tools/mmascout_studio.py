@@ -385,6 +385,8 @@ def start_local_server(model_path: str, port: int = 8095, ctx: int = 32768, slot
 
 def detect_hardware() -> dict:
     gpus = []
+    hw_tags: list[str] = []
+    has_amd_rocm = False
     try:
         out = subprocess.check_output(
             ["nvidia-smi", "--query-gpu=name,compute_cap,memory.total", "--format=csv,noheader"],
@@ -399,20 +401,98 @@ def detect_hardware() -> dict:
                     cap = float(parts[1])
                 except ValueError:
                     cap = 0.0
-                gpus.append({"name": parts[0], "compute_cap": parts[1], "vram": parts[2], "blackwell": cap >= 12.0})
+                if cap >= 12.0:
+                    tier = "nvidia-blackwell"
+                elif cap >= 9.0:
+                    tier = "nvidia-hopper"
+                elif cap >= 8.0:
+                    tier = "nvidia-ampere"
+                elif cap >= 7.5:
+                    tier = "nvidia-turing"
+                elif cap >= 6.0:
+                    tier = "nvidia-pascal"
+                else:
+                    tier = "nvidia-legacy"
+                if tier not in hw_tags:
+                    hw_tags.append(tier)
+                gpus.append({
+                    "vendor": "nvidia",
+                    "name": parts[0],
+                    "compute_cap": parts[1],
+                    "vram": parts[2],
+                    "tier": tier,
+                    "blackwell": cap >= 12.0,
+                })
     except Exception:
         pass
-    has_blackwell = any(g["blackwell"] for g in gpus)
-    rec = (
-        "Blackwell (sm_120/sm_121) detected — supports full RadiSalt CUDA (.basalt) AND GGUF bookend splicing."
-        if has_blackwell
-        else (
-            "Non-Blackwell NVIDIA GPU detected — use GGUF (.gguf) bookend splicing + llama-server CUDA (supports Pascal 1080/1080 Ti, Turing 2080 Ti, Ampere 3060/3080 Ti)."
-            if gpus
-            else "No NVIDIA GPU detected via nvidia-smi — you can still inspect, download, or splice .gguf / .rad / .basalt packs."
-        )
-    )
-    return {"gpus": gpus, "has_blackwell": has_blackwell, "recommendation": rec}
+
+    # Detect AMD ROCm / Strix Halo GPUs (for .rad compatibility)
+    try:
+        if os.name == "nt":
+            out = subprocess.check_output(
+                ["powershell", "-NoProfile", "-Command",
+                 "(Get-CimInstance Win32_VideoController | Where-Object { $_.Name -match 'AMD|Radeon' }).Name"],
+                text=True,
+                timeout=4,
+                stderr=subprocess.DEVNULL,
+            )
+            for line in out.strip().splitlines():
+                name = line.strip()
+                if name and not any(g["name"] == name for g in gpus):
+                    has_amd_rocm = True
+                    gpus.append({
+                        "vendor": "amd",
+                        "name": name,
+                        "compute_cap": "rocm",
+                        "vram": "unified/ROCm",
+                        "tier": "amd-rocm",
+                        "blackwell": False,
+                    })
+        else:
+            out = subprocess.check_output(["rocm-smi", "--showproductname"], text=True, timeout=4, stderr=subprocess.DEVNULL)
+            if "Radeon" in out or "Instinct" in out or "AMD" in out:
+                has_amd_rocm = True
+                gpus.append({
+                    "vendor": "amd",
+                    "name": "AMD ROCm GPU",
+                    "compute_cap": "rocm",
+                    "vram": "ROCm",
+                    "tier": "amd-rocm",
+                    "blackwell": False,
+                })
+    except Exception:
+        pass
+
+    if has_amd_rocm and "amd-rocm" not in hw_tags:
+        hw_tags.append("amd-rocm")
+    hw_tags.append("cpu")
+
+    has_blackwell = any(g.get("blackwell") for g in gpus)
+    supported_formats: list[str] = []
+    if has_blackwell:
+        supported_formats.append("basalt")
+    if has_amd_rocm:
+        supported_formats.append("rad")
+    supported_formats.append("gguf")
+
+    if has_blackwell:
+        rec = "Blackwell (sm_120/sm_121) detected — showing compatible RadiSalt CUDA (.basalt) and GGUF (.gguf) models."
+    elif has_amd_rocm and not any(g.get("vendor") == "nvidia" for g in gpus):
+        rec = "AMD ROCm / Strix Halo detected — showing compatible Radiance (.rad) and GGUF (.gguf) models."
+    elif any(g.get("vendor") == "nvidia" for g in gpus):
+        tiers = ", ".join(t for t in hw_tags if t.startswith("nvidia-"))
+        rec = f"NVIDIA ({tiers}) detected — showing compatible GGUF (.gguf) models for llama-server CUDA (Blackwell .basalt and AMD .rad packs are hidden)."
+    else:
+        rec = "No supported GPU detected — showing compatible GGUF (.gguf) CPU models."
+
+    return {
+        "gpus": gpus,
+        "has_blackwell": has_blackwell,
+        "has_amd_rocm": has_amd_rocm,
+        "hw_tags": hw_tags,
+        "supported_formats": supported_formats,
+        "recommendation": rec,
+    }
 
 
 def get_live_telemetry() -> dict:
@@ -775,14 +855,14 @@ def list_hf_repo_ggufs(url_or_repo: str) -> dict:
             continue
         rpath = item.get("path", "")
         low = rpath.lower()
-        if not (low.endswith(".gguf") or low.endswith(".basalt")):
+        if not (low.endswith(".gguf") or low.endswith(".basalt") or low.endswith(".rad")):
             continue
         if "mmproj" in low:
             continue
         size = int(item.get("size") or (item.get("lfs") or {}).get("size") or 0)
         resolve_url = f"https://huggingface.co/{repo_id}/resolve/{branch}/{urllib.parse.quote(rpath)}"
         fname = rpath.rsplit("/", 1)[-1]
-        fmt = "basalt" if low.endswith(".basalt") else "gguf"
+        fmt = "basalt" if low.endswith(".basalt") else ("rad" if low.endswith(".rad") else "gguf")
         m = _HF_SHARD_RE.match(fname) if fmt == "gguf" else None
         if m:
             folder = rpath.rsplit("/", 1)[0] + "/" if "/" in rpath else ""
@@ -791,7 +871,7 @@ def list_hf_repo_ggufs(url_or_repo: str) -> dict:
             shard_idx = int(m.group(2))
         else:
             gkey = rpath
-            display = fname[:-5] if low.endswith(".gguf") else fname[:-7]
+            display = fname[:-5] if low.endswith(".gguf") else (fname[:-4] if low.endswith(".rad") else fname[:-7])
             shard_idx = 1
 
         if gkey not in groups:
@@ -804,6 +884,8 @@ def list_hf_repo_ggufs(url_or_repo: str) -> dict:
         groups[gkey]["shards"].append((shard_idx, resolve_url, fname))
         groups[gkey]["total_bytes"] += size
 
+    hw = detect_hardware()
+    supported_fmts = set(hw.get("supported_formats") or ["gguf"])
     results = []
     for g in groups.values():
         g["shards"].sort(key=lambda x: x[0])
@@ -811,13 +893,14 @@ def list_hf_repo_ggufs(url_or_repo: str) -> dict:
         results.append({
             "name": g["name"],
             "format": g["format"],
+            "compatible": g["format"] in supported_fmts,
             "shard_count": len(urls),
             "size_gib": round(g["total_bytes"] / (1024 ** 3), 2),
             "urls": urls,
             "joined_urls": ", ".join(urls),
         })
-    results.sort(key=lambda x: (x["size_gib"], x["name"].lower()))
-    return {"ok": True, "repo_id": repo_id, "branch": branch, "models": results}
+    results.sort(key=lambda x: (not x["compatible"], x["size_gib"], x["name"].lower()))
+    return {"ok": True, "repo_id": repo_id, "branch": branch, "supported_formats": sorted(supported_fmts), "models": results}
 
 
 def run_inspect(path: str) -> dict:
@@ -1067,15 +1150,18 @@ STUDIO_HTML = r"""<!doctype html>
         <label>Default Output Folder</label>
         <input id="preset-out-dir" value="" />
       </div>
-      <div style="flex:0 0 220px;">
+      <div style="flex:0 0 280px;">
         <label>Filter Engine Format</label>
         <select id="preset-filter" onchange="renderPresets()">
-          <option value="all">All Formats (.basalt + .gguf)</option>
+          <option value="compatible" selected>Compatible with This Hardware (Recommended)</option>
           <option value="basalt">Basalt CUDA (.basalt — Blackwell / DGX Spark)</option>
-          <option value="gguf">GGUF (.gguf — 1080 / 2080 Ti / 3080 Ti / Any GPU)</option>
+          <option value="rad">Radiance HIP (.rad — AMD Strix Halo / ROCm)</option>
+          <option value="gguf">GGUF (.gguf — Any NVIDIA / AMD / CPU)</option>
+          <option value="all">Show All Formats (Includes Incompatible)</option>
         </select>
       </div>
     </div>
+    <div id="preset-compat-note" class="meta" style="margin-bottom:10px;"></div>
     <div id="preset-grid" class="grid"></div>
   </section>
 
@@ -1170,9 +1256,20 @@ STUDIO_HTML = r"""<!doctype html>
 </div>
 
 <script>
+let HW = { gpus: [], hw_tags: ['cpu'], supported_formats: ['gguf'], has_blackwell: false, has_amd_rocm: false };
 let PRESETS = [];
 let LOCAL_MODELS = [];
 let HF_MODELS = [];
+
+function isPresetCompatible(p) {
+  const fmts = HW.supported_formats || ['gguf'];
+  if (!fmts.includes(p.format)) return false;
+  if (Array.isArray(p.supported_hw) && p.supported_hw.length) {
+    const tags = HW.hw_tags || ['cpu'];
+    return p.supported_hw.some(t => tags.includes(t));
+  }
+  return true;
+}
 
 function esc(s) {
   return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1198,10 +1295,12 @@ async function init() {
     fetch('/api/mmascout/hardware').then(r => r.json()),
     fetch('/api/mmascout/presets').then(r => r.json()),
   ]);
+  HW = hw || HW;
   PRESETS = pr.presets || [];
-  const gpus = (hw.gpus || []).map(g => `${g.name} (sm_${g.compute_cap.replace('.','')}, ${g.vram})`).join(' · ') || 'None detected';
+  const gpus = (HW.gpus || []).map(g => `${g.name} (${g.vendor === 'nvidia' ? 'sm_' + String(g.compute_cap || '').replace('.','') : g.compute_cap}, ${g.vram})`).join(' · ') || 'None detected';
+  const fmtBadges = (HW.supported_formats || ['gguf']).map(f => `<span class="pill ${f === 'basalt' ? 'acc' : (f === 'rad' ? 'warn' : 'ok')}" style="margin-left:6px;">.${f}</span>`).join('');
   document.getElementById('hw-banner').innerHTML =
-    `<b>Detected Hardware:</b> ${esc(gpus)}<br><span style="color:${hw.has_blackwell ? '#3fb950' : '#d29922'}">${esc(hw.recommendation)}</span>`;
+    `<b>Detected Hardware:</b> ${esc(gpus)} ${fmtBadges}<br><span style="color:${HW.has_blackwell || HW.has_amd_rocm ? '#3fb950' : '#d29922'}">${esc(HW.recommendation)}</span>`;
   renderPresets();
   scanModels();
   pollJobs();
@@ -1530,21 +1629,45 @@ function pickLocal(idx, role) {
 function renderPresets() {
   const filt = document.getElementById('preset-filter').value;
   const grid = document.getElementById('preset-grid');
-  const items = PRESETS.filter(p => filt === 'all' || p.format === filt);
-  grid.innerHTML = items.map(p => `
-    <div class="card">
+  const note = document.getElementById('preset-compat-note');
+  const compatCount = PRESETS.filter(isPresetCompatible).length;
+  const hiddenCount = PRESETS.length - compatCount;
+  const items = PRESETS.filter(p => {
+    if (filt === 'compatible') return isPresetCompatible(p);
+    if (filt === 'all') return true;
+    return p.format === filt;
+  });
+  if (note) {
+    const fmts = (HW.supported_formats || ['gguf']).map(f => '.' + f).join(', ');
+    note.innerHTML = filt === 'compatible'
+      ? `Showing <b>${items.length}</b> preset(s) compatible with your hardware (<code>${esc(fmts)}</code>)${hiddenCount > 0 ? ` · <b>${hiddenCount}</b> incompatible format preset(s) hidden` : ''}.`
+      : `Showing <b>${items.length}</b> of ${PRESETS.length} preset(s) (filter: <code>${esc(filt)}</code>).`;
+  }
+  if (!items.length) {
+    grid.innerHTML = `<div class="card"><div class="meta">No presets match filter <b>${esc(filt)}</b> for your detected hardware (${esc((HW.supported_formats || []).join(', '))}).</div></div>`;
+    return;
+  }
+  grid.innerHTML = items.map(p => {
+    const ok = isPresetCompatible(p);
+    const pillCls = p.format === 'basalt' ? 'acc' : (p.format === 'rad' ? 'warn' : 'ok');
+    return `
+    <div class="card" style="${ok ? '' : 'opacity:0.65; border-style:dashed;'}">
       <div class="row" style="justify-content:space-between; align-items:center;">
-        <span class="pill ${p.format === 'basalt' ? 'acc' : 'ok'}">${p.format.toUpperCase()}</span>
+        <div>
+          <span class="pill ${pillCls}">${p.format.toUpperCase()}</span>
+          ${ok ? '' : '<span class="pill" style="color:#f85149; border-color:#f85149; margin-left:4px;">Incompatible HW</span>'}
+        </div>
         <span class="meta">~${p.est_size_gib} GiB · ${p.base_quant} + ${p.bookends_per_end}L ${p.bookend_quant}</span>
       </div>
       <h3>${p.name}</h3>
       <div class="meta">Preset ID: <code>${p.id}</code> · Layers: ${p.layers.length ? p.layers.join(',') : 'full'}</div>
       <div class="verified">${p.verified}</div>
       <div style="margin-top:auto; padding-top:8px;">
-        <button class="btn" onclick="buildPreset('${p.id}', '${p.format}')">${p.prebuilt_hf ? 'Download Published Pack' : 'Build / Splice Preset'}</button>
+        <button class="btn" ${ok ? '' : 'title="Warning: format does not match detected GPU"'} onclick="buildPreset('${p.id}', '${p.format}')">${p.prebuilt_hf ? 'Download Published Pack' : 'Build / Splice Preset'}</button>
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 }
 
 async function fetchHfRepo() {
@@ -1566,12 +1689,16 @@ async function fetchHfRepo() {
       st.innerHTML = `<span style="color:#f85149">${esc(r.error || 'Failed to fetch repo')}</span>`;
       return;
     }
-    HF_MODELS = r.models || [];
-    st.innerHTML = `Loaded <b>${HF_MODELS.length}</b> quant(s) from <b>${esc(r.repo_id)}</b> — click <b>Use as Base</b> or <b>Use as Donor</b> (multi-part shards are handled automatically!).`;
+    const allModels = r.models || [];
+    const compatModels = allModels.filter(m => m.compatible !== false);
+    const hidden = allModels.length - compatModels.length;
+    HF_MODELS = compatModels;
+    const fmts = (r.supported_formats || HW.supported_formats || ['gguf']).map(f => '.' + f).join(', ');
+    st.innerHTML = `Loaded <b>${HF_MODELS.length}</b> compatible model(s) (${esc(fmts)}) from <b>${esc(r.repo_id)}</b>${hidden > 0 ? ` · <span style="color:#d29922">${hidden} incompatible format file(s) hidden</span>` : ''} — click <b>Use as Base</b> or <b>Use as Donor</b>.`;
     grid.innerHTML = HF_MODELS.map((m, idx) => `
       <div class="card" style="padding:12px;">
         <div class="row" style="justify-content:space-between; align-items:center;">
-          <span class="pill ${m.format === 'basalt' ? 'acc' : 'ok'}">${esc(m.format.toUpperCase())}</span>
+          <span class="pill ${m.format === 'basalt' ? 'acc' : (m.format === 'rad' ? 'warn' : 'ok')}">${esc(m.format.toUpperCase())}</span>
           <span class="meta">${m.size_gib} GiB · ${m.shard_count > 1 ? m.shard_count + ' shards' : '1 file'}</span>
         </div>
         <h3 style="word-break:break-word; font-size:14px;">${esc(m.name)}</h3>
