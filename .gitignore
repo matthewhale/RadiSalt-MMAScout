@@ -37,6 +37,8 @@ engines/hip/cache/
 *.log
 *.err
 /logs/
+/drafts/
+benchmarks/results/harbor_tb/
 engines/hip/logs/
 docs/_crop_*
 docs/_orig_*

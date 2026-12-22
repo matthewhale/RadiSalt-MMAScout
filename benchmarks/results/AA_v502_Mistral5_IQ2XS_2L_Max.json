@@ -1,0 +1,18 @@
+{
+  "tag": "AA_v502_Mistral5_IQ2XS_2L_Max",
+  "pack": "E:\\Models\\basalt\\Mistral-5-Nano-Preview-IQ2_XS-2L-MXFP4-MMAScout.basalt",
+  "pack_gib": 37.99,
+  "effort": "max",
+  "vram_reserve_mib": 350,
+  "load_s": 52.1,
+  "vram_mib": 14966,
+  "simpleqa": {
+    "n": 100,
+    "correct": 1,
+    "abstain": 85,
+    "wrong": 14,
+    "accuracy_pct": 1.0,
+    "non_hallucination_pct": 86.0,
+    "wall_s": 139.4
+  }
+}

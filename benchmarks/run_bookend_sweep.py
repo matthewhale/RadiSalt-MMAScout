@@ -21,6 +21,7 @@ SERVE_CWD = r"C:\Projects\RadiSalt-MMAScout\engines\cuda"
 OUT_DIR = Path(r"C:\Projects\RadiSalt-MMAScout\benchmarks\results")
 PORT = 8089
 URL = f"http://127.0.0.1:{PORT}/v1/chat/completions"
+SKIP_AIME = False
 
 VARIANTS = [
     {
@@ -130,6 +131,54 @@ def query_vram_mib():
         return int(out.strip().splitlines()[0])
     except Exception:
         return None
+
+
+def query_ram_and_disk(port=None):
+    """Return dict with ram_used_gib, ram_total_gib, basalt_ram_gib, disk_spill_gib, disk_read_mbs."""
+    info = {
+        "ram_used_gib": None,
+        "ram_total_gib": None,
+        "basalt_ram_gib": None,
+        "disk_spill_gib": 0.0,
+        "disk_read_mbs": 0.0,
+    }
+    try:
+        import ctypes
+        class MEMORYSTATUSEX(ctypes.Structure):
+            _fields_ = [
+                ("dwLength", ctypes.c_ulong),
+                ("dwMemoryLoad", ctypes.c_ulong),
+                ("ullTotalPhys", ctypes.c_ulonglong),
+                ("ullAvailPhys", ctypes.c_ulonglong),
+                ("ullTotalPageFile", ctypes.c_ulonglong),
+                ("ullAvailPageFile", ctypes.c_ulonglong),
+                ("ullTotalVirtual", ctypes.c_ulonglong),
+                ("ullAvailVirtual", ctypes.c_ulonglong),
+                ("ullAvailExtendedVirtual", ctypes.c_ulonglong),
+            ]
+        m = MEMORYSTATUSEX()
+        m.dwLength = ctypes.sizeof(MEMORYSTATUSEX)
+        ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+        info["ram_total_gib"] = round(m.ullTotalPhys / (1024 ** 3), 2)
+        info["ram_used_gib"] = round((m.ullTotalPhys - m.ullAvailPhys) / (1024 ** 3), 2)
+    except Exception:
+        pass
+    try:
+        p = port or PORT
+        with urllib.request.urlopen(f"http://127.0.0.1:{p}/status", timeout=3) as r:
+            st = json.loads(r.read().decode("utf-8"))
+        eng = st.get("engine") or {}
+        hw = st.get("hardware") or {}
+        if eng.get("ram_experts_mib") is not None:
+            info["basalt_ram_gib"] = round(eng["ram_experts_mib"] / 1024.0, 2)
+        spill = eng.get("spill") or {}
+        if spill.get("bytes"):
+            info["disk_spill_gib"] = round(spill["bytes"] / (1024 ** 3), 2)
+        if hw.get("disk_read_mb") is not None:
+            info["disk_read_mbs"] = round(float(hw["disk_read_mb"]), 1)
+    except Exception:
+        pass
+    return info
 
 
 def start_server(pack_path, alias):
@@ -271,7 +320,14 @@ def eval_variant(v):
     proc, log_f, load_s = start_server(v["pack"], tag)
     try:
         vram_mib = query_vram_mib()
-        print(f"  Ready in {load_s}s | VRAM={vram_mib} MiB", flush=True)
+        mem_info = query_ram_and_disk(PORT)
+        print(
+            f"  Ready in {load_s}s | VRAM={vram_mib} MiB | "
+            f"RAM={mem_info['ram_used_gib']}/{mem_info['ram_total_gib']} GiB "
+            f"(experts={mem_info['basalt_ram_gib']} GiB) | "
+            f"Disk={pack_gib} GiB (spill={mem_info['disk_spill_gib']} GiB)",
+            flush=True,
+        )
 
         # 1. Throughput (1-slot & 4-slot, 256 tok)
         tp_prompt = "Write a detailed technical essay explaining how GPU memory hierarchies (L1, L2, HBM, PCIe, host DRAM, NVMe) interact during sparse MoE inference."
@@ -350,26 +406,30 @@ def eval_variant(v):
         print(f"  HumanEval-50: {he_ok}/50 ({round(100*he_ok/50, 1)}%) | mean_tok={he_mean_tok} | wall={he_wall}s", flush=True)
 
         # 5. AIME 2026 first 10 problems (temp=0, max_tokens=32768, 2-slot concurrent)
-        aime_rows = [json.loads(l) for l in open(r"E:\Projects\InferenceWork\sweep\data\aime2026.jsonl", encoding="utf-8") if l.strip()][:10]
+        if SKIP_AIME:
+            aime_ok, aime_trunc, aime_mean_tok, aime_wall, aime_res = 0, 0, 0.0, 0.0, []
+            print("  AIME-10: skipped (SKIP_AIME=True)", flush=True)
+        else:
+            aime_rows = [json.loads(l) for l in open(r"E:\Projects\InferenceWork\sweep\data\aime2026.jsonl", encoding="utf-8") if l.strip()][:10]
 
-        def eval_aime(iv):
-            idx, row = iv
-            exp = str(row["answer"]).strip()
-            pid = f"aime2026-{row.get('id', idx+1):02d}"
-            p = f"Solve this AIME problem. Put your final integer answer in \\boxed{{}}.\n\n{row['problem']}"
-            c, r, tok, fin, dt = call_llm(tag, p, max_tokens=32768, temp=0.0)
-            got = extract_aime_int((c or "") + "\n" + (r or ""))
-            ok = got is not None and int(got) == int(exp)
-            return {"id": pid, "ok": ok, "exp": exp, "got": got, "tok": tok, "finish": fin, "s": round(dt, 2)}
+            def eval_aime(iv):
+                idx, row = iv
+                exp = str(row["answer"]).strip()
+                pid = f"aime2026-{row.get('id', idx+1):02d}"
+                p = f"Solve this AIME problem. Put your final integer answer in \\boxed{{}}.\n\n{row['problem']}"
+                c, r, tok, fin, dt = call_llm(tag, p, max_tokens=32768, temp=0.0)
+                got = extract_aime_int((c or "") + "\n" + (r or ""))
+                ok = got is not None and int(got) == int(exp)
+                return {"id": pid, "ok": ok, "exp": exp, "got": got, "tok": tok, "finish": fin, "s": round(dt, 2)}
 
-        t_a = time.perf_counter()
-        with ThreadPoolExecutor(max_workers=2) as ex:
-            aime_res = list(ex.map(eval_aime, enumerate(aime_rows)))
-        aime_wall = round(time.perf_counter() - t_a, 2)
-        aime_ok = sum(1 for x in aime_res if x["ok"])
-        aime_trunc = sum(1 for x in aime_res if x["finish"] == "length")
-        aime_mean_tok = round(sum(x["tok"] for x in aime_res) / len(aime_res), 1)
-        print(f"  AIME-10: {aime_ok}/10 ({round(100*aime_ok/10, 1)}%) | trunc={aime_trunc} | mean_tok={aime_mean_tok} | wall={aime_wall}s", flush=True)
+            t_a = time.perf_counter()
+            with ThreadPoolExecutor(max_workers=2) as ex:
+                aime_res = list(ex.map(eval_aime, enumerate(aime_rows)))
+            aime_wall = round(time.perf_counter() - t_a, 2)
+            aime_ok = sum(1 for x in aime_res if x["ok"])
+            aime_trunc = sum(1 for x in aime_res if x["finish"] == "length")
+            aime_mean_tok = round(sum(x["tok"] for x in aime_res) / len(aime_res), 1)
+            print(f"  AIME-10: {aime_ok}/10 ({round(100*aime_ok/10, 1)}%) | trunc={aime_trunc} | mean_tok={aime_mean_tok} | wall={aime_wall}s", flush=True)
 
         result = {
             "tag": tag,
@@ -379,6 +439,7 @@ def eval_variant(v):
             "mxfp8_layers": v["mxfp8_layers"],
             "pack_gib": pack_gib,
             "vram_mib": vram_mib,
+            "memory": mem_info,
             "load_s": load_s,
             "throughput": {"one_slot_tps": tps_1slot, "four_slot_agg_tps": tps_4slot},
             "ifeval": {"passed": if_ok, "total": 4, "pct": round(100 * if_ok / 4, 1), "items": if_items},

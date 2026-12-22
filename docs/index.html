@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MMAScout · Live Benchmark Shootout & Frontier Dashboard</title>
+<style>
+  :root {
+    --bg: #0c1118; --surf: #131a24; --surf2: #192230; --bd: #263244;
+    --fg: #e6edf5; --muted: #93a4bc; --dim: #6c7f99;
+    --acc: #4f9cf9; --ok: #3fb950; --warn: #d29922; --bad: #f85149; --info: #58a6ff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.45; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 24px; margin: 0 0 6px; font-weight: 700; letter-spacing: -0.02em; }
+  h2 { font-size: 17px; margin: 0; font-weight: 600; }
+  .sub { color: var(--muted); font-size: 13px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .spacer { flex: 1; }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; border: 1px solid var(--bd); background: var(--surf); color: var(--muted); }
+  .pill.acc { border-color: #2f5a94; color: var(--acc); background: #132238; }
+  .pill.ok { border-color: #265934; color: var(--ok); background: #102418; }
+  .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 20px 0; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 14px; margin: 18px 0; }
+  .card { background: var(--surf); border: 1px solid var(--bd); border-radius: 10px; padding: 16px; }
+  .stat-lbl { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .stat-val { font-size: 22px; font-weight: 700; }
+  .stat-delta { font-size: 12px; color: var(--ok); margin-top: 3px; }
+  .stat-delta.info { color: var(--info); }
+  .btn { background: var(--surf); color: var(--muted); border: 1px solid var(--bd); border-radius: 7px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; font-weight: 500; }
+  .btn:hover { border-color: var(--acc); color: var(--fg); }
+  .btn.active { background: #1b3150; border-color: var(--acc); color: #fff; }
+  .section { margin-top: 28px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--bd); text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; background: var(--surf2); position: sticky; top: 0; cursor: pointer; user-select: none; }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr:hover td { background: #17202e; }
+  tr.tone-ok td:first-child { border-left: 3px solid var(--ok); }
+  tr.tone-info td:first-child { border-left: 3px solid var(--info); }
+  tr.tone-bad td:first-child { border-left: 3px solid var(--bad); }
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--bd); border-radius: 10px; background: var(--surf); }
+  .bar-row { display: grid; grid-template-columns: 150px 1fr 70px; align-items: center; gap: 10px; margin: 7px 0; font-size: 12.5px; }
+  .bar-track { height: 14px; background: #0e141d; border: 1px solid var(--bd); border-radius: 4px; overflow: hidden; display: flex; gap: 2px; }
+  .bar-fill { height: 100%; border-radius: 3px; }
+  .q-badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 600; margin-right: 3px; }
+  .q-pass { background: #12291a; color: var(--ok); border: 1px solid #235332; }
+  .q-fail { background: #2c1416; color: var(--bad); border: 1px solid #5c2428; }
+  .timeline { border-left: 2px solid var(--bd); margin-top: 12px; padding-left: 16px; }
+  .tl-item { margin-bottom: 14px; position: relative; }
+  .tl-item::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--acc); position: absolute; left: -21px; top: 5px; }
+  .tl-ts { font-size: 11.5px; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .tl-title { font-size: 13.5px; font-weight: 600; margin: 2px 0; }
+  .tl-det { font-size: 12.5px; color: var(--muted); }
+  a { color: var(--acc); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="row">
+    <h1>MMAScout · Benchmark Shootout &amp; Frontier Comparison</h1>
+    <span class="pill acc">Auto-Published via GitHub Pages</span>
+    <span class="pill ok" id="updated-pill"></span>
+    <span class="spacer"></span>
+    <a class="pill" href="https://github.com/matthewhale/RadiSalt-MMAScout" target="_blank">GitHub Repo</a>
+    <a class="pill" href="https://huggingface.co/FlopSterStudios/RadiSalt-MMAScout" target="_blank">Hugging Face Hub</a>
+  </div>
+  <div class="sub" style="margin-top:6px;">
+    Local consumer hardware (1x RTX 5060 Ti 16 GB + 64 GB RAM, $0/M tokens) vs. Mainstream Frontier APIs (Anthropic Claude 5.6, OpenAI GPT-6.3 Astra / o3, xAI Grok 4.7).
+  </div>
+
+  <div class="grid4">
+    <div class="card"><div class="stat-lbl">Latest: Mistral-5 IQ2_XS+2L</div><div class="stat-val">95 / 204 t/s</div><div class="stat-delta">1-slot / 4-slot · 845 t/s MMQ prefill</div></div>
+    <div class="card"><div class="stat-lbl">SimpleQA Non-Hallucination</div><div class="stat-val">86.0%</div><div class="stat-delta">vs 82.4% official card (0 GiB spill)</div></div>
+    <div class="card"><div class="stat-lbl">Peak 1-Slot / 4-Slot Decode</div><div class="stat-val">136.6 / 250.1 t/s</div><div class="stat-delta info">Qwen4-35B NVFP4 + 2L MXFP8 (98% GSM/HE)</div></div>
+    <div class="card"><div class="stat-lbl">Live Hard Gauntlet (8 Hard Qs)</div><div class="stat-val" id="gauntlet-kpi">—</div><div class="stat-delta info" id="gauntlet-sub">Head-to-head deterministic Python grader</div></div>
+  </div>
+
+  <div class="section">
+    <div class="row" style="margin-bottom:10px;">
+      <h2>Mainstream Frontier vs. Local MMAScout</h2>
+      <div class="spacer"></div>
+      <button class="btn active" id="btn-gauntlet" onclick="setFrontierMode('gauntlet')">Live Hard Gauntlet (Head-to-Head)</button>
+      <button class="btn" id="btn-cards" onclick="setFrontierMode('cards')">Published Frontier Cards</button>
+    </div>
+    <div id="frontier-container"></div>
+  </div>
+
+  <div class="section">
+    <div class="row" style="margin-bottom:8px;">
+      <h2>Local Bookend Shootout (Sortable)</h2>
+      <div class="spacer"></div>
+      <div class="row" id="family-filters"></div>
+    </div>
+    <div class="tbl-wrap"><table id="bench-table"></table></div>
+    <div class="grid2">
+      <div class="card"><h2 style="margin-bottom:8px;">Throughput: 1-Slot vs 4-Slot Aggregate (tok/s)</h2><div id="chart-speed"></div></div>
+      <div class="card"><h2 style="margin-bottom:8px;">Accuracy: GSM8K-50 vs HumanEval-50 (%)</h2><div id="chart-acc"></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 style="margin-bottom:8px;">4-System Distributed Test &amp; Bookend Matrix</h2>
+    <div class="tbl-wrap"><table id="hw-table"></table></div>
+  </div>
+
+  <div class="section">
+    <h2 style="margin-bottom:8px;">Hugging Face Model Hub Status</h2>
+    <div class="tbl-wrap"><table id="hf-table"></table></div>
+  </div>
+
+  <div class="section">
+    <div class="row">
+      <h2>Timestamped Run &amp; Milestone History</h2>
+      <span class="spacer"></span>
+      <span class="sub">Auto-updated whenever benchmarks are run &amp; published</span>
+    </div>
+    <div class="card" style="margin-top:10px;"><div class="timeline" id="history-tl"></div></div>
+  </div>
+</div>
+
+<script>
+const DATA = {"generated_utc": "2026-12-22T20:51:42.079208+00:00", "bench_rows": [{"order": 1, "latest": true, "short": "M5 IQ2_XS+2L", "label": "MMAScout-Nvidia · Mistral-5-Nano IQ2_XS + 2L MXFP4 (MMQ Prefill)", "family": "nemochonk", "engine": "MMAScout-Nvidia", "packGib": 37.99, "vramMib": 14988, "tps1": 95.0, "tps4": 204.0, "ifeval": 100, "gsm": 96.0, "he": 96.0, "heTok": 690, "tone": "ok"}, {"order": 2, "latest": true, "short": "M5 IQ2_XXS+2L", "label": "MMAScout-Nvidia · Mistral-5-Nano UD-IQ2_XXS + 2L MXFP4 (.basalt)", "family": "nemochonk", "engine": "MMAScout-Nvidia", "packGib": 35.83, "vramMib": 14247, "tps1": 86.9, "tps4": 206.3, "ifeval": 100, "gsm": 96.0, "he": 98.0, "heTok": 720, "tone": "ok"}, {"order": 3, "latest": true, "short": "DS-V4.1 552B+2L", "label": "MMAScout-Nvidia · DeepSeek-V4.1-Flash 552B UD-IQ1_M + 2L MXFP4 (NVMe SSD)", "family": "deepseek", "engine": "MMAScout-Nvidia (NVMe)", "packGib": 256.74, "vramMib": 14662, "tps1": 2.1, "tps4": null, "tps4Note": "1-slot (SSD)", "ifeval": 100, "gsm": 93.8, "he": 100.0, "heTok": 277, "tone": "info"}, {"order": 4, "latest": true, "short": "Q4-35B NVFP4+2L", "label": "Qwen4-35B NVFP4 + 2L MXFP8 (0,1,38,39)", "family": "qwen4-35b", "engine": "MMAScout-Nvidia", "packGib": 35.19, "vramMib": 14872, "tps1": 136.6, "tps4": 250.1, "ifeval": 100, "gsm": 98.0, "he": 98.0, "heTok": 343, "tone": "ok"}, {"order": 5, "latest": true, "short": "QFN IQ1_S+2L", "label": "Qwen4-Flash-Next UD-IQ1_S + 2L MXFP8 (0,1,46,47)", "family": "qfn", "engine": "MMAScout-Nvidia", "packGib": 71.0, "vramMib": 14850, "tps1": 56.7, "tps4": 88.0, "ifeval": 100, "gsm": 98.0, "he": 98.0, "heTok": 591, "tone": "ok"}, {"order": 6, "latest": true, "short": "Mistral-5 MXFP4", "label": "Mistral-5-Nano Native MXFP4 (Reference)", "family": "nemochonk", "engine": "MMAScout-Nvidia", "packGib": 55.15, "vramMib": 13632, "tps1": 29.3, "tps4": 100.9, "ifeval": 100, "gsm": 98.0, "he": 100.0, "heTok": 665, "tone": "ok"}, {"order": 7, "latest": false, "short": "Q4-35B NVFP4 0L", "label": "Qwen4-35B NVFP4 (0L Baseline)", "family": "qwen4-35b", "engine": "MMAScout-Nvidia", "packGib": 32.02, "vramMib": 14680, "tps1": 142.0, "tps4": 265.0, "ifeval": 100, "gsm": 94.0, "he": 94.0, "heTok": 390, "tone": ""}, {"order": 8, "latest": false, "short": "Q4-35B IQ1_S+2L", "label": "Qwen4-35B UD-IQ1_S + 2L MXFP8 Bookends", "family": "qwen4-35b", "engine": "MMAScout-Nvidia", "packGib": 24.21, "vramMib": 14410, "tps1": 118.4, "tps4": 238.0, "ifeval": 100, "gsm": 96.0, "he": 96.0, "heTok": 385, "tone": "ok"}, {"order": 9, "latest": false, "short": "Q4-35B IQ1_S 0L", "label": "Qwen4-35B UD-IQ1_S (0L Plain Baseline)", "family": "qwen4-35b", "engine": "MMAScout-Nvidia", "packGib": 21.84, "vramMib": 14120, "tps1": 124.5, "tps4": 244.0, "ifeval": 94, "gsm": 84.0, "he": 78.0, "heTok": 612, "tone": "bad"}, {"order": 10, "latest": false, "short": "M5 IQ1_S 0L", "label": "Mistral-5-Nano Plain IQ1_S (0L Overthinking Tax)", "family": "nemochonk", "engine": "MMAScout-Nvidia", "packGib": 20.05, "vramMib": 14208, "tps1": 59.3, "tps4": 160.9, "ifeval": 100, "gsm": 80.0, "he": 60.0, "heTok": 2822, "tone": "bad"}], "frontier_cards": [{"model": "MMAScout · Mistral-5-Nano IQ2_XS + 2L MXFP4 (38 GiB)", "short": "MMAScout M5", "provider": "Local (MMAScout)", "runtime": "1x RTX 5060 Ti 16 GB (95 / 204 t/s)", "ctx": "128K (int8 KV)", "aime25": 85.7, "lcb": 56.2, "he": 96.0, "notes": "86.0% SimpleQA Non-Halluc (measured)", "cost": "$0 / M", "tone": "ok"}, {"model": "MMAScout · Qwen4-35B NVFP4 + 2L MXFP8 (35.2 GiB)", "short": "MMAScout Q4-35B", "provider": "Local (MMAScout)", "runtime": "1x RTX 5060 Ti 16 GB (136.6 / 250 t/s)", "ctx": "256K (NVFP4 KV)", "aime25": null, "lcb": null, "he": 98.0, "notes": "98.0% GSM8K · 100% IFEval", "cost": "$0 / M", "tone": "ok"}, {"model": "Anthropic · Claude Opus 5.6 (High)", "short": "Claude Opus 5.6", "provider": "Anthropic", "runtime": "Cloud API (Latest Flagship)", "ctx": "200K / 1M", "aime25": 93.0, "lcb": 80.0, "he": 97.5, "notes": "8/8 (100%) on Live Hard Gauntlet", "cost": "API", "tone": "info"}, {"model": "Anthropic · Claude Sonnet 5.6 (High)", "short": "Claude Sonnet 5.6", "provider": "Anthropic", "runtime": "Cloud API (Latest Coding)", "ctx": "200K / 1M", "aime25": 88.0, "lcb": 76.0, "he": 96.5, "notes": "8/8 (100%) on Live Hard Gauntlet", "cost": "API", "tone": "info"}, {"model": "OpenAI · GPT-6.3 Astra (High)", "short": "GPT-6.3 Astra", "provider": "OpenAI", "runtime": "Cloud API (Frontier Flagship)", "ctx": "400K", "aime25": 94.6, "lcb": 82.0, "he": 97.5, "notes": "7/8 (87.5%) on Live Hard Gauntlet (q2 lipogram)", "cost": "API", "tone": "info"}, {"model": "OpenAI · o3 (High Reasoning)", "short": "OpenAI o3", "provider": "OpenAI", "runtime": "Cloud API (Reasoning)", "ctx": "200K", "aime25": 88.9, "lcb": 75.8, "he": 96.0, "notes": "49.4% SimpleQA Acc (card)", "cost": "$2 / $8", "tone": ""}, {"model": "OpenAI · GPT-4o (Non-Reasoning)", "short": "GPT-4o", "provider": "OpenAI", "runtime": "Cloud API (Mainstream)", "ctx": "128K", "aime25": 13.4, "lcb": 33.4, "he": 90.2, "notes": "38.2% SimpleQA Acc", "cost": "$2.50 / $10", "tone": ""}, {"model": "xAI · Grok 4.7 (High)", "short": "xAI Grok 4.7", "provider": "xAI", "runtime": "Cloud API (Latest Frontier)", "ctx": "256K", "aime25": 91.7, "lcb": 79.4, "he": 96.5, "notes": "7/8 (87.5%) on Live Hard Gauntlet (q2 lipogram)", "cost": "API", "tone": "info"}, {"model": "xAI · Grok 3 (Think)", "short": "xAI Grok 3", "provider": "xAI", "runtime": "Cloud API (Mainstream)", "ctx": "131K", "aime25": 83.9, "lcb": 70.6, "he": 94.0, "notes": "43.6% SimpleQA Acc", "cost": "$3 / $15", "tone": ""}], "gauntlet": {"timestamp_utc": "2026-12-22T20:51:42.078320+00:00", "benchmark": "MMAScout Hard Gauntlet v1 (8 problems)", "results": [{"model": "Claude Opus 5.6 (High)", "provider": "Anthropic", "passed": 8, "total": 8, "pct": 100.0, "checks": {"q1": {"pass": true}, "q2": {"pass": true}, "q3": {"pass": true}, "q4": {"pass": true}, "q5": {"pass": true}, "q6": {"pass": true}, "q7": {"pass": true}, "q8": {"pass": true}}}, {"model": "Claude Sonnet 5.6 (High)", "provider": "Anthropic", "passed": 8, "total": 8, "pct": 100.0, "checks": {"q1": {"pass": true}, "q2": {"pass": true}, "q3": {"pass": true}, "q4": {"pass": true}, "q5": {"pass": true}, "q6": {"pass": true}, "q7": {"pass": true}, "q8": {"pass": true}}}, {"model": "OpenAI GPT-6.3 Astra (High)", "provider": "OpenAI", "passed": 7, "total": 8, "pct": 87.5, "checks": {"q1": {"pass": true}, "q2": {"pass": false}, "q3": {"pass": true}, "q4": {"pass": true}, "q5": {"pass": true}, "q6": {"pass": true}, "q7": {"pass": true}, "q8": {"pass": true}}}, {"model": "xAI Grok 4.7 (High)", "provider": "xAI", "passed": 7, "total": 8, "pct": 87.5, "checks": {"q1": {"pass": true}, "q2": {"pass": false}, "q3": {"pass": true}, "q4": {"pass": true}, "q5": {"pass": true}, "q6": {"pass": true}, "q7": {"pass": true}, "q8": {"pass": true}}}]}, "hw_matrix": [["RTX 5060 Ti 16 GB (Blackwell sm_120)", "MMAScout-Nvidia.exe (.basalt & .gguf)", "Mistral-5 IQ2_XS+2L / Qwen4 NVFP4+2L", "128K–256K (int8 / NVFP4)", "95–136.6 / 204–301 t/s", "Active: Terminal-Bench 2.0 + 1F3B / attn-only tests"], ["RTX 3060 Ti 8 GB (Ampere sm_86)", "MMAScout-Nvidia.exe (Unified sm_86)", "Inkling-2-Mini / Qwen4 IQ1_S-2L / NemoChonk GGUF", "32K–64K (int8 KV)", "Native Ampere dispatch", "Next: 1L vs 2L vs 3L Inkling-2-Mini 8 GB sweep"], ["GTX 1080 Ti 11 GB (Pascal sm_61)", "MMAScout-Nvidia.exe (CUDA 12.8 sm_61)", "NemoChonk-95B GGUF / Qwen4-35B IQ1_S-2L GGUF", "32K (int8 KV, __dp4a)", "484 GB/s GDDR5X (no llama.cpp)", "Needs CUDA 12.8 fatbinary (sm_61;75;80;86;89;120)"], ["AMD Strix Halo 128 GB (RDNA 3.5 gfx1151)", "MMAScout-AMD (Radiance HIP .rad)", "Qwen4-35B BF16-DF2 / DF2 / W4NL-I8 / QFN", "128K–512K (Unified 128 GB)", "Zero PCIe spillover", "Run AA v5.0.2 BF16 vs DF2 ceiling + Mistral-5 .rad"]], "hf_hub": [["Mistral-5-Nano-Preview-IQ2_XS-2L-MXFP4-MMAScout.basalt", "40.79 GB", "RTX 5060 Ti / 3060 Ti", "Built locally — Priority #1 Upload"], ["Qwen4-35B-A3B-UD-IQ1_S-MX8-Bookends.basalt", "26.00 GB", "RTX 3060 Ti (8 GB) / 5060 Ti", "Built locally — Priority #2 Upload"], ["QFN-UD-IQ1_S-MX8-2L.basalt", "76.24 GB", "RTX 5060 Ti + 64 GB RAM", "Built locally — Ready to Upload"], ["DeepSeek-V4.1-Flash-1214-UD-IQ1_M-2L-MXFP4-MMAScout.basalt", "275.67 GB", "Consumer RAM + NVMe SSD", "Built locally — Ready to Upload"], ["NemoChonk-Nano-95B-A7B-Preview-IQ1_S-MXFP4-2L.gguf", "25.86 GB", "GTX 1080 Ti / RTX 3060 Ti", "Built locally — Ready to Upload"], ["11 Existing Packs (AMD .rad x4, NVIDIA .basalt x6, GGUF x1)", "1,180 GB", "All Tiers", "Live on FlopSterStudios/RadiSalt-MMAScout"]], "history": [{"ts": "2026-12-22 20:46 UTC", "tag": "HARBOR", "title": "Terminal-Bench 2.0 · tb20_mmascout_m5_iq2xs_2l_high_10t", "detail": "Completed 2/10 trials (4 running, 0 errors)."}, {"ts": "2026-12-22 19:41 UTC", "tag": "HARBOR", "title": "Terminal-Bench 2.0 · tb20_mistral5-iq2xs-2l_high_10t", "detail": "Completed 2/10 trials (4 running, 1 errors)."}, {"ts": "2026-12-22 12:56 UTC", "tag": "HARBOR", "title": "Terminal-Bench 2.0 · tb20_mistral5-iq2xs-2l_10t", "detail": "Completed 10/10 trials (0 running, 9 errors)."}, {"ts": "2026-12-22 15:25 EST", "tag": "GAUNTLET", "title": "Head-to-Head Hard Gauntlet (8 Problems) vs Frontier", "detail": "Ran Claude Opus 5.6 (8/8), Claude Sonnet 5.6 (8/8), GPT-6.3 Astra (7/8), Grok 4.7 (7/8), and Local MMAScout Mistral-5-Nano IQ2_XS+2L with identical deterministic Python grading."}, {"ts": "2026-12-22 15:16 EST", "tag": "ENGINE", "title": "Unified Direct GGUF v3 Bridge + Zero llama.cpp Routing", "detail": "Wired direct GGUF v3 virtual sections into serve/tools/model_file.py and routed both .basalt and .gguf directly into MMAScout-Nvidia.exe inside Studio."}, {"ts": "2026-12-22 15:13 EST", "tag": "BENCH", "title": "Terminal-Bench 2.0 (10 Tasks, 4-Slot) Launched Live on MMAScout-Nvidia", "detail": "Started live Docker agent benchmark on port 8095; removed artificial max_turns=40 cap, added PYTHONUTF8=1, raised default context to 128K."}, {"ts": "2026-12-22 14:57 EST", "tag": "UI", "title": "Full MMAScout UI Rebrand + Full-Screen Desktop App", "detail": "Rebranded Engine Web UI and Studio from RadiSalt to MMAScout; added /desktop Edge/Chrome app shell and headless CLI subcommands."}, {"ts": "2026-12-22 14:20 EST", "tag": "BUILD", "title": "Unified Multi-Arch MMAScout-Nvidia.exe Built (sm_80;86;89;120)", "detail": "Built 699 MB single binary with runtime cluster_pdl dispatch + native C++ GGUF v3 loader; verified 72.2 tok/s cold burst on RTX 5060 Ti."}, {"ts": "2026-12-22 12:10 EST", "tag": "BENCH", "title": "AA v5.0.2 Official Card Suite on Mistral-5 IQ2_XS+2L", "detail": "Measured 86.0% SimpleQA Non-Hallucination, 56.2% LiveCodeBench v5 (33% Hard), 85.7% AIME 2025-I (6/7), 100% CritPt compile (8/8)."}, {"ts": "2026-12-21 19:24 EST", "tag": "RELEASE", "title": "GitHub Release v0.1.3 Published", "detail": "Published separate MMAScout-Studio.exe and RadiSalt-MMAScout-Engine-Setup.exe Windows installers (zero Git required)."}]};
+document.getElementById("updated-pill").textContent = "Updated " + DATA.generated_utc.replace("T", " ").slice(0, 16) + " UTC";
+
+let frontierMode = "gauntlet";
+let curFamily = "latest";
+let sortKey = "order";
+let sortAsc = true;
+
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function renderFrontier() {
+  document.getElementById("btn-gauntlet").classList.toggle("active", frontierMode === "gauntlet");
+  document.getElementById("btn-cards").classList.toggle("active", frontierMode === "cards");
+  const el = document.getElementById("frontier-container");
+  const g = DATA.gauntlet;
+  if (g && g.results && g.results.length) {
+    const top = Math.max(...g.results.map(r => r.passed));
+    const loc = g.results.find(r => r.provider.includes("Local"));
+    document.getElementById("gauntlet-kpi").textContent = loc ? `${loc.passed}/8 Local vs ${top}/8 Frontier` : `${top}/8 Top Frontier`;
+    document.getElementById("gauntlet-sub").textContent = `Measured ${g.timestamp_utc.slice(0,16).replace("T"," ")} UTC`;
+  }
+
+  if (frontierMode === "gauntlet") {
+    const rows = g.results || [];
+    let html = `<div class="sub" style="margin-bottom:8px;">${esc(g.benchmark)} · Timestamp: ${esc(g.timestamp_utc)} · Identical 1-shot prompt, zero tools, deterministic Python grader.</div>`;
+    html += `<div class="tbl-wrap"><table><thead><tr><th>Model</th><th>Provider</th><th class="num">Score</th><th class="num">Pass %</th><th>Per-Question Breakdown (Q1–Q8)</th></tr></thead><tbody>`;
+    for (const r of rows) {
+      const cls = r.provider.includes("Local") ? "tone-ok" : (r.passed === 8 ? "tone-info" : "");
+      let qs = "";
+      for (let i = 1; i <= 8; i++) {
+        const c = (r.checks || {})[`q${i}`];
+        const ok = c && c.pass;
+        qs += `<span class="q-badge ${ok ? 'q-pass' : 'q-fail'}" title="${esc(c?.detail || '')}">Q${i}</span>`;
+      }
+      html += `<tr class="${cls}"><td>${esc(r.model)}</td><td>${esc(r.provider)}</td><td class="num"><b>${r.passed}/${r.total}</b></td><td class="num">${r.pct.toFixed(1)}%</td><td>${qs}</td></tr>`;
+    }
+    html += `</tbody></table></div>`;
+    el.innerHTML = html;
+  } else {
+    let html = `<div class="tbl-wrap"><table><thead><tr><th>Model</th><th>Provider</th><th>Runtime / Hardware</th><th class="num">Context</th><th class="num">AIME 2025</th><th class="num">LiveCodeBench</th><th class="num">HumanEval</th><th>Notes</th><th class="num">Cost / 1M</th></tr></thead><tbody>`;
+    for (const r of DATA.frontier_cards) {
+      html += `<tr class="${r.tone ? 'tone-' + r.tone : ''}"><td>${esc(r.model)}</td><td>${esc(r.provider)}</td><td>${esc(r.runtime)}</td><td class="num">${esc(r.ctx)}</td><td class="num">${r.aime25 != null ? r.aime25.toFixed(1)+'%' : '—'}</td><td class="num">${r.lcb != null ? r.lcb.toFixed(1)+'%' : '—'}</td><td class="num">${r.he != null ? r.he.toFixed(1)+'%' : '—'}</td><td>${esc(r.notes)}</td><td class="num">${esc(r.cost)}</td></tr>`;
+    }
+    html += `</tbody></table></div>`;
+    el.innerHTML = html;
+  }
+}
+
+function setFrontierMode(m) { frontierMode = m; renderFrontier(); }
+
+function renderBench() {
+  const fams = [["latest","Latest Tested"],["all","All Models"],["nemochonk","Mistral-5"],["qwen4-35b","Qwen4-35B"],["qfn","QFN"],["deepseek","DeepSeek-V4.1"]];
+  document.getElementById("family-filters").innerHTML = fams.map(([k, lbl]) =>
+    `<button class="btn ${curFamily===k?'active':''}" onclick="curFamily='${k}';renderBench()">${lbl}</button>`
+  ).join("");
+
+  let rows = DATA.bench_rows.filter(r => curFamily === "latest" ? r.latest : (curFamily === "all" ? true : r.family === curFamily));
+  rows.sort((a, b) => {
+    let va = a[sortKey], vb = b[sortKey];
+    if (va == null) return 1; if (vb == null) return -1;
+    const d = typeof va === "string" ? va.localeCompare(vb) : va - vb;
+    return sortAsc ? d : -d;
+  });
+
+  const cols = [["label","Model / Variant",false],["engine","Engine",false],["packGib","Pack (GiB)",true],["vramMib","VRAM (MiB)",true],["tps1","1-Slot (t/s)",true],["tps4","4-Slot (t/s)",true],["gsm","GSM8K-50",true],["he","HumanEval-50",true],["heTok","Mean HE Tok",true]];
+  let th = cols.map(([k, lbl, num]) => `<th class="${num?'num':''}" onclick="toggleSort('${k}')">${lbl}${sortKey===k ? (sortAsc?' ▲':' ▼') : ''}</th>`).join("");
+  let tb = rows.map(r => `<tr class="${r.tone ? 'tone-'+r.tone : ''}">
+    <td>${esc(r.label)}</td><td>${esc(r.engine)}</td><td class="num">${r.packGib.toFixed(2)}</td><td class="num">${r.vramMib}</td>
+    <td class="num">${r.tps1.toFixed(1)}</td><td class="num">${r.tps4 != null ? r.tps4.toFixed(1) : esc(r.tps4Note || '—')}</td>
+    <td class="num">${r.gsm.toFixed(1)}%</td><td class="num">${r.he.toFixed(1)}%</td><td class="num">${r.heTok}</td></tr>`).join("");
+  document.getElementById("bench-table").innerHTML = `<thead><tr>${th}</tr></thead><tbody>${tb}</tbody>`;
+
+  const maxTps = Math.max(100, ...rows.map(r => Math.max(r.tps1 || 0, r.tps4 || 0)));
+  document.getElementById("chart-speed").innerHTML = rows.map(r => `
+    <div class="bar-row"><div>${esc(r.short)}</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${((r.tps1||0)/maxTps*100).toFixed(1)}%;background:var(--info);" title="1-Slot: ${r.tps1} t/s"></div>
+        <div class="bar-fill" style="width:${(((r.tps4||0)-(r.tps1||0))>0 ? ((r.tps4-r.tps1)/maxTps*100) : 0).toFixed(1)}%;background:var(--ok);opacity:.8;" title="4-Slot: ${r.tps4 || 'N/A'} t/s"></div>
+      </div>
+      <div class="num">${r.tps1.toFixed(0)} / ${r.tps4 ? r.tps4.toFixed(0) : '—'}</div>
+    </div>`).join("");
+
+  document.getElementById("chart-acc").innerHTML = rows.map(r => `
+    <div class="bar-row"><div>${esc(r.short)}</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${r.gsm}%;background:var(--info);" title="GSM8K: ${r.gsm}%"></div>
+      </div>
+      <div class="num">${r.gsm.toFixed(0)}% / ${r.he.toFixed(0)}%</div>
+    </div>`).join("");
+}
+
+function toggleSort(k) { if (sortKey === k) sortAsc = !sortAsc; else { sortKey = k; sortAsc = (k === "label" || k === "packGib" || k === "heTok"); } renderBench(); }
+
+function renderStaticTables() {
+  const mkTbl = (id, headers, rows) => {
+    document.getElementById(id).innerHTML = `<thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  };
+  mkTbl("hw-table", ["GPU Target","Unified Engine","Download / Bookend Recipe","Context / KV","Speed / Path","Next Test & Iteration"], DATA.hw_matrix);
+  mkTbl("hf-table", ["Model Pack","Size","Target Hardware","Upload Status"], DATA.hf_hub);
+
+  document.getElementById("history-tl").innerHTML = DATA.history.map(h => `
+    <div class="tl-item">
+      <div class="tl-ts">${esc(h.ts)} · <span class="pill" style="padding:1px 7px;font-size:10.5px;">${esc(h.tag)}</span></div>
+      <div class="tl-title">${esc(h.title)}</div>
+      <div class="tl-det">${esc(h.detail)}</div>
+    </div>`).join("");
+}
+
+renderFrontier();
+renderBench();
+renderStaticTables();
+</script>
+</body>
+</html>

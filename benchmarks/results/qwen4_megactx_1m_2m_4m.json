@@ -1,0 +1,31 @@
+[
+  {
+    "tier": "1M",
+    "ctx": 1048576,
+    "booted": false,
+    "error": "ing model weights [===========>            ]  15.2/32.6 GiB  311 MB/s\n[server] loading model weights [============>           ]  16.8/32.6 GiB  94 MB/s\n[server] loading model weights [==============>         ]  19.2/32.6 GiB  90 MB/s\n[server] loading model weights [================>       ]  22.9/32.6 GiB  266 MB/s\n[server] loading model weights [====================>   ]  27.5/32.6 GiB  246 MB/s\n",
+    "iq1s_error": "0.3 GiB  205 MB/s\n[server] loading model weights [===============>        ]  13.3/20.3 GiB  295 MB/s\n[server] loading model weights [======================> ]  18.8/20.3 GiB  317 MB/s\n[server] kv       0.1GiB cuda0 slots=1x1048576\n[server] error: IQ1S_2L_1M did not load: share ram 8959885312 10226565120\n[server] engine log: C:\\Users\\matth\\.cache\\basalt\\e8b6af8151e72a43\\engine.log\n[server] stopped\n"
+  },
+  {
+    "tier": "2M",
+    "ctx": 2097152,
+    "booted": false,
+    "error": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000[server] auto     ram-experts=26.3GB pool-affinity=auto pool=23\n[server] ram      floor 5.0 GiB (0.0 file cache) of 38.7 GiB free, 0.0 GiB experts on SSD, RAM copy target 7.4 GiB\n[server] loading model weights [=>                      ]   1.4/32.6 GiB  95 MB/s\n",
+    "iq1s_error": ") of 40.2 GiB free, 0.0 GiB experts on SSD, RAM copy target 0.0 GiB\n[server] loading model weights [==>                     ]   1.8/20.3 GiB  220 MB/s\n[server] loading model weights [=====>                  ]   5.1/20.3 GiB  202 MB/s\n[server] loading model weights [==========>             ]   8.7/20.3 GiB  194 MB/s\n[server] loading model weights [===============>        ]  13.2/20.3 GiB  243 MB/s\n"
+  },
+  {
+    "tier": "4M",
+    "ctx": 4194304,
+    "pack": "IQ1S_2L",
+    "booted": true,
+    "load_s": 159.9,
+    "boot_vram_mib": 12186,
+    "needles": [
+      {
+        "target_k": 3800,
+        "ok": false,
+        "error": "HTTP Error 400: Bad Request"
+      }
+    ]
+  }
+]

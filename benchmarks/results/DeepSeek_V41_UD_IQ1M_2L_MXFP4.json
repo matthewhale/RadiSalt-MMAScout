@@ -1,0 +1,334 @@
+{
+  "tag": "DeepSeek_V41_UD_IQ1M_2L_MXFP4",
+  "label": "RadiSalt CUDA \u00b7 DeepSeek-V4.1-Flash-1214 UD-IQ1_M + 2L MXFP4 (256.7 GiB)",
+  "engine": "RadiSalt CUDA",
+  "model_path": "E:\\Models\\basalt\\DeepSeek-V4.1-Flash-1214-UD-IQ1_M-2L-MXFP4-MMAScout.basalt",
+  "size_gib": 256.74,
+  "load_s": 45.1,
+  "vram_mib": 14662,
+  "one_slot_wall_tps": 1.43,
+  "one_slot_steady_tg_tps": 2.1,
+  "one_slot_tok": 200,
+  "ifeval": {
+    "passed": 4,
+    "total": 4,
+    "pct": 100.0,
+    "items": [
+      {
+        "id": "json_3keys",
+        "ok": true,
+        "tok": 136,
+        "s": 107.4
+      },
+      {
+        "id": "exact_5words",
+        "ok": true,
+        "tok": 52,
+        "s": 51.1
+      },
+      {
+        "id": "no_letter_e",
+        "ok": true,
+        "tok": 542,
+        "s": 199.8
+      },
+      {
+        "id": "csv_3rows",
+        "ok": true,
+        "tok": 115,
+        "s": 86.2
+      }
+    ]
+  },
+  "gsm8k": {
+    "passed": 15,
+    "total": 16,
+    "pct": 93.8,
+    "mean_tok": 287.1,
+    "fails": [
+      "gsm-012"
+    ],
+    "items": [
+      {
+        "id": "gsm-000",
+        "ok": true,
+        "exp": "18",
+        "got": "18",
+        "tok": 116,
+        "finish": "stop",
+        "s": 102.2
+      },
+      {
+        "id": "gsm-001",
+        "ok": true,
+        "exp": "3",
+        "got": "3",
+        "tok": 91,
+        "finish": "stop",
+        "s": 79.7
+      },
+      {
+        "id": "gsm-002",
+        "ok": true,
+        "exp": "70000",
+        "got": "70000",
+        "tok": 964,
+        "finish": "stop",
+        "s": 429.8
+      },
+      {
+        "id": "gsm-003",
+        "ok": true,
+        "exp": "540",
+        "got": "540",
+        "tok": 108,
+        "finish": "stop",
+        "s": 88.3
+      },
+      {
+        "id": "gsm-004",
+        "ok": true,
+        "exp": "20",
+        "got": "20",
+        "tok": 204,
+        "finish": "stop",
+        "s": 138.2
+      },
+      {
+        "id": "gsm-005",
+        "ok": true,
+        "exp": "64",
+        "got": "64",
+        "tok": 182,
+        "finish": "stop",
+        "s": 122.5
+      },
+      {
+        "id": "gsm-006",
+        "ok": true,
+        "exp": "260",
+        "got": "260",
+        "tok": 112,
+        "finish": "stop",
+        "s": 87.9
+      },
+      {
+        "id": "gsm-007",
+        "ok": true,
+        "exp": "160",
+        "got": "160",
+        "tok": 257,
+        "finish": "stop",
+        "s": 154.6
+      },
+      {
+        "id": "gsm-008",
+        "ok": true,
+        "exp": "45",
+        "got": "45",
+        "tok": 503,
+        "finish": "stop",
+        "s": 250.9
+      },
+      {
+        "id": "gsm-009",
+        "ok": true,
+        "exp": "460",
+        "got": "460",
+        "tok": 124,
+        "finish": "stop",
+        "s": 92.1
+      },
+      {
+        "id": "gsm-010",
+        "ok": true,
+        "exp": "366",
+        "got": "366",
+        "tok": 167,
+        "finish": "stop",
+        "s": 113.1
+      },
+      {
+        "id": "gsm-011",
+        "ok": true,
+        "exp": "694",
+        "got": "694",
+        "tok": 142,
+        "finish": "stop",
+        "s": 96.4
+      },
+      {
+        "id": "gsm-012",
+        "ok": false,
+        "exp": "13",
+        "got": "12",
+        "tok": 830,
+        "finish": "stop",
+        "s": 428.12
+      },
+      {
+        "id": "gsm-013",
+        "ok": true,
+        "exp": "18",
+        "got": "18",
+        "tok": 446,
+        "finish": "stop",
+        "s": 233.69
+      },
+      {
+        "id": "gsm-014",
+        "ok": true,
+        "exp": "60",
+        "got": "60",
+        "tok": 151,
+        "finish": "stop",
+        "s": 100.02
+      },
+      {
+        "id": "gsm-015",
+        "ok": true,
+        "exp": "125",
+        "got": "125",
+        "tok": 196,
+        "finish": "stop",
+        "s": 134.01
+      }
+    ]
+  },
+  "memory": {
+    "ram_used_gib": 49.18,
+    "ram_total_gib": 63.1,
+    "basalt_ram_gib": null,
+    "disk_spill_gib": 0.0,
+    "disk_read_mbs": 0.0
+  },
+  "tier_info": {
+    "disk_spill_experts": 13000,
+    "disk_spill_gib": "116.6 GiB",
+    "loaded_line": "[server] loaded   27.6GiB 30.9s  cuda0=6.4GiB ram=21.2GiB",
+    "last_tg_tps": 2.0,
+    "last_hit_pct": 44.0,
+    "last_ssd_pct": 20.4
+  },
+  "humaneval": {
+    "passed": 16,
+    "total": 16,
+    "pct": 100.0,
+    "mean_tok": 277.0,
+    "fails": [],
+    "items": [
+      {
+        "id": "HumanEval/0",
+        "ok": true,
+        "tok": 390,
+        "finish": "stop",
+        "s": 246.69
+      },
+      {
+        "id": "HumanEval/1",
+        "ok": true,
+        "tok": 471,
+        "finish": "stop",
+        "s": 263.72
+      },
+      {
+        "id": "HumanEval/2",
+        "ok": true,
+        "tok": 226,
+        "finish": "stop",
+        "s": 168.16
+      },
+      {
+        "id": "HumanEval/3",
+        "ok": true,
+        "tok": 209,
+        "finish": "stop",
+        "s": 156.1
+      },
+      {
+        "id": "HumanEval/4",
+        "ok": true,
+        "tok": 213,
+        "finish": "stop",
+        "s": 165.16
+      },
+      {
+        "id": "HumanEval/5",
+        "ok": true,
+        "tok": 232,
+        "finish": "stop",
+        "s": 161.94
+      },
+      {
+        "id": "HumanEval/6",
+        "ok": true,
+        "tok": 416,
+        "finish": "stop",
+        "s": 238.96
+      },
+      {
+        "id": "HumanEval/7",
+        "ok": true,
+        "tok": 170,
+        "finish": "stop",
+        "s": 127.65
+      },
+      {
+        "id": "HumanEval/8",
+        "ok": true,
+        "tok": 206,
+        "finish": "stop",
+        "s": 136.36
+      },
+      {
+        "id": "HumanEval/9",
+        "ok": true,
+        "tok": 186,
+        "finish": "stop",
+        "s": 131.7
+      },
+      {
+        "id": "HumanEval/10",
+        "ok": true,
+        "tok": 489,
+        "finish": "stop",
+        "s": 277.11
+      },
+      {
+        "id": "HumanEval/11",
+        "ok": true,
+        "tok": 386,
+        "finish": "stop",
+        "s": 234.51
+      },
+      {
+        "id": "HumanEval/12",
+        "ok": true,
+        "tok": 338,
+        "finish": "stop",
+        "s": 204.17
+      },
+      {
+        "id": "HumanEval/13",
+        "ok": true,
+        "tok": 257,
+        "finish": "stop",
+        "s": 164.35
+      },
+      {
+        "id": "HumanEval/14",
+        "ok": true,
+        "tok": 114,
+        "finish": "stop",
+        "s": 101.24
+      },
+      {
+        "id": "HumanEval/15",
+        "ok": true,
+        "tok": 129,
+        "finish": "stop",
+        "s": 103.98
+      }
+    ]
+  }
+}

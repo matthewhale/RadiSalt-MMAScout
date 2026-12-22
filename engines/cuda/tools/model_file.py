@@ -335,8 +335,12 @@ class ModelFile:
     def __init__(self, path: str, versions: tuple[int, ...] = (LEGACY_VERSION, VERSION), one_file: bool = False):
         """`one_file`: for a caller that reads `section()` offsets of `path` itself; a pack of parts is refused."""
         self.path = path
+        self._virtual: dict[str, bytes] = {}
         label = os.path.basename(path)
         head = _read_head(path)
+        if head[:4] == b"GGUF":
+            self._init_gguf(path)
+            return
         magic, version, n, file_bytes, part, extra, _, pack_id = HEADER.unpack_from(head, 0)
         if magic != MAGIC:
             raise ValueError(f"{path}: not a .basalt model file")
@@ -399,10 +403,53 @@ class ModelFile:
         return self.parts[self.part_of[name]], off, size
 
     def read(self, name: str) -> bytes:
+        if name in self._virtual:
+            return self._virtual[name]
         path, off, size = self.at(name)
         with open(path, "rb") as f:
             f.seek(off)
             return f.read(size)
+
+    def _init_gguf(self, path: str) -> None:
+        """Direct GGUF v3 support: expose meta and tokenizer/* virtual sections so serve.server + MMAScout-Nvidia run GGUF natively."""
+        import pathlib
+        from gguf_reader import GGUFFile
+        g = GGUFFile(pathlib.Path(path))
+        kv = g.metadata
+        arch = str(kv.get("general.architecture") or "")
+        name = str(kv.get("general.name") or os.path.splitext(os.path.basename(path))[0])
+        slim_kv = {k: v for k, v in kv.items() if not (isinstance(v, list) and len(v) > 256)}
+        meta_obj = {
+            "format": "gguf",
+            "version": g.version,
+            "name": name,
+            "arch": arch,
+            "gguf_kv": slim_kv,
+            "tensors": {t.name: t.type_name for t in g.tensors},
+        }
+        self._virtual["meta"] = json.dumps(meta_obj, ensure_ascii=False).encode("utf-8")
+        tokens = kv.get("tokenizer.ggml.tokens")
+        if isinstance(tokens, list) and tokens:
+            vocab = {str(tok): idx for idx, tok in enumerate(tokens)}
+            self._virtual["tokenizer/vocab.json"] = json.dumps(vocab, ensure_ascii=False).encode("utf-8")
+        tt = kv.get("tokenizer.ggml.token_type")
+        if isinstance(tt, list) and tt:
+            self._virtual["tokenizer/token_type.json"] = json.dumps(tt).encode("utf-8")
+        merges = kv.get("tokenizer.ggml.merges")
+        if isinstance(merges, list) and merges:
+            self._virtual["tokenizer/merges.txt"] = ("\n".join(str(m) for m in merges) + "\n").encode("utf-8")
+        tmpl = kv.get("tokenizer.chat_template")
+        if isinstance(tmpl, str) and tmpl:
+            self._virtual["tokenizer/chat_template.jinja"] = tmpl.encode("utf-8")
+        self.version = VERSION
+        self.parts = [path]
+        self.part_bytes = [os.path.getsize(path)]
+        self.pack_id = hashlib.sha256(self._virtual["meta"]).digest()
+        self.sections = {}
+        self.part_of = {}
+        for sec_name, data in self._virtual.items():
+            self.sections[sec_name] = (0, len(data), hashlib.sha256(data).digest())
+            self.part_of[sec_name] = 0
 
     def verify(self, name: str, chunk_bytes: int = COPY_CHUNK) -> bool:
         digest = self.sections[name][2]

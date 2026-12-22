@@ -1,0 +1,26 @@
+[
+  {
+    "alias": "qwen4-35b-nvfp4-2l-mx8",
+    "pack_gib": 35.19,
+    "vram_mib": 14868,
+    "ram_used_gib": 43.3,
+    "ram_total_gib": 63.1,
+    "load_s": 61.1
+  },
+  {
+    "alias": "qwen4-35b-iq1s-2l-mx8",
+    "pack_gib": 24.21,
+    "vram_mib": 12500,
+    "ram_used_gib": 36.1,
+    "ram_total_gib": 63.1,
+    "load_s": 46.9
+  },
+  {
+    "alias": "qfn-iq1s-2l-mx8",
+    "pack_gib": 71.0,
+    "vram_mib": 14854,
+    "ram_used_gib": 59.9,
+    "ram_total_gib": 63.1,
+    "load_s": 77.2
+  }
+]

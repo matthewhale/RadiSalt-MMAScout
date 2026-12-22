@@ -19,6 +19,7 @@ import shutil
 import ssl
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import urllib.error
@@ -252,15 +253,18 @@ def get_server_status() -> dict:
 
 
 def find_basalt_engine() -> tuple[str | None, str | None]:
-    """Locate basalt.exe + its serve root (supports both stock .basalt quants and MMAScout bookend packs)."""
+    """Locate MMAScout-Nvidia.exe (or legacy basalt.exe) + its upgraded serve root."""
     candidates = [
-        (Path(r"E:\Projects\InferenceWork\basalt-latest\bin\basalt.exe"), Path(r"E:\Projects\InferenceWork\basalt-latest")),
+        (Path(r"E:\Projects\InferenceWork\basalt-latest\bin\MMAScout-Nvidia.exe"), REPO_ROOT / "engines" / "cuda"),
+        (REPO_ROOT / "engines" / "cuda" / "MMAScout-Nvidia.exe", REPO_ROOT / "engines" / "cuda"),
+        (Path(r"E:\Projects\InferenceWork\basalt-latest\bin\basalt.exe"), REPO_ROOT / "engines" / "cuda"),
         (REPO_ROOT / "engines" / "cuda" / "basalt.exe", REPO_ROOT / "engines" / "cuda"),
     ]
     for exe_p, root_p in candidates:
         if exe_p.exists():
-            return str(exe_p), str(root_p)
-    w = shutil.which("basalt") or shutil.which("basalt.exe")
+            serve_root = root_p if (root_p / "serve" / "server.py").exists() else Path(r"E:\Projects\InferenceWork\basalt-latest")
+            return str(exe_p), str(serve_root)
+    w = shutil.which("MMAScout-Nvidia") or shutil.which("MMAScout-Nvidia.exe") or shutil.which("basalt") or shutil.which("basalt.exe")
     return (w, str(Path(w).parent.parent)) if w else (None, None)
 
 
@@ -289,8 +293,8 @@ def start_local_server(model_path: str, port: int = 8095, ctx: int = 32768, slot
         if cand1.exists():
             mp = cand1
 
-    is_basalt = mp.suffix.lower() == ".basalt"
     is_rad = mp.suffix.lower() == ".rad"
+    is_basalt = mp.suffix.lower() in (".basalt", ".gguf")
     stop_local_server()
     with _SRV_LOCK:
         _SRV_STATE["status"] = "starting"
@@ -299,7 +303,7 @@ def start_local_server(model_path: str, port: int = 8095, ctx: int = 32768, slot
         _SRV_STATE["port"] = int(port)
         _SRV_STATE["url"] = f"http://127.0.0.1:{int(port)}"
         mode_txt = "MMAScout Bookends" if _has_mmascout_bookends(mp.stem) else "Stock Quant (Engine Only)"
-        eng_txt = "RadiSalt CUDA (basalt)" if is_basalt else ("RadiSalt HIP (Radiance)" if is_rad else "llama.cpp (CUDA)")
+        eng_txt = "MMAScout-AMD (Radiance)" if is_rad else "MMAScout-Nvidia"
         _SRV_STATE["lines"] = [f"Preparing to launch {mp.stem} [{eng_txt} · {mode_txt}] on http://127.0.0.1:{int(port)} ..."]
         _SRV_STATE["error"] = ""
 
@@ -321,7 +325,7 @@ def start_local_server(model_path: str, port: int = 8095, ctx: int = 32768, slot
                     "--port", str(int(port)),
                     "--served-model-name", mp.stem,
                 ]
-                _srv_log(f"Launching RadiSalt HIP (Radiance): {' '.join(cmd)}")
+                _srv_log(f"Launching MMAScout-AMD (Radiance): {' '.join(cmd)}")
                 proc = subprocess.Popen(
                     cmd,
                     cwd=str(Path(r_exe).parent),
@@ -352,7 +356,7 @@ def start_local_server(model_path: str, port: int = 8095, ctx: int = 32768, slot
             if is_basalt:
                 b_exe, b_root = find_basalt_engine()
                 if not b_exe:
-                    raise RuntimeError("basalt.exe not found. Install RadiSalt CUDA or place basalt.exe on PATH.")
+                    raise RuntimeError("MMAScout-Nvidia.exe not found. Place MMAScout-Nvidia.exe in engines/cuda/ or on PATH.")
                 low = mp.name.lower()
                 kv_fmt = "nvfp4" if "qwen4" in low else "int8"
                 eff_slots = int(slots)
@@ -370,7 +374,7 @@ def start_local_server(model_path: str, port: int = 8095, ctx: int = 32768, slot
                     _ENGINE_METRICS["ctx"] = eff_ctx
                     _ENGINE_METRICS["slots"] = eff_slots
                 cmd = [sys.executable, "-m", "serve.server", "--engine-bin", b_exe, "--config", str(cfg_file)]
-                _srv_log(f"Launching RadiSalt CUDA: {' '.join(cmd)}")
+                _srv_log(f"Launching MMAScout-Nvidia: {' '.join(cmd)}")
                 proc = subprocess.Popen(
                     cmd,
                     cwd=b_root,
@@ -395,7 +399,7 @@ def start_local_server(model_path: str, port: int = 8095, ctx: int = 32768, slot
                     if _SRV_STATE["proc"] is proc:
                         _SRV_STATE["status"] = "stopped" if rc == 0 else "error"
                         if rc != 0:
-                            _SRV_STATE["error"] = f"RadiSalt CUDA exited with code {rc}"
+                            _SRV_STATE["error"] = f"MMAScout-Nvidia exited with code {rc}"
                 return
 
             exe = find_llama_server()
@@ -601,7 +605,7 @@ def detect_hardware() -> dict:
 
     if has_nvidia:
         tiers = ", ".join(t for t in hw_tags if t.startswith("nvidia-"))
-        rec = f"NVIDIA CUDA ({tiers}) detected — unified RadiSalt CUDA (.basalt) and llama.cpp (.gguf) models ready (AMD .rad hidden)."
+        rec = f"NVIDIA CUDA ({tiers}) detected — unified MMAScout-Nvidia (.basalt/.gguf) and llama.cpp (.gguf) models ready (AMD .rad hidden)."
     elif has_amd_rocm:
         rec = "AMD ROCm / Strix Halo detected — showing compatible Radiance (.rad) and GGUF (.gguf) models (NVIDIA .basalt hidden)."
     else:
@@ -785,7 +789,7 @@ def _candidate_scan_roots(extra_dirs: list[str] | None = None) -> list[tuple[str
         ("HuggingFace Local", local_app / "huggingface" / "hub"),
         ("Jan", home / "jan" / "data" / "models"),
         ("GPT4All", local_app / "nomic.ai" / "GPT4All"),
-        ("RadiSalt Models", home / "RadiSalt-MMAScout" / "models"),
+        ("MMAScout Models", home / "RadiSalt-MMAScout" / "models"),
         ("MMAScout Studio", home / "MMAScout-Studio" / "models"),
         ("User Models", home / "Models"),
         ("User models", home / "models"),
@@ -855,9 +859,9 @@ def _has_mmascout_bookends(name: str) -> bool:
 
 def _engine_for_format(fmt: str, hw: dict) -> str:
     if fmt == "basalt":
-        return "RadiSalt CUDA (basalt)"
+        return "MMAScout-Nvidia"
     if fmt == "rad":
-        return "RadiSalt HIP (ROCm)"
+        return "MMAScout-AMD (HIP)"
     if fmt == "gguf":
         tags = set(hw.get("hw_tags") or [])
         if any(t.startswith("nvidia") for t in tags):
@@ -1234,9 +1238,9 @@ STUDIO_HTML = r"""<!doctype html>
 </head>
 <body>
 <header>
-  <h1>RadiSalt · MMAScout Studio</h1>
+  <h1>MMAScout Studio</h1>
   <span class="pill ok">v0.2.0</span>
-  <span class="pill acc">Basalt (.basalt) + llama.cpp (.gguf) + Strix Halo (.rad)</span>
+  <span class="pill acc">MMAScout-Nvidia (.basalt &amp; .gguf) + Strix Halo (.rad)</span>
   <span style="flex:1"></span>
   <a href="/engine/" class="btn" style="background:#238636; color:#fff; padding:6px 12px; border-radius:6px; font-size:13px; font-weight:600; margin-right:10px;">Open Basalt Engine UI</a>
   <button class="btn sec" type="button" style="padding:6px 10px; font-size:12px;" onclick="copyServerLogs(this)">Copy Logs</button>
@@ -1252,8 +1256,8 @@ STUDIO_HTML = r"""<!doctype html>
     <div class="row" style="align-items:center; justify-content:space-between;">
       <div style="flex:2; min-width:260px;">
         <span class="pill" id="srv-pill">STOPPED</span>
-        <b id="srv-title" style="margin-left:8px;">Local Model Server (llama-server CUDA)</b>
-        <div id="srv-sub" class="meta" style="margin-top:4px;">Click <b>Serve &amp; Chat</b> on any local .gguf below — auto-installs llama-server CUDA 12.4 if missing and opens the built-in Chat UI + OpenAI API for OpenCode.</div>
+        <b id="srv-title" style="margin-left:8px;">Local Model Server (MMAScout-Nvidia)</b>
+        <div id="srv-sub" class="meta" style="margin-top:4px;">Click <b>Serve &amp; Chat</b> on any local .basalt or .gguf below — runs natively on the unified MMAScout-Nvidia engine with live Expert Swarm + OpenAI API.</div>
       </div>
       <div style="flex:0 0 95px;">
         <label style="margin:0 0 3px;">Port</label>
@@ -1413,7 +1417,7 @@ STUDIO_HTML = r"""<!doctype html>
           <label>Target Format</label>
           <select id="sp-fmt" onchange="toggleFmt()">
             <option value="gguf">GGUF (.gguf — works on 1080 / 2080 Ti / 3080 Ti / 50-series / llama.cpp)</option>
-            <option value="basalt">Basalt (.basalt — RadiSalt CUDA Blackwell / DGX Spark)</option>
+            <option value="basalt">Basalt (.basalt — MMAScout-Nvidia CUDA)</option>
           </select>
         </div>
         <div>
@@ -1743,10 +1747,10 @@ async function pollServer() {
       benchBtn.classList.add('hidden');
       stopBtn.classList.add('hidden');
     } else {
-      title.textContent = 'Local Model Server (llama-server CUDA)';
+      title.textContent = 'Local Model Server (MMAScout-Nvidia)';
       sub.innerHTML = s.engine_path
-        ? `Engine ready: <code>${esc(s.engine_path)}</code> — click <b>Serve &amp; Chat</b> on any .gguf model below.`
-        : 'Click <b>Serve &amp; Chat</b> on any local .gguf below — auto-installs llama-server CUDA 12.4 if missing and opens the built-in Chat UI + OpenAI API for OpenCode.';
+        ? `Engine ready: <code>${esc(s.engine_path)}</code> — click <b>Serve &amp; Chat</b> on any .basalt or .gguf model below.`
+        : 'Click <b>Serve &amp; Chat</b> on any local .basalt or .gguf below to launch the unified MMAScout-Nvidia engine.';
       openBtn.classList.add('hidden');
       benchBtn.classList.add('hidden');
       stopBtn.classList.add('hidden');
@@ -2190,7 +2194,7 @@ def _probe_backend_8095(port: int = 8095) -> dict | None:
                 md = json.loads(mr.read().decode("utf-8"))
                 data = md.get("data") or []
                 model_id = data[0].get("id", "Active Model") if data else "Active Model"
-                backend = "RadiSalt CUDA Engine" if ".basalt" in model_id.lower() else "MMAScout Engine (port 8095)"
+                backend = "MMAScout-Nvidia" if ".basalt" in model_id.lower() else "MMAScout Engine (port 8095)"
                 return {
                     "backend": backend,
                     "model": model_id,
@@ -2300,7 +2304,7 @@ def _build_basalt_state() -> dict:
         "engine": {
             "model": model_name,
             "max_context": ctx,
-            "version": f"RadiSalt-MMAScout {STUDIO_VERSION}",
+            "version": f"MMAScout {STUDIO_VERSION}",
             "backend": backend_name,
             "spill": None,
             "expert_total": None,
@@ -2331,7 +2335,7 @@ def _build_basalt_state() -> dict:
 
 _ENGINE_OVERLAY_HTML = f"""
 <div id="mmascout-bar" style="position:fixed;bottom:12px;right:14px;z-index:99999;display:flex;gap:8px;align-items:center;background:rgba(13,17,23,.92);border:1px solid #30363d;border-radius:999px;padding:6px 12px;font-family:system-ui,-apple-system,sans-serif;font-size:12px;color:#e6edf3;box-shadow:0 6px 20px rgba(0,0,0,.45);backdrop-filter:blur(8px);">
-  <span style="color:#3fb950;font-weight:700;">RadiSalt · MMAScout {STUDIO_VERSION}</span>
+  <span style="color:#3fb950;font-weight:700;">MMAScout {STUDIO_VERSION}</span>
   <a href="/studio" style="color:#79c0ff;text-decoration:none;font-weight:600;padding:2px 8px;border:1px solid #30363d;border-radius:999px;">Studio / Models</a>
   <button type="button" onclick="(async(b)=>{{try{{const r=await fetch('/api/mmascout/server/status').then(x=>x.json());await navigator.clipboard.writeText((r.tail||'').trim()||'(no logs)');const o=b.textContent;b.textContent='Copied!';setTimeout(()=>b.textContent=o,1400);}}catch(e){{alert(e);}}}})(this)" style="background:#21262d;color:#e6edf3;border:1px solid #30363d;border-radius:999px;padding:2px 10px;cursor:pointer;font-size:12px;font-weight:600;">Copy Logs</button>
 </div>
@@ -2383,22 +2387,25 @@ class StudioHandler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-cache")
         self.send_header("Connection", "keep-alive")
         self.end_headers()
-        # If native RadiSalt CUDA serve.server is on port 8095, passthrough its rich native SSE stream line-by-line!
-        try:
-            with urllib.request.urlopen("http://127.0.0.1:8095/api/state/stream", timeout=1.5) as upstream:
-                if upstream.status == 200:
-                    for raw_line in upstream:
-                        self.wfile.write(raw_line)
-                        if raw_line in (b"\n", b"\r\n"):
-                            self.wfile.flush()
-                    return
-        except Exception:
-            pass
+        tick = 0
         try:
             while True:
+                port = int(get_server_status().get("port") or 8095)
+                if tick % 3 == 0:
+                    try:
+                        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/state/stream", timeout=1.5) as upstream:
+                            if upstream.status == 200:
+                                for raw_line in upstream:
+                                    self.wfile.write(raw_line)
+                                    if raw_line in (b"\n", b"\r\n"):
+                                        self.wfile.flush()
+                                return
+                    except Exception:
+                        pass
                 frame = b"event: state\ndata: " + json.dumps(_build_basalt_state(), ensure_ascii=False).encode("utf-8") + b"\n\n"
                 self.wfile.write(frame)
                 self.wfile.flush()
+                tick += 1
                 time.sleep(1.0)
         except OSError:
             pass
@@ -2409,19 +2416,22 @@ class StudioHandler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-cache")
         self.send_header("Connection", "keep-alive")
         self.end_headers()
-        try:
-            with urllib.request.urlopen("http://127.0.0.1:8095/api/logs/stream", timeout=1.5) as upstream:
-                if upstream.status == 200:
-                    for raw_line in upstream:
-                        self.wfile.write(raw_line)
-                        if raw_line in (b"\n", b"\r\n"):
-                            self.wfile.flush()
-                    return
-        except Exception:
-            pass
         sent = 0
+        tick = 0
         try:
             while True:
+                port = int(get_server_status().get("port") or 8095)
+                if tick % 4 == 0:
+                    try:
+                        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/logs/stream", timeout=1.5) as upstream:
+                            if upstream.status == 200:
+                                for raw_line in upstream:
+                                    self.wfile.write(raw_line)
+                                    if raw_line in (b"\n", b"\r\n"):
+                                        self.wfile.flush()
+                                return
+                    except Exception:
+                        pass
                 with _SRV_LOCK:
                     lines = list(_SRV_STATE["lines"])
                 if sent < len(lines):
@@ -2435,6 +2445,7 @@ class StudioHandler(BaseHTTPRequestHandler):
                 else:
                     self.wfile.write(b": heartbeat\n\n")
                     self.wfile.flush()
+                tick += 1
                 time.sleep(0.5)
         except OSError:
             pass
@@ -2536,6 +2547,9 @@ class StudioHandler(BaseHTTPRequestHandler):
         if path in ("/api/docs/search", "/api/salty/config", "/engine/api/docs/search", "/engine/api/salty/config"):
             self._send(200, "application/json", json.dumps({"results": [], "version": STUDIO_VERSION}).encode("utf-8"))
             return
+        if path == "/desktop":
+            self._send(200, "text/html; charset=utf-8", _DESKTOP_SHELL_HTML.encode("utf-8"))
+            return
         if path == "/":
             self._serve_engine_static("index.html")
             return
@@ -2575,17 +2589,235 @@ class StudioHandler(BaseHTTPRequestHandler):
             self._send(*res)
 
 
+_DESKTOP_SHELL_HTML = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MMAScout Desktop · Engine &amp; Config</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: #0b0e14; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+  .shell { display: flex; flex-direction: column; height: 100vh; }
+  .bar {
+    height: 44px; min-height: 44px; background: #111622; border-bottom: 1px solid #232b3a;
+    display: flex; align-items: center; gap: 10px; padding: 0 14px; user-select: none;
+  }
+  .brand { font-weight: 700; font-size: 13.5px; letter-spacing: 0.3px; color: #f0f6fc; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #6e7681; display: inline-block; }
+  .dot.on { background: #3fb950; box-shadow: 0 0 8px #3fb950; }
+  .dot.starting { background: #d29922; }
+  .tabs { display: flex; gap: 6px; margin-left: 10px; }
+  .tab {
+    background: transparent; color: #9aa7b8; border: 1px solid transparent; border-radius: 6px;
+    padding: 5px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .tab:hover { color: #e6edf3; background: #1b2232; }
+  .tab.active { background: #1f6feb; color: #fff; border-color: #388bfd; }
+  .spacer { flex: 1; }
+  .status { font-size: 12px; color: #9aa7b8; display: flex; align-items: center; gap: 8px; }
+  .pill { background: #161d2b; border: 1px solid #263145; border-radius: 999px; padding: 3px 10px; font-size: 11.5px; color: #c9d1d9; }
+  .stage { flex: 1; display: flex; min-height: 0; position: relative; }
+  .pane { flex: 1; height: 100%; border: 0; background: #0b0e14; min-width: 0; }
+  .pane.hidden { display: none; }
+  .pane.left-split { flex: 0 0 42%; border-right: 1px solid #232b3a; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="bar">
+    <div class="brand"><span id="dot" class="dot"></span>MMAScout Desktop</div>
+    <div class="tabs">
+      <button id="t-engine" class="tab active" onclick="setMode('engine')">Engine UI (Swarm &amp; Logs)</button>
+      <button id="t-studio" class="tab" onclick="setMode('studio')">Studio &amp; Config</button>
+      <button id="t-split"  class="tab" onclick="setMode('split')">Split View</button>
+    </div>
+    <div class="spacer"></div>
+    <div class="status">
+      <span id="srv-pill" class="pill">Engine: idle</span>
+      <button class="tab" onclick="reloadActive()">Reload</button>
+    </div>
+  </div>
+  <div class="stage">
+    <iframe id="f-studio" class="pane hidden" src="/studio"></iframe>
+    <iframe id="f-engine" class="pane" src="/engine/"></iframe>
+  </div>
+</div>
+<script>
+  let mode = 'engine';
+  function setMode(m) {
+    mode = m;
+    const fs = document.getElementById('f-studio');
+    const fe = document.getElementById('f-engine');
+    ['engine','studio','split'].forEach(k => document.getElementById('t-'+k).classList.toggle('active', k === m));
+    fs.classList.remove('hidden', 'left-split');
+    fe.classList.remove('hidden');
+    if (m === 'engine') { fs.classList.add('hidden'); }
+    else if (m === 'studio') { fe.classList.add('hidden'); }
+    else { fs.classList.add('left-split'); }
+  }
+  function reloadActive() {
+    if (mode === 'studio') document.getElementById('f-studio').contentWindow.location.reload();
+    else if (mode === 'engine') document.getElementById('f-engine').contentWindow.location.reload();
+    else {
+      document.getElementById('f-studio').contentWindow.location.reload();
+      document.getElementById('f-engine').contentWindow.location.reload();
+    }
+  }
+  async function poll() {
+    try {
+      const r = await fetch('/api/mmascout/server/status');
+      const d = await r.json();
+      const dot = document.getElementById('dot');
+      const pill = document.getElementById('srv-pill');
+      dot.className = 'dot' + (d.status === 'running' ? ' on' : (d.status === 'starting' ? ' starting' : ''));
+      const m = d.model_name ? (' · ' + d.model_name) : '';
+      pill.textContent = 'Engine: ' + (d.status || 'stopped') + m;
+    } catch (_) {}
+  }
+  poll();
+  setInterval(poll, 2500);
+</script>
+</body>
+</html>
+"""
+
+
+def _open_desktop_window(url: str) -> None:
+    """Open url in a clean native Windows app window (Edge/Chrome --app mode), falling back to browser."""
+    if os.name == "nt":
+        profile = str(Path(tempfile.gettempdir()) / "mmascout-desktop-profile")
+        candidates = [
+            Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
+            Path(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"),
+            Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
+            Path(r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"),
+        ]
+        for exe in candidates:
+            if exe.exists():
+                try:
+                    subprocess.Popen([
+                        str(exe),
+                        f"--app={url}",
+                        "--start-maximized",
+                        f"--user-data-dir={profile}",
+                    ])
+                    return
+                except Exception:
+                    pass
+    webbrowser.open(url)
+
+
+def _cli_remote(cmd: str, rest: list[str], host: str, port: int) -> int:
+    """Control an already-running MMAScout Desktop / Studio daemon over HTTP without starting a new head."""
+    base = f"http://{host}:{port}"
+
+    def _req(method: str, path: str, payload: dict | None = None) -> dict:
+        data = json.dumps(payload).encode("utf-8") if payload is not None else None
+        headers = {"Content-Type": "application/json"} if data is not None else {}
+        req = urllib.request.Request(base + path, data=data, headers=headers, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                return json.loads(resp.read().decode("utf-8", errors="replace"))
+        except Exception as e:
+            print(f"[mmascout] Could not reach running Desktop daemon at {base}: {e}", file=sys.stderr)
+            print(f"           Start it once with: mmascout --desktop", file=sys.stderr)
+            sys.exit(1)
+
+    if cmd == "status":
+        st = _req("GET", "/api/mmascout/server/status")
+        tel = _req("GET", "/api/mmascout/telemetry")
+        gpus = tel.get("gpus") or []
+        g_txt = ", ".join(f"{g.get('name')} ({g.get('used_mb')}/{g.get('total_mb')} MiB, {g.get('util_pct')}%)" for g in gpus) or "no GPU"
+        print(f"Daemon : {base}")
+        print(f"Engine : {st.get('status')} | model={st.get('model_name') or 'none'} | port={st.get('port')}")
+        print(f"GPUs   : {g_txt}")
+        return 0
+
+    if cmd == "models":
+        res = _req("GET", "/api/mmascout/scan")
+        for m in res.get("models") or []:
+            tag = "BOOKENDS" if m.get("has_bookends") else "STOCK"
+            print(f"[{tag:8}] {m.get('size_gb', 0):6.2f} GB | {m.get('engine_label',''):16} | {m.get('path')}")
+        return 0
+
+    if cmd == "start":
+        sp = argparse.ArgumentParser(prog="mmascout start")
+        sp.add_argument("model", help="Path (or partial name) of .basalt, .gguf, or .rad model")
+        sp.add_argument("--engine-port", type=int, default=8095)
+        sp.add_argument("--ctx", type=int, default=32768)
+        sp.add_argument("--slots", type=int, default=4)
+        sa = sp.parse_args(rest)
+        model_path = sa.model
+        if not Path(model_path).exists():
+            # Allow substring match against discovered local models
+            lm = _req("GET", "/api/mmascout/scan").get("models") or []
+            matches = [m["path"] for m in lm if sa.model.lower() in (m.get("name", "") + m.get("path", "")).lower()]
+            if len(matches) == 1:
+                model_path = matches[0]
+            elif len(matches) > 1:
+                print(f"Ambiguous model '{sa.model}'. Matches:", file=sys.stderr)
+                for p in matches[:10]:
+                    print("  ", p, file=sys.stderr)
+                return 2
+        res = _req("POST", "/api/mmascout/server/start", {
+            "model": model_path,
+            "port": sa.engine_port,
+            "ctx": sa.ctx,
+            "slots": sa.slots,
+            "open_browser": False,
+        })
+        print(json.dumps(res, indent=2))
+        return 0 if res.get("ok") else 1
+
+    if cmd == "stop":
+        res = _req("POST", "/api/mmascout/server/stop", {})
+        print(json.dumps(res, indent=2))
+        return 0
+
+    if cmd == "logs":
+        st = _req("GET", "/api/mmascout/server/status")
+        for line in (st.get("lines") or [])[-40:]:
+            print(line)
+        return 0
+
+    if cmd == "convert":
+        pack_py = REPO_ROOT / "tools" / "mmascout_pack.py"
+        if not pack_py.exists():
+            print(f"Converter not found: {pack_py}", file=sys.stderr)
+            return 1
+        rc = subprocess.call([sys.executable, str(pack_py), *rest])
+        return int(rc)
+
+    print(f"Unknown command: {cmd}", file=sys.stderr)
+    return 2
+
+
 def main():
-    ap = argparse.ArgumentParser(description="MMAScout Unified Studio Web UI")
-    ap.add_argument("--host", default="127.0.0.1")
-    ap.add_argument("--port", type=int, default=8089)
-    ap.add_argument("--open", action="store_true", help="Open browser automatically")
+    # Support headless CLI control subcommands against the running Desktop daemon:
+    #   mmascout status | models | start <model> | stop | logs | convert <args...>
+    subcmds = {"status", "models", "start", "stop", "logs", "convert"}
+    argv = sys.argv[1:]
+    host = os.environ.get("MMASCOUT_HOST", "127.0.0.1")
+    port = int(os.environ.get("MMASCOUT_PORT", "8089"))
+    if argv and argv[0] in subcmds:
+        sys.exit(_cli_remote(argv[0], argv[1:], host, port))
+
+    ap = argparse.ArgumentParser(description="MMAScout Unified Studio & Desktop UI")
+    ap.add_argument("--host", default=host)
+    ap.add_argument("--port", type=int, default=port)
+    ap.add_argument("--open", action="store_true", help="Open Desktop UI window automatically")
+    ap.add_argument("--desktop", action="store_true", help="Open native Windows Desktop UI wrapper (/desktop)")
     args = ap.parse_args()
     srv = ThreadingHTTPServer((args.host, args.port), StudioHandler)
-    url = f"http://{args.host}:{args.port}/studio"
-    print(f"MMAScout Unified Studio listening on {url}", flush=True)
-    if args.open:
-        threading.Timer(0.4, lambda: webbrowser.open(url)).start()
+    desktop_url = f"http://{args.host}:{args.port}/desktop"
+    studio_url = f"http://{args.host}:{args.port}/studio"
+    print(f"MMAScout Desktop listening on {desktop_url} (Studio: {studio_url})", flush=True)
+    if args.desktop or (args.open and os.name == "nt"):
+        threading.Timer(0.4, lambda: _open_desktop_window(desktop_url)).start()
+    elif args.open:
+        threading.Timer(0.4, lambda: webbrowser.open(studio_url)).start()
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

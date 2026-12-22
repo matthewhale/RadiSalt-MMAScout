@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8095
+  },
+  "engine": {
+    "gpu": 0,
+    "vision": "off",
+    "resident-experts": true,
+    "ple-io": "direct",
+    "vram-reserve-mib": 800,
+    "ram-reserve-mib": 0
+  },
+  "models": [
+    {
+      "model": "E:\\Models\\basalt\\Mistral-5-Nano-Preview-MXFP4.basalt",
+      "alias": "NemoChonk_Basalt_MXFP4",
+      "max-context": 65536,
+      "max-running": 4,
+      "kv": "int8"
+    }
+  ]
+}

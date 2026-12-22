@@ -1,0 +1,311 @@
+{
+  "tag": "AA_v502_Mistral5_IQ2XS_2L_Uncapped",
+  "pack": "E:\\Models\\basalt\\Mistral-5-Nano-Preview-IQ2_XS-2L-MXFP4-MMAScout.basalt",
+  "pack_gib": 37.99,
+  "effort": "max",
+  "vram_reserve_mib": 350,
+  "load_s": 52.1,
+  "vram_mib": 14988,
+  "livecodebench_v5": {
+    "n": 16,
+    "passed": 9,
+    "pct": 56.2,
+    "mean_tok": 10096.6,
+    "wall_s": 894.4,
+    "items": [
+      {
+        "id": "abc374_c",
+        "diff": "medium",
+        "ok": true,
+        "tok": 12472
+      },
+      {
+        "id": "abc374_f",
+        "diff": "hard",
+        "ok": true,
+        "tok": 13361
+      },
+      {
+        "id": "abc374_b",
+        "diff": "easy",
+        "ok": true,
+        "tok": 1297
+      },
+      {
+        "id": "abc374_d",
+        "diff": "medium",
+        "ok": false,
+        "tok": 12658
+      },
+      {
+        "id": "abc374_g",
+        "diff": "hard",
+        "ok": false,
+        "tok": 14843
+      },
+      {
+        "id": "abc374_a",
+        "diff": "easy",
+        "ok": true,
+        "tok": 227
+      },
+      {
+        "id": "abc374_e",
+        "diff": "hard",
+        "ok": true,
+        "tok": 12830
+      },
+      {
+        "id": "abc375_e",
+        "diff": "hard",
+        "ok": false,
+        "tok": 12735
+      },
+      {
+        "id": "abc375_b",
+        "diff": "easy",
+        "ok": false,
+        "tok": 3261
+      },
+      {
+        "id": "abc375_c",
+        "diff": "medium",
+        "ok": false,
+        "tok": 12538
+      },
+      {
+        "id": "abc375_a",
+        "diff": "easy",
+        "ok": true,
+        "tok": 2544
+      },
+      {
+        "id": "abc375_d",
+        "diff": "medium",
+        "ok": true,
+        "tok": 11393
+      },
+      {
+        "id": "abc375_g",
+        "diff": "hard",
+        "ok": false,
+        "tok": 12841
+      },
+      {
+        "id": "abc375_f",
+        "diff": "hard",
+        "ok": false,
+        "tok": 13199
+      },
+      {
+        "id": "abc376_b",
+        "diff": "medium",
+        "ok": true,
+        "tok": 12594
+      },
+      {
+        "id": "abc376_d",
+        "diff": "medium",
+        "ok": true,
+        "tok": 12753
+      }
+    ]
+  },
+  "hle_diamond": {
+    "n": 20,
+    "passed": 0,
+    "pct": 0.0,
+    "mean_tok": 16802.9,
+    "wall_s": 1835.4,
+    "items": [
+      {
+        "id": "66ea7d2cc321286a5288ef06",
+        "cat": "Math",
+        "type": "exactMatch",
+        "ok": false,
+        "pred": "120",
+        "gold": "624",
+        "tok": 18439
+      },
+      {
+        "id": "6717cfeee8995e9e60504f33",
+        "cat": "Math",
+        "type": "exactMatch",
+        "ok": false,
+        "pred": "Undetermined from the given definitions; no 40-digit cardinality is specified.",
+        "gold": "3126826975036021918421449648904939195594",
+        "tok": 18613
+      },
+      {
+        "id": "671ba19847e34cf4ed747b2d",
+        "cat": "Math",
+        "type": "exactMatch",
+        "ok": false,
+        "pred": "No finite real constant \\(a\\) is determined from the given information.",
+        "gold": "$-\\frac{3}{4}$",
+        "tok": 18498
+      },
+      {
+        "id": "671fcbe9f0bea11129a5ed0a",
+        "cat": "Computer Science/AI",
+        "type": "exactMatch",
+        "ok": false,
+        "pred": "[(a AND e) AND (d)]",
+        "gold": "[]",
+        "tok": 18482
+      },
+      {
+        "id": "66fc5e8f98a7264ef58309b9",
+        "cat": "Chemistry",
+        "type": "exactMatch",
+        "ok": false,
+        "pred": "(1S,2R,4S)-2-((S)-4-hydroxycyclopent-1-en-1-yl)-bicyclo[2.2.1]hept-5-ene-7-one-2",
+        "gold": "(2S,3aR,5aS,8aR,8bS)-2-((tert-butyldimethylsilyl)oxy)-6,6-dimethoxy-2,3,3a,5,5a,",
+        "tok": 18533
+      },
+      {
+        "id": "66e89ebe7361982cbfbc5952",
+        "cat": "Physics",
+        "type": "exactMatch",
+        "ok": false,
+        "pred": "\\(\\displaystyle \\begin{pmatrix}0&2\\\\2&0\\end{pmatrix}\\)",
+        "gold": "\\begin{pmatrix}8&9\\\\9&8\\end{pmatrix}",
+        "tok": 18483
+      },
+      {
+        "id": "66ffaae1068d942d32104650",
+        "cat": "Math",
+        "type": "multipleChoice",
+        "ok": false,
+        "pred": "D",
+        "gold": "B",
+        "tok": 18486
+      },
+      {
+        "id": "6726012526992c47ce3a7f00",
+        "cat": "Computer Science/AI",
+        "type": "exactMatch",
+        "ok": false,
+        "pred": "\\(O(n^2)\\)",
+        "gold": "\u0398(min {15n, M + 12n} \u00b7 n)",
+        "tok": 18718
+      },
+      {
+        "id": "6a68440e4f28aec94700b3e7",
+        "cat": "Biology/Medicine",
+        "type": "exactMatch",
+        "ok": false,
+        "pred": "\u03b8 \u2208 [0, 1]",
+        "gold": "\u03b8 \u2208 [478/663, 856/1113]",
+        "tok": 18456
+      },
+      {
+        "id": "67d16761cff22053f11992d4",
+        "cat": "Chess/Logic/Puzzle",
+        "type": "exactMatch",
+        "ok": false,
+        "pred": "1. Kf3 Kg7, 2. Ke3 Kf6, 3. d4 c5",
+        "gold": "1. d4 Kg7, 2. Kf3 Kf6, 3. Kg4 c5",
+        "tok": 18488
+      },
+      {
+        "id": "6725e470de551b21db6a0f0d",
+        "cat": "Other",
+        "type": "exactMatch",
+        "ok": false,
+        "pred": "Not determinable from the information provided.",
+        "gold": "3",
+        "tok": 14004
+      },
+      {
+        "id": "67d44ca3c423aa12b3e9d1af",
+        "cat": "Computer Science/AI",
+        "type": "exactMatch",
+        "ok": false,
+        "pred": "God\u2019s Grace",
+        "gold": "GLU Variants Improve Transformer",
+        "tok": 18476
+      },
+      {
+        "id": "67123492a07b17fa3a1d9344",
+        "cat": "Other",
+        "type": "exactMatch",
+        "ok": false,
+        "pred": "4.0",
+        "gold": "5.4",
+        "tok": 18570
+      },
+      {
+        "id": "6721fbd7b5bc9936c245bb78",
+        "cat": "Humanities/Social Science",
+        "type": "exactMatch",
+        "ok": false,
+        "pred": "Emmanuel Levinas",
+        "gold": "Xavier Zubiri",
+        "tok": 18466
+      },
+      {
+        "id": "6797fc716d6587faa72672b9",
+        "cat": "Other",
+        "type": "exactMatch",
+        "ok": false,
+        "pred": "Unknown",
+        "gold": "Season 12, episode 15. ",
+        "tok": 18456
+      },
+      {
+        "id": "67c544a56e88f7b6ee3599df",
+        "cat": "Computer Science/AI",
+        "type": "multipleChoice",
+        "ok": false,
+        "pred": "C",
+        "gold": "B",
+        "tok": 18442
+      },
+      {
+        "id": "66f5fa6547b598f037ec67fd",
+        "cat": "Math",
+        "type": "exactMatch",
+        "ok": false,
+        "pred": "\\(\\frac{3}{2}\\)",
+        "gold": "7",
+        "tok": 18494
+      },
+      {
+        "id": "67368bceaea0de6b58ec346a",
+        "cat": "Humanities/Social Science",
+        "type": "exactMatch",
+        "ok": false,
+        "pred": "C,D,E",
+        "gold": "A,C,D",
+        "tok": 18491
+      },
+      {
+        "id": "671f73993e82c6b6151dbba7",
+        "cat": "Other",
+        "type": "exactMatch",
+        "ok": false,
+        "pred": "D.E. Enrique",
+        "gold": "Tenerence Love",
+        "tok": 3320
+      },
+      {
+        "id": "672ca5b60fcde739f6450e29",
+        "cat": "Math",
+        "type": "exactMatch",
+        "ok": false,
+        "pred": "\\(\\displaystyle \\overline{\\mu}(x,u)=u(x)\\exp\\!\\left[-\\frac{(x-u)^2}{2\\sigma_u^2}",
+        "gold": "\u03bc_A(x,u) = exp[-1/2 * ((u-u(x))/\u03c3_u)^2]",
+        "tok": 4143
+      }
+    ]
+  },
+  "critpt": {
+    "n": 8,
+    "compiles": 8,
+    "compile_pct": 100.0,
+    "mean_tok": 6380.8,
+    "wall_s": 277.8,
+    "submission_json": "C:\\Projects\\RadiSalt-MMAScout\\benchmarks\\results\\AA_v502_Mistral5_IQ2XS_2L_Uncapped_critpt_submission.json"
+  }
+}

@@ -1,0 +1,976 @@
+{
+  "tag": "A1_1L",
+  "label": "1L \u00b7 UD-IQ1_S + 1L MXFP8 (0,39)",
+  "bookends_per_end": 1,
+  "mxfp8_layer_count": 2,
+  "mxfp8_layers": [
+    0,
+    39
+  ],
+  "pack_gib": 23.027,
+  "vram_mib": 11296,
+  "load_s": 76.4,
+  "throughput": {
+    "one_slot_tps": 124.3,
+    "four_slot_agg_tps": 230.2
+  },
+  "ifeval": {
+    "passed": 3,
+    "total": 4,
+    "pct": 75.0,
+    "items": [
+      {
+        "id": "json_schema",
+        "ok": true,
+        "tok": 94
+      },
+      {
+        "id": "exact_words",
+        "ok": true,
+        "tok": 192
+      },
+      {
+        "id": "no_letter_e",
+        "ok": false,
+        "tok": 298
+      },
+      {
+        "id": "csv_3rows",
+        "ok": true,
+        "tok": 90
+      }
+    ]
+  },
+  "gsm8k50": {
+    "passed": 49,
+    "total": 50,
+    "pct": 98.0,
+    "mean_tok": 272.8,
+    "wall_s": 43.99,
+    "fails": [
+      "gsm-012"
+    ],
+    "items": [
+      {
+        "id": "gsm-000",
+        "ok": true,
+        "exp": "18",
+        "got": "18",
+        "tok": 118,
+        "finish": "stop",
+        "s": 1.61
+      },
+      {
+        "id": "gsm-001",
+        "ok": true,
+        "exp": "3",
+        "got": "3",
+        "tok": 73,
+        "finish": "stop",
+        "s": 1.58
+      },
+      {
+        "id": "gsm-002",
+        "ok": true,
+        "exp": "70000",
+        "got": "70000",
+        "tok": 356,
+        "finish": "stop",
+        "s": 4.09
+      },
+      {
+        "id": "gsm-003",
+        "ok": true,
+        "exp": "540",
+        "got": "540",
+        "tok": 110,
+        "finish": "stop",
+        "s": 1.59
+      },
+      {
+        "id": "gsm-004",
+        "ok": true,
+        "exp": "20",
+        "got": "20",
+        "tok": 155,
+        "finish": "stop",
+        "s": 2.09
+      },
+      {
+        "id": "gsm-005",
+        "ok": true,
+        "exp": "64",
+        "got": "64",
+        "tok": 377,
+        "finish": "stop",
+        "s": 4.76
+      },
+      {
+        "id": "gsm-006",
+        "ok": true,
+        "exp": "260",
+        "got": "260",
+        "tok": 162,
+        "finish": "stop",
+        "s": 1.8
+      },
+      {
+        "id": "gsm-007",
+        "ok": true,
+        "exp": "160",
+        "got": "160",
+        "tok": 296,
+        "finish": "stop",
+        "s": 4.0
+      },
+      {
+        "id": "gsm-008",
+        "ok": true,
+        "exp": "45",
+        "got": "45",
+        "tok": 290,
+        "finish": "stop",
+        "s": 3.48
+      },
+      {
+        "id": "gsm-009",
+        "ok": true,
+        "exp": "460",
+        "got": "460",
+        "tok": 164,
+        "finish": "stop",
+        "s": 1.86
+      },
+      {
+        "id": "gsm-010",
+        "ok": true,
+        "exp": "366",
+        "got": "366",
+        "tok": 203,
+        "finish": "stop",
+        "s": 2.25
+      },
+      {
+        "id": "gsm-011",
+        "ok": true,
+        "exp": "694",
+        "got": "694",
+        "tok": 153,
+        "finish": "stop",
+        "s": 1.76
+      },
+      {
+        "id": "gsm-012",
+        "ok": false,
+        "exp": "13",
+        "got": "12",
+        "tok": 541,
+        "finish": "stop",
+        "s": 8.18
+      },
+      {
+        "id": "gsm-013",
+        "ok": true,
+        "exp": "18",
+        "got": "18",
+        "tok": 339,
+        "finish": "stop",
+        "s": 4.73
+      },
+      {
+        "id": "gsm-014",
+        "ok": true,
+        "exp": "60",
+        "got": "60",
+        "tok": 190,
+        "finish": "stop",
+        "s": 2.07
+      },
+      {
+        "id": "gsm-015",
+        "ok": true,
+        "exp": "125",
+        "got": "125",
+        "tok": 181,
+        "finish": "stop",
+        "s": 2.02
+      },
+      {
+        "id": "gsm-016",
+        "ok": true,
+        "exp": "230",
+        "got": "230",
+        "tok": 300,
+        "finish": "stop",
+        "s": 4.05
+      },
+      {
+        "id": "gsm-017",
+        "ok": true,
+        "exp": "57500",
+        "got": "57500",
+        "tok": 175,
+        "finish": "stop",
+        "s": 1.66
+      },
+      {
+        "id": "gsm-018",
+        "ok": true,
+        "exp": "7",
+        "got": "7",
+        "tok": 136,
+        "finish": "stop",
+        "s": 1.78
+      },
+      {
+        "id": "gsm-019",
+        "ok": true,
+        "exp": "6",
+        "got": "6",
+        "tok": 276,
+        "finish": "stop",
+        "s": 2.63
+      },
+      {
+        "id": "gsm-020",
+        "ok": true,
+        "exp": "15",
+        "got": "15",
+        "tok": 258,
+        "finish": "stop",
+        "s": 3.76
+      },
+      {
+        "id": "gsm-021",
+        "ok": true,
+        "exp": "14",
+        "got": "14",
+        "tok": 197,
+        "finish": "stop",
+        "s": 2.28
+      },
+      {
+        "id": "gsm-022",
+        "ok": true,
+        "exp": "7",
+        "got": "7",
+        "tok": 107,
+        "finish": "stop",
+        "s": 1.37
+      },
+      {
+        "id": "gsm-023",
+        "ok": true,
+        "exp": "8",
+        "got": "8",
+        "tok": 110,
+        "finish": "stop",
+        "s": 1.46
+      },
+      {
+        "id": "gsm-024",
+        "ok": true,
+        "exp": "26",
+        "got": "26",
+        "tok": 186,
+        "finish": "stop",
+        "s": 2.49
+      },
+      {
+        "id": "gsm-025",
+        "ok": true,
+        "exp": "2",
+        "got": "2",
+        "tok": 209,
+        "finish": "stop",
+        "s": 2.03
+      },
+      {
+        "id": "gsm-026",
+        "ok": true,
+        "exp": "243",
+        "got": "243",
+        "tok": 407,
+        "finish": "stop",
+        "s": 5.1
+      },
+      {
+        "id": "gsm-027",
+        "ok": true,
+        "exp": "16",
+        "got": "16",
+        "tok": 132,
+        "finish": "stop",
+        "s": 1.81
+      },
+      {
+        "id": "gsm-028",
+        "ok": true,
+        "exp": "25",
+        "got": "25",
+        "tok": 117,
+        "finish": "stop",
+        "s": 1.61
+      },
+      {
+        "id": "gsm-029",
+        "ok": true,
+        "exp": "104",
+        "got": "104",
+        "tok": 186,
+        "finish": "stop",
+        "s": 2.42
+      },
+      {
+        "id": "gsm-030",
+        "ok": true,
+        "exp": "109",
+        "got": "109",
+        "tok": 186,
+        "finish": "stop",
+        "s": 2.05
+      },
+      {
+        "id": "gsm-031",
+        "ok": true,
+        "exp": "80",
+        "got": "80",
+        "tok": 227,
+        "finish": "stop",
+        "s": 2.47
+      },
+      {
+        "id": "gsm-032",
+        "ok": true,
+        "exp": "35",
+        "got": "35",
+        "tok": 85,
+        "finish": "stop",
+        "s": 1.24
+      },
+      {
+        "id": "gsm-033",
+        "ok": true,
+        "exp": "70",
+        "got": "70",
+        "tok": 3236,
+        "finish": "stop",
+        "s": 22.7
+      },
+      {
+        "id": "gsm-034",
+        "ok": true,
+        "exp": "23",
+        "got": "23",
+        "tok": 131,
+        "finish": "stop",
+        "s": 1.67
+      },
+      {
+        "id": "gsm-035",
+        "ok": true,
+        "exp": "9",
+        "got": "9",
+        "tok": 128,
+        "finish": "stop",
+        "s": 1.61
+      },
+      {
+        "id": "gsm-036",
+        "ok": true,
+        "exp": "75",
+        "got": "75",
+        "tok": 169,
+        "finish": "stop",
+        "s": 1.92
+      },
+      {
+        "id": "gsm-037",
+        "ok": true,
+        "exp": "2",
+        "got": "2",
+        "tok": 630,
+        "finish": "stop",
+        "s": 8.51
+      },
+      {
+        "id": "gsm-038",
+        "ok": true,
+        "exp": "10",
+        "got": "10",
+        "tok": 232,
+        "finish": "stop",
+        "s": 2.88
+      },
+      {
+        "id": "gsm-039",
+        "ok": true,
+        "exp": "18",
+        "got": "18",
+        "tok": 244,
+        "finish": "stop",
+        "s": 2.67
+      },
+      {
+        "id": "gsm-040",
+        "ok": true,
+        "exp": "8",
+        "got": "8",
+        "tok": 144,
+        "finish": "stop",
+        "s": 1.77
+      },
+      {
+        "id": "gsm-041",
+        "ok": true,
+        "exp": "200",
+        "got": "200",
+        "tok": 189,
+        "finish": "stop",
+        "s": 2.56
+      },
+      {
+        "id": "gsm-042",
+        "ok": true,
+        "exp": "26",
+        "got": "26",
+        "tok": 111,
+        "finish": "stop",
+        "s": 1.26
+      },
+      {
+        "id": "gsm-043",
+        "ok": true,
+        "exp": "48",
+        "got": "48",
+        "tok": 189,
+        "finish": "stop",
+        "s": 2.27
+      },
+      {
+        "id": "gsm-044",
+        "ok": true,
+        "exp": "20",
+        "got": "20",
+        "tok": 181,
+        "finish": "stop",
+        "s": 1.94
+      },
+      {
+        "id": "gsm-045",
+        "ok": true,
+        "exp": "104",
+        "got": "104",
+        "tok": 446,
+        "finish": "stop",
+        "s": 4.35
+      },
+      {
+        "id": "gsm-046",
+        "ok": true,
+        "exp": "163",
+        "got": "163",
+        "tok": 118,
+        "finish": "stop",
+        "s": 1.81
+      },
+      {
+        "id": "gsm-047",
+        "ok": true,
+        "exp": "800",
+        "got": "800",
+        "tok": 269,
+        "finish": "stop",
+        "s": 2.74
+      },
+      {
+        "id": "gsm-048",
+        "ok": true,
+        "exp": "8",
+        "got": "8",
+        "tok": 91,
+        "finish": "stop",
+        "s": 1.18
+      },
+      {
+        "id": "gsm-049",
+        "ok": true,
+        "exp": "30",
+        "got": "30",
+        "tok": 129,
+        "finish": "stop",
+        "s": 1.03
+      }
+    ]
+  },
+  "humaneval50": {
+    "passed": 46,
+    "total": 50,
+    "pct": 92.0,
+    "mean_tok": 486.1,
+    "wall_s": 92.68,
+    "fails": [
+      "HumanEval/10",
+      "HumanEval/24",
+      "HumanEval/25",
+      "HumanEval/32"
+    ],
+    "items": [
+      {
+        "id": "HumanEval/0",
+        "ok": true,
+        "tok": 364,
+        "finish": "stop",
+        "s": 5.32
+      },
+      {
+        "id": "HumanEval/1",
+        "ok": true,
+        "tok": 396,
+        "finish": "stop",
+        "s": 5.77
+      },
+      {
+        "id": "HumanEval/2",
+        "ok": true,
+        "tok": 150,
+        "finish": "stop",
+        "s": 2.99
+      },
+      {
+        "id": "HumanEval/3",
+        "ok": true,
+        "tok": 161,
+        "finish": "stop",
+        "s": 2.38
+      },
+      {
+        "id": "HumanEval/4",
+        "ok": true,
+        "tok": 193,
+        "finish": "stop",
+        "s": 2.63
+      },
+      {
+        "id": "HumanEval/5",
+        "ok": true,
+        "tok": 153,
+        "finish": "stop",
+        "s": 1.78
+      },
+      {
+        "id": "HumanEval/6",
+        "ok": true,
+        "tok": 229,
+        "finish": "stop",
+        "s": 3.02
+      },
+      {
+        "id": "HumanEval/7",
+        "ok": true,
+        "tok": 116,
+        "finish": "stop",
+        "s": 1.4
+      },
+      {
+        "id": "HumanEval/8",
+        "ok": true,
+        "tok": 167,
+        "finish": "stop",
+        "s": 1.97
+      },
+      {
+        "id": "HumanEval/9",
+        "ok": true,
+        "tok": 162,
+        "finish": "stop",
+        "s": 1.9
+      },
+      {
+        "id": "HumanEval/10",
+        "ok": false,
+        "tok": 3285,
+        "finish": "stop",
+        "s": 41.5
+      },
+      {
+        "id": "HumanEval/11",
+        "ok": true,
+        "tok": 148,
+        "finish": "stop",
+        "s": 2.97
+      },
+      {
+        "id": "HumanEval/12",
+        "ok": true,
+        "tok": 276,
+        "finish": "stop",
+        "s": 6.23
+      },
+      {
+        "id": "HumanEval/13",
+        "ok": true,
+        "tok": 113,
+        "finish": "stop",
+        "s": 1.95
+      },
+      {
+        "id": "HumanEval/14",
+        "ok": true,
+        "tok": 88,
+        "finish": "stop",
+        "s": 1.95
+      },
+      {
+        "id": "HumanEval/15",
+        "ok": true,
+        "tok": 112,
+        "finish": "stop",
+        "s": 2.27
+      },
+      {
+        "id": "HumanEval/16",
+        "ok": true,
+        "tok": 90,
+        "finish": "stop",
+        "s": 2.09
+      },
+      {
+        "id": "HumanEval/17",
+        "ok": true,
+        "tok": 237,
+        "finish": "stop",
+        "s": 3.78
+      },
+      {
+        "id": "HumanEval/18",
+        "ok": true,
+        "tok": 397,
+        "finish": "stop",
+        "s": 8.37
+      },
+      {
+        "id": "HumanEval/19",
+        "ok": true,
+        "tok": 241,
+        "finish": "stop",
+        "s": 3.88
+      },
+      {
+        "id": "HumanEval/20",
+        "ok": true,
+        "tok": 327,
+        "finish": "stop",
+        "s": 4.67
+      },
+      {
+        "id": "HumanEval/21",
+        "ok": true,
+        "tok": 196,
+        "finish": "stop",
+        "s": 2.29
+      },
+      {
+        "id": "HumanEval/22",
+        "ok": true,
+        "tok": 196,
+        "finish": "stop",
+        "s": 2.67
+      },
+      {
+        "id": "HumanEval/23",
+        "ok": true,
+        "tok": 57,
+        "finish": "stop",
+        "s": 0.69
+      },
+      {
+        "id": "HumanEval/24",
+        "ok": false,
+        "tok": 397,
+        "finish": "stop",
+        "s": 5.58
+      },
+      {
+        "id": "HumanEval/25",
+        "ok": false,
+        "tok": 310,
+        "finish": "stop",
+        "s": 3.56
+      },
+      {
+        "id": "HumanEval/26",
+        "ok": true,
+        "tok": 167,
+        "finish": "stop",
+        "s": 2.0
+      },
+      {
+        "id": "HumanEval/27",
+        "ok": true,
+        "tok": 544,
+        "finish": "stop",
+        "s": 7.77
+      },
+      {
+        "id": "HumanEval/28",
+        "ok": true,
+        "tok": 74,
+        "finish": "stop",
+        "s": 0.94
+      },
+      {
+        "id": "HumanEval/29",
+        "ok": true,
+        "tok": 111,
+        "finish": "stop",
+        "s": 1.26
+      },
+      {
+        "id": "HumanEval/30",
+        "ok": true,
+        "tok": 143,
+        "finish": "stop",
+        "s": 1.64
+      },
+      {
+        "id": "HumanEval/31",
+        "ok": true,
+        "tok": 232,
+        "finish": "stop",
+        "s": 3.15
+      },
+      {
+        "id": "HumanEval/32",
+        "ok": false,
+        "tok": 3849,
+        "finish": "stop",
+        "s": 62.32
+      },
+      {
+        "id": "HumanEval/33",
+        "ok": true,
+        "tok": 319,
+        "finish": "stop",
+        "s": 4.06
+      },
+      {
+        "id": "HumanEval/34",
+        "ok": true,
+        "tok": 91,
+        "finish": "stop",
+        "s": 1.3
+      },
+      {
+        "id": "HumanEval/35",
+        "ok": true,
+        "tok": 136,
+        "finish": "stop",
+        "s": 1.91
+      },
+      {
+        "id": "HumanEval/36",
+        "ok": true,
+        "tok": 3215,
+        "finish": "stop",
+        "s": 49.18
+      },
+      {
+        "id": "HumanEval/37",
+        "ok": true,
+        "tok": 228,
+        "finish": "stop",
+        "s": 3.14
+      },
+      {
+        "id": "HumanEval/38",
+        "ok": true,
+        "tok": 433,
+        "finish": "stop",
+        "s": 5.4
+      },
+      {
+        "id": "HumanEval/39",
+        "ok": true,
+        "tok": 491,
+        "finish": "stop",
+        "s": 6.92
+      },
+      {
+        "id": "HumanEval/40",
+        "ok": true,
+        "tok": 371,
+        "finish": "stop",
+        "s": 5.02
+      },
+      {
+        "id": "HumanEval/41",
+        "ok": true,
+        "tok": 327,
+        "finish": "stop",
+        "s": 5.0
+      },
+      {
+        "id": "HumanEval/42",
+        "ok": true,
+        "tok": 136,
+        "finish": "stop",
+        "s": 1.38
+      },
+      {
+        "id": "HumanEval/43",
+        "ok": true,
+        "tok": 3273,
+        "finish": "stop",
+        "s": 37.79
+      },
+      {
+        "id": "HumanEval/44",
+        "ok": true,
+        "tok": 295,
+        "finish": "stop",
+        "s": 4.09
+      },
+      {
+        "id": "HumanEval/45",
+        "ok": true,
+        "tok": 72,
+        "finish": "stop",
+        "s": 1.05
+      },
+      {
+        "id": "HumanEval/46",
+        "ok": true,
+        "tok": 459,
+        "finish": "stop",
+        "s": 4.3
+      },
+      {
+        "id": "HumanEval/47",
+        "ok": true,
+        "tok": 291,
+        "finish": "stop",
+        "s": 3.24
+      },
+      {
+        "id": "HumanEval/48",
+        "ok": true,
+        "tok": 162,
+        "finish": "stop",
+        "s": 2.71
+      },
+      {
+        "id": "HumanEval/49",
+        "ok": true,
+        "tok": 327,
+        "finish": "stop",
+        "s": 3.17
+      }
+    ]
+  },
+  "aime10": {
+    "passed": 7,
+    "total": 10,
+    "pct": 70.0,
+    "truncated": 0,
+    "mean_tok": 6967.6,
+    "wall_s": 364.58,
+    "fails": [
+      "aime2026-02",
+      "aime2026-07",
+      "aime2026-08"
+    ],
+    "items": [
+      {
+        "id": "aime2026-01",
+        "ok": true,
+        "exp": "277",
+        "got": "277",
+        "tok": 2220,
+        "finish": "stop",
+        "s": 21.06
+      },
+      {
+        "id": "aime2026-02",
+        "ok": false,
+        "exp": "62",
+        "got": "63",
+        "tok": 2987,
+        "finish": "stop",
+        "s": 30.53
+      },
+      {
+        "id": "aime2026-03",
+        "ok": true,
+        "exp": "79",
+        "got": "79",
+        "tok": 2117,
+        "finish": "stop",
+        "s": 23.06
+      },
+      {
+        "id": "aime2026-04",
+        "ok": true,
+        "exp": "70",
+        "got": "70",
+        "tok": 2155,
+        "finish": "stop",
+        "s": 25.34
+      },
+      {
+        "id": "aime2026-05",
+        "ok": true,
+        "exp": "65",
+        "got": "65",
+        "tok": 4310,
+        "finish": "stop",
+        "s": 45.78
+      },
+      {
+        "id": "aime2026-06",
+        "ok": true,
+        "exp": "441",
+        "got": "441",
+        "tok": 2652,
+        "finish": "stop",
+        "s": 21.43
+      },
+      {
+        "id": "aime2026-07",
+        "ok": false,
+        "exp": "396",
+        "got": "145",
+        "tok": 774,
+        "finish": "stop",
+        "s": 10.23
+      },
+      {
+        "id": "aime2026-08",
+        "ok": false,
+        "exp": "244",
+        "got": "916",
+        "tok": 1485,
+        "finish": "stop",
+        "s": 16.87
+      },
+      {
+        "id": "aime2026-09",
+        "ok": true,
+        "exp": "29",
+        "got": "29",
+        "tok": 25353,
+        "finish": "stop",
+        "s": 269.45
+      },
+      {
+        "id": "aime2026-10",
+        "ok": true,
+        "exp": "156",
+        "got": "156",
+        "tok": 25623,
+        "finish": "stop",
+        "s": 260.18
+      }
+    ]
+  }
+}

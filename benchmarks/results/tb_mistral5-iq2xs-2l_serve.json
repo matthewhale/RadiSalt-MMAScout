@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8097
+  },
+  "engine": {
+    "gpu": 0,
+    "vision": "off",
+    "vram-reserve-mib": 350,
+    "ram-reserve-mib": 0
+  },
+  "models": [
+    {
+      "model": "E:\\Models\\basalt\\Mistral-5-Nano-Preview-IQ2_XS-2L-MXFP4-MMAScout.basalt",
+      "alias": "mistral5-iq2xs-2l",
+      "max-context": 65536,
+      "max-running": 4,
+      "kv": "int8"
+    }
+  ]
+}
