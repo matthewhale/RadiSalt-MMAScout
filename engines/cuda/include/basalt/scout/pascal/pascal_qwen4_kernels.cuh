@@ -21,6 +21,28 @@ void launch_gemv_sm61(
     cudaStream_t stream = nullptr,
     float nvfp4_tensor_scale = 1.0f);
 
+// Per-row INT8 GEMV using native sm_61 __dp4a (used by head_i8 and dense_i8):
+//   y[row] = scales[row] * dot_i8_f32(codes[row], x)
+void launch_gemv_row_i8_sm61(
+    const int8_t* codes,
+    const float* scales,
+    const float* x,
+    float* y,
+    int M,
+    int K,
+    cudaStream_t stream = nullptr);
+
+// Per-row FP8 E4M3FN GEMV (used by hc_fp8):
+//   y[row] = bf16_to_f32(scales[row]) * dot_e4m3_f32(codes[row], x)
+void launch_gemv_row_fp8_sm61(
+    const uint8_t* codes,
+    const uint16_t* scales_bf16,
+    const float* x,
+    float* y,
+    int M,
+    int K,
+    cudaStream_t stream = nullptr);
+
 // Embedding row gather + 4-stream HC broadcast: R[c * n_embd + d] = emb[tok, d]
 void launch_embed_broadcast_sm61(
     uint32_t type_id,

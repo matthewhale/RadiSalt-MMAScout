@@ -391,6 +391,14 @@ bool BasaltReader::open(const std::string& path, std::string& err) {
     std::string meta_str(reinterpret_cast<const char*>(meta_raw.data()), meta_raw.size());
     if (!parse_meta_json(meta_str, err)) return false;
 
+    // Parse dense.index if present (v3 dense pool: norms, SSM params, routers, PLE, HC inject)
+    if (find_section("dense.index") && find_section("dense")) {
+        std::vector<uint8_t> didx_raw;
+        if (!read_section("dense.index", didx_raw, err)) return false;
+        std::string didx_str(reinterpret_cast<const char*>(didx_raw.data()), didx_raw.size());
+        if (!parse_dense_index(didx_str, err)) return false;
+    }
+
     // Parse experts.layout if present
     if (find_section("experts.layout")) {
         std::vector<uint8_t> lay_raw;
@@ -579,8 +587,147 @@ bool BasaltReader::parse_meta_json(const std::string& json_str, std::string& err
         tensors_[name] = std::move(bt);
     }
 
+    // 1. head_i8: replaces output.weight when absent from gguf
+    if (const JsonVal* hi8 = root.get("head_i8"); hi8 && hi8->kind == JsonVal::Object) {
+        if (tensors_.find("output.weight") == tensors_.end()) {
+            std::string sec_name = "head_i8";
+            if (const JsonVal* sn = hi8->get("section"); sn && sn->kind == JsonVal::String && !sn->s.empty()) {
+                sec_name = sn->s;
+            }
+            const BasaltSection* sec = find_section(sec_name);
+            if (!sec) {
+                err = "head_i8 references missing section: " + sec_name;
+                return false;
+            }
+            const uint64_t in_dim     = hi8->get("in")            ? hi8->get("in")->as_u64()            : 0;
+            const uint64_t out_dim    = hi8->get("out")           ? hi8->get("out")->as_u64()           : 0;
+            const uint64_t rel_off    = hi8->get("offset")        ? hi8->get("offset")->as_u64()        : 0;
+            const uint64_t sc_rel_off = hi8->get("scales_offset") ? hi8->get("scales_offset")->as_u64() : (rel_off + out_dim * in_dim);
+            if (in_dim == 0 || out_dim == 0) {
+                err = "head_i8 missing valid in/out dimensions";
+                return false;
+            }
+            BasaltTensor bt;
+            bt.name               = "output.weight";
+            bt.type_id            = BASALT_ROW_I8;
+            bt.type_name          = "row_i8";
+            bt.shape              = {in_dim, out_dim};
+            bt.file_offset        = sec->offset + rel_off;
+            bt.bytes              = out_dim * in_dim;
+            bt.scales_file_offset = sec->offset + sc_rel_off;
+            bt.scales_bytes       = out_dim * sizeof(float);
+            tensors_["output.weight"] = std::move(bt);
+        }
+    }
+
+    // 2. dense_i8 (only_copy: true): replaces dense projections absent from gguf
+    if (const JsonVal* di8 = root.get("dense_i8"); di8 && di8->kind == JsonVal::Object) {
+        std::string sec_name = "dense_i8";
+        if (const JsonVal* sn = di8->get("section"); sn && sn->kind == JsonVal::String && !sn->s.empty()) {
+            sec_name = sn->s;
+        }
+        const BasaltSection* sec = find_section(sec_name);
+        const JsonVal* dtensors  = di8->get("tensors");
+        if (sec && dtensors && dtensors->kind == JsonVal::Object) {
+            for (const auto& [name, tv] : dtensors->obj) {
+                if (tensors_.find(name) != tensors_.end()) continue;
+                const uint64_t rel_off    = tv.get("offset")        ? tv.get("offset")->as_u64()        : 0;
+                const uint64_t in_dim     = tv.get("in")            ? tv.get("in")->as_u64()            : 0;
+                const uint64_t out_dim    = tv.get("out")           ? tv.get("out")->as_u64()           : 0;
+                const uint64_t sc_rel_off = tv.get("scales_offset") ? tv.get("scales_offset")->as_u64() : (rel_off + out_dim * in_dim);
+                if (in_dim == 0 || out_dim == 0) continue;
+                BasaltTensor bt;
+                bt.name               = name;
+                bt.type_id            = BASALT_ROW_I8;
+                bt.type_name          = "row_i8";
+                bt.shape              = {in_dim, out_dim};
+                bt.file_offset        = sec->offset + rel_off;
+                bt.bytes              = out_dim * in_dim;
+                bt.scales_file_offset = sec->offset + sc_rel_off;
+                bt.scales_bytes       = out_dim * sizeof(float);
+                tensors_[name] = std::move(bt);
+            }
+        }
+    }
+
+    // 3. hc_fp8: per-row E4M3FN [rows][cols] + BF16 [rows] scales for HC down/up matrices
+    if (const JsonVal* hc8 = root.get("hc_fp8"); hc8 && hc8->kind == JsonVal::Object) {
+        std::string sec_name = "hc_fp8";
+        if (const JsonVal* sn = hc8->get("section"); sn && sn->kind == JsonVal::String && !sn->s.empty()) {
+            sec_name = sn->s;
+        }
+        const BasaltSection* sec = find_section(sec_name);
+        const JsonVal* htensors  = hc8->get("tensors");
+        if (sec && htensors && htensors->kind == JsonVal::Object) {
+            for (const auto& [name, tv] : htensors->obj) {
+                if (tensors_.find(name) != tensors_.end()) continue;
+                const uint64_t rows       = tv.get("rows")   ? tv.get("rows")->as_u64()   : 0;
+                const uint64_t cols       = tv.get("cols")   ? tv.get("cols")->as_u64()   : 0;
+                const uint64_t codes_off  = tv.get("codes")  ? tv.get("codes")->as_u64()  : 0;
+                const uint64_t scales_off = tv.get("scales") ? tv.get("scales")->as_u64() : (codes_off + rows * cols);
+                if (rows == 0 || cols == 0) continue;
+                BasaltTensor bt;
+                bt.name               = name;
+                bt.type_id            = BASALT_ROW_FP8;
+                bt.type_name          = "row_fp8";
+                bt.shape              = {cols, rows};
+                bt.file_offset        = sec->offset + codes_off;
+                bt.bytes              = rows * cols;
+                bt.scales_file_offset = sec->offset + scales_off;
+                bt.scales_bytes       = rows * sizeof(uint16_t);
+                tensors_[name] = std::move(bt);
+            }
+        }
+    }
+
     if (const auto* emb = find_tensor("token_embd.weight"); emb && emb->shape.size() >= 2) {
         meta_.n_vocab = static_cast<int>(emb->shape[1]);
+    }
+    return true;
+}
+
+bool BasaltReader::parse_dense_index(const std::string& text, std::string& err) {
+    const BasaltSection* dense_sec = find_section("dense");
+    if (!dense_sec) {
+        err = "dense.index present without dense section";
+        return false;
+    }
+    std::istringstream iss(text);
+    std::string line;
+    while (std::getline(iss, line)) {
+        if (line.empty() || line[0] == '#') continue;
+        std::istringstream ls(line);
+        std::string name;
+        int flags = 0, kind = 0;
+        uint64_t file_off = 0, file_bytes = 0, pool_off = 0, dst_bytes = 0, ne0 = 0, ne1 = 0;
+        if (!(ls >> name >> flags >> kind >> file_off >> file_bytes >> pool_off >> dst_bytes >> ne0 >> ne1)) {
+            continue;
+        }
+        if (file_bytes == 0 || kind == 0) continue;
+        if (tensors_.find(name) != tensors_.end()) continue;
+
+        uint32_t tid = GGML_F32;
+        std::string tname = "F32";
+        if (kind == 4) {
+            tid = GGML_BF16;
+            tname = "BF16";
+        } else if (kind == 5) {
+            tid = GGML_F16;
+            tname = "F16";
+        } else if (kind == 2 || kind == 3 || kind == 1) {
+            tid = GGML_F32;
+            tname = "F32";
+        } else {
+            continue;
+        }
+        BasaltTensor bt;
+        bt.name        = name;
+        bt.type_id     = tid;
+        bt.type_name   = tname;
+        bt.shape       = {ne0, ne1 > 0 ? ne1 : 1};
+        bt.file_offset = dense_sec->offset + file_off;
+        bt.bytes       = file_bytes;
+        tensors_[name] = std::move(bt);
     }
     return true;
 }

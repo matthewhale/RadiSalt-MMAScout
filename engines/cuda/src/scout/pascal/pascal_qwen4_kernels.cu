@@ -353,6 +353,99 @@ __global__ void gemv_nvfp4_blk_kernel(const uint8_t* __restrict__ W, const float
     if (lane == 0) y[row] = acc * tensor_scale;
 }
 
+// --- Per-Row INT8 + FP32 Scale GEMV using native sm_61 __dp4a (head_i8 & dense_i8) ---
+// Layout: codes[M][K] row-major int8_t, scales[M] fp32.
+// Each warp processes 1 output row in 128-element tiles (4 elements/lane -> 1 __dp4a/lane/tile).
+__global__ void gemv_row_i8_dp4a_kernel(const int8_t* __restrict__ codes,
+                                        const float* __restrict__ scales,
+                                        const float* __restrict__ x,
+                                        float* __restrict__ y,
+                                        int M, int K) {
+    const int row  = (blockIdx.x * blockDim.x + threadIdx.x) >> 5;
+    const int lane = threadIdx.x & 31;
+    if (row >= M) return;
+
+    const int8_t* wr = codes + static_cast<size_t>(row) * K;
+    float acc = 0.0f;
+
+    for (int k0 = 0; k0 < K; k0 += 128) {
+        const int col = k0 + (lane << 2);
+        float4 xv = make_float4(0.0f, 0.0f, 0.0f, 0.0f);
+        int32_t wq = 0;
+        if (col + 3 < K) {
+            xv = *reinterpret_cast<const float4*>(x + col);
+            wq = *reinterpret_cast<const int32_t*>(wr + col);
+        } else if (col < K) {
+            const int rem = K - col;
+            uint32_t wpack = 0;
+            if (rem > 0) { xv.x = x[col + 0]; wpack |= static_cast<uint32_t>(static_cast<uint8_t>(wr[col + 0])); }
+            if (rem > 1) { xv.y = x[col + 1]; wpack |= static_cast<uint32_t>(static_cast<uint8_t>(wr[col + 1])) << 8; }
+            if (rem > 2) { xv.z = x[col + 2]; wpack |= static_cast<uint32_t>(static_cast<uint8_t>(wr[col + 2])) << 16; }
+            wq = static_cast<int32_t>(wpack);
+        }
+
+        const float local_amax = fmaxf(fmaxf(fabsf(xv.x), fabsf(xv.y)), fmaxf(fabsf(xv.z), fabsf(xv.w)));
+        const float tile_amax  = warp_max(local_amax);
+        if (tile_amax > 0.0f) {
+            const float inv_sx = 127.0f / tile_amax;
+            const float sx     = tile_amax * (1.0f / 127.0f);
+            const int q0 = max(-127, min(127, __float2int_rn(xv.x * inv_sx)));
+            const int q1 = max(-127, min(127, __float2int_rn(xv.y * inv_sx)));
+            const int q2 = max(-127, min(127, __float2int_rn(xv.z * inv_sx)));
+            const int q3 = max(-127, min(127, __float2int_rn(xv.w * inv_sx)));
+            const int32_t xq = (q0 & 0xFF) | ((q1 & 0xFF) << 8) | ((q2 & 0xFF) << 16) | ((q3 & 0xFF) << 24);
+            const int32_t idot = __dp4a(wq, xq, 0);
+            acc = fmaf(sx, static_cast<float>(idot), acc);
+        }
+    }
+
+    acc = warp_sum_down(acc);
+    if (lane == 0) y[row] = acc * scales[row];
+}
+
+__device__ __forceinline__ float e4m3fn_to_f32(uint8_t b) {
+    const uint32_t s = (b >> 7) & 1u;
+    const uint32_t e = (b >> 3) & 0xFu;
+    const uint32_t m = b & 0x7u;
+    float v = 0.0f;
+    if (e == 0u) {
+        v = static_cast<float>(m) * 0.001953125f; // 2^-9
+    } else if (e == 15u && m == 7u) {
+        v = 0.0f;
+    } else {
+        uint32_t bits = ((e + 120u) << 23) | (m << 20);
+        v = __uint_as_float(bits);
+    }
+    return s ? -v : v;
+}
+
+// --- Per-Row FP8 E4M3FN + BF16 Scale GEMV (hc_fp8) ---
+__global__ void gemv_row_fp8_e4m3_kernel(const uint8_t* __restrict__ codes,
+                                         const uint16_t* __restrict__ scales_bf16,
+                                         const float* __restrict__ x,
+                                         float* __restrict__ y,
+                                         int M, int K) {
+    const int row  = (blockIdx.x * blockDim.x + threadIdx.x) >> 5;
+    const int lane = threadIdx.x & 31;
+    if (row >= M) return;
+
+    const uint8_t* wr = codes + static_cast<size_t>(row) * K;
+    float acc = 0.0f;
+    const int k4 = K >> 2;
+    const uint32_t* wr4 = reinterpret_cast<const uint32_t*>(wr);
+    const float4* x4    = reinterpret_cast<const float4*>(x);
+    for (int i = lane; i < k4; i += 32) {
+        const uint32_t pk = wr4[i];
+        const float4 xv   = x4[i];
+        acc = fmaf(e4m3fn_to_f32(static_cast<uint8_t>((pk >>  0) & 0xFFu)), xv.x, acc);
+        acc = fmaf(e4m3fn_to_f32(static_cast<uint8_t>((pk >>  8) & 0xFFu)), xv.y, acc);
+        acc = fmaf(e4m3fn_to_f32(static_cast<uint8_t>((pk >> 16) & 0xFFu)), xv.z, acc);
+        acc = fmaf(e4m3fn_to_f32(static_cast<uint8_t>((pk >> 24) & 0xFFu)), xv.w, acc);
+    }
+    acc = warp_sum_down(acc);
+    if (lane == 0) y[row] = acc * bf16_to_f32(scales_bf16[row]);
+}
+
 // ============================================================================
 // 2. Embedding Gather + 4-Stream HC Broadcast
 // ============================================================================
@@ -1026,6 +1119,22 @@ void launch_gemv_sm61(uint32_t type_id, const void* W, const float* x, float* y,
             fprintf(stderr, "launch_gemv_sm61: unsupported GGML type_id %u\n", type_id);
             break;
     }
+}
+
+void launch_gemv_row_i8_sm61(const int8_t* codes, const float* scales, const float* x, float* y,
+                             int M, int K, cudaStream_t stream) {
+    constexpr int kWarpsPerBlock = 8;
+    const int threads = kWarpsPerBlock * 32;
+    const int blocks  = (M + kWarpsPerBlock - 1) / kWarpsPerBlock;
+    gemv_row_i8_dp4a_kernel<<<blocks, threads, 0, stream>>>(codes, scales, x, y, M, K);
+}
+
+void launch_gemv_row_fp8_sm61(const uint8_t* codes, const uint16_t* scales_bf16, const float* x, float* y,
+                              int M, int K, cudaStream_t stream) {
+    constexpr int kWarpsPerBlock = 8;
+    const int threads = kWarpsPerBlock * 32;
+    const int blocks  = (M + kWarpsPerBlock - 1) / kWarpsPerBlock;
+    gemv_row_fp8_e4m3_kernel<<<blocks, threads, 0, stream>>>(codes, scales_bf16, x, y, M, K);
 }
 
 void launch_embed_broadcast_sm61(uint32_t type_id, const void* emb_table, int token_id,

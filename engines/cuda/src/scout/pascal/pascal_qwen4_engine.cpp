@@ -123,6 +123,19 @@ bool PascalQwen4Engine::upload_tensor(const std::string& name, DevTensor& dst, s
     std::vector<uint8_t> host_buf;
     if (!reader_.read_tensor(name, host_buf, err)) return false;
 
+    uint32_t eff_type_id = t->type_id;
+    // launch_shared_gate_scale_sm61 expects F32 weights; dense.index stores ffn_gate_inp_shexp.weight as BF16
+    if (eff_type_id == GGML_BF16 && name.size() >= 25 &&
+        name.compare(name.size() - 25, 25, "ffn_gate_inp_shexp.weight") == 0) {
+        const size_t n = host_buf.size() / 2;
+        std::vector<uint8_t> f32_buf(n * 4);
+        const uint16_t* src = reinterpret_cast<const uint16_t*>(host_buf.data());
+        uint32_t* out32     = reinterpret_cast<uint32_t*>(f32_buf.data());
+        for (size_t i = 0; i < n; ++i) out32[i] = static_cast<uint32_t>(src[i]) << 16;
+        host_buf.swap(f32_buf);
+        eff_type_id = GGML_F32;
+    }
+
     void* d_ptr = nullptr;
     cudaError_t ce = cudaMalloc(&d_ptr, host_buf.size());
     if (ce != cudaSuccess) {
@@ -137,11 +150,34 @@ bool PascalQwen4Engine::upload_tensor(const std::string& name, DevTensor& dst, s
     }
     owned_dev_ptrs_.push_back(d_ptr);
     tracked_vram_bytes_ += host_buf.size();
-    dst.ptr     = d_ptr;
-    dst.type_id = t->type_id;
-    dst.bytes   = t->bytes;
-    dst.ne0     = t->shape.size() >= 1 ? static_cast<int>(t->shape[0]) : 0;
-    dst.ne1     = t->shape.size() >= 2 ? static_cast<int>(t->shape[1]) : 1;
+    dst.ptr        = d_ptr;
+    dst.scales_ptr = nullptr;
+    dst.type_id    = eff_type_id;
+    dst.bytes      = host_buf.size();
+    dst.ne0        = t->shape.size() >= 1 ? static_cast<int>(t->shape[0]) : 0;
+    dst.ne1        = t->shape.size() >= 2 ? static_cast<int>(t->shape[1]) : 1;
+
+    if ((t->type_id == BASALT_ROW_I8 || t->type_id == BASALT_ROW_FP8) && t->scales_bytes > 0) {
+        std::vector<uint8_t> sc_buf(static_cast<size_t>(t->scales_bytes));
+        if (!reader_.pread_exact(t->scales_file_offset, sc_buf.data(), t->scales_bytes, err)) {
+            return false;
+        }
+        void* d_sc = nullptr;
+        ce = cudaMalloc(&d_sc, sc_buf.size());
+        if (ce != cudaSuccess) {
+            err = "cudaMalloc failed for " + name + " scales (" + std::to_string(sc_buf.size()) + " B): " + cudaGetErrorString(ce);
+            return false;
+        }
+        ce = cudaMemcpy(d_sc, sc_buf.data(), sc_buf.size(), cudaMemcpyHostToDevice);
+        if (ce != cudaSuccess) {
+            cudaFree(d_sc);
+            err = "cudaMemcpy failed for " + name + " scales: " + cudaGetErrorString(ce);
+            return false;
+        }
+        owned_dev_ptrs_.push_back(d_sc);
+        tracked_vram_bytes_ += sc_buf.size();
+        dst.scales_ptr = static_cast<const float*>(d_sc);
+    }
     return true;
 }
 
@@ -399,7 +435,7 @@ bool PascalQwen4Engine::init_expert_cache(std::string& err) {
     return true;
 }
 
-bool PascalQwen4Engine::ensure_expert_resident(int layer, int expert_id, int stage_slot, uint8_t*& d_blob_out, std::string& err) {
+bool PascalQwen4Engine::ensure_expert_resident(int layer, int expert_id, int stage_slot, uint8_t*& d_blob_out, float nvfp4_scales_out[3], std::string& err) {
     const uint64_t key = (static_cast<uint64_t>(layer) << 32) | static_cast<uint32_t>(expert_id);
     auto it = expert_map_.find(key);
     if (it != expert_map_.end()) {
@@ -407,7 +443,11 @@ bool PascalQwen4Engine::ensure_expert_resident(int layer, int expert_id, int sta
         ++expert_hits_;
         int slot_id = it->second.first;
         lru_list_.splice(lru_list_.begin(), lru_list_, it->second.second);
-        d_blob_out = expert_slots_[static_cast<size_t>(slot_id)].d_ptr;
+        const ExpertSlot& sl = expert_slots_[static_cast<size_t>(slot_id)];
+        d_blob_out = sl.d_ptr;
+        nvfp4_scales_out[0] = sl.nvfp4_scales[0];
+        nvfp4_scales_out[1] = sl.nvfp4_scales[1];
+        nvfp4_scales_out[2] = sl.nvfp4_scales[2];
         return true;
     }
 
@@ -426,6 +466,20 @@ bool PascalQwen4Engine::ensure_expert_resident(int layer, int expert_id, int sta
     const uint64_t f_bytes = reader_.expert_blob_bytes(layer);
     if (!reader_.pread_exact(f_off, stage_ptr, f_bytes, err)) return false;
 
+    sl.nvfp4_scales[0] = 1.0f;
+    sl.nvfp4_scales[1] = 1.0f;
+    sl.nvfp4_scales[2] = 1.0f;
+    const Qwen4Meta& m = reader_.meta();
+    const ExpertLayerLayout& el = reader_.expert_layers()[static_cast<size_t>(layer)];
+    if (el.gu_type == GGML_NVFP4 || el.d_type == GGML_NVFP4) {
+        const uint64_t gu_bytes   = static_cast<uint64_t>(m.n_ff) * row_bytes_for_type(el.gu_type, m.n_embd);
+        const uint64_t down_bytes = static_cast<uint64_t>(m.n_embd) * row_bytes_for_type(el.d_type, m.n_ff);
+        const uint64_t tail_off   = 2 * gu_bytes + down_bytes;
+        if (f_bytes >= tail_off + 12) {
+            std::memcpy(sl.nvfp4_scales, stage_ptr + tail_off, 12);
+        }
+    }
+
     cudaStream_t st = static_cast<cudaStream_t>(stream_);
     cudaError_t ce = cudaMemcpyAsync(sl.d_ptr, stage_ptr, f_bytes, cudaMemcpyHostToDevice, st);
     if (ce != cudaSuccess) {
@@ -440,6 +494,9 @@ bool PascalQwen4Engine::ensure_expert_resident(int layer, int expert_id, int sta
     lru_list_.push_front(slot_id);
     expert_map_[key] = {slot_id, lru_list_.begin()};
     d_blob_out = sl.d_ptr;
+    nvfp4_scales_out[0] = sl.nvfp4_scales[0];
+    nvfp4_scales_out[1] = sl.nvfp4_scales[1];
+    nvfp4_scales_out[2] = sl.nvfp4_scales[2];
     return true;
 }
 
@@ -540,16 +597,27 @@ bool PascalQwen4Engine::forward_token(int32_t token_id, int pos,
     // 1. Embedding gather + 4-stream HC broadcast -> d_R_
     launch_embed_broadcast_sm61(tok_embd_.type_id, tok_embd_.ptr, token_id, d_R_, m.n_embd, m.hc, st);
 
+    auto launch_dev_gemv = [&](const DevTensor& w, const float* x, float* y, int M, int K) {
+        if (w.type_id == BASALT_ROW_I8) {
+            launch_gemv_row_i8_sm61(static_cast<const int8_t*>(w.ptr), w.scales_ptr, x, y, M, K, st);
+        } else if (w.type_id == BASALT_ROW_FP8) {
+            launch_gemv_row_fp8_sm61(static_cast<const uint8_t*>(w.ptr),
+                                     reinterpret_cast<const uint16_t*>(w.scales_ptr), x, y, M, K, st);
+        } else {
+            launch_gemv_sm61(w.type_id, w.ptr, x, y, M, K, st);
+        }
+    };
+
     auto run_gr_read = [&](const DevTensor& w_norm, const DevTensor& w_down,
                            const DevTensor& w_up, const DevTensor* w_inject) {
         launch_weighted_rmsnorm_sm61(d_R_, static_cast<const float*>(w_norm.ptr), d_xn_,
                                      m.n_embd, m.hc, m.rms_eps, true, st);
-        launch_gemv_sm61(w_down.type_id, w_down.ptr, d_xn_, d_lo_, m.hc_lr, hc_dim, st);
+        launch_dev_gemv(w_down, d_xn_, d_lo_, m.hc_lr, hc_dim);
         launch_gr_down_silu_sm61(d_lo_, m.hc_lr, m.hc, st);
-        launch_gemv_sm61(w_up.type_id, w_up.ptr, d_lo_, d_gated_, hc_dim, m.hc_lr, st);
+        launch_dev_gemv(w_up, d_lo_, d_gated_, hc_dim, m.hc_lr);
         launch_gr_pre_gated_sm61(d_xn_, d_gated_, d_mixed_, m.n_embd, m.hc, st);
         if (w_inject) {
-            launch_gemv_sm61(w_inject->type_id, w_inject->ptr, d_xn_, d_inject_, m.hc, hc_dim, st);
+            launch_dev_gemv(*w_inject, d_xn_, d_inject_, m.hc, hc_dim);
         }
     };
 
@@ -560,8 +628,8 @@ bool PascalQwen4Engine::forward_token(int32_t token_id, int pos,
 
         // PLE block at Layer 1 (before Layer 1's gr_read)
         if (m.has_ple && l == m.ple_layer) {
-            launch_gemv_sm61(ple_key_.type_id,   ple_key_.ptr,   d_ple_emb_, d_ple_key_, hc_dim,   m.n_embd, st);
-            launch_gemv_sm61(ple_value_.type_id, ple_value_.ptr, d_ple_emb_, d_ple_val_, m.n_embd, m.n_embd, st);
+            launch_dev_gemv(ple_key_,   d_ple_emb_, d_ple_key_, hc_dim,   m.n_embd);
+            launch_dev_gemv(ple_value_, d_ple_emb_, d_ple_val_, m.n_embd, m.n_embd);
             launch_weighted_rmsnorm_sm61(d_ple_key_, static_cast<const float*>(ple_norm_key_.ptr),   d_ple_nk_, m.n_embd, m.hc, m.rms_eps, true, st);
             launch_weighted_rmsnorm_sm61(d_R_,       static_cast<const float*>(ple_norm_query_.ptr), d_ple_nq_, m.n_embd, m.hc, m.rms_eps, true, st);
             launch_ple_gate_sm61(d_ple_nk_, d_ple_nq_, d_ple_gate_, m.n_embd, m.hc, st);
@@ -577,15 +645,15 @@ bool PascalQwen4Engine::forward_token(int32_t token_id, int pos,
 
         if (!lw.is_qsa) {
             // GDN Linear Attention
-            launch_gemv_sm61(lw.attn_qkv.type_id, lw.attn_qkv.ptr, d_mixed_, d_qkv_, m.ssm_conv_ch, m.n_embd, st);
+            launch_dev_gemv(lw.attn_qkv, d_mixed_, d_qkv_, m.ssm_conv_ch, m.n_embd);
             launch_gdn_conv_silu_sm61(d_gdn_conv_state_[static_cast<size_t>(l)], d_qkv_,
                                       static_cast<const float*>(lw.ssm_conv1d.ptr), d_gdn_h_, m.ssm_conv_ch, st);
             const int qk_dim = m.ssm_k_heads * m.ssm_state_size;
             launch_gdn_l2_norm_sm61(d_gdn_h_,          m.ssm_k_heads, m.ssm_state_size, m.rms_eps, st);
             launch_gdn_l2_norm_sm61(d_gdn_h_ + qk_dim, m.ssm_k_heads, m.ssm_state_size, m.rms_eps, st);
 
-            launch_gemv_sm61(lw.ssm_alpha.type_id, lw.ssm_alpha.ptr, d_mixed_, d_gdn_alpha_, m.ssm_v_heads, m.n_embd, st);
-            launch_gemv_sm61(lw.ssm_beta.type_id,  lw.ssm_beta.ptr,  d_mixed_, d_gdn_beta_,  m.ssm_v_heads, m.n_embd, st);
+            launch_dev_gemv(lw.ssm_alpha, d_mixed_, d_gdn_alpha_, m.ssm_v_heads, m.n_embd);
+            launch_dev_gemv(lw.ssm_beta,  d_mixed_, d_gdn_beta_,  m.ssm_v_heads, m.n_embd);
             launch_gdn_beta_gate_sm61(d_gdn_alpha_, d_gdn_beta_,
                                       static_cast<const float*>(lw.ssm_dt_bias.ptr),
                                       static_cast<const float*>(lw.ssm_a.ptr),
@@ -596,17 +664,17 @@ bool PascalQwen4Engine::forward_token(int32_t token_id, int pos,
                                  d_gdn_gate_, d_gdn_beta_, d_gdn_o_,
                                  m.ssm_k_heads, m.ssm_v_heads, st);
 
-            launch_gemv_sm61(lw.attn_gate.type_id, lw.attn_gate.ptr, d_mixed_, d_gdn_z_, m.ssm_val_dim, m.n_embd, st);
+            launch_dev_gemv(lw.attn_gate, d_mixed_, d_gdn_z_, m.ssm_val_dim, m.n_embd);
             launch_gdn_out_norm_sm61(d_gdn_o_, d_gdn_z_, static_cast<const float*>(lw.ssm_norm.ptr),
                                      d_gdn_y_, m.ssm_v_heads, m.ssm_state_size, m.rms_eps, st);
-            launch_gemv_sm61(lw.ssm_out.type_id, lw.ssm_out.ptr, d_gdn_y_, d_block_out_, m.n_embd, m.ssm_val_dim, st);
+            launch_dev_gemv(lw.ssm_out, d_gdn_y_, d_block_out_, m.n_embd, m.ssm_val_dim);
         } else {
             // QSA Full GQA Attention with SharedKvRadixCache Paged KV
             const int kv_dim = m.n_head_kv * m.head_dim;
             const int q_dim  = m.n_head * m.head_dim;
 
-            launch_gemv_sm61(lw.attn_k.type_id, lw.attn_k.ptr, d_mixed_, d_k_cur_, kv_dim, m.n_embd, st);
-            launch_gemv_sm61(lw.attn_v.type_id, lw.attn_v.ptr, d_mixed_, d_v_cur_, kv_dim, m.n_embd, st);
+            launch_dev_gemv(lw.attn_k, d_mixed_, d_k_cur_, kv_dim, m.n_embd);
+            launch_dev_gemv(lw.attn_v, d_mixed_, d_v_cur_, kv_dim, m.n_embd);
             launch_weighted_rmsnorm_sm61(d_k_cur_, static_cast<const float*>(lw.attn_k_norm.ptr), d_k_cur_,
                                          m.head_dim, m.n_head_kv, m.rms_eps, false, st);
             launch_rope_sm61(d_k_cur_, m.n_head_kv, m.head_dim, m.n_rot, pos, m.rope_base, st);
@@ -616,7 +684,7 @@ bool PascalQwen4Engine::forward_token(int32_t token_id, int pos,
                                         slot_in_page, static_cast<int>(cfg_.kv_page_tokens),
                                         m.n_head_kv, m.head_dim, st);
 
-            launch_gemv_sm61(lw.attn_q.type_id, lw.attn_q.ptr, d_mixed_, d_q_full_, 2 * q_dim, m.n_embd, st);
+            launch_dev_gemv(lw.attn_q, d_mixed_, d_q_full_, 2 * q_dim, m.n_embd);
             launch_qsa_split_q_sm61(d_q_full_, d_q_cur_, m.n_head, m.head_dim, st);
             launch_weighted_rmsnorm_sm61(d_q_cur_, static_cast<const float*>(lw.attn_q_norm.ptr), d_q_cur_,
                                          m.head_dim, m.n_head, m.rms_eps, false, st);
@@ -627,7 +695,7 @@ bool PascalQwen4Engine::forward_token(int32_t token_id, int pos,
                                        qsa_idx, n_qsa_layers_, m.n_head, m.n_head_kv, m.head_dim,
                                        d_attn_out_, st);
             launch_qsa_gate_apply_sm61(d_attn_out_, d_q_full_, d_attn_gated_, m.n_head, m.head_dim, st);
-            launch_gemv_sm61(lw.attn_output.type_id, lw.attn_output.ptr, d_attn_gated_, d_block_out_, m.n_embd, q_dim, st);
+            launch_dev_gemv(lw.attn_output, d_attn_gated_, d_block_out_, m.n_embd, q_dim);
             ++qsa_idx;
         }
 
@@ -637,15 +705,15 @@ bool PascalQwen4Engine::forward_token(int32_t token_id, int pos,
         run_gr_read(lw.hc_ffn_norm, lw.hc_ffn_down, lw.hc_ffn_up, &lw.hc_ffn_inject);
 
         // Router
-        launch_gemv_sm61(lw.ffn_gate_inp.type_id, lw.ffn_gate_inp.ptr, d_mixed_, d_router_log_, m.n_expert, m.n_embd, st);
+        launch_dev_gemv(lw.ffn_gate_inp, d_mixed_, d_router_log_, m.n_expert, m.n_embd);
         launch_router_topk_sm61(d_router_log_, d_exp_ids_, d_exp_wts_, m.n_expert, m.n_expert_used, m.norm_topk, st);
         cudaMemcpyAsync(h_exp_ids_, d_exp_ids_, static_cast<size_t>(m.n_expert_used) * sizeof(int32_t), cudaMemcpyDeviceToHost, st);
 
         // Shared expert (overlaps with router D2H)
-        launch_gemv_sm61(lw.ffn_gate_shexp.type_id, lw.ffn_gate_shexp.ptr, d_mixed_, d_sh_gate_, m.n_ff, m.n_embd, st);
-        launch_gemv_sm61(lw.ffn_up_shexp.type_id,   lw.ffn_up_shexp.ptr,   d_mixed_, d_sh_up_,   m.n_ff, m.n_embd, st);
+        launch_dev_gemv(lw.ffn_gate_shexp, d_mixed_, d_sh_gate_, m.n_ff, m.n_embd);
+        launch_dev_gemv(lw.ffn_up_shexp,   d_mixed_, d_sh_up_,   m.n_ff, m.n_embd);
         launch_swiglu_sm61(d_sh_gate_, d_sh_up_, d_sh_gate_, m.n_ff, st);
-        launch_gemv_sm61(lw.ffn_down_shexp.type_id, lw.ffn_down_shexp.ptr, d_sh_gate_, d_sh_out_, m.n_embd, m.n_ff, st);
+        launch_dev_gemv(lw.ffn_down_shexp, d_sh_gate_, d_sh_out_, m.n_embd, m.n_ff);
         launch_shared_gate_scale_sm61(d_mixed_, static_cast<const float*>(lw.ffn_gate_inp_shexp.ptr), d_sh_out_, m.n_embd, st);
 
         // Sync to read the 8 routed expert IDs
@@ -658,17 +726,18 @@ bool PascalQwen4Engine::forward_token(int32_t token_id, int pos,
 
         for (int k = 0; k < m.n_expert_used; ++k) {
             uint8_t* d_blob = nullptr;
-            if (!ensure_expert_resident(l, h_exp_ids_[k], k, d_blob, err)) return false;
+            float exp_scales[3] = {1.0f, 1.0f, 1.0f};
+            if (!ensure_expert_resident(l, h_exp_ids_[k], k, d_blob, exp_scales, err)) return false;
 
             const uint8_t* d_w_gate = d_blob;
             const uint8_t* d_w_up   = d_blob + up_off;
             const uint8_t* d_w_down = d_blob + down_off;
             float* d_part = d_exp_parts_ + static_cast<size_t>(k) * m.n_embd;
 
-            launch_gemv_sm61(static_cast<uint32_t>(el.gu_type), d_w_gate, d_mixed_, d_sh_gate_, m.n_ff, m.n_embd, st);
-            launch_gemv_sm61(static_cast<uint32_t>(el.gu_type), d_w_up,   d_mixed_, d_sh_up_,   m.n_ff, m.n_embd, st);
+            launch_gemv_sm61(static_cast<uint32_t>(el.gu_type), d_w_gate, d_mixed_, d_sh_gate_, m.n_ff, m.n_embd, st, exp_scales[0]);
+            launch_gemv_sm61(static_cast<uint32_t>(el.gu_type), d_w_up,   d_mixed_, d_sh_up_,   m.n_ff, m.n_embd, st, exp_scales[1]);
             launch_swiglu_sm61(d_sh_gate_, d_sh_up_, d_sh_gate_, m.n_ff, st);
-            launch_gemv_sm61(static_cast<uint32_t>(el.d_type),  d_w_down, d_sh_gate_, d_part,   m.n_embd, m.n_ff, st);
+            launch_gemv_sm61(static_cast<uint32_t>(el.d_type),  d_w_down, d_sh_gate_, d_part,   m.n_embd, m.n_ff, st, exp_scales[2]);
         }
 
         launch_moe_combine_sm61(d_exp_parts_, d_exp_wts_, d_sh_out_, d_block_out_, m.n_embd, m.n_expert_used, st);
@@ -678,7 +747,7 @@ bool PascalQwen4Engine::forward_token(int32_t token_id, int pos,
     // 3. LM Head (only when requested, e.g. last prompt token & every decode token)
     if (compute_logits) {
         run_gr_read(output_hc_norm_, output_hc_down_, output_hc_up_, nullptr);
-        launch_gemv_sm61(output_w_.type_id, output_w_.ptr, d_mixed_, d_logits_, m.n_vocab, m.n_embd, st);
+        launch_dev_gemv(output_w_, d_mixed_, d_logits_, m.n_vocab, m.n_embd);
     }
 
     cudaError_t ce = cudaGetLastError();

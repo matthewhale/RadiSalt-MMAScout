@@ -25,6 +25,8 @@ enum TensorType : uint32_t {
     GGML_IQ4_XS = 23,
     GGML_BF16   = 30,
     GGML_NVFP4  = 40,
+    BASALT_ROW_I8  = 100, // per-row int8 codes [out][in] + fp32 scales [out] (head_i8 / dense_i8)
+    BASALT_ROW_FP8 = 101, // per-row E4M3FN codes [out][in] + bf16 scales [out] (hc_fp8)
 };
 
 struct BasaltSection {
@@ -39,8 +41,10 @@ struct BasaltTensor {
     uint32_t type_id = 0;
     std::string type_name;
     std::vector<uint64_t> shape;
-    uint64_t file_offset = 0; // absolute byte offset in .basalt file
-    uint64_t bytes       = 0;
+    uint64_t file_offset        = 0; // absolute byte offset in .basalt file
+    uint64_t bytes              = 0;
+    uint64_t scales_file_offset = 0; // absolute byte offset of fp32[out] scales for BASALT_ROW_I8
+    uint64_t scales_bytes       = 0;
 };
 
 struct ExpertLayerLayout {
@@ -122,6 +126,7 @@ public:
 
 private:
     bool parse_meta_json(const std::string& json_str, std::string& err);
+    bool parse_dense_index(const std::string& text, std::string& err);
     bool parse_experts_layout(const std::string& text, std::string& err);
 
     std::string path_;

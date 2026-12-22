@@ -43,11 +43,12 @@ struct PascalRunStats {
 };
 
 struct DevTensor {
-    void*    ptr     = nullptr;
-    uint32_t type_id = 0;
-    uint64_t bytes   = 0;
-    int      ne0     = 0; // K (in_dim)
-    int      ne1     = 0; // M (out_dim)
+    void*        ptr        = nullptr;
+    const float* scales_ptr = nullptr; // fp32[out] per-row scales for BASALT_ROW_I8 (head_i8 / dense_i8)
+    uint32_t     type_id    = 0;
+    uint64_t     bytes      = 0;
+    int          ne0        = 0; // K (in_dim)
+    int          ne1        = 0; // M (out_dim)
 };
 
 class PascalQwen4Engine {
@@ -111,14 +112,15 @@ private:
     };
 
     struct ExpertSlot {
-        int layer      = -1;
-        int expert_id  = -1;
-        uint8_t* d_ptr = nullptr;
+        int layer             = -1;
+        int expert_id         = -1;
+        uint8_t* d_ptr        = nullptr;
+        float nvfp4_scales[3] = {1.0f, 1.0f, 1.0f}; // {s_gate, s_up, s_down} for NVFP4 expert blobs
     };
 
     bool upload_tensor(const std::string& name, DevTensor& dst, std::string& err);
     bool init_expert_cache(std::string& err);
-    bool ensure_expert_resident(int layer, int expert_id, int stage_slot, uint8_t*& d_blob_out, std::string& err);
+    bool ensure_expert_resident(int layer, int expert_id, int stage_slot, uint8_t*& d_blob_out, float nvfp4_scales_out[3], std::string& err);
     bool prepare_ple_token(int32_t token_id, std::string& err);
 
     PascalEngineConfig cfg_{};
