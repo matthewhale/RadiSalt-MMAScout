@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-22T20:51:42.079208+00:00",
+  "generated_utc": "2026-12-22T20:53:11.863329+00:00",
   "bench_rows": [
     {
       "order": 1,
@@ -293,7 +293,7 @@
     }
   ],
   "gauntlet": {
-    "timestamp_utc": "2026-12-22T20:51:42.078320+00:00",
+    "timestamp_utc": "2026-12-22T20:53:11.858423+00:00",
     "benchmark": "MMAScout Hard Gauntlet v1 (8 problems)",
     "results": [
       {
@@ -504,10 +504,10 @@
   ],
   "history": [
     {
-      "ts": "2026-12-22 20:46 UTC",
+      "ts": "2026-12-22 20:52 UTC",
       "tag": "HARBOR",
       "title": "Terminal-Bench 2.0 \u00b7 tb20_mmascout_m5_iq2xs_2l_high_10t",
-      "detail": "Completed 2/10 trials (4 running, 0 errors)."
+      "detail": "Completed 3/10 trials (4 running, 0 errors)."
     },
     {
       "ts": "2026-12-22 19:41 UTC",

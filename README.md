@@ -6,6 +6,8 @@
 
 Its core mission is simple: **run higher-precision, higher-intelligence frontier MoE models on accessible hardware, and share one unified KV cache across 16+ concurrent coding agent sessions.**
 
+> **Support the Benchmarks & Hardware Lab:** Want to see MMAScout tested on more GPUs (Ampere, Ada, Blackwell, Pascal, Strix Halo, multi-GPU)? [**Help Me Buy Hardware (PayPal)**](https://paypal.me/flopster) · [**Live Benchmark Dashboard**](https://matthewhale.github.io/RadiSalt-MMAScout/)
+
 ### Quick Install (Windows 11 — Zero Git Required)
 
 Two separate native Windows `.exe` launchers are published on [**GitHub Releases**](https://github.com/matthewhale/RadiSalt-MMAScout/releases/latest) (no Git required):

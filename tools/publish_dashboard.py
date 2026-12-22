@@ -173,6 +173,7 @@ def build_html(data: dict) -> str:
     <span class="pill acc">Auto-Published via GitHub Pages</span>
     <span class="pill ok" id="updated-pill"></span>
     <span class="spacer"></span>
+    <a class="pill acc" href="https://paypal.me/flopster" target="_blank" rel="noopener noreferrer">Help Me Test More Hardware</a>
     <a class="pill" href="https://github.com/matthewhale/RadiSalt-MMAScout" target="_blank">GitHub Repo</a>
     <a class="pill" href="https://huggingface.co/FlopSterStudios/RadiSalt-MMAScout" target="_blank">Hugging Face Hub</a>
   </div>

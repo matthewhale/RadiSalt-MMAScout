@@ -1242,7 +1242,8 @@ STUDIO_HTML = r"""<!doctype html>
   <span class="pill ok">v0.2.0</span>
   <span class="pill acc">MMAScout-Nvidia (.basalt &amp; .gguf) + Strix Halo (.rad)</span>
   <span style="flex:1"></span>
-  <a href="/engine/" class="btn" style="background:#238636; color:#fff; padding:6px 12px; border-radius:6px; font-size:13px; font-weight:600; margin-right:10px;">Open Basalt Engine UI</a>
+  <a href="https://paypal.me/flopster" target="_blank" rel="noopener noreferrer" class="btn" style="background:#1f6feb; color:#fff; padding:6px 12px; border-radius:6px; font-size:13px; font-weight:600; margin-right:8px; text-decoration:none;">Help Me Test More Hardware</a>
+  <a href="/engine/" class="btn" style="background:#238636; color:#fff; padding:6px 12px; border-radius:6px; font-size:13px; font-weight:600; margin-right:10px;">Open MMAScout Engine UI</a>
   <button class="btn sec" type="button" style="padding:6px 10px; font-size:12px;" onclick="copyServerLogs(this)">Copy Logs</button>
 </header>
 <div class="wrap">
@@ -2635,6 +2636,7 @@ _DESKTOP_SHELL_HTML = """<!doctype html>
     </div>
     <div class="spacer"></div>
     <div class="status">
+      <a href="https://paypal.me/flopster" target="_blank" rel="noopener noreferrer" class="tab" style="text-decoration:none;border-color:#2f5a94;color:#58a6ff;">Help Me Test More Hardware</a>
       <span id="srv-pill" class="pill">Engine: idle</span>
       <button class="tab" onclick="reloadActive()">Reload</button>
     </div>
