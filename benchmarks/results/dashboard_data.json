@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-22T22:22:53.912075+00:00",
+  "generated_utc": "2026-12-22T22:27:39.833348+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -348,6 +348,84 @@
       "notes": "43.6% SimpleQA Acc",
       "cost": "$3 / $15",
       "tone": ""
+    },
+    {
+      "model": "Moonshot \u00b7 Kimi K2 / K2-Thinking (1T MoE, Open-Weight)",
+      "short": "Kimi K2 (Card)",
+      "provider": "Open-Weight (Card)",
+      "runtime": "8x H200 / API (32B active)",
+      "ctx": "128K\u2013256K",
+      "aime25": 94.5,
+      "lcb": 83.1,
+      "he": 96.0,
+      "notes": "Published K2-Thinking card \u00b7 Top open agentic",
+      "cost": "$0.60 / $2.50",
+      "tone": "info"
+    },
+    {
+      "model": "DeepSeek \u00b7 DeepSeek-R1 / V3.2 (671B MoE, Open-Weight)",
+      "short": "DeepSeek-R1 (Card)",
+      "provider": "Open-Weight (Card)",
+      "runtime": "8x H200 / API (37B active)",
+      "ctx": "128K",
+      "aime25": 87.5,
+      "lcb": 73.3,
+      "he": 96.3,
+      "notes": "Published DeepSeek-R1-0528 / V3.2 card",
+      "cost": "$0.55 / $2.19",
+      "tone": "info"
+    },
+    {
+      "model": "Alibaba \u00b7 Qwen3-235B-A22B (Thinking, Open-Weight)",
+      "short": "Qwen3-235B (Card)",
+      "provider": "Open-Weight (Card)",
+      "runtime": "4x H200 / API (22B active)",
+      "ctx": "128K\u2013256K",
+      "aime25": 92.3,
+      "lcb": 74.1,
+      "he": 95.5,
+      "notes": "Published Qwen3-235B-A22B-2507 card",
+      "cost": "$0.22 / $0.88",
+      "tone": "info"
+    },
+    {
+      "model": "Mistral \u00b7 Mistral-5-Nano (Official BF16/FP8 Card)",
+      "short": "M5 BF16 (Card)",
+      "provider": "Open-Weight (Card)",
+      "runtime": "4x H100 / API (Full Precision)",
+      "ctx": "128K",
+      "aime25": 88.0,
+      "lcb": 60.0,
+      "he": 97.0,
+      "notes": "82.4% AA-Omniscience card (compare vs 38 GiB local!)",
+      "cost": "Self-Host / API",
+      "tone": "info"
+    },
+    {
+      "model": "Zhipu \u00b7 GLM-4.5 / GLM-5 (355B MoE, Open-Weight)",
+      "short": "GLM-4.5 (Card)",
+      "provider": "Open-Weight (Card)",
+      "runtime": "4x H200 / API (32B active)",
+      "ctx": "128K",
+      "aime25": 91.0,
+      "lcb": 72.9,
+      "he": 95.0,
+      "notes": "Published GLM-4.5 open-weight card",
+      "cost": "$0.60 / $2.20",
+      "tone": ""
+    },
+    {
+      "model": "Google \u00b7 Gemini 2.5 Pro / 4 Neon",
+      "short": "Gemini Pro/4",
+      "provider": "Google",
+      "runtime": "Cloud API (Frontier)",
+      "ctx": "1M\u20132M",
+      "aime25": 86.7,
+      "lcb": 75.6,
+      "he": 96.0,
+      "notes": "Published Gemini Pro card \u00b7 1M+ native ctx",
+      "cost": "$1.25 / $10",
+      "tone": "info"
     }
   ],
   "gauntlet": {
