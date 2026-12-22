@@ -28,9 +28,43 @@ import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+STUDIO_VERSION = "v0.1.4"
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PRESETS_PATH = REPO_ROOT / "models" / "bookend_presets.json"
 PACK_PY = REPO_ROOT / "tools" / "mmascout_pack.py"
+
+
+def _find_engine_web_dir() -> Path | None:
+    for cand in (
+        REPO_ROOT / "engines" / "cuda" / "serve" / "web",
+        Path.home() / "MMAScout-Studio" / "web",
+        REPO_ROOT / "web",
+    ):
+        if (cand / "index.html").exists():
+            return cand
+    return None
+
+
+_METRICS_LOCK = threading.Lock()
+_ENGINE_STARTED = int(time.time())
+_ENGINE_METRICS: dict = {
+    "requests": [],
+    "req_seq": 0,
+    "totals": {
+        "since": _ENGINE_STARTED,
+        "requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+    },
+    "best": {},
+    "history": {"ts": [], "decode": [], "prefill": [], "gpu_util": [], "vram_used": [], "ram_used": []},
+    "active_reqs": 0,
+    "live_tok_s": None,
+    "live_prompt_tok_s": None,
+    "ctx": 32768,
+    "slots": 4,
+}
 
 _JOBS_LOCK = threading.Lock()
 _JOBS: dict[str, dict] = {}
@@ -182,7 +216,8 @@ def get_server_status() -> dict:
             "api_url": _SRV_STATE["url"] + "/v1",
             "engine_path": _SRV_STATE["engine_path"] or (find_llama_server() or ""),
             "error": _SRV_STATE["error"],
-            "tail": "\n".join(_SRV_STATE["lines"][-40:]),
+            "tail": "\n".join(_SRV_STATE["lines"][-200:]),
+            "version": STUDIO_VERSION,
         }
 
 
@@ -222,7 +257,24 @@ def start_local_server(model_path: str, port: int = 8095, ctx: int = 32768, slot
             hw = detect_hardware()
             gpus = hw.get("gpus") or []
             max_cap = max((float(g.get("compute_cap") or 0) for g in gpus), default=0.0)
+            total_vram_gb = sum(float(g.get("vram_gb") or 0) for g in gpus)
             use_fa = max_cap >= 7.5  # Turing / Ampere / Ada / Blackwell
+
+            eff_slots = int(slots)
+            eff_ctx = int(ctx)
+            kv_type = "q8_0"
+            if 0 < total_vram_gb <= 10.5:
+                # 8 GB GPUs (RTX 3060 Ti, etc.): keep VRAM free for hot MoE experts and avoid OpenCode dual-slot thrash
+                eff_slots = min(eff_slots, 2)
+                kv_type = "q4_0"
+                _srv_log(f"Auto-tuned for {total_vram_gb:.1f} GB GPU: -np {eff_slots}, KV={kv_type}, --kv-unified, --moe-cache-fit")
+            elif 0 < total_vram_gb <= 13.0:
+                eff_slots = min(eff_slots, 2)
+                _srv_log(f"Auto-tuned for {total_vram_gb:.1f} GB GPU: -np {eff_slots}, KV={kv_type}, --kv-unified, --moe-cache-fit")
+
+            with _METRICS_LOCK:
+                _ENGINE_METRICS["ctx"] = eff_ctx
+                _ENGINE_METRICS["slots"] = eff_slots
 
             cmd = [
                 exe,
@@ -230,10 +282,10 @@ def start_local_server(model_path: str, port: int = 8095, ctx: int = 32768, slot
                 "--host", "127.0.0.1",
                 "--port", str(int(port)),
                 "-ngl", "99",
-                "-c", str(int(ctx)),
-                "-np", str(int(slots)),
-                "-ctk", "q8_0",
-                "-ctv", "q8_0",
+                "-c", str(eff_ctx),
+                "-np", str(eff_slots),
+                "-ctk", kv_type,
+                "-ctv", kv_type,
                 "--fit", "on",
                 "--moe-cache-fit",
                 "--kv-unified",
@@ -856,10 +908,12 @@ STUDIO_HTML = r"""<!doctype html>
 </head>
 <body>
 <header>
-  <h1>MMAScout Unified Studio</h1>
+  <h1>RadiSalt · MMAScout Studio</h1>
+  <span class="pill ok">v0.1.4</span>
   <span class="pill acc">Basalt (.basalt) + llama.cpp (.gguf) + Strix Halo (.rad)</span>
   <span style="flex:1"></span>
-  <a href="/" style="font-size:13px;">Console Home</a>
+  <a href="/engine/" class="btn" style="background:#238636; color:#fff; padding:6px 12px; border-radius:6px; font-size:13px; font-weight:600; margin-right:10px;">Open Basalt Engine UI</a>
+  <button class="btn sec" type="button" style="padding:6px 10px; font-size:12px;" onclick="copyServerLogs(this)">Copy Logs</button>
 </header>
 <div class="wrap">
   <div id="hw-banner" class="banner">Detecting local GPU hardware...</div>
@@ -896,10 +950,11 @@ STUDIO_HTML = r"""<!doctype html>
         </select>
       </div>
       <div style="flex:0 0 auto; display:flex; gap:8px; align-items:flex-end; padding-top:16px;">
-        <button id="srv-open-btn" class="btn hidden" type="button" style="background:#238636;" onclick="showTab('chat', document.querySelectorAll('.tab')[1])">Open Chat</button>
+        <a id="srv-open-btn" class="btn hidden" href="/engine/" style="background:#238636; color:#fff; padding:8px 14px; border-radius:6px; font-weight:600; font-size:13px;">Open Basalt Engine UI</a>
         <button id="srv-bench-btn" class="btn sec hidden" type="button" onclick="runSpeedBench()">4-Slot Speed Test</button>
         <button id="srv-stop-btn" class="btn sec hidden" type="button" onclick="stopServer()">Stop</button>
         <button class="btn sec" type="button" onclick="document.getElementById('srv-logs').classList.toggle('hidden')">Logs</button>
+        <button class="btn sec" type="button" onclick="copyServerLogs(this)">Copy Logs</button>
       </div>
     </div>
     <div id="bench-out" class="meta hidden" style="margin-top:6px; padding:8px 10px; background:#0b0f14; border:1px solid var(--bd); border-radius:6px; color:var(--ok); font-family:ui-monospace,Consolas,monospace;"></div>
@@ -1514,6 +1569,30 @@ function pickHf(idx, role) {
   }
 }
 
+async function copyServerLogs(btn) {
+  try {
+    const r = await fetch('/api/mmascout/server').then(x => x.json());
+    const text = (r.tail || '').trim() || '(no engine logs yet)';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    if (btn) {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = orig; }, 1400);
+    }
+  } catch (e) {
+    alert('Failed to copy logs: ' + e);
+  }
+}
+
 async function doInspect() {
   const path = document.getElementById('inspect-path').value.trim();
   if (!path) return;
@@ -1668,6 +1747,135 @@ def handle_api_request(method: str, path: str, body_bytes: bytes = b"") -> tuple
     return None
 
 
+_MIME_MAP = {
+    ".html": "text/html; charset=utf-8",
+    ".js": "application/javascript; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".svg": "image/svg+xml",
+    ".png": "image/png",
+    ".webp": "image/webp",
+    ".woff2": "font/woff2",
+    ".json": "application/json; charset=utf-8",
+    ".txt": "text/plain; charset=utf-8",
+}
+
+
+def _build_basalt_state() -> dict:
+    """Build the exact JSON state frame expected by Basalt's graphical Engine UI (engines/cuda/serve/web/)."""
+    st = get_server_status()
+    tel = get_live_telemetry()
+    gpus_in = tel.get("gpus") or []
+    ram = tel.get("ram") or {}
+    ram_total = int(float(ram.get("total_gb") or 0) * (1024 ** 3))
+    ram_used = int(float(ram.get("used_gb") or 0) * (1024 ** 3))
+
+    gpus = []
+    static_gpus = []
+    for i, g in enumerate(gpus_in):
+        mem_used = int(float(g.get("used_mb") or 0) * (1024 ** 2))
+        mem_total = int(float(g.get("total_mb") or 0) * (1024 ** 2))
+        gpus.append({
+            "index": i,
+            "name": g.get("name", f"GPU {i}"),
+            "util": float(g.get("util_pct") or 0),
+            "mem_used": mem_used,
+            "mem_total": mem_total,
+            "temp": float(g.get("temp_c") or 0),
+            "power": float(g.get("power_w") or 0),
+            "power_limit": float(g.get("power_lim_w") or 0) or None,
+            "vram_parts": None,
+        })
+        static_gpus.append({
+            "index": i,
+            "name": g.get("name", f"GPU {i}"),
+            "mem_total": mem_total,
+        })
+
+    srv_status = st.get("status", "stopped")
+    model_name = st.get("model_name") or "No model loaded"
+    with _METRICS_LOCK:
+        active = int(_ENGINE_METRICS["active_reqs"])
+        tok_s = _ENGINE_METRICS["live_tok_s"]
+        pre_s = _ENGINE_METRICS["live_prompt_tok_s"]
+        ctx = int(_ENGINE_METRICS["ctx"] or 32768)
+        n_slots = int(_ENGINE_METRICS["slots"] or 2)
+        reqs = list(_ENGINE_METRICS["requests"])[::-1][:50]
+        totals = dict(_ENGINE_METRICS["totals"])
+        best = {k: dict(v) for k, v in _ENGINE_METRICS["best"].items()}
+        hist = _ENGINE_METRICS["history"]
+        hist["ts"].append(int(time.time()))
+        hist["decode"].append(tok_s or 0.0)
+        hist["prefill"].append(pre_s or 0.0)
+        hist["gpu_util"].append(gpus[0]["util"] if gpus else 0.0)
+        hist["vram_used"].append(gpus[0]["mem_used"] if gpus else 0)
+        hist["ram_used"].append(ram_used)
+        for k in hist:
+            if len(hist[k]) > 60:
+                hist[k] = hist[k][-60:]
+        hist_copy = {k: list(v) for k, v in hist.items()}
+
+    if srv_status in ("starting", "downloading"):
+        live_state = "loading"
+    elif srv_status != "running":
+        live_state = "unloaded"
+    elif active > 0:
+        live_state = "generating"
+    else:
+        live_state = "idle"
+
+    slot_rows = [
+        {
+            "id": i,
+            "state": "generating" if (i < active and srv_status == "running") else "idle",
+            "ctx": 0,
+            "max_ctx": ctx,
+            "tok_s": tok_s if (i == 0 and active > 0) else None,
+        }
+        for i in range(n_slots)
+    ]
+
+    return {
+        "engine": {
+            "model": model_name,
+            "max_context": ctx,
+            "version": f"RadiSalt-MMAScout {STUDIO_VERSION}",
+            "backend": "llama-server CUDA",
+            "spill": None,
+            "expert_total": None,
+        },
+        "live": {
+            "state": live_state,
+            "tok_s": tok_s,
+            "prompt_tok_s": pre_s,
+            "load": {"pct": 50, "phase": srv_status} if live_state == "loading" else None,
+            "queued": 0,
+            "slots": {"total": n_slots, "active": active, "queue_depth": 0},
+            "queue": [],
+            "kv": {"used": 0, "total": ctx},
+            "preempted": None,
+        },
+        "slots": slot_rows if srv_status == "running" else [],
+        "models": [{"id": model_name, "loaded": srv_status == "running", "state": live_state}] if st.get("model_name") else [],
+        "requests": reqs,
+        "best": best,
+        "started": _ENGINE_STARTED,
+        "totals": totals,
+        "conversation": {},
+        "hardware": {"gpus": gpus, "ram_used": ram_used, "ram_total": ram_total},
+        "hardware_static": {"gpus": static_gpus, "ram_total": ram_total},
+        "history": hist_copy,
+    }
+
+
+_ENGINE_OVERLAY_HTML = f"""
+<div id="mmascout-bar" style="position:fixed;bottom:12px;right:14px;z-index:99999;display:flex;gap:8px;align-items:center;background:rgba(13,17,23,.92);border:1px solid #30363d;border-radius:999px;padding:6px 12px;font-family:system-ui,-apple-system,sans-serif;font-size:12px;color:#e6edf3;box-shadow:0 6px 20px rgba(0,0,0,.45);backdrop-filter:blur(8px);">
+  <span style="color:#3fb950;font-weight:700;">RadiSalt · MMAScout {STUDIO_VERSION}</span>
+  <a href="/studio" style="color:#79c0ff;text-decoration:none;font-weight:600;padding:2px 8px;border:1px solid #30363d;border-radius:999px;">Studio / Models</a>
+  <button type="button" onclick="(async(b)=>{{try{{const r=await fetch('/api/mmascout/server').then(x=>x.json());await navigator.clipboard.writeText((r.tail||'').trim()||'(no logs)');const o=b.textContent;b.textContent='Copied!';setTimeout(()=>b.textContent=o,1400);}}catch(e){{alert(e);}}}})(this)" style="background:#21262d;color:#e6edf3;border:1px solid #30363d;border-radius:999px;padding:2px 10px;cursor:pointer;font-size:12px;font-weight:600;">Copy Logs</button>
+</div>
+"""
+
+
 class StudioHandler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         pass
@@ -1679,8 +1887,173 @@ class StudioHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def _serve_engine_static(self, rel: str):
+        web_dir = _find_engine_web_dir()
+        if not web_dir:
+            self._send(503, "text/html; charset=utf-8",
+                       b"<h2>Basalt Engine UI assets not found yet.</h2><p>Relaunch MMAScout-Studio.exe to sync <code>web/</code>, or return to <a href='/studio'>Studio</a>.</p>")
+            return
+        safe_rel = rel.lstrip("/")
+        if not safe_rel or safe_rel == "index.html":
+            p = web_dir / "index.html"
+            if not p.exists():
+                self._send(404, "text/plain", b"index.html missing")
+                return
+            html = p.read_text(encoding="utf-8", errors="replace")
+            if "</body>" in html:
+                html = html.replace("</body>", _ENGINE_OVERLAY_HTML + "\n</body>")
+            else:
+                html += _ENGINE_OVERLAY_HTML
+            self._send(200, "text/html; charset=utf-8", html.encode("utf-8"))
+            return
+        if safe_rel.startswith("web/"):
+            safe_rel = safe_rel[4:]
+        target = (web_dir / safe_rel).resolve()
+        if not str(target).startswith(str(web_dir.resolve())) or not target.is_file():
+            self._send(404, "text/plain", b"Not found")
+            return
+        ctype = _MIME_MAP.get(target.suffix.lower(), "application/octet-stream")
+        self._send(200, ctype, target.read_bytes())
+
+    def _stream_basalt_state(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+        self.send_header("Cache-Control", "no-cache")
+        self.send_header("Connection", "keep-alive")
+        self.end_headers()
+        try:
+            while True:
+                frame = b"event: state\ndata: " + json.dumps(_build_basalt_state(), ensure_ascii=False).encode("utf-8") + b"\n\n"
+                self.wfile.write(frame)
+                self.wfile.flush()
+                time.sleep(1.0)
+        except OSError:
+            pass
+
+    def _stream_basalt_logs(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+        self.send_header("Cache-Control", "no-cache")
+        self.send_header("Connection", "keep-alive")
+        self.end_headers()
+        sent = 0
+        try:
+            while True:
+                with _SRV_LOCK:
+                    lines = list(_SRV_STATE["lines"])
+                if sent < len(lines):
+                    for idx in range(sent, len(lines)):
+                        line = lines[idx]
+                        lvl = "warn" if (" W " in line or "error" in line.lower()) else "info"
+                        payload = json.dumps({"seq": idx, "level": lvl, "line": line}, ensure_ascii=False)
+                        self.wfile.write(f"event: log\ndata: {payload}\n\n".encode("utf-8"))
+                    self.wfile.flush()
+                    sent = len(lines)
+                else:
+                    self.wfile.write(b": heartbeat\n\n")
+                    self.wfile.flush()
+                time.sleep(0.5)
+        except OSError:
+            pass
+
+    def _proxy_chat_completions(self, body: bytes):
+        st = get_server_status()
+        if st["status"] != "running":
+            self._send(503, "application/json", json.dumps({"error": {"message": "No local model running. Click Serve & Chat on a .gguf in Studio first."}}).encode("utf-8"))
+            return
+        t0 = time.perf_counter()
+        t_first = None
+        out_chunks = 0
+        with _METRICS_LOCK:
+            _ENGINE_METRICS["active_reqs"] += 1
+        try:
+            req = urllib.request.Request(
+                st["url"] + "/v1/chat/completions",
+                data=body,
+                headers={"Content-Type": "application/json"},
+            )
+            with urllib.request.urlopen(req, timeout=300) as resp:
+                self.send_response(resp.status)
+                self.send_header("Content-Type", resp.headers.get("Content-Type", "text/event-stream"))
+                self.send_header("Cache-Control", "no-cache")
+                self.end_headers()
+                while True:
+                    chunk = resp.read(1024)
+                    if not chunk:
+                        break
+                    if t_first is None:
+                        t_first = time.perf_counter()
+                    out_chunks += chunk.count(b'"content"') + chunk.count(b'"reasoning_content"')
+                    dt_gen = max(0.05, time.perf_counter() - (t_first or t0))
+                    with _METRICS_LOCK:
+                        _ENGINE_METRICS["live_tok_s"] = round(out_chunks / dt_gen, 1)
+                    self.wfile.write(chunk)
+                    self.wfile.flush()
+        except Exception as exc:
+            try:
+                self._send(502, "text/plain", f"Chat proxy error: {exc}".encode("utf-8"))
+            except Exception:
+                pass
+        finally:
+            ttft_ms = round(((t_first or time.perf_counter()) - t0) * 1000.0, 1)
+            dt_gen = max(0.05, time.perf_counter() - (t_first or t0))
+            tok_s = round(out_chunks / dt_gen, 1) if out_chunks > 0 else 0.0
+            with _METRICS_LOCK:
+                _ENGINE_METRICS["active_reqs"] = max(0, _ENGINE_METRICS["active_reqs"] - 1)
+                if _ENGINE_METRICS["active_reqs"] == 0:
+                    _ENGINE_METRICS["live_tok_s"] = None
+                _ENGINE_METRICS["req_seq"] += 1
+                rec = {
+                    "id": _ENGINE_METRICS["req_seq"],
+                    "time": int(time.time()),
+                    "model": st.get("model_name", ""),
+                    "api": "/v1/chat/completions",
+                    "prompt_tokens": 0,
+                    "output_tokens": out_chunks,
+                    "reused": 0,
+                    "prompt_ms": ttft_ms,
+                    "ttft_ms": ttft_ms,
+                    "decode_tok_s": tok_s,
+                    "slot": 0,
+                }
+                _ENGINE_METRICS["requests"].append(rec)
+                if len(_ENGINE_METRICS["requests"]) > 100:
+                    _ENGINE_METRICS["requests"] = _ENGINE_METRICS["requests"][-100:]
+                _ENGINE_METRICS["totals"]["requests"] += 1
+                _ENGINE_METRICS["totals"]["completion_tokens"] += out_chunks
+                if tok_s > _ENGINE_METRICS["best"].get("decode", {}).get("tok_s", 0):
+                    _ENGINE_METRICS["best"]["decode"] = {"tok_s": tok_s, "id": rec["id"], "time": rec["time"], "output_tokens": out_chunks}
+
     def do_GET(self):
         path = urllib.parse.urlsplit(self.path).path
+        if path == "/engine":
+            self.send_response(302)
+            self.send_header("Location", "/engine/")
+            self.end_headers()
+            return
+        if path == "/engine/api/state/stream":
+            self._stream_basalt_state()
+            return
+        if path == "/engine/api/logs/stream":
+            self._stream_basalt_logs()
+            return
+        if path == "/engine/v1/models":
+            st = get_server_status()
+            models = [{"id": st["model_name"], "object": "model"}] if st.get("model_name") else []
+            self._send(200, "application/json", json.dumps({"object": "list", "data": models}).encode("utf-8"))
+            return
+        if path == "/engine/api/model/settings":
+            self._send(200, "application/json", json.dumps({"settings": {}}).encode("utf-8"))
+            return
+        if path == "/engine/api/monitor":
+            self._send(200, "application/json", json.dumps({"entries": []}).encode("utf-8"))
+            return
+        if path in ("/engine/api/docs/search", "/engine/api/salty/config"):
+            self._send(200, "application/json", json.dumps({"results": [], "version": STUDIO_VERSION}).encode("utf-8"))
+            return
+        if path.startswith("/engine/"):
+            self._serve_engine_static(path[len("/engine/"):])
+            return
         if path == "/":
             path = "/studio"
         res = handle_api_request("GET", path)
@@ -1693,33 +2066,16 @@ class StudioHandler(BaseHTTPRequestHandler):
         path = urllib.parse.urlsplit(self.path).path
         n = int(self.headers.get("Content-Length", "0") or "0")
         body = self.rfile.read(n) if n > 0 else b""
-        if path == "/api/mmascout/chat":
-            st = get_server_status()
-            if st["status"] != "running":
-                self._send(503, "text/plain", b"No local model running. Click Serve & Chat on a .gguf first.")
-                return
-            try:
-                req = urllib.request.Request(
-                    st["url"] + "/v1/chat/completions",
-                    data=body,
-                    headers={"Content-Type": "application/json"},
-                )
-                with urllib.request.urlopen(req, timeout=300) as resp:
-                    self.send_response(resp.status)
-                    self.send_header("Content-Type", resp.headers.get("Content-Type", "text/event-stream"))
-                    self.send_header("Cache-Control", "no-cache")
-                    self.end_headers()
-                    while True:
-                        chunk = resp.read(1024)
-                        if not chunk:
-                            break
-                        self.wfile.write(chunk)
-                        self.wfile.flush()
-            except Exception as exc:
-                try:
-                    self._send(502, "text/plain", f"Chat proxy error: {exc}".encode("utf-8"))
-                except Exception:
-                    pass
+        if path in ("/api/mmascout/chat", "/engine/v1/chat/completions"):
+            self._proxy_chat_completions(body)
+            return
+        if path in ("/engine/api/model/settings", "/engine/api/monitor/clear", "/engine/api/pricing"):
+            self._send(200, "application/json", b'{"ok":true}')
+            return
+        if path == "/engine/api/totals-reset":
+            with _METRICS_LOCK:
+                _ENGINE_METRICS["totals"] = {"since": int(time.time()), "requests": 0, "prompt_tokens": 0, "completion_tokens": 0, "cached_tokens": 0}
+            self._send(200, "application/json", b'{"ok":true}')
             return
         res = handle_api_request("POST", path, body)
         if res is None:
