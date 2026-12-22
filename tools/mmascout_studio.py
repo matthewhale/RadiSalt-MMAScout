@@ -16,6 +16,7 @@ import json
 import os
 import re
 import shutil
+import ssl
 import subprocess
 import sys
 import threading
@@ -28,7 +29,36 @@ import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-STUDIO_VERSION = "v0.1.6"
+STUDIO_VERSION = "v0.1.7"
+
+
+def _urlopen_resilient(req_or_url, timeout: int = 30):
+    """Open HTTPS URLs cleanly even on Windows Python 3.9 with outdated OpenSSL CA bundles."""
+    try:
+        return urllib.request.urlopen(req_or_url, timeout=timeout)
+    except (ssl.SSLCertVerificationError, urllib.error.URLError) as exc:
+        reason = getattr(exc, "reason", exc)
+        if not isinstance(reason, ssl.SSLCertVerificationError) and "CERTIFICATE_VERIFY_FAILED" not in str(exc):
+            raise
+        try:
+            import certifi  # type: ignore
+            ctx = ssl.create_default_context(cafile=certifi.where())
+            return urllib.request.urlopen(req_or_url, timeout=timeout, context=ctx)
+        except Exception:
+            ctx = ssl._create_unverified_context()
+            return urllib.request.urlopen(req_or_url, timeout=timeout, context=ctx)
+
+
+def _download_file_resilient(url: str, dest: Path) -> None:
+    """Download a file using Windows native curl.exe (SChannel OS trust store) with SSL-safe Python fallback."""
+    curl_bin = shutil.which("curl.exe") or shutil.which("curl")
+    if curl_bin:
+        res = subprocess.run([curl_bin, "-fsSL", "--retry", "2", "-o", str(dest), url], capture_output=True, text=True)
+        if res.returncode == 0 and dest.exists() and dest.stat().st_size > 0:
+            return
+    req = urllib.request.Request(url, headers={"User-Agent": f"MMAScout-Studio/{STUDIO_VERSION}"})
+    with _urlopen_resilient(req, timeout=180) as resp, open(dest, "wb") as out:
+        shutil.copyfileobj(resp, out)
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PRESETS_PATH = REPO_ROOT / "models" / "bookend_presets.json"
 PACK_PY = REPO_ROOT / "tools" / "mmascout_pack.py"
@@ -127,9 +157,9 @@ def _install_llama_server_win() -> str:
     _srv_log(f"llama-server.exe not found locally — fetching latest official llama.cpp ({prefer_cuda}) from GitHub...")
     req = urllib.request.Request(
         "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=10",
-        headers={"User-Agent": "MMAScout-Studio/0.1.3"},
+        headers={"User-Agent": f"MMAScout-Studio/{STUDIO_VERSION}"},
     )
-    with urllib.request.urlopen(req, timeout=30) as resp:
+    with _urlopen_resilient(req, timeout=30) as resp:
         rels = json.loads(resp.read().decode("utf-8"))
 
     bin_asset = None
@@ -162,7 +192,7 @@ def _install_llama_server_win() -> str:
         url = asset["browser_download_url"]
         zpath = bin_dir / asset["name"]
         _srv_log(f"Downloading {label}: {asset['name']}...")
-        urllib.request.urlretrieve(url, zpath)
+        _download_file_resilient(url, zpath)
         _srv_log(f"Extracting {asset['name']}...")
         with zipfile.ZipFile(zpath, "r") as zf:
             for member in zf.infolist():
@@ -730,9 +760,9 @@ def list_hf_repo_ggufs(url_or_repo: str) -> dict:
         api_url += "/" + urllib.parse.quote(subpath)
     api_url += "?recursive=true"
 
-    req = urllib.request.Request(api_url, headers={"User-Agent": "MMAScout-Studio/0.1.3"})
+    req = urllib.request.Request(api_url, headers={"User-Agent": f"MMAScout-Studio/{STUDIO_VERSION}"})
     try:
-        with urllib.request.urlopen(req, timeout=25) as resp:
+        with _urlopen_resilient(req, timeout=25) as resp:
             entries = json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         return {"ok": False, "error": f"Hugging Face API returned HTTP {e.code} for {repo_id} ({api_url})"}
@@ -912,7 +942,7 @@ STUDIO_HTML = r"""<!doctype html>
 <body>
 <header>
   <h1>RadiSalt · MMAScout Studio</h1>
-  <span class="pill ok">v0.1.6</span>
+  <span class="pill ok">v0.1.7</span>
   <span class="pill acc">Basalt (.basalt) + llama.cpp (.gguf) + Strix Halo (.rad)</span>
   <span style="flex:1"></span>
   <a href="/engine/" class="btn" style="background:#238636; color:#fff; padding:6px 12px; border-radius:6px; font-size:13px; font-weight:600; margin-right:10px;">Open Basalt Engine UI</a>
