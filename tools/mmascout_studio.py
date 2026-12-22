@@ -29,7 +29,7 @@ import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-STUDIO_VERSION = "v0.1.9"
+STUDIO_VERSION = "v0.2.0"
 
 
 def _urlopen_resilient(req_or_url, timeout: int = 30):
@@ -942,7 +942,7 @@ STUDIO_HTML = r"""<!doctype html>
 <body>
 <header>
   <h1>RadiSalt · MMAScout Studio</h1>
-  <span class="pill ok">v0.1.9</span>
+  <span class="pill ok">v0.2.0</span>
   <span class="pill acc">Basalt (.basalt) + llama.cpp (.gguf) + Strix Halo (.rad)</span>
   <span style="flex:1"></span>
   <a href="/engine/" class="btn" style="background:#238636; color:#fff; padding:6px 12px; border-radius:6px; font-size:13px; font-weight:600; margin-right:10px;">Open Basalt Engine UI</a>
@@ -2045,6 +2045,17 @@ class StudioHandler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-cache")
         self.send_header("Connection", "keep-alive")
         self.end_headers()
+        # If native RadiSalt CUDA serve.server is on port 8095, passthrough its rich native SSE stream line-by-line!
+        try:
+            with urllib.request.urlopen("http://127.0.0.1:8095/api/state/stream", timeout=1.5) as upstream:
+                if upstream.status == 200:
+                    for raw_line in upstream:
+                        self.wfile.write(raw_line)
+                        if raw_line in (b"\n", b"\r\n"):
+                            self.wfile.flush()
+                    return
+        except Exception:
+            pass
         try:
             while True:
                 frame = b"event: state\ndata: " + json.dumps(_build_basalt_state(), ensure_ascii=False).encode("utf-8") + b"\n\n"
@@ -2060,6 +2071,16 @@ class StudioHandler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-cache")
         self.send_header("Connection", "keep-alive")
         self.end_headers()
+        try:
+            with urllib.request.urlopen("http://127.0.0.1:8095/api/logs/stream", timeout=1.5) as upstream:
+                if upstream.status == 200:
+                    for raw_line in upstream:
+                        self.wfile.write(raw_line)
+                        if raw_line in (b"\n", b"\r\n"):
+                            self.wfile.flush()
+                    return
+        except Exception:
+            pass
         sent = 0
         try:
             while True:
@@ -2155,33 +2176,41 @@ class StudioHandler(BaseHTTPRequestHandler):
             self.send_header("Location", "/engine/")
             self.end_headers()
             return
-        if path == "/engine/api/state/stream":
+        if path in ("/api/state/stream", "/engine/api/state/stream"):
             self._stream_basalt_state()
             return
-        if path == "/engine/api/logs/stream":
+        if path in ("/api/logs/stream", "/engine/api/logs/stream"):
             self._stream_basalt_logs()
             return
-        if path == "/engine/v1/models":
+        if path in ("/v1/models", "/engine/v1/models"):
+            probe = _probe_backend_8095(8095)
             st = get_server_status()
-            models = [{"id": st["model_name"], "object": "model"}] if st.get("model_name") else []
+            mname = (probe["model"] if probe else None) or st.get("model_name")
+            models = [{"id": mname, "object": "model"}] if mname else []
             self._send(200, "application/json", json.dumps({"object": "list", "data": models}).encode("utf-8"))
             return
-        if path == "/engine/api/model/settings":
+        if path in ("/api/model/settings", "/engine/api/model/settings"):
             self._send(200, "application/json", json.dumps({"settings": {}}).encode("utf-8"))
             return
-        if path == "/engine/api/monitor":
+        if path in ("/api/monitor", "/engine/api/monitor"):
             self._send(200, "application/json", json.dumps({"entries": []}).encode("utf-8"))
             return
-        if path in ("/engine/api/docs/search", "/engine/api/salty/config"):
+        if path in ("/api/docs/search", "/api/salty/config", "/engine/api/docs/search", "/engine/api/salty/config"):
             self._send(200, "application/json", json.dumps({"results": [], "version": STUDIO_VERSION}).encode("utf-8"))
+            return
+        if path == "/":
+            self._serve_engine_static("index.html")
             return
         if path.startswith("/engine/"):
             self._serve_engine_static(path[len("/engine/"):])
             return
-        if path == "/":
-            path = "/studio"
         res = handle_api_request("GET", path)
         if res is None:
+            # Serve unified Engine UI static assets (app.js, app.css, etc.) at root too
+            web_dir = _find_engine_web_dir()
+            if web_dir and (web_dir / path.lstrip("/")).is_file():
+                self._serve_engine_static(path.lstrip("/"))
+                return
             self._send(404, "text/plain", b"Not found")
         else:
             self._send(*res)
