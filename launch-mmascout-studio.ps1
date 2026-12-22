@@ -14,17 +14,28 @@ Write-Host "Studio UI  : http://127.0.0.1:$Port/studio`n"
 New-Item -ItemType Directory -Force -Path (Join-Path $StudioDir "tools") | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $StudioDir "models") | Out-Null
 
-# 1. Fetch latest Studio scripts & preset catalog directly from GitHub (no Git needed)
+# 1. Fetch latest Studio scripts & preset catalog directly from GitHub (no Git needed, cache-busted)
+$cb = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
 $BaseRaw = "https://raw.githubusercontent.com/matthewhale/RadiSalt-MMAScout/main"
 $Files = @(
-    @{ Remote = "$BaseRaw/tools/mmascout_pack.py";        Local = Join-Path $StudioDir "tools\mmascout_pack.py" },
-    @{ Remote = "$BaseRaw/tools/mmascout_studio.py";      Local = Join-Path $StudioDir "tools\mmascout_studio.py" },
-    @{ Remote = "$BaseRaw/models/bookend_presets.json";   Local = Join-Path $StudioDir "models\bookend_presets.json" }
+    @{ Remote = "$BaseRaw/tools/mmascout_pack.py?t=$cb";        Local = Join-Path $StudioDir "tools\mmascout_pack.py" },
+    @{ Remote = "$BaseRaw/tools/mmascout_studio.py?t=$cb";      Local = Join-Path $StudioDir "tools\mmascout_studio.py" },
+    @{ Remote = "$BaseRaw/models/bookend_presets.json?t=$cb";   Local = Join-Path $StudioDir "models\bookend_presets.json" }
 )
 Write-Host "[1/2] Updating MMAScout Studio & preset catalog..." -ForegroundColor Yellow
 foreach ($f in $Files) {
     Invoke-WebRequest -UseBasicParsing -Uri $f.Remote -OutFile $f.Local
 }
+
+# Stop any previous MMAScout Studio instance listening on $Port so the updated UI binds cleanly
+try {
+    $old = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($old -and $old.OwningProcess) {
+        Write-Host "  Stopping previous Studio instance (PID $($old.OwningProcess)) on port $Port..." -ForegroundColor DarkYellow
+        Stop-Process -Id $old.OwningProcess -Force -ErrorAction SilentlyContinue
+        Start-Sleep -Milliseconds 400
+    }
+} catch {}
 
 # 2. Locate Python (or auto-download official 11 MB Python 3.12 embeddable zip if missing)
 $PyExe = $null
