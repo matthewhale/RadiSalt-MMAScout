@@ -29,7 +29,7 @@ import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-STUDIO_VERSION = "v0.1.8"
+STUDIO_VERSION = "v0.1.9"
 
 
 def _urlopen_resilient(req_or_url, timeout: int = 30):
@@ -942,7 +942,7 @@ STUDIO_HTML = r"""<!doctype html>
 <body>
 <header>
   <h1>RadiSalt · MMAScout Studio</h1>
-  <span class="pill ok">v0.1.8</span>
+  <span class="pill ok">v0.1.9</span>
   <span class="pill acc">Basalt (.basalt) + llama.cpp (.gguf) + Strix Halo (.rad)</span>
   <span style="flex:1"></span>
   <a href="/engine/" class="btn" style="background:#238636; color:#fff; padding:6px 12px; border-radius:6px; font-size:13px; font-weight:600; margin-right:10px;">Open Basalt Engine UI</a>
@@ -1795,6 +1795,78 @@ _MIME_MAP = {
 }
 
 
+def _probe_backend_8095(port: int = 8095) -> dict | None:
+    """Universal live backend probe for port 8095 (RadiSalt CUDA, llama-server GGUF, or Pascal sm_61)."""
+    base = f"http://127.0.0.1:{port}"
+    # 1. Try llama-server /slots (gives real per-slot active state, ctx, and decoded tokens)
+    try:
+        with urllib.request.urlopen(f"{base}/slots", timeout=0.35) as r:
+            if r.status == 200:
+                raw_slots = json.loads(r.read().decode("utf-8"))
+                if isinstance(raw_slots, list):
+                    model_id = ""
+                    try:
+                        with urllib.request.urlopen(f"{base}/v1/models", timeout=0.25) as mr:
+                            md = json.loads(mr.read().decode("utf-8"))
+                            if md.get("data"):
+                                model_id = md["data"][0].get("id", "")
+                    except Exception:
+                        pass
+                    slots = []
+                    kv_used = 0
+                    kv_total = 0
+                    active = 0
+                    for idx, s in enumerate(raw_slots):
+                        busy = bool(s.get("is_processing"))
+                        if busy:
+                            active += 1
+                        n_ctx = int(s.get("n_ctx") or 32768)
+                        kv_total += n_ctx
+                        nt = s.get("next_token") or [{}]
+                        n_dec = int(nt[0].get("n_decoded", 0)) if isinstance(nt, list) and nt else 0
+                        n_rem = int(s.get("n_past", 0) or n_dec)
+                        kv_used += n_rem
+                        slots.append({
+                            "id": int(s.get("id", idx)),
+                            "state": "generating" if busy else "idle",
+                            "ctx": n_rem,
+                            "max_ctx": n_ctx,
+                            "tok_s": None,
+                        })
+                    return {
+                        "backend": "MMAScout GGUF (llama.cpp)",
+                        "model": model_id or "GGUF Model (port 8095)",
+                        "ctx": int(raw_slots[0].get("n_ctx") or 32768) if raw_slots else 32768,
+                        "slots": slots,
+                        "active": active,
+                        "kv_used": kv_used,
+                        "kv_total": kv_total or 32768,
+                    }
+    except Exception:
+        pass
+
+    # 2. Try RadiSalt CUDA or Pascal sm_61 /v1/models
+    try:
+        with urllib.request.urlopen(f"{base}/v1/models", timeout=0.35) as mr:
+            if mr.status == 200:
+                md = json.loads(mr.read().decode("utf-8"))
+                data = md.get("data") or []
+                model_id = data[0].get("id", "Active Model") if data else "Active Model"
+                backend = "RadiSalt CUDA Engine" if ".basalt" in model_id.lower() else "MMAScout Engine (port 8095)"
+                return {
+                    "backend": backend,
+                    "model": model_id,
+                    "ctx": 65536,
+                    "slots": [{"id": 0, "state": "idle", "ctx": 0, "max_ctx": 65536, "tok_s": None}],
+                    "active": 0,
+                    "kv_used": 0,
+                    "kv_total": 65536,
+                }
+    except Exception:
+        pass
+    return None
+
+
 def _build_basalt_state() -> dict:
     """Build the exact JSON state frame expected by Basalt's graphical Engine UI (engines/cuda/serve/web/)."""
     st = get_server_status()
@@ -1828,12 +1900,22 @@ def _build_basalt_state() -> dict:
 
     srv_status = st.get("status", "stopped")
     model_name = st.get("model_name") or "No model loaded"
+    backend_name = "MMAScout GGUF (llama.cpp)"
+    probe = _probe_backend_8095(int(st.get("port") or 8095))
+    if probe is not None:
+        srv_status = "running"
+        if not st.get("model_name") or model_name == "No model loaded":
+            model_name = probe["model"]
+        backend_name = probe["backend"]
+
     with _METRICS_LOCK:
         active = int(_ENGINE_METRICS["active_reqs"])
         tok_s = _ENGINE_METRICS["live_tok_s"]
         pre_s = _ENGINE_METRICS["live_prompt_tok_s"]
-        ctx = int(_ENGINE_METRICS["ctx"] or 32768)
-        n_slots = int(_ENGINE_METRICS["slots"] or 2)
+        ctx = int((probe["ctx"] if probe else _ENGINE_METRICS["ctx"]) or 32768)
+        n_slots = int((len(probe["slots"]) if probe else _ENGINE_METRICS["slots"]) or 2)
+        if probe is not None and probe["active"] > active:
+            active = probe["active"]
         reqs = list(_ENGINE_METRICS["requests"])[::-1][:50]
         totals = dict(_ENGINE_METRICS["totals"])
         best = {k: dict(v) for k, v in _ENGINE_METRICS["best"].items()}
@@ -1858,23 +1940,30 @@ def _build_basalt_state() -> dict:
     else:
         live_state = "idle"
 
-    slot_rows = [
-        {
-            "id": i,
-            "state": "generating" if (i < active and srv_status == "running") else "idle",
-            "ctx": 0,
-            "max_ctx": ctx,
-            "tok_s": tok_s if (i == 0 and active > 0) else None,
-        }
-        for i in range(n_slots)
-    ]
+    if probe is not None and probe.get("slots"):
+        slot_rows = probe["slots"]
+        kv_used = probe.get("kv_used", 0)
+        kv_total = probe.get("kv_total", ctx)
+    else:
+        slot_rows = [
+            {
+                "id": i,
+                "state": "generating" if (i < active and srv_status == "running") else "idle",
+                "ctx": 0,
+                "max_ctx": ctx,
+                "tok_s": tok_s if (i == 0 and active > 0) else None,
+            }
+            for i in range(n_slots)
+        ]
+        kv_used = 0
+        kv_total = ctx
 
     return {
         "engine": {
             "model": model_name,
             "max_context": ctx,
             "version": f"RadiSalt-MMAScout {STUDIO_VERSION}",
-            "backend": "llama-server CUDA",
+            "backend": backend_name,
             "spill": None,
             "expert_total": None,
         },
@@ -1886,11 +1975,11 @@ def _build_basalt_state() -> dict:
             "queued": 0,
             "slots": {"total": n_slots, "active": active, "queue_depth": 0},
             "queue": [],
-            "kv": {"used": 0, "total": ctx},
+            "kv": {"used": kv_used, "total": kv_total},
             "preempted": None,
         },
         "slots": slot_rows if srv_status == "running" else [],
-        "models": [{"id": model_name, "loaded": srv_status == "running", "state": live_state}] if st.get("model_name") else [],
+        "models": [{"id": model_name, "loaded": srv_status == "running", "state": live_state}] if (srv_status == "running" and model_name != "No model loaded") else [],
         "requests": reqs,
         "best": best,
         "started": _ENGINE_STARTED,
