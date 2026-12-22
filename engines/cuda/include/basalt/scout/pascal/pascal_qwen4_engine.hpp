@@ -20,6 +20,7 @@ struct PascalEngineConfig {
     uint32_t kv_vram_pages     = 256;    // 256 * 64 = 16,384 tokens (~320 MiB FP16 KV)
     uint32_t vram_reserve_mib  = 1024;   // WDDM / driver safety margin on 11 GiB GTX 1080 Ti
     uint32_t max_expert_slots  = 0;      // 0 = auto-size from remaining free VRAM
+    bool     kv_q4             = true;   // Q4_0 Paged KV cache (3.55x smaller: 128k=720 MiB, 256k=1.44 GiB)
     bool     enable_mtp        = true;   // Native 1-layer Qwen4 MTP speculative decoding
     int      mtp_draft_k       = 1;      // Speculative draft tokens per verify step (1..3, default: 1)
     bool     verbose           = true;
@@ -184,8 +185,10 @@ private:
     float* d_ple_emb_        = nullptr;    // [2048]
 
     // Paged KV cache pool in VRAM (managed by SharedKvRadixCache)
-    uint16_t* d_k_pool_ = nullptr;
-    uint16_t* d_v_pool_ = nullptr;
+    uint16_t* d_k_pool_    = nullptr; // FP16 KV (when !cfg_.kv_q4)
+    uint16_t* d_v_pool_    = nullptr;
+    uint8_t*  d_k_pool_q4_ = nullptr; // Q4_0 KV (when cfg_.kv_q4)
+    uint8_t*  d_v_pool_q4_ = nullptr;
     uint32_t* d_page_table_ = nullptr;
     uint32_t  max_page_table_len_ = 0;
     int       n_qsa_layers_ = 10;
@@ -298,6 +301,9 @@ private:
     std::vector<float*> d_gdn_conv_ckpt_[kMaxMtpK];
     float*     d_ple_hist_ckpt_[kMaxMtpK] = {};
     int32_t    ple_prev_ckpt_[kMaxMtpK][2] = {};
+    int32_t*   d_mtp_draft_vocab_         = nullptr; // [106056] subset token IDs for 2.34x faster MTP head
+    std::vector<int32_t> h_mtp_draft_vocab_;
+    int        mtp_draft_vocab_size_      = 0;
 };
 
 } // namespace basalt::scout::pascal

@@ -197,4 +197,39 @@ void launch_linear_kv_append_sm61(uint16_t* k_cache, uint16_t* v_cache, const fl
 void launch_linear_gqa_attn_sm61(const float* q, const uint16_t* k_cache, const uint16_t* v_cache,
                                  int seq_len, int n_head, int n_head_kv, int head_dim, float* out, cudaStream_t stream = nullptr);
 
+// Indexed row-i8 GEMV (for mtp/draft_vocab 106k subset LM head — 2.34x faster!)
+void launch_gemv_row_i8_indexed_sm61(const int8_t* codes, const float* scales, const int32_t* row_ids,
+                                     const float* x, float* y, int n_rows, int K, cudaStream_t stream = nullptr);
+
+// Q4_0 Paged KV cache (18 bytes per 32 elements -> 3.55x smaller: 128k = 720 MiB, 256k = 1.44 GiB!)
+// Layout: [max_pages, n_qsa_layers, page_tokens, n_head_kv, (head_dim/32) * 18] bytes
+void launch_paged_kv_append_q4_0_sm61(
+    uint8_t* k_pool_q4,
+    uint8_t* v_pool_q4,
+    const float* k_cur,
+    const float* v_cur,
+    int phys_page_id,
+    int qsa_layer_idx,
+    int n_qsa_layers,
+    int slot_in_page,
+    int page_tokens,
+    int n_head_kv,
+    int head_dim,
+    cudaStream_t stream = nullptr);
+
+void launch_paged_gqa_attn_q4_0_sm61(
+    const float* q,
+    const uint8_t* k_pool_q4,
+    const uint8_t* v_pool_q4,
+    const uint32_t* page_table,
+    int seq_len,
+    int page_tokens,
+    int qsa_layer_idx,
+    int n_qsa_layers,
+    int n_head,
+    int n_head_kv,
+    int head_dim,
+    float* out,
+    cudaStream_t stream = nullptr);
+
 } // namespace basalt::scout::pascal

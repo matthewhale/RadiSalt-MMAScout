@@ -336,20 +336,30 @@ bool PascalQwen4Engine::load(const std::string& basalt_path, const PascalEngineC
         if (!upload_tensor(pfx + "ffn_down_shexp.weight",     lw.ffn_down_shexp,     err)) return false;
     }
 
-    // 4. Allocate SharedKvRadixCache + Paged FP16 KV Pool in VRAM
-    const uint64_t kv_elem_per_page = static_cast<uint64_t>(n_qsa_layers_) * cfg_.kv_page_tokens * m.n_head_kv * m.head_dim;
-    const uint64_t kv_pool_bytes    = static_cast<uint64_t>(cfg_.kv_vram_pages) * kv_elem_per_page * sizeof(uint16_t);
-    d_k_pool_ = static_cast<uint16_t*>(alloc_dev(kv_pool_bytes, "d_k_pool"));
-    d_v_pool_ = static_cast<uint16_t*>(alloc_dev(kv_pool_bytes, "d_v_pool"));
+    // 4. Allocate SharedKvRadixCache + Paged KV Pool in VRAM (Q4_0 default = 3.55x smaller -> 128k/256k!)
+    const uint64_t kv_elem_per_page  = static_cast<uint64_t>(n_qsa_layers_) * cfg_.kv_page_tokens * m.n_head_kv * m.head_dim;
+    const uint64_t kv_bytes_per_page = cfg_.kv_q4
+        ? (static_cast<uint64_t>(n_qsa_layers_) * cfg_.kv_page_tokens * m.n_head_kv * (m.head_dim / 32) * 18ull)
+        : (kv_elem_per_page * sizeof(uint16_t));
+    const uint64_t kv_pool_bytes = static_cast<uint64_t>(cfg_.kv_vram_pages) * kv_bytes_per_page;
+    d_k_pool_ = nullptr; d_v_pool_ = nullptr;
+    d_k_pool_q4_ = nullptr; d_v_pool_q4_ = nullptr;
+    if (cfg_.kv_q4) {
+        d_k_pool_q4_ = static_cast<uint8_t*>(alloc_dev(kv_pool_bytes, "d_k_pool_q4"));
+        d_v_pool_q4_ = static_cast<uint8_t*>(alloc_dev(kv_pool_bytes, "d_v_pool_q4"));
+    } else {
+        d_k_pool_ = static_cast<uint16_t*>(alloc_dev(kv_pool_bytes, "d_k_pool"));
+        d_v_pool_ = static_cast<uint16_t*>(alloc_dev(kv_pool_bytes, "d_v_pool"));
+    }
     max_page_table_len_ = cfg_.kv_vram_pages + 16;
     d_page_table_ = static_cast<uint32_t*>(alloc_dev(max_page_table_len_ * sizeof(uint32_t), "d_page_table"));
-    if (!d_k_pool_ || !d_v_pool_ || !d_page_table_) return false;
+    if ((cfg_.kv_q4 ? (!d_k_pool_q4_ || !d_v_pool_q4_) : (!d_k_pool_ || !d_v_pool_)) || !d_page_table_) return false;
 
     SharedKvConfig kv_cfg;
     kv_cfg.page_tokens      = cfg_.kv_page_tokens;
     kv_cfg.vram_page_budget = (cfg_.kv_vram_pages > 1) ? (cfg_.kv_vram_pages - 1) : 1; // reserve last page for tail scratch
     kv_cfg.ram_page_budget  = cfg_.kv_vram_pages * 4;
-    kv_cfg.bytes_per_page   = kv_elem_per_page * sizeof(uint16_t) * 2;
+    kv_cfg.bytes_per_page   = kv_bytes_per_page * 2;
     kv_cache_ = std::make_unique<SharedKvRadixCache>(kv_cfg);
 
     // 5. Allocate activation scratch buffers
@@ -458,10 +468,11 @@ bool PascalQwen4Engine::load(const std::string& basalt_path, const PascalEngineC
     if (cfg_.verbose) {
         size_t free_b = 0, total_b = 0;
         cudaMemGetInfo(&free_b, &total_b);
-        printf("[Pascal-sm61] Ready! Allocated VRAM: %.2f / %.2f GiB | Expert LRU slots: %zu (%.2f GiB) | KV pages: %u (%u tok) | MTP: %s\n",
+        printf("[Pascal-sm61] Ready! Allocated VRAM: %.2f / %.2f GiB | Expert LRU slots: %zu (%.2f GiB) | KV(%s): %u pages (%u tok) | MTP: %s\n",
                tracked_vram_bytes_ / 1073741824.0, total_b / 1073741824.0,
                expert_slots_.size(),
                (expert_slots_.size() * expert_slot_bytes_) / 1073741824.0,
+               cfg_.kv_q4 ? "Q4_0" : "FP16",
                cfg_.kv_vram_pages, cfg_.kv_vram_pages * cfg_.kv_page_tokens,
                mtp_ready_ ? "ON (256 resident Q2_0 experts)" : "OFF");
     }
@@ -583,6 +594,25 @@ bool PascalQwen4Engine::load_mtp(std::string& err) {
         if (m.has_ple) {
             d_ple_hist_ckpt_[c] = alloc_f(static_cast<size_t>(hc_dim) * 9, "d_ple_hist_ckpt");
             if (!d_ple_hist_ckpt_[c]) return false;
+        }
+    }
+
+    // Optional mtp/draft_vocab (106k subset of 248k vocab -> 2.34x faster MTP LM head!)
+    d_mtp_draft_vocab_ = nullptr;
+    h_mtp_draft_vocab_.clear();
+    mtp_draft_vocab_size_ = 0;
+    if (const BasaltSection* dv_sec = reader_.find_section("mtp/draft_vocab");
+        dv_sec && dv_sec->bytes >= sizeof(int32_t) && (dv_sec->bytes % sizeof(int32_t) == 0)) {
+        const size_t n_dv = static_cast<size_t>(dv_sec->bytes / sizeof(int32_t));
+        std::vector<int32_t> tmp(n_dv);
+        std::string dv_err;
+        if (reader_.pread_exact(dv_sec->offset, tmp.data(), dv_sec->bytes, dv_err)) {
+            int32_t* d_dv = static_cast<int32_t*>(alloc_dev(dv_sec->bytes, "d_mtp_draft_vocab"));
+            if (d_dv && cudaMemcpy(d_dv, tmp.data(), dv_sec->bytes, cudaMemcpyHostToDevice) == cudaSuccess) {
+                d_mtp_draft_vocab_ = d_dv;
+                h_mtp_draft_vocab_ = std::move(tmp);
+                mtp_draft_vocab_size_ = static_cast<int>(n_dv);
+            }
         }
     }
     return true;
@@ -934,10 +964,17 @@ bool PascalQwen4Engine::forward_token(int32_t token_id, int pos,
                                          m.head_dim, m.n_head_kv, m.rms_eps, false, st);
             launch_rope_sm61(d_k_cur_, m.n_head_kv, m.head_dim, m.n_rot, pos, m.rope_base, st);
 
-            launch_paged_kv_append_sm61(d_k_pool_, d_v_pool_, d_k_cur_, d_v_cur_,
-                                        static_cast<int>(cur_phys_page), qsa_idx, n_qsa_layers_,
-                                        slot_in_page, static_cast<int>(cfg_.kv_page_tokens),
-                                        m.n_head_kv, m.head_dim, st);
+            if (cfg_.kv_q4) {
+                launch_paged_kv_append_q4_0_sm61(d_k_pool_q4_, d_v_pool_q4_, d_k_cur_, d_v_cur_,
+                                                 static_cast<int>(cur_phys_page), qsa_idx, n_qsa_layers_,
+                                                 slot_in_page, static_cast<int>(cfg_.kv_page_tokens),
+                                                 m.n_head_kv, m.head_dim, st);
+            } else {
+                launch_paged_kv_append_sm61(d_k_pool_, d_v_pool_, d_k_cur_, d_v_cur_,
+                                            static_cast<int>(cur_phys_page), qsa_idx, n_qsa_layers_,
+                                            slot_in_page, static_cast<int>(cfg_.kv_page_tokens),
+                                            m.n_head_kv, m.head_dim, st);
+            }
 
             launch_dev_gemv(lw.attn_q, d_mixed_, d_q_full_, 2 * q_dim, m.n_embd);
             launch_qsa_split_q_sm61(d_q_full_, d_q_cur_, m.n_head, m.head_dim, st);
@@ -945,10 +982,17 @@ bool PascalQwen4Engine::forward_token(int32_t token_id, int pos,
                                          m.head_dim, m.n_head, m.rms_eps, false, st);
             launch_rope_sm61(d_q_cur_, m.n_head, m.head_dim, m.n_rot, pos, m.rope_base, st);
 
-            launch_paged_gqa_attn_sm61(d_q_cur_, d_k_pool_, d_v_pool_, d_page_table_,
-                                       pos + 1, static_cast<int>(cfg_.kv_page_tokens),
-                                       qsa_idx, n_qsa_layers_, m.n_head, m.n_head_kv, m.head_dim,
-                                       d_attn_out_, st);
+            if (cfg_.kv_q4) {
+                launch_paged_gqa_attn_q4_0_sm61(d_q_cur_, d_k_pool_q4_, d_v_pool_q4_, d_page_table_,
+                                                pos + 1, static_cast<int>(cfg_.kv_page_tokens),
+                                                qsa_idx, n_qsa_layers_, m.n_head, m.n_head_kv, m.head_dim,
+                                                d_attn_out_, st);
+            } else {
+                launch_paged_gqa_attn_sm61(d_q_cur_, d_k_pool_, d_v_pool_, d_page_table_,
+                                           pos + 1, static_cast<int>(cfg_.kv_page_tokens),
+                                           qsa_idx, n_qsa_layers_, m.n_head, m.n_head_kv, m.head_dim,
+                                           d_attn_out_, st);
+            }
             launch_qsa_gate_apply_sm61(d_attn_out_, d_q_full_, d_attn_gated_, m.n_head, m.head_dim, st);
             launch_dev_gemv(lw.attn_output, d_attn_gated_, d_block_out_, m.n_embd, q_dim);
             ++qsa_idx;
@@ -1263,18 +1307,32 @@ bool PascalQwen4Engine::forward_batch_internal(const int32_t* token_ids, int sta
                 launch_weighted_rmsnorm_sm61(kt, static_cast<const float*>(lw.attn_k_norm.ptr), kt,
                                              m.head_dim, m.n_head_kv, m.rms_eps, false, st);
                 launch_rope_sm61(kt, m.n_head_kv, m.head_dim, m.n_rot, pos, m.rope_base, st);
-                launch_paged_kv_append_sm61(d_k_pool_, d_v_pool_, kt, vt,
-                                            static_cast<int>(phys), qsa_idx, n_qsa_layers_,
-                                            p_slot, static_cast<int>(cfg_.kv_page_tokens),
-                                            m.n_head_kv, m.head_dim, st);
+                if (cfg_.kv_q4) {
+                    launch_paged_kv_append_q4_0_sm61(d_k_pool_q4_, d_v_pool_q4_, kt, vt,
+                                                     static_cast<int>(phys), qsa_idx, n_qsa_layers_,
+                                                     p_slot, static_cast<int>(cfg_.kv_page_tokens),
+                                                     m.n_head_kv, m.head_dim, st);
+                } else {
+                    launch_paged_kv_append_sm61(d_k_pool_, d_v_pool_, kt, vt,
+                                                static_cast<int>(phys), qsa_idx, n_qsa_layers_,
+                                                p_slot, static_cast<int>(cfg_.kv_page_tokens),
+                                                m.n_head_kv, m.head_dim, st);
+                }
                 launch_qsa_split_q_sm61(qft, d_q_cur_, m.n_head, m.head_dim, st);
                 launch_weighted_rmsnorm_sm61(d_q_cur_, static_cast<const float*>(lw.attn_q_norm.ptr), d_q_cur_,
                                              m.head_dim, m.n_head, m.rms_eps, false, st);
                 launch_rope_sm61(d_q_cur_, m.n_head, m.head_dim, m.n_rot, pos, m.rope_base, st);
-                launch_paged_gqa_attn_sm61(d_q_cur_, d_k_pool_, d_v_pool_, d_page_table_,
-                                           pos + 1, static_cast<int>(cfg_.kv_page_tokens),
-                                           qsa_idx, n_qsa_layers_, m.n_head, m.n_head_kv, m.head_dim,
-                                           d_attn_out_, st);
+                if (cfg_.kv_q4) {
+                    launch_paged_gqa_attn_q4_0_sm61(d_q_cur_, d_k_pool_q4_, d_v_pool_q4_, d_page_table_,
+                                                    pos + 1, static_cast<int>(cfg_.kv_page_tokens),
+                                                    qsa_idx, n_qsa_layers_, m.n_head, m.n_head_kv, m.head_dim,
+                                                    d_attn_out_, st);
+                } else {
+                    launch_paged_gqa_attn_sm61(d_q_cur_, d_k_pool_, d_v_pool_, d_page_table_,
+                                               pos + 1, static_cast<int>(cfg_.kv_page_tokens),
+                                               qsa_idx, n_qsa_layers_, m.n_head, m.n_head_kv, m.head_dim,
+                                               d_attn_out_, st);
+                }
                 launch_qsa_gate_apply_sm61(d_attn_out_, qft,
                                            d_attn_gated_b_ + static_cast<size_t>(t) * q_dim,
                                            m.n_head, m.head_dim, st);
@@ -1616,13 +1674,26 @@ int32_t PascalQwen4Engine::mtp_step(const float* d_R_in, int32_t next_tok, int p
     launch_moe_combine_sm61(d_exp_parts_, d_exp_wts_, d_sh_out_, d_block_out_, m.n_embd, m.n_expert_used, st);
     launch_gr_post_sm61(d_mtp_R_, d_block_out_, d_inject_, d_mtp_R_, m.n_embd, m.hc, st);
 
-    // 5. Final HC mixer + Main LM Head (head_i8) + GPU argmax
+    // 5. Final HC mixer + Main LM Head (use 106k mtp/draft_vocab subset when available -> 2.34x faster!)
     run_mtp_gr_read(mtp_.hc_mixer_norm, mtp_.hc_mixer_down, mtp_.hc_mixer_up, nullptr);
-    launch_dev_gemv(output_w_, d_mixed_, d_logits_, m.n_vocab, m.n_embd);
-    launch_argmax_sm61(d_logits_, d_argmax_, m.n_vocab, st);
     int32_t draft_tok = 0;
-    cudaMemcpyAsync(&draft_tok, d_argmax_, sizeof(int32_t), cudaMemcpyDeviceToHost, st);
-    cudaStreamSynchronize(st);
+    if (d_mtp_draft_vocab_ && mtp_draft_vocab_size_ > 0 && output_w_.type_id == BASALT_ROW_I8) {
+        launch_gemv_row_i8_indexed_sm61(static_cast<const int8_t*>(output_w_.ptr),
+                                        output_w_.scales_ptr, d_mtp_draft_vocab_,
+                                        d_mixed_, d_logits_, mtp_draft_vocab_size_, m.n_embd, st);
+        launch_argmax_sm61(d_logits_, d_argmax_, mtp_draft_vocab_size_, st);
+        int32_t sub_idx = 0;
+        cudaMemcpyAsync(&sub_idx, d_argmax_, sizeof(int32_t), cudaMemcpyDeviceToHost, st);
+        cudaStreamSynchronize(st);
+        draft_tok = (sub_idx >= 0 && sub_idx < mtp_draft_vocab_size_)
+                  ? h_mtp_draft_vocab_[static_cast<size_t>(sub_idx)]
+                  : 0;
+    } else {
+        launch_dev_gemv(output_w_, d_mixed_, d_logits_, m.n_vocab, m.n_embd);
+        launch_argmax_sm61(d_logits_, d_argmax_, m.n_vocab, st);
+        cudaMemcpyAsync(&draft_tok, d_argmax_, sizeof(int32_t), cudaMemcpyDeviceToHost, st);
+        cudaStreamSynchronize(st);
+    }
     return draft_tok;
 }
 
@@ -1758,14 +1829,24 @@ bool PascalQwen4Engine::generate(const std::vector<int32_t>& prompt_tokens,
             uint32_t added = kv_cache_->extend_lease(lease, all_tokens.data(), all_tokens.size(), now_ns());
             if (added > 0) {
                 const uint32_t committed_phys = lease.phys_page_ids.back();
-                const size_t page_elems = static_cast<size_t>(n_qsa_layers_) * cfg_.kv_page_tokens * m.n_head_kv * m.head_dim;
-                const size_t page_bytes = page_elems * sizeof(uint16_t);
-                cudaMemcpyAsync(d_k_pool_ + static_cast<size_t>(committed_phys) * page_elems,
-                                d_k_pool_ + static_cast<size_t>(tail_scratch_page) * page_elems,
-                                page_bytes, cudaMemcpyDeviceToDevice, st);
-                cudaMemcpyAsync(d_v_pool_ + static_cast<size_t>(committed_phys) * page_elems,
-                                d_v_pool_ + static_cast<size_t>(tail_scratch_page) * page_elems,
-                                page_bytes, cudaMemcpyDeviceToDevice, st);
+                if (cfg_.kv_q4) {
+                    const size_t page_bytes = static_cast<size_t>(n_qsa_layers_) * cfg_.kv_page_tokens * m.n_head_kv * (m.head_dim / 32) * 18;
+                    cudaMemcpyAsync(d_k_pool_q4_ + static_cast<size_t>(committed_phys) * page_bytes,
+                                    d_k_pool_q4_ + static_cast<size_t>(tail_scratch_page) * page_bytes,
+                                    page_bytes, cudaMemcpyDeviceToDevice, st);
+                    cudaMemcpyAsync(d_v_pool_q4_ + static_cast<size_t>(committed_phys) * page_bytes,
+                                    d_v_pool_q4_ + static_cast<size_t>(tail_scratch_page) * page_bytes,
+                                    page_bytes, cudaMemcpyDeviceToDevice, st);
+                } else {
+                    const size_t page_elems = static_cast<size_t>(n_qsa_layers_) * cfg_.kv_page_tokens * m.n_head_kv * m.head_dim;
+                    const size_t page_bytes = page_elems * sizeof(uint16_t);
+                    cudaMemcpyAsync(d_k_pool_ + static_cast<size_t>(committed_phys) * page_elems,
+                                    d_k_pool_ + static_cast<size_t>(tail_scratch_page) * page_elems,
+                                    page_bytes, cudaMemcpyDeviceToDevice, st);
+                    cudaMemcpyAsync(d_v_pool_ + static_cast<size_t>(committed_phys) * page_elems,
+                                    d_v_pool_ + static_cast<size_t>(tail_scratch_page) * page_elems,
+                                    page_bytes, cudaMemcpyDeviceToDevice, st);
+                }
                 page_table = lease.phys_page_ids;
                 stats.kv_new_pages += added;
             }

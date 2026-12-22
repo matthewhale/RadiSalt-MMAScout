@@ -1928,4 +1928,234 @@ void launch_linear_gqa_attn_sm61(const float* q, const uint16_t* k_cache, const 
     linear_gqa_attn_kernel<<<n_head, 256, 0, stream>>>(q, k_cache, v_cache, seq_len, n_head, n_head_kv, head_dim, out);
 }
 
+// ============================================================================
+// Indexed Row-I8 GEMV (mtp/draft_vocab 106k subset LM head — 2.34x faster!)
+// ============================================================================
+__global__ void gemv_row_i8_indexed_dp4a_kernel(const int8_t* __restrict__ codes,
+                                                const float* __restrict__ scales,
+                                                const int32_t* __restrict__ row_ids,
+                                                const float* __restrict__ x,
+                                                float* __restrict__ y,
+                                                int n_rows, int K) {
+    __shared__ int32_t sxq[2048];
+    __shared__ float   ssx[64];
+
+    const int warp_id = threadIdx.x >> 5;
+    const int lane    = threadIdx.x & 31;
+    const int n_tiles = K >> 7;
+
+    for (int t = warp_id; t < n_tiles; t += 8) {
+        const int col = (t << 7) + (lane << 2);
+        const float4 xv = *reinterpret_cast<const float4*>(x + col);
+        const float local_amax = fmaxf(fmaxf(fabsf(xv.x), fabsf(xv.y)), fmaxf(fabsf(xv.z), fabsf(xv.w)));
+        const float tile_amax  = warp_max(local_amax);
+        int32_t xq = 0;
+        float sx = 0.0f;
+        if (tile_amax > 0.0f) {
+            const float inv_sx = 127.0f / tile_amax;
+            sx = tile_amax * (1.0f / 127.0f);
+            const int q0 = max(-127, min(127, __float2int_rn(xv.x * inv_sx)));
+            const int q1 = max(-127, min(127, __float2int_rn(xv.y * inv_sx)));
+            const int q2 = max(-127, min(127, __float2int_rn(xv.z * inv_sx)));
+            const int q3 = max(-127, min(127, __float2int_rn(xv.w * inv_sx)));
+            xq = (q0 & 0xFF) | ((q1 & 0xFF) << 8) | ((q2 & 0xFF) << 16) | ((q3 & 0xFF) << 24);
+        }
+        sxq[(t << 5) + lane] = xq;
+        if (lane == 0) ssx[t] = sx;
+    }
+    __syncthreads();
+
+    const int base_idx = (blockIdx.x * 8 + warp_id) * 2;
+    #pragma unroll
+    for (int r_off = 0; r_off < 2; ++r_off) {
+        const int out_idx = base_idx + r_off;
+        if (out_idx >= n_rows) return;
+        const int row = row_ids[out_idx];
+        const int32_t* wr4 = reinterpret_cast<const int32_t*>(codes + static_cast<size_t>(row) * K);
+        float acc = 0.0f;
+        for (int t = 0; t < n_tiles; ++t) {
+            const int idx = (t << 5) + lane;
+            const int32_t wq = __ldg(wr4 + idx);
+            const int32_t xq = sxq[idx];
+            const int32_t idot = __dp4a(wq, xq, 0);
+            acc = fmaf(ssx[t], static_cast<float>(idot), acc);
+        }
+        acc = warp_sum_down(acc);
+        if (lane == 0) y[out_idx] = acc * scales[row];
+    }
+}
+
+void launch_gemv_row_i8_indexed_sm61(const int8_t* codes, const float* scales, const int32_t* row_ids,
+                                     const float* x, float* y, int n_rows, int K, cudaStream_t stream) {
+    constexpr int kWarpsPerBlock = 8;
+    const int rows_per_block = kWarpsPerBlock * 2;
+    const int blocks = (n_rows + rows_per_block - 1) / rows_per_block;
+    gemv_row_i8_indexed_dp4a_kernel<<<blocks, kWarpsPerBlock * 32, 0, stream>>>(
+        codes, scales, row_ids, x, y, n_rows, K);
+}
+
+// ============================================================================
+// Q4_0 Paged KV Cache (18 bytes per 32 elements: 2B fp16 scale + 16B packed nibbles)
+// Enables 128k (720 MiB) and 256k (1.44 GiB) context on 11 GB GTX 1080 Ti!
+// ============================================================================
+__global__ void paged_kv_append_q4_0_kernel(
+    uint8_t* __restrict__ k_pool_q4,
+    uint8_t* __restrict__ v_pool_q4,
+    const float* __restrict__ k_cur,
+    const float* __restrict__ v_cur,
+    int phys_page_id,
+    int qsa_layer_idx,
+    int n_qsa_layers,
+    int slot_in_page,
+    int page_tokens,
+    int n_head_kv,
+    int head_dim)
+{
+    // 1 warp (32 threads) per 32-element Q4_0 block across (n_head_kv * head_dim / 32) blocks
+    const int blk_idx = blockIdx.x;
+    const int lane    = threadIdx.x; // 0..31
+    const int n_blks_per_tok = (n_head_kv * head_dim) / 32;
+    if (blk_idx >= n_blks_per_tok) return;
+
+    const size_t tok_bytes   = static_cast<size_t>(n_blks_per_tok) * 18;
+    const size_t layer_bytes = static_cast<size_t>(page_tokens) * tok_bytes;
+    const size_t page_bytes  = static_cast<size_t>(n_qsa_layers) * layer_bytes;
+    const size_t dst_off     = static_cast<size_t>(phys_page_id) * page_bytes
+                             + static_cast<size_t>(qsa_layer_idx) * layer_bytes
+                             + static_cast<size_t>(slot_in_page) * tok_bytes
+                             + static_cast<size_t>(blk_idx) * 18;
+
+    const int elem_off = blk_idx * 32 + lane;
+    auto quant_store = [&](const float* src, uint8_t* dst) {
+        const float val = src[elem_off];
+        const float amax = warp_max(fabsf(val));
+        const float d = amax * (1.0f / 7.0f);
+        const float inv_d = (d > 0.0f) ? (1.0f / d) : 0.0f;
+        int q = __float2int_rn(val * inv_d) + 8;
+        q = max(0, min(15, q));
+        // Pack lane (0..15) in low nibble and lane+16 (16..31) in high nibble (GGML Q4_0 layout)
+        const int hi = __shfl_down_sync(0xFFFFFFFFu, q, 16);
+        if (lane == 0) {
+            const uint16_t dh = __half_as_ushort(__float2half(d));
+            dst[0] = static_cast<uint8_t>(dh & 0xFF);
+            dst[1] = static_cast<uint8_t>((dh >> 8) & 0xFF);
+        }
+        if (lane < 16) {
+            dst[2 + lane] = static_cast<uint8_t>((q & 0x0F) | ((hi & 0x0F) << 4));
+        }
+    };
+    quant_store(k_cur, k_pool_q4 + dst_off);
+    quant_store(v_cur, v_pool_q4 + dst_off);
+}
+
+__global__ void paged_gqa_attn_q4_0_kernel(
+    const float* __restrict__ q,
+    const uint8_t* __restrict__ k_pool_q4,
+    const uint8_t* __restrict__ v_pool_q4,
+    const uint32_t* __restrict__ page_table,
+    int seq_len,
+    int page_tokens,
+    int qsa_layer_idx,
+    int n_qsa_layers,
+    int n_head,
+    int n_head_kv,
+    int head_dim,
+    float* __restrict__ out)
+{
+    const int h = blockIdx.x;
+    const int d = threadIdx.x; // 0..255 (head_dim == 256)
+    const int kv_h = h / (n_head / n_head_kv);
+    const float scale = rsqrtf(static_cast<float>(head_dim));
+    const float q_val = (d < head_dim) ? q[h * head_dim + d] * scale : 0.0f;
+
+    const int blks_per_head = head_dim / 32;
+    const size_t head_bytes = static_cast<size_t>(blks_per_head) * 18;
+    const size_t tok_bytes  = static_cast<size_t>(n_head_kv) * head_bytes;
+    const size_t layer_bytes = static_cast<size_t>(page_tokens) * tok_bytes;
+    const size_t page_bytes  = static_cast<size_t>(n_qsa_layers) * layer_bytes;
+
+    const int blk_in_head = d >> 5;   // d / 32 (0..7)
+    const int in_blk      = d & 31;   // d % 32 (0..31)
+    const int byte_in_blk = 2 + (in_blk & 15);
+    const int nibble_shift = (in_blk >= 16) ? 4 : 0;
+
+    float m_max = -FLT_MAX;
+    float l_sum = 0.0f;
+    float o_acc = 0.0f;
+
+    __shared__ float s_reduce[32];
+    __shared__ float s_dot;
+
+    for (int t = 0; t < seq_len; ++t) {
+        const int p_idx = t / page_tokens;
+        const int slot  = t % page_tokens;
+        const uint32_t phys = page_table[p_idx];
+        const size_t blk_off = static_cast<size_t>(phys) * page_bytes
+                             + static_cast<size_t>(qsa_layer_idx) * layer_bytes
+                             + static_cast<size_t>(slot) * tok_bytes
+                             + static_cast<size_t>(kv_h) * head_bytes
+                             + static_cast<size_t>(blk_in_head) * 18;
+
+        const uint8_t* kb = k_pool_q4 + blk_off;
+        const uint16_t kd_u16 = static_cast<uint16_t>(kb[0]) | (static_cast<uint16_t>(kb[1]) << 8);
+        const float kd = f16_to_f32(kd_u16);
+        const int kq = ((kb[byte_in_blk] >> nibble_shift) & 0x0F) - 8;
+        const float k_val = (d < head_dim) ? (static_cast<float>(kq) * kd) : 0.0f;
+
+        float partial = warp_sum(q_val * k_val);
+        const int lane = d & 31;
+        if (lane == 0) s_reduce[d >> 5] = partial;
+        __syncthreads();
+        if (d < 32) {
+            float s = (d < 8) ? s_reduce[d] : 0.0f;
+            s = warp_sum(s);
+            if (d == 0) s_dot = s;
+        }
+        __syncthreads();
+
+        const float score   = s_dot;
+        const float new_max = fmaxf(m_max, score);
+        const float alpha   = expf(m_max - new_max);
+        const float p_wt    = expf(score - new_max);
+
+        const uint8_t* vb = v_pool_q4 + blk_off;
+        const uint16_t vd_u16 = static_cast<uint16_t>(vb[0]) | (static_cast<uint16_t>(vb[1]) << 8);
+        const float vd = f16_to_f32(vd_u16);
+        const int vq = ((vb[byte_in_blk] >> nibble_shift) & 0x0F) - 8;
+        const float v_val = (d < head_dim) ? (static_cast<float>(vq) * vd) : 0.0f;
+
+        o_acc = o_acc * alpha + p_wt * v_val;
+        l_sum = l_sum * alpha + p_wt;
+        m_max = new_max;
+    }
+
+    if (d < head_dim) {
+        out[h * head_dim + d] = (l_sum > 0.0f) ? (o_acc / l_sum) : 0.0f;
+    }
+}
+
+void launch_paged_kv_append_q4_0_sm61(
+    uint8_t* k_pool_q4, uint8_t* v_pool_q4,
+    const float* k_cur, const float* v_cur,
+    int phys_page_id, int qsa_layer_idx, int n_qsa_layers,
+    int slot_in_page, int page_tokens, int n_head_kv, int head_dim, cudaStream_t stream)
+{
+    const int n_blks = (n_head_kv * head_dim) / 32;
+    paged_kv_append_q4_0_kernel<<<n_blks, 32, 0, stream>>>(
+        k_pool_q4, v_pool_q4, k_cur, v_cur,
+        phys_page_id, qsa_layer_idx, n_qsa_layers,
+        slot_in_page, page_tokens, n_head_kv, head_dim);
+}
+
+void launch_paged_gqa_attn_q4_0_sm61(
+    const float* q, const uint8_t* k_pool_q4, const uint8_t* v_pool_q4,
+    const uint32_t* page_table, int seq_len, int page_tokens,
+    int qsa_layer_idx, int n_qsa_layers, int n_head, int n_head_kv, int head_dim,
+    float* out, cudaStream_t stream)
+{
+    paged_gqa_attn_q4_0_kernel<<<n_head, 256, 0, stream>>>(
+        q, k_pool_q4, v_pool_q4, page_table, seq_len, page_tokens,
+        qsa_layer_idx, n_qsa_layers, n_head, n_head_kv, head_dim, out);
+}
+
 } // namespace basalt::scout::pascal

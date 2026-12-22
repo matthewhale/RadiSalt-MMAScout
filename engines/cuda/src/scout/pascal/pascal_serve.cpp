@@ -401,7 +401,9 @@ void print_usage() {
            "  --think                      Enable <think> mode in ChatML\n"
            "  --max-tokens <N>             Max tokens to generate (default: 64)\n"
            "  --temp <F>                   Sampling temperature (default: 0.0 greedy)\n"
-           "  --kv-pages <N>               VRAM KV pages of 64 tokens (default: 256 = 16k ctx)\n"
+           "  --kv-pages <N>               VRAM KV pages of 64 tokens (default: 256 = 16k; 2048 = 128k, 4096 = 256k)\n"
+           "  --kv-q4                      Use Q4_0 Paged KV cache (default; 3.55x smaller)\n"
+           "  --kv-fp16                    Use FP16 Paged KV cache\n"
            "  --vram-reserve <MiB>         VRAM reserve in MiB (default: 1024)\n"
            "  --no-mtp                     Disable native 1-layer MTP speculative decoding\n"
            "  --mtp-k <1..3>               MTP speculative draft depth K (default: 1)\n"
@@ -441,6 +443,8 @@ int main(int argc, char** argv) {
         else if (a == "--max-tokens" && i + 1 < argc) sp.max_tokens = std::atoi(argv[++i]);
         else if (a == "--temp" && i + 1 < argc) sp.temperature = static_cast<float>(std::atof(argv[++i]));
         else if (a == "--kv-pages" && i + 1 < argc) cfg.kv_vram_pages = static_cast<uint32_t>(std::atoi(argv[++i]));
+        else if (a == "--kv-q4") cfg.kv_q4 = true;
+        else if (a == "--kv-fp16") cfg.kv_q4 = false;
         else if (a == "--vram-reserve" && i + 1 < argc) cfg.vram_reserve_mib = static_cast<uint32_t>(std::atoi(argv[++i]));
         else if (a == "--no-mtp") cfg.enable_mtp = false;
         else if (a == "--mtp-k" && i + 1 < argc) cfg.mtp_draft_k = std::atoi(argv[++i]);
