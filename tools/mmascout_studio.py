@@ -268,9 +268,7 @@ def start_local_server(model_path: str, port: int = 8095, ctx: int = 32768, slot
                                 with _SRV_LOCK:
                                     if _SRV_STATE.get("proc") is proc:
                                         _SRV_STATE["status"] = "running"
-                                _srv_log(f"READY! Chat UI: http://127.0.0.1:{int(port)}  |  OpenAI API: http://127.0.0.1:{int(port)}/v1")
-                                if open_browser:
-                                    webbrowser.open(f"http://127.0.0.1:{int(port)}")
+                                _srv_log(f"READY! Studio Chat UI active  |  OpenAI API: http://127.0.0.1:{int(port)}/v1")
                                 return
                     except Exception:
                         pass
@@ -324,12 +322,132 @@ def detect_hardware() -> dict:
         "Blackwell (sm_120/sm_121) detected — supports full RadiSalt CUDA (.basalt) AND GGUF bookend splicing."
         if has_blackwell
         else (
-            "Non-Blackwell NVIDIA GPU detected — use GGUF (.gguf) bookend splicing + llama-server CUDA (supports Pascal 1080, Turing 2080 Ti, Ampere 3080 Ti)."
+            "Non-Blackwell NVIDIA GPU detected — use GGUF (.gguf) bookend splicing + llama-server CUDA (supports Pascal 1080/1080 Ti, Turing 2080 Ti, Ampere 3060/3080 Ti)."
             if gpus
             else "No NVIDIA GPU detected via nvidia-smi — you can still inspect, download, or splice .gguf / .rad / .basalt packs."
         )
     )
     return {"gpus": gpus, "has_blackwell": has_blackwell, "recommendation": rec}
+
+
+def get_live_telemetry() -> dict:
+    """Fast GPU + System RAM telemetry for the live RadiSalt-style Studio console bar."""
+    gpus = []
+    try:
+        out = subprocess.check_output(
+            [
+                "nvidia-smi",
+                "--query-gpu=name,memory.used,memory.total,utilization.gpu,temperature.gpu,power.draw",
+                "--format=csv,noheader,nounits",
+            ],
+            text=True,
+            timeout=3,
+            stderr=subprocess.DEVNULL,
+        )
+        for line in out.strip().splitlines():
+            p = [x.strip() for x in line.split(",")]
+            if len(p) >= 6:
+                gpus.append({
+                    "name": p[0],
+                    "vram_used_mib": int(float(p[1])) if p[1] not in ("N/A", "") else 0,
+                    "vram_total_mib": int(float(p[2])) if p[2] not in ("N/A", "") else 0,
+                    "gpu_util": int(float(p[3])) if p[3] not in ("N/A", "") else 0,
+                    "temp_c": int(float(p[4])) if p[4] not in ("N/A", "") else 0,
+                    "power_w": round(float(p[5]), 1) if p[5] not in ("N/A", "") else 0.0,
+                })
+    except Exception:
+        pass
+
+    ram_used_gib = 0.0
+    ram_total_gib = 0.0
+    try:
+        if os.name == "nt":
+            import ctypes
+            class MEMORYSTATUSEX(ctypes.Structure):
+                _fields_ = [
+                    ("dwLength", ctypes.c_ulong),
+                    ("dwMemoryLoad", ctypes.c_ulong),
+                    ("ullTotalPhys", ctypes.c_ulonglong),
+                    ("ullAvailPhys", ctypes.c_ulonglong),
+                    ("ullTotalPageFile", ctypes.c_ulonglong),
+                    ("ullAvailPageFile", ctypes.c_ulonglong),
+                    ("ullTotalVirtual", ctypes.c_ulonglong),
+                    ("ullAvailVirtual", ctypes.c_ulonglong),
+                    ("ullAvailExtendedVirtual", ctypes.c_ulonglong),
+                ]
+            m = MEMORYSTATUSEX()
+            m.dwLength = ctypes.sizeof(m)
+            ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+            ram_total_gib = round(m.ullTotalPhys / (1024 ** 3), 1)
+            ram_used_gib = round((m.ullTotalPhys - m.ullAvailPhys) / (1024 ** 3), 1)
+        else:
+            mem = {}
+            for ln in Path("/proc/meminfo").read_text().splitlines():
+                k, v = ln.split(":", 1)
+                mem[k.strip()] = int(v.strip().split()[0]) * 1024
+            tot = mem.get("MemTotal", 0)
+            avail = mem.get("MemAvailable", 0)
+            ram_total_gib = round(tot / (1024 ** 3), 1)
+            ram_used_gib = round((tot - avail) / (1024 ** 3), 1)
+    except Exception:
+        pass
+
+    return {"gpus": gpus, "ram_used_gib": ram_used_gib, "ram_total_gib": ram_total_gib}
+
+
+def run_concurrency_bench(slots: int = 4, max_tokens: int = 128) -> dict:
+    """Run a quick 1-slot vs N-slot concurrent throughput test against the live local server."""
+    from concurrent.futures import ThreadPoolExecutor
+    st = get_server_status()
+    if st["status"] != "running":
+        return {"ok": False, "error": "Start a model with Serve & Chat first."}
+    api_url = st["url"] + "/v1/chat/completions"
+    prompts = [
+        "Explain how a hash table resolves collisions in 4 concise bullet points.",
+        "Write a Python function to merge two sorted linked lists and explain its time complexity.",
+        "Describe the difference between TCP and UDP with two practical examples each.",
+        "Summarize how Mixture-of-Experts routing reduces active FLOPs during inference.",
+    ]
+
+    def _one(idx: int) -> dict:
+        body = json.dumps({
+            "model": st["model_name"],
+            "messages": [{"role": "user", "content": prompts[idx % len(prompts)]}],
+            "max_tokens": max_tokens,
+            "temperature": 0.0,
+            "stream": False,
+        }).encode("utf-8")
+        req = urllib.request.Request(api_url, data=body, headers={"Content-Type": "application/json"})
+        t0 = time.perf_counter()
+        with urllib.request.urlopen(req, timeout=180) as r:
+            d = json.loads(r.read().decode("utf-8"))
+        dt = max(time.perf_counter() - t0, 0.01)
+        toks = int((d.get("usage") or {}).get("completion_tokens") or 0)
+        tim = d.get("timings") or {}
+        tps = float(tim.get("predicted_per_second") or (toks / dt))
+        return {"tokens": toks, "sec": round(dt, 2), "tps": round(tps, 1)}
+
+    # 1-slot single stream
+    r1 = _one(0)
+    # N-slot concurrent burst
+    n = max(1, min(int(slots), 4))
+    t0 = time.perf_counter()
+    with ThreadPoolExecutor(max_workers=n) as ex:
+        rn = list(ex.map(_one, range(n)))
+    wall = max(time.perf_counter() - t0, 0.01)
+    tot_tok = sum(x["tokens"] for x in rn)
+    agg_tps = round(tot_tok / wall, 1)
+    avg_req_tps = round(sum(x["tps"] for x in rn) / len(rn), 1)
+    return {
+        "ok": True,
+        "slots": n,
+        "single_tps": r1["tps"],
+        "single_tokens": r1["tokens"],
+        "concurrent_per_req_tps": avg_req_tps,
+        "concurrent_agg_tps": agg_tps,
+        "concurrent_wall_s": round(wall, 2),
+        "concurrent_tokens": tot_tok,
+    }
 
 
 def load_presets() -> dict:
@@ -723,6 +841,17 @@ STUDIO_HTML = r"""<!doctype html>
   pre { background:#0b0f14; border:1px solid var(--bd); border-radius:6px; padding:12px; font-size:12px; overflow:auto; max-height:280px; white-space:pre-wrap; margin:6px 0 0; }
   .hidden { display:none; }
   a { color:#79c0ff; text-decoration:none; }
+  .tel-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin-bottom:14px; }
+  .tel-card { background:#11161e; border:1px solid var(--bd); border-radius:8px; padding:10px 12px; font-size:12px; }
+  .bar-bg { height:7px; background:#21262d; border-radius:999px; overflow:hidden; margin-top:6px; }
+  .bar-fg { height:100%; background:linear-gradient(90deg,#2f81f7,#3fb950); transition:width .4s; }
+  .chat-box { background:#0b0f14; border:1px solid var(--bd); border-radius:10px; padding:14px; height:430px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; }
+  .msg { padding:10px 14px; border-radius:10px; max-width:88%; white-space:pre-wrap; word-break:break-word; font-size:14px; line-height:1.5; }
+  .msg.user { align-self:flex-end; background:#1f3a60; border:1px solid rgba(47,129,247,.4); }
+  .msg.asst { align-self:flex-start; background:#161b22; border:1px solid var(--bd); width:100%; max-width:96%; }
+  .think-box { background:#0d1117; border:1px dashed #30363d; border-radius:6px; padding:8px 10px; margin-bottom:8px; font-size:12px; color:#8b949e; }
+  .msg-meta { font-size:11px; color:var(--ok); margin-top:6px; font-family:ui-monospace,Consolas,monospace; }
+  textarea { width:100%; padding:10px; border-radius:8px; border:1px solid var(--bd); background:#0d1117; color:var(--fg); font-size:14px; font-family:inherit; resize:vertical; }
 </style>
 </head>
 <body>
@@ -735,19 +864,22 @@ STUDIO_HTML = r"""<!doctype html>
 <div class="wrap">
   <div id="hw-banner" class="banner">Detecting local GPU hardware...</div>
 
+  <!-- LIVE GPU & RAM TELEMETRY BAR -->
+  <div id="tel-grid" class="tel-grid"></div>
+
   <!-- LIVE MODEL SERVER MANAGER BAR -->
   <div id="srv-bar" class="card" style="margin-bottom:16px; border-color:rgba(47,129,247,.35);">
     <div class="row" style="align-items:center; justify-content:space-between;">
       <div style="flex:2; min-width:260px;">
         <span class="pill" id="srv-pill">STOPPED</span>
         <b id="srv-title" style="margin-left:8px;">Local Model Server (llama-server CUDA)</b>
-        <div id="srv-sub" class="meta" style="margin-top:4px;">Click <b>Serve &amp; Chat</b> on any local .gguf below — auto-installs llama-server CUDA 12.4 if missing and opens the Chat UI + OpenAI API for OpenCode.</div>
+        <div id="srv-sub" class="meta" style="margin-top:4px;">Click <b>Serve &amp; Chat</b> on any local .gguf below — auto-installs llama-server CUDA 12.4 if missing and opens the built-in Chat UI + OpenAI API for OpenCode.</div>
       </div>
-      <div style="flex:0 0 110px;">
+      <div style="flex:0 0 95px;">
         <label style="margin:0 0 3px;">Port</label>
         <input id="srv-port" type="number" value="8095" />
       </div>
-      <div style="flex:0 0 115px;">
+      <div style="flex:0 0 105px;">
         <label style="margin:0 0 3px;">Context</label>
         <select id="srv-ctx">
           <option value="16384">16K</option>
@@ -755,7 +887,7 @@ STUDIO_HTML = r"""<!doctype html>
           <option value="65536">64K</option>
         </select>
       </div>
-      <div style="flex:0 0 95px;">
+      <div style="flex:0 0 90px;">
         <label style="margin:0 0 3px;">Slots</label>
         <select id="srv-slots">
           <option value="1">1 slot</option>
@@ -764,20 +896,58 @@ STUDIO_HTML = r"""<!doctype html>
         </select>
       </div>
       <div style="flex:0 0 auto; display:flex; gap:8px; align-items:flex-end; padding-top:16px;">
-        <a id="srv-open-btn" href="http://127.0.0.1:8095" target="_blank" class="hidden"><button class="btn" type="button" style="background:#238636;">Open Chat UI</button></a>
+        <button id="srv-open-btn" class="btn hidden" type="button" style="background:#238636;" onclick="showTab('chat', document.querySelectorAll('.tab')[1])">Open Chat</button>
+        <button id="srv-bench-btn" class="btn sec hidden" type="button" onclick="runSpeedBench()">4-Slot Speed Test</button>
         <button id="srv-stop-btn" class="btn sec hidden" type="button" onclick="stopServer()">Stop</button>
         <button class="btn sec" type="button" onclick="document.getElementById('srv-logs').classList.toggle('hidden')">Logs</button>
       </div>
     </div>
+    <div id="bench-out" class="meta hidden" style="margin-top:6px; padding:8px 10px; background:#0b0f14; border:1px solid var(--bd); border-radius:6px; color:var(--ok); font-family:ui-monospace,Consolas,monospace;"></div>
     <pre id="srv-logs" class="hidden"></pre>
   </div>
 
   <div class="tabs">
     <button class="tab active" onclick="showTab('local', this)">1. Find My Models (<span id="local-count">0</span>)</button>
-    <button class="tab" onclick="showTab('presets', this)">2. Ready-Made Presets &amp; Downloads</button>
-    <button class="tab" onclick="showTab('splice', this)">3. Splice Bookends</button>
-    <button class="tab" onclick="showTab('jobs', this)">4. Jobs &amp; Progress (<span id="job-count">0</span>)</button>
+    <button class="tab" onclick="showTab('chat', this)">2. Chat &amp; Speed Test</button>
+    <button class="tab" onclick="showTab('presets', this)">3. Ready-Made Presets</button>
+    <button class="tab" onclick="showTab('splice', this)">4. Splice Bookends</button>
+    <button class="tab" onclick="showTab('jobs', this)">5. Jobs &amp; Progress (<span id="job-count">0</span>)</button>
   </div>
+
+  <!-- TAB 2: BUILT-IN RADI-SALT STYLE STREAMING CHAT -->
+  <section id="tab-chat" class="hidden">
+    <div class="card">
+      <div class="row" style="align-items:flex-end; margin-bottom:6px;">
+        <div style="flex:2;">
+          <label style="margin-top:0;">System Prompt</label>
+          <input id="chat-sys" value="You are a concise, helpful engineering assistant." />
+        </div>
+        <div style="flex:0 0 110px;">
+          <label style="margin-top:0;">Temp</label>
+          <input id="chat-temp" type="number" step="0.1" value="0.6" min="0" max="2" />
+        </div>
+        <div style="flex:0 0 120px;">
+          <label style="margin-top:0;">Max Tokens</label>
+          <input id="chat-max" type="number" value="2048" min="64" max="32768" />
+        </div>
+        <div style="flex:0 0 auto; display:flex; gap:6px;">
+          <button class="btn sec" type="button" onclick="clearChat()">Clear</button>
+        </div>
+      </div>
+      <div id="chat-box" class="chat-box">
+        <div class="meta">Load any .gguf model with <b>Serve &amp; Chat</b>, then type below to stream live responses with real-time tok/s telemetry.</div>
+      </div>
+      <div class="row" style="margin-top:10px; align-items:flex-end;">
+        <div style="flex:1;">
+          <textarea id="chat-in" rows="2" placeholder="Ask anything... (Enter to send, Shift+Enter for newline)" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendChat();}"></textarea>
+        </div>
+        <div style="flex:0 0 auto; display:flex; gap:6px;">
+          <button id="chat-send-btn" class="btn" style="height:44px; padding:0 20px;" onclick="sendChat()">Send</button>
+          <button id="chat-stop-btn" class="btn sec hidden" style="height:44px;" onclick="abortChat()">Stop</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- TAB 1: DEAD-SIMPLE LOCAL MODEL SCANNER -->
   <section id="tab-local">
@@ -946,8 +1116,174 @@ async function init() {
   scanModels();
   pollJobs();
   pollServer();
+  pollTelemetry();
   setInterval(pollJobs, 2500);
   setInterval(pollServer, 2000);
+  setInterval(pollTelemetry, 2000);
+}
+
+let CHAT_HISTORY = [];
+let CHAT_ABORT = null;
+
+async function pollTelemetry() {
+  try {
+    const t = await fetch('/api/mmascout/telemetry').then(r => r.json());
+    const grid = document.getElementById('tel-grid');
+    let html = (t.gpus || []).map(g => {
+      const pct = g.vram_total_mib ? Math.min(100, Math.round(100 * g.vram_used_mib / g.vram_total_mib)) : 0;
+      const usedG = (g.vram_used_mib / 1024).toFixed(1);
+      const totG = (g.vram_total_mib / 1024).toFixed(1);
+      return `<div class="tel-card">
+        <div class="row" style="justify-content:space-between;"><b>${esc(g.name)}</b><span style="color:#79c0ff">${g.gpu_util}% · ${g.temp_c}°C · ${g.power_w}W</span></div>
+        <div class="meta">VRAM: <b>${usedG} / ${totG} GiB</b> (${pct}%)</div>
+        <div class="bar-bg"><div class="bar-fg" style="width:${pct}%"></div></div>
+      </div>`;
+    }).join('');
+    if (t.ram_total_gib) {
+      const rpct = Math.min(100, Math.round(100 * t.ram_used_gib / t.ram_total_gib));
+      html += `<div class="tel-card">
+        <div class="row" style="justify-content:space-between;"><b>System RAM (Cold Experts)</b><span>${rpct}%</span></div>
+        <div class="meta">Used: <b>${t.ram_used_gib} / ${t.ram_total_gib} GiB</b></div>
+        <div class="bar-bg"><div class="bar-fg" style="width:${rpct}%; background:linear-gradient(90deg,#a371f7,#2f81f7);"></div></div>
+      </div>`;
+    }
+    grid.innerHTML = html;
+  } catch {}
+}
+
+async function runSpeedBench() {
+  const btn = document.getElementById('srv-bench-btn');
+  const out = document.getElementById('bench-out');
+  btn.disabled = true;
+  btn.textContent = 'Running Bench...';
+  out.classList.remove('hidden');
+  out.textContent = 'Running 1-slot + concurrent 4-slot throughput test (takes ~15-30s)...';
+  try {
+    const slots = parseInt(document.getElementById('srv-slots').value || '4', 10);
+    const r = await fetch('/api/mmascout/bench', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ slots, max_tokens: 128 })
+    }).then(x => x.json());
+    if (!r.ok) {
+      out.textContent = 'Bench error: ' + (r.error || 'failed');
+    } else {
+      out.textContent = `1-Slot: ${r.single_tps} tok/s (${r.single_tokens} tok)  |  ${r.slots}-Slot Concurrent: ${r.concurrent_per_req_tps} tok/s per-req · ${r.concurrent_agg_tps} agg tok/s (${r.concurrent_tokens} tok in ${r.concurrent_wall_s}s)`;
+    }
+  } catch (e) {
+    out.textContent = 'Bench error: ' + e;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '4-Slot Speed Test';
+  }
+}
+
+function clearChat() {
+  CHAT_HISTORY = [];
+  document.getElementById('chat-box').innerHTML = '<div class="meta">Chat cleared.</div>';
+}
+
+function abortChat() {
+  if (CHAT_ABORT) CHAT_ABORT.abort();
+}
+
+async function sendChat() {
+  const inp = document.getElementById('chat-in');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+  const box = document.getElementById('chat-box');
+  if (!CHAT_HISTORY.length) box.innerHTML = '';
+
+  CHAT_HISTORY.push({ role: 'user', content: text });
+  const uDiv = document.createElement('div');
+  uDiv.className = 'msg user';
+  uDiv.textContent = text;
+  box.appendChild(uDiv);
+
+  const aDiv = document.createElement('div');
+  aDiv.className = 'msg asst';
+  aDiv.innerHTML = '<details class="think-box hidden"><summary style="cursor:pointer;">Reasoning / Thinking</summary><div class="think-txt" style="margin-top:6px;"></div></details><div class="ans-txt">...</div><div class="msg-meta"></div>';
+  box.appendChild(aDiv);
+  box.scrollTop = box.scrollHeight;
+
+  const thinkEl = aDiv.querySelector('.think-box');
+  const thinkTxt = aDiv.querySelector('.think-txt');
+  const ansTxt = aDiv.querySelector('.ans-txt');
+  const metaEl = aDiv.querySelector('.msg-meta');
+
+  const sendBtn = document.getElementById('chat-send-btn');
+  const stopBtn = document.getElementById('chat-stop-btn');
+  sendBtn.disabled = true;
+  stopBtn.classList.remove('hidden');
+  CHAT_ABORT = new AbortController();
+
+  const sys = document.getElementById('chat-sys').value.trim();
+  const msgs = sys ? [{ role: 'system', content: sys }, ...CHAT_HISTORY] : [...CHAT_HISTORY];
+  const t0 = performance.now();
+  let ans = '', think = '', toks = 0, firstTok = 0;
+
+  try {
+    const resp = await fetch('/api/mmascout/chat', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      signal: CHAT_ABORT.signal,
+      body: JSON.stringify({
+        messages: msgs,
+        temperature: parseFloat(document.getElementById('chat-temp').value || '0.6'),
+        max_tokens: parseInt(document.getElementById('chat-max').value || '2048', 10),
+        stream: true,
+      })
+    });
+    if (!resp.ok) {
+      ansTxt.textContent = 'Error: ' + await resp.text();
+      return;
+    }
+    const reader = resp.body.getReader();
+    const dec = new TextDecoder();
+    let buf = '';
+    ansTxt.textContent = '';
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const lines = buf.split('\n');
+      buf = lines.pop() || '';
+      for (const ln of lines) {
+        const s = ln.trim();
+        if (!s.startsWith('data:')) continue;
+        const data = s.slice(5).trim();
+        if (data === '[DONE]') continue;
+        try {
+          const obj = JSON.parse(data);
+          const delta = (obj.choices && obj.choices[0] && obj.choices[0].delta) || {};
+          if (delta.reasoning_content) {
+            if (!firstTok) firstTok = performance.now();
+            think += delta.reasoning_content;
+            toks++;
+            thinkEl.classList.remove('hidden');
+            thinkTxt.textContent = think;
+          }
+          if (delta.content) {
+            if (!firstTok) firstTok = performance.now();
+            ans += delta.content;
+            toks++;
+            ansTxt.textContent = ans;
+          }
+          const dt = Math.max((performance.now() - (firstTok || t0)) / 1000, 0.05);
+          const ttft = firstTok ? ((firstTok - t0) / 1000).toFixed(2) : '...';
+          metaEl.textContent = `~${toks} chunks · ${(toks / dt).toFixed(1)} tok/s · TTFT ${ttft}s`;
+          box.scrollTop = box.scrollHeight;
+        } catch {}
+      }
+    }
+    CHAT_HISTORY.push({ role: 'assistant', content: ans });
+  } catch (e) {
+    if (e.name !== 'AbortError') ansTxt.textContent = 'Error: ' + e;
+  } finally {
+    sendBtn.disabled = false;
+    stopBtn.classList.add('hidden');
+    CHAT_ABORT = null;
+  }
 }
 
 async function serveLocal(idx) {
@@ -967,6 +1303,7 @@ async function serveLocal(idx) {
     method: 'POST', headers: {'Content-Type':'application/json'},
     body: JSON.stringify(payload)
   });
+  showTab('chat', document.querySelectorAll('.tab')[1]);
   pollServer();
 }
 
@@ -982,6 +1319,7 @@ async function pollServer() {
     const title = document.getElementById('srv-title');
     const sub = document.getElementById('srv-sub');
     const openBtn = document.getElementById('srv-open-btn');
+    const benchBtn = document.getElementById('srv-bench-btn');
     const stopBtn = document.getElementById('srv-stop-btn');
     const logs = document.getElementById('srv-logs');
     const st = (s.status || 'stopped').toUpperCase();
@@ -989,26 +1327,29 @@ async function pollServer() {
     pill.className = 'pill ' + (s.status === 'running' ? 'ok' : (s.status === 'error' ? 'warn' : (s.status === 'stopped' ? '' : 'acc')));
     if (s.status === 'running') {
       title.textContent = 'LIVE: ' + s.model_name;
-      sub.innerHTML = `Chat UI: <a href="${esc(s.url)}" target="_blank">${esc(s.url)}</a> · OpenAI API (for OpenCode): <code>${esc(s.api_url)}</code>`;
-      openBtn.href = s.url;
+      sub.innerHTML = `OpenAI API (for OpenCode): <code>${esc(s.api_url)}</code> · <a href="${esc(s.url)}" target="_blank">Raw llama.cpp UI</a>`;
       openBtn.classList.remove('hidden');
+      benchBtn.classList.remove('hidden');
       stopBtn.classList.remove('hidden');
     } else if (s.status === 'starting' || s.status === 'downloading') {
-      title.textContent = (s.status === 'downloading' ? 'Installing llama-server CUDA 12.4...' : 'Loading ' + s.model_name + '...');
-      sub.textContent = 'Will auto-open ' + s.url + ' once model is ready.';
+      title.textContent = (s.status === 'downloading' ? 'Installing llama-server CUDA...' : 'Loading ' + s.model_name + '...');
+      sub.textContent = 'Starting local CUDA engine on ' + s.url + ' ...';
       openBtn.classList.add('hidden');
+      benchBtn.classList.add('hidden');
       stopBtn.classList.remove('hidden');
     } else if (s.status === 'error') {
       title.textContent = 'Server Error';
       sub.innerHTML = `<span style="color:#f85149">${esc(s.error || 'Failed to start')}</span>`;
       openBtn.classList.add('hidden');
+      benchBtn.classList.add('hidden');
       stopBtn.classList.add('hidden');
     } else {
       title.textContent = 'Local Model Server (llama-server CUDA)';
       sub.innerHTML = s.engine_path
         ? `Engine ready: <code>${esc(s.engine_path)}</code> — click <b>Serve &amp; Chat</b> on any .gguf model below.`
-        : 'Click <b>Serve &amp; Chat</b> on any local .gguf below — auto-installs llama-server CUDA 12.4 if missing and opens the Chat UI + OpenAI API for OpenCode.';
+        : 'Click <b>Serve &amp; Chat</b> on any local .gguf below — auto-installs llama-server CUDA 12.4 if missing and opens the built-in Chat UI + OpenAI API for OpenCode.';
       openBtn.classList.add('hidden');
+      benchBtn.classList.add('hidden');
       stopBtn.classList.add('hidden');
     }
     if (s.tail) logs.textContent = s.tail;
@@ -1073,7 +1414,7 @@ function pickLocal(idx, role) {
   const items = LOCAL_MODELS.filter(m => !q || m.name.toLowerCase().includes(q) || m.source.toLowerCase().includes(q) || m.path.toLowerCase().includes(q));
   const m = items[idx];
   if (!m) return;
-  showTab('splice', document.querySelectorAll('.tab')[2]);
+  showTab('splice', document.querySelectorAll('.tab')[3]);
   if (role === 'inspect') {
     document.getElementById('inspect-path').value = m.path;
     doInspect();
@@ -1193,7 +1534,7 @@ async function buildPreset(id, fmt) {
     method: 'POST', headers: {'Content-Type':'application/json'},
     body: JSON.stringify({ preset: id, out })
   });
-  showTab('jobs', document.querySelectorAll('.tab')[3]);
+  showTab('jobs', document.querySelectorAll('.tab')[4]);
   pollJobs();
 }
 
@@ -1217,7 +1558,7 @@ async function startSplice() {
     method: 'POST', headers: {'Content-Type':'application/json'},
     body: JSON.stringify(payload)
   });
-  showTab('jobs', document.querySelectorAll('.tab')[3]);
+  showTab('jobs', document.querySelectorAll('.tab')[4]);
   pollJobs();
 }
 
@@ -1261,9 +1602,17 @@ def handle_api_request(method: str, path: str, body_bytes: bytes = b"") -> tuple
         return 200, "application/json", json.dumps(scan_local_models()).encode("utf-8")
     if method == "GET" and path == "/api/mmascout/server/status":
         return 200, "application/json", json.dumps(get_server_status()).encode("utf-8")
+    if method == "GET" and path == "/api/mmascout/telemetry":
+        return 200, "application/json", json.dumps(get_live_telemetry()).encode("utf-8")
 
     if method == "POST" and path.startswith("/api/mmascout/"):
         payload = json.loads(body_bytes.decode("utf-8") or "{}")
+        if path == "/api/mmascout/bench":
+            res = run_concurrency_bench(
+                slots=int(payload.get("slots", 4)),
+                max_tokens=int(payload.get("max_tokens", 128)),
+            )
+            return 200, "application/json", json.dumps(res).encode("utf-8")
         if path == "/api/mmascout/server/start":
             res = start_local_server(
                 model_path=payload.get("model", ""),
@@ -1344,6 +1693,34 @@ class StudioHandler(BaseHTTPRequestHandler):
         path = urllib.parse.urlsplit(self.path).path
         n = int(self.headers.get("Content-Length", "0") or "0")
         body = self.rfile.read(n) if n > 0 else b""
+        if path == "/api/mmascout/chat":
+            st = get_server_status()
+            if st["status"] != "running":
+                self._send(503, "text/plain", b"No local model running. Click Serve & Chat on a .gguf first.")
+                return
+            try:
+                req = urllib.request.Request(
+                    st["url"] + "/v1/chat/completions",
+                    data=body,
+                    headers={"Content-Type": "application/json"},
+                )
+                with urllib.request.urlopen(req, timeout=300) as resp:
+                    self.send_response(resp.status)
+                    self.send_header("Content-Type", resp.headers.get("Content-Type", "text/event-stream"))
+                    self.send_header("Cache-Control", "no-cache")
+                    self.end_headers()
+                    while True:
+                        chunk = resp.read(1024)
+                        if not chunk:
+                            break
+                        self.wfile.write(chunk)
+                        self.wfile.flush()
+            except Exception as exc:
+                try:
+                    self._send(502, "text/plain", f"Chat proxy error: {exc}".encode("utf-8"))
+                except Exception:
+                    pass
+            return
         res = handle_api_request("POST", path, body)
         if res is None:
             self._send(404, "text/plain", b"Not found")
