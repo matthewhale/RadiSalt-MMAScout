@@ -1,8 +1,8 @@
-// MMAScout-Studio.exe — Standalone Zero-Dependency Windows Launcher (v0.1.3)
+// MMAScout-Studio.exe — Standalone Zero-Dependency Windows Launcher (v0.2.0)
 // Requires NO Git and NO pre-installed Python!
-// Downloads latest MMAScout Studio scripts + presets from GitHub (zip),
+// Downloads latest MMAScout Studio scripts + Engine Web UI from GitHub,
 // auto-fetches official Python 3.12 embeddable (~11 MB) only if Python isn't installed,
-// and launches the Unified MMAScout Studio Web UI at http://127.0.0.1:8088/studio.
+// and launches the Unified MMAScout Desktop & Studio UI.
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -13,11 +13,11 @@
 #pragma comment(lib, "urlmon.lib")
 
 int main() {
-    SetConsoleTitleA("MMAScout Studio v0.1.3");
+    SetConsoleTitleA("MMAScout Studio v0.2.0");
     std::printf("\n==================================================\n");
-    std::printf("  MMAScout Unified Studio v0.1.3\n");
-    std::printf("  Engine-Agnostic Bookend Splicer & Model Hub\n");
-    std::printf("  Works on ANY GPU (1080/2080Ti/3080Ti/50-series)\n");
+    std::printf("  MMAScout Studio v0.2.0\n");
+    std::printf("  Unified MMAScout Engine (.basalt & .gguf) + Hub\n");
+    std::printf("  Works on NVIDIA (Ampere/Ada/Blackwell) & AMD\n");
     std::printf("==================================================\n\n");
 
     char tempDir[MAX_PATH] = {};

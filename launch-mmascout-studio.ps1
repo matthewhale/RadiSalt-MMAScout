@@ -7,8 +7,9 @@
 $StudioDir = if ($env:MMASCOUT_STUDIO_DIR) { $env:MMASCOUT_STUDIO_DIR } else { "$env:USERPROFILE\MMAScout-Studio" }
 $Port      = if ($env:MMASCOUT_STUDIO_PORT) { [int]$env:MMASCOUT_STUDIO_PORT } else { 8089 }
 
-Write-Host "`n=== RadiSalt · MMAScout Studio v0.2.0 ===" -ForegroundColor Cyan
+Write-Host "`n=== MMAScout Studio v0.2.0 ===" -ForegroundColor Cyan
 Write-Host "Studio Dir : $StudioDir"
+Write-Host "Desktop UI : http://127.0.0.1:$Port/desktop"
 Write-Host "Studio UI  : http://127.0.0.1:$Port/studio"
 Write-Host "Engine UI  : http://127.0.0.1:$Port/engine/`n"
 
@@ -40,13 +41,13 @@ $WebAssets = @(
     "fonts/geist-latin-wght.woff2","fonts/geist-mono-latin-wght.woff2"
 )
 if (-not (Test-Path (Join-Path $WebDir "app.js"))) {
-    Write-Host "  Syncing Basalt Engine graphical UI assets..." -ForegroundColor Yellow
+    Write-Host "  Syncing MMAScout Engine graphical UI assets..." -ForegroundColor Yellow
 }
 foreach ($asset in $WebAssets) {
     $dst = Join-Path $WebDir ($asset -replace "/", "\")
-    if (-not (Test-Path $dst) -or $asset -in @("index.html","app.js","topbar.js")) {
+    if (-not (Test-Path $dst) -or $asset -in @("index.html","app.css","app.js","topbar.js","chat.js","shell.js","share.js","i18n-en.js")) {
         try {
-            Invoke-WebRequest -UseBasicParsing -Uri "$BaseRaw/engines/cuda/serve/web/$asset" -OutFile $dst
+            Invoke-WebRequest -UseBasicParsing -Uri "$BaseRaw/engines/cuda/serve/web/$asset?t=$cb" -OutFile $dst
         } catch {}
     }
 }
@@ -84,18 +85,21 @@ if (-not $PyExe) {
     Write-Host "[2/3] Using Python: $PyExe" -ForegroundColor Green
 }
 
-# 3. Auto-install llama-server.exe CUDA (12.4 for Pascal/Turing/Ampere/Ada, 13.5 for Blackwell) if missing
-$LlamaExe = Join-Path $StudioDir "bin\llama-server.exe"
-if (-not (Test-Path $LlamaExe) -and -not (Get-Command "llama-server.exe" -ErrorAction SilentlyContinue)) {
-    Write-Host "[3/3] Installing llama-server.exe CUDA engine into $StudioDir\bin ..." -ForegroundColor Yellow
+# 3. Auto-install MMAScout-Nvidia.exe (unified .basalt & .gguf CUDA engine) if missing on NVIDIA
+$EngineExe = Join-Path $StudioDir "bin\MMAScout-Nvidia.exe"
+$HasNvidia = $null -ne (Get-Command "nvidia-smi" -ErrorAction SilentlyContinue)
+if ($HasNvidia -and -not (Test-Path $EngineExe) -and -not (Get-Command "MMAScout-Nvidia.exe" -ErrorAction SilentlyContinue)) {
+    Write-Host "[3/3] Installing MMAScout-Nvidia.exe (unified .basalt & .gguf engine) into $StudioDir\bin ..." -ForegroundColor Yellow
+    New-Item -ItemType Directory -Force -Path (Join-Path $StudioDir "bin") | Out-Null
     try {
-        & $PyExe -c "import sys; sys.path.insert(0, r'$StudioDir\tools'); import mmascout_studio as s; p = s._install_llama_server_win(); print('Ready:', p)"
+        Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/matthewhale/RadiSalt-MMAScout/releases/latest/download/MMAScout-Nvidia.exe" -OutFile $EngineExe
+        Write-Host "  Ready: $EngineExe" -ForegroundColor Green
     } catch {
-        Write-Host "  (Skipped auto-install of llama-server; Studio will retry on first Serve click)" -ForegroundColor DarkYellow
+        Write-Host "  (Could not auto-download MMAScout-Nvidia.exe yet; Studio will check local paths on Serve)" -ForegroundColor DarkYellow
     }
 } else {
-    Write-Host "[3/3] llama-server.exe ready." -ForegroundColor Green
+    Write-Host "[3/3] MMAScout Engine ready." -ForegroundColor Green
 }
 
-Write-Host "`nLaunching MMAScout Studio at http://127.0.0.1:$Port/studio (press Ctrl+C to stop)..." -ForegroundColor Green
-& $PyExe (Join-Path $StudioDir "tools\mmascout_studio.py") --port $Port --open
+Write-Host "`nLaunching MMAScout Desktop at http://127.0.0.1:$Port/desktop (press Ctrl+C to stop)..." -ForegroundColor Green
+& $PyExe (Join-Path $StudioDir "tools\mmascout_studio.py") --port $Port --desktop
