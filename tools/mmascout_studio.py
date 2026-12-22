@@ -28,7 +28,7 @@ import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-STUDIO_VERSION = "v0.1.5"
+STUDIO_VERSION = "v0.1.6"
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PRESETS_PATH = REPO_ROOT / "models" / "bookend_presets.json"
 PACK_PY = REPO_ROOT / "tools" / "mmascout_pack.py"
@@ -268,7 +268,7 @@ def start_local_server(model_path: str, port: int = 8095, ctx: int = 32768, slot
                 # 1) -np 1 eliminates llama-server's Qwen4 GDN multi-slot prompt-copy deadlock (n_have=0, n_wait=N)
                 # 2) -ub 512 -b 2048 avoids 2.2 GiB compute buffer bloat so ~7.5+ GiB stays free for hot GPU MoE experts!
                 eff_slots = 1
-                if total_vram_gb <= 10.5:
+                if total_vram_gb <= 10.5 or eff_ctx >= 131072:
                     kv_type = "q4_0"
                 _srv_log(f"Auto-tuned for {total_vram_gb:.1f} GB GPU: -np {eff_slots}, -b 2048 -ub 512, KV={kv_type}, --moe-cache-fit")
 
@@ -912,7 +912,7 @@ STUDIO_HTML = r"""<!doctype html>
 <body>
 <header>
   <h1>RadiSalt · MMAScout Studio</h1>
-  <span class="pill ok">v0.1.5</span>
+  <span class="pill ok">v0.1.6</span>
   <span class="pill acc">Basalt (.basalt) + llama.cpp (.gguf) + Strix Halo (.rad)</span>
   <span style="flex:1"></span>
   <a href="/engine/" class="btn" style="background:#238636; color:#fff; padding:6px 12px; border-radius:6px; font-size:13px; font-weight:600; margin-right:10px;">Open Basalt Engine UI</a>
@@ -940,8 +940,10 @@ STUDIO_HTML = r"""<!doctype html>
         <label style="margin:0 0 3px;">Context</label>
         <select id="srv-ctx">
           <option value="16384">16K</option>
-          <option value="32768" selected>32K</option>
-          <option value="65536">64K</option>
+          <option value="32768">32K</option>
+          <option value="65536" selected>64K</option>
+          <option value="131072">128K</option>
+          <option value="262144">256K</option>
         </select>
       </div>
       <div style="flex:0 0 90px;">
