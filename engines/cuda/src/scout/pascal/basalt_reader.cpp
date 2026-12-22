@@ -297,6 +297,16 @@ BasaltReader::~BasaltReader() {
 }
 
 void BasaltReader::close() {
+#ifdef _WIN32
+    if (mapped_base_) {
+        UnmapViewOfFile(mapped_base_);
+        mapped_base_ = nullptr;
+    }
+    if (map_handle_) {
+        CloseHandle(static_cast<HANDLE>(map_handle_));
+        map_handle_ = nullptr;
+    }
+#endif
     if (file_handle_) {
 #ifdef _WIN32
         CloseHandle(static_cast<HANDLE>(file_handle_));
@@ -331,6 +341,16 @@ bool BasaltReader::open(const std::string& path, std::string& err) {
     }
     file_bytes_ = static_cast<uint64_t>(li.QuadPart);
     file_handle_ = static_cast<void*>(h);
+    HANDLE hmap = CreateFileMappingA(h, nullptr, PAGE_READONLY, 0, 0, nullptr);
+    if (hmap) {
+        void* view = MapViewOfFile(hmap, FILE_MAP_READ, 0, 0, 0);
+        if (view) {
+            map_handle_ = static_cast<void*>(hmap);
+            mapped_base_ = static_cast<const uint8_t*>(view);
+        } else {
+            CloseHandle(hmap);
+        }
+    }
 #else
     int fd = ::open(path.c_str(), O_RDONLY);
     if (fd < 0) {
@@ -420,6 +440,11 @@ bool BasaltReader::pread_exact(uint64_t abs_offset, void* dst, uint64_t n_bytes,
         err = "pread_exact out of bounds (off=" + std::to_string(abs_offset) +
               ", n=" + std::to_string(n_bytes) + ", file=" + std::to_string(file_bytes_) + ")";
         return false;
+    }
+
+    if (mapped_base_) {
+        std::memcpy(dst, mapped_base_ + abs_offset, static_cast<size_t>(n_bytes));
+        return true;
     }
 
     uint8_t* out = static_cast<uint8_t*>(dst);

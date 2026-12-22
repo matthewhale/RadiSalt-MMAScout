@@ -356,18 +356,21 @@ int run_http_server(PascalQwen4Engine& engine, const std::string& host, int port
                            : 0.0);
                 fflush(stdout);
 
+                const char* fin_reason = (!out_ids.empty() && engine.tokenizer().is_stop_token(out_ids.back()))
+                                         ? "stop"
+                                         : (st.generated_tokens >= sp.max_tokens ? "length" : "stop");
                 std::ostringstream oss;
                 if (is_chat) {
                     oss << "{\"id\":\"chatcmpl-pascal\",\"object\":\"chat.completion\",\"model\":\""
                         << json_escape(model_name) << "\",\"choices\":[{\"index\":0,\"message\":{"
                         << "\"role\":\"assistant\",\"content\":\"" << json_escape(text)
-                        << "\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":" << st.prompt_tokens
+                        << "\"},\"finish_reason\":\"" << fin_reason << "\"}],\"usage\":{\"prompt_tokens\":" << st.prompt_tokens
                         << ",\"completion_tokens\":" << st.generated_tokens
                         << ",\"total_tokens\":" << (st.prompt_tokens + st.generated_tokens) << "}}";
                 } else {
                     oss << "{\"id\":\"cmpl-pascal\",\"object\":\"text_completion\",\"model\":\""
                         << json_escape(model_name) << "\",\"choices\":[{\"index\":0,\"text\":\""
-                        << json_escape(text) << "\",\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":"
+                        << json_escape(text) << "\",\"finish_reason\":\"" << fin_reason << "\"}],\"usage\":{\"prompt_tokens\":"
                         << st.prompt_tokens << ",\"completion_tokens\":" << st.generated_tokens
                         << ",\"total_tokens\":" << (st.prompt_tokens + st.generated_tokens) << "}}";
                 }

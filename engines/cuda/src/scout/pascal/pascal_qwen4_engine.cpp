@@ -87,6 +87,17 @@ PascalQwen4Engine::~PascalQwen4Engine() {
 }
 
 void PascalQwen4Engine::unload() {
+    if (copy_stream_) {
+        cudaStreamSynchronize(static_cast<cudaStream_t>(copy_stream_));
+        cudaStreamDestroy(static_cast<cudaStream_t>(copy_stream_));
+        copy_stream_ = nullptr;
+    }
+    for (int i = 0; i < 16; ++i) {
+        if (copy_events_[i]) {
+            cudaEventDestroy(static_cast<cudaEvent_t>(copy_events_[i]));
+            copy_events_[i] = nullptr;
+        }
+    }
     if (stream_) {
         cudaStreamSynchronize(static_cast<cudaStream_t>(stream_));
         cudaStreamDestroy(static_cast<cudaStream_t>(stream_));
@@ -103,6 +114,8 @@ void PascalQwen4Engine::unload() {
     if (h_expert_stage_) { cudaFreeHost(h_expert_stage_); h_expert_stage_ = nullptr; }
     if (h_ple_emb_pinned_) { cudaFreeHost(h_ple_emb_pinned_); h_ple_emb_pinned_ = nullptr; }
     if (h_exp_ids_)      { cudaFreeHost(h_exp_ids_); h_exp_ids_ = nullptr; }
+    if (h_exp_ids_b_)    { cudaFreeHost(h_exp_ids_b_); h_exp_ids_b_ = nullptr; }
+    if (h_ple_emb_b_pinned_) { cudaFreeHost(h_ple_emb_b_pinned_); h_ple_emb_b_pinned_ = nullptr; }
 
     expert_slots_.clear();
     lru_list_.clear();
@@ -194,6 +207,21 @@ bool PascalQwen4Engine::load(const std::string& basalt_path, const PascalEngineC
         return false;
     }
     stream_ = static_cast<void*>(st);
+
+    cudaStream_t cst = nullptr;
+    if (cudaStreamCreateWithFlags(&cst, cudaStreamNonBlocking) != cudaSuccess) {
+        err = "cudaStreamCreateWithFlags(copy_stream) failed";
+        return false;
+    }
+    copy_stream_ = static_cast<void*>(cst);
+    for (int i = 0; i < 16; ++i) {
+        cudaEvent_t ev = nullptr;
+        if (cudaEventCreateWithFlags(&ev, cudaEventDisableTiming) != cudaSuccess) {
+            err = "cudaEventCreateWithFlags failed";
+            return false;
+        }
+        copy_events_[i] = static_cast<void*>(ev);
+    }
 
     const Qwen4Meta& m = reader_.meta();
     if (cfg_.verbose) {
@@ -361,6 +389,44 @@ bool PascalQwen4Engine::load(const std::string& basalt_path, const PascalEngineC
 
     if (cudaHostAlloc(&h_exp_ids_, 16 * sizeof(int32_t), cudaHostAllocDefault) != cudaSuccess) {
         err = "cudaHostAlloc failed for h_exp_ids";
+        return false;
+    }
+
+    // Batched Prefill / MTP Verification scratch (~11 MiB total)
+    const size_t B = static_cast<size_t>(kMaxBatch);
+    d_R_b_          = alloc_f(B * hc_dim, "d_R_b");
+    d_xn_b_         = alloc_f(B * hc_dim, "d_xn_b");
+    d_lo_b_         = alloc_f(B * m.hc_lr, "d_lo_b");
+    d_gated_b_      = alloc_f(B * hc_dim, "d_gated_b");
+    d_mixed_b_      = alloc_f(B * m.n_embd, "d_mixed_b");
+    d_inject_b_     = alloc_f(B * m.hc, "d_inject_b");
+    d_block_out_b_  = alloc_f(B * m.n_embd, "d_block_out_b");
+    d_qkv_b_        = alloc_f(B * m.ssm_conv_ch, "d_qkv_b");
+    d_gdn_alpha_b_  = alloc_f(B * m.ssm_v_heads, "d_gdn_alpha_b");
+    d_gdn_beta_b_   = alloc_f(B * m.ssm_v_heads, "d_gdn_beta_b");
+    d_gdn_z_b_      = alloc_f(B * m.ssm_val_dim, "d_gdn_z_b");
+    d_gdn_y_b_      = alloc_f(B * m.ssm_val_dim, "d_gdn_y_b");
+    d_q_full_b_     = alloc_f(B * static_cast<size_t>(m.n_head) * 2 * m.head_dim, "d_q_full_b");
+    d_k_cur_b_      = alloc_f(B * static_cast<size_t>(m.n_head_kv) * m.head_dim, "d_k_cur_b");
+    d_v_cur_b_      = alloc_f(B * static_cast<size_t>(m.n_head_kv) * m.head_dim, "d_v_cur_b");
+    d_attn_gated_b_ = alloc_f(B * static_cast<size_t>(m.n_head) * m.head_dim, "d_attn_gated_b");
+    d_ple_emb_b_    = alloc_f(B * m.n_embd, "d_ple_emb_b");
+    d_ple_key_b_    = alloc_f(B * hc_dim, "d_ple_key_b");
+    d_ple_val_b_    = alloc_f(B * m.n_embd, "d_ple_val_b");
+    d_router_log_b_ = alloc_f(B * m.n_expert, "d_router_log_b");
+    d_exp_ids_b_    = static_cast<int32_t*>(alloc_dev(B * 16 * sizeof(int32_t), "d_exp_ids_b"));
+    d_exp_wts_b_    = alloc_f(B * 16, "d_exp_wts_b");
+    d_sh_gate_b_    = alloc_f(B * m.n_ff, "d_sh_gate_b");
+    d_sh_up_b_      = alloc_f(B * m.n_ff, "d_sh_up_b");
+    d_sh_out_b_     = alloc_f(B * m.n_embd, "d_sh_out_b");
+    d_exp_parts_b_  = alloc_f(B * static_cast<size_t>(m.n_expert_used) * m.n_embd, "d_exp_parts_b");
+    d_exp_x_pack_   = alloc_f(B * m.n_embd, "d_exp_x_pack");
+    d_exp_mid_pack_ = alloc_f(B * m.n_ff, "d_exp_mid_pack");
+    d_exp_y_pack_   = alloc_f(B * m.n_embd, "d_exp_y_pack");
+    if (!d_exp_y_pack_) return false;
+    if (cudaHostAlloc(&h_exp_ids_b_, B * 16 * sizeof(int32_t), cudaHostAllocDefault) != cudaSuccess ||
+        cudaHostAlloc(&h_ple_emb_b_pinned_, B * m.n_embd * sizeof(float), cudaHostAllocDefault) != cudaSuccess) {
+        err = "cudaHostAlloc failed for batch pinned buffers";
         return false;
     }
 
@@ -568,6 +634,51 @@ bool PascalQwen4Engine::prepare_ple_token(int32_t token_id, std::string& err) {
     return true;
 }
 
+bool PascalQwen4Engine::prepare_ple_batch(const int32_t* token_ids, int T, std::string& err) {
+    const Qwen4Meta& m = reader_.meta();
+    if (!m.has_ple) return true;
+    const uint64_t row_bytes = static_cast<uint64_t>(m.ple_dim / 32) * 18;
+    uint8_t raw[128];
+    for (int t = 0; t < T; ++t) {
+        const int32_t token_id = token_ids[t];
+        int64_t ctx[3];
+        ctx[0] = token_id;
+        bool cut = false;
+        for (int s = 1; s < 3; ++s) {
+            int32_t prev = cut ? -1 : ple_prev_[2 - s];
+            cut = cut || prev < 0 || prev == m.ple_eos;
+            ctx[s] = cut ? m.ple_eos : prev;
+        }
+        uint32_t rows[16];
+        for (int n = 2; n <= 3; ++n) {
+            uint64_t mixed = static_cast<uint64_t>(ctx[0]) * m.ple_mult[0];
+            for (int j = 1; j < n; ++j) mixed ^= static_cast<uint64_t>(ctx[j]) * m.ple_mult[j];
+            int base = (n - 2) * 8;
+            for (int g = 0; g < 8; ++g) {
+                int h = base + g;
+                rows[h] = static_cast<uint32_t>(mixed % m.ple_vocab[h] + m.ple_offset[h]);
+            }
+        }
+        ple_prev_[0] = ple_prev_[1];
+        ple_prev_[1] = token_id;
+        float* dst_row = h_ple_emb_b_pinned_ + static_cast<size_t>(t) * m.n_embd;
+        for (int h = 0; h < 16; ++h) {
+            uint64_t off = ple_table_file_off_ + static_cast<uint64_t>(rows[h]) * row_bytes;
+            if (!reader_.pread_exact(off, raw, row_bytes, err)) return false;
+            host_dequant_iq4nl_row(raw, dst_row + h * m.ple_dim, m.ple_dim);
+        }
+    }
+    cudaStream_t st = static_cast<cudaStream_t>(stream_);
+    cudaError_t ce = cudaMemcpyAsync(d_ple_emb_b_, h_ple_emb_b_pinned_,
+                                     static_cast<size_t>(T) * m.n_embd * sizeof(float),
+                                     cudaMemcpyHostToDevice, st);
+    if (ce != cudaSuccess) {
+        err = std::string("PLE batch upload failed: ") + cudaGetErrorString(ce);
+        return false;
+    }
+    return true;
+}
+
 bool PascalQwen4Engine::forward_token(int32_t token_id, int pos,
                                       const std::vector<uint32_t>& page_table,
                                       bool compute_logits,
@@ -719,25 +830,108 @@ bool PascalQwen4Engine::forward_token(int32_t token_id, int pos,
         // Sync to read the 8 routed expert IDs
         cudaStreamSynchronize(st);
 
-        // Run 8 routed experts via Tier 1 VRAM LRU Cache
+        // Run 8 routed experts via Tier 1 VRAM LRU Cache (HIT-first + overlapped async H2D DMA!)
         const ExpertLayerLayout& el = reader_.expert_layers()[static_cast<size_t>(l)];
         const uint64_t up_off   = static_cast<uint64_t>(m.n_ff) * row_bytes_for_type(el.gu_type, m.n_embd);
         const uint64_t down_off = up_off * 2;
+        const uint64_t f_bytes  = reader_.expert_blob_bytes(l);
+        cudaStream_t cst = static_cast<cudaStream_t>(copy_stream_);
 
+        struct MissJob {
+            int k;
+            uint8_t* d_blob;
+            float scales[3];
+        };
+        MissJob misses[16];
+        int n_miss = 0;
+
+        // Pass 1: Launch all VRAM cache HIT experts immediately on compute stream `st`
         for (int k = 0; k < m.n_expert_used; ++k) {
-            uint8_t* d_blob = nullptr;
-            float exp_scales[3] = {1.0f, 1.0f, 1.0f};
-            if (!ensure_expert_resident(l, h_exp_ids_[k], k, d_blob, exp_scales, err)) return false;
+            const int eid = h_exp_ids_[k];
+            const uint64_t key = (static_cast<uint64_t>(l) << 32) | static_cast<uint32_t>(eid);
+            auto it = expert_map_.find(key);
+            if (it != expert_map_.end()) {
+                ++expert_hits_;
+                lru_list_.splice(lru_list_.begin(), lru_list_, it->second.second);
+                const ExpertSlot& sl = expert_slots_[static_cast<size_t>(it->second.first)];
+                const uint8_t* d_w_gate = sl.d_ptr;
+                const uint8_t* d_w_up   = sl.d_ptr + up_off;
+                const uint8_t* d_w_down = sl.d_ptr + down_off;
+                float* d_part = d_exp_parts_ + static_cast<size_t>(k) * m.n_embd;
+                if (el.gu_type == GGML_NVFP4 && m.n_embd <= 2048) {
+                    launch_nvfp4_gate_up_swiglu_sm61(d_w_gate, d_w_up, d_mixed_, d_sh_gate_, m.n_ff, m.n_embd,
+                                                     sl.nvfp4_scales[0], sl.nvfp4_scales[1], st);
+                } else {
+                    launch_gemv_sm61(static_cast<uint32_t>(el.gu_type), d_w_gate, d_mixed_, d_sh_gate_, m.n_ff, m.n_embd, st, sl.nvfp4_scales[0]);
+                    launch_gemv_sm61(static_cast<uint32_t>(el.gu_type), d_w_up,   d_mixed_, d_sh_up_,   m.n_ff, m.n_embd, st, sl.nvfp4_scales[1]);
+                    launch_swiglu_sm61(d_sh_gate_, d_sh_up_, d_sh_gate_, m.n_ff, st);
+                }
+                launch_gemv_sm61(static_cast<uint32_t>(el.d_type),  d_w_down, d_sh_gate_, d_part,   m.n_embd, m.n_ff, st, sl.nvfp4_scales[2]);
+            } else {
+                misses[n_miss++].k = k;
+            }
+        }
 
-            const uint8_t* d_w_gate = d_blob;
-            const uint8_t* d_w_up   = d_blob + up_off;
-            const uint8_t* d_w_down = d_blob + down_off;
+        // Pass 2: While GPU computes HIT experts, memcpy MISS experts from mmap -> pinned staging & DMA on `copy_stream_`
+        for (int mi = 0; mi < n_miss; ++mi) {
+            const int k = misses[mi].k;
+            const int eid = h_exp_ids_[k];
+            const uint64_t key = (static_cast<uint64_t>(l) << 32) | static_cast<uint32_t>(eid);
+            ++expert_misses_;
+            int slot_id = lru_list_.back();
+            lru_list_.pop_back();
+            ExpertSlot& sl = expert_slots_[static_cast<size_t>(slot_id)];
+            if (sl.layer >= 0) {
+                uint64_t old_key = (static_cast<uint64_t>(sl.layer) << 32) | static_cast<uint32_t>(sl.expert_id);
+                expert_map_.erase(old_key);
+            }
+            uint8_t* stage_ptr = h_expert_stage_ + static_cast<size_t>(mi % kExpertStageSlots) * expert_slot_bytes_;
+            const uint64_t f_off = reader_.expert_file_offset(l, eid);
+            if (!reader_.pread_exact(f_off, stage_ptr, f_bytes, err)) return false;
+
+            sl.nvfp4_scales[0] = 1.0f;
+            sl.nvfp4_scales[1] = 1.0f;
+            sl.nvfp4_scales[2] = 1.0f;
+            if (el.gu_type == GGML_NVFP4 || el.d_type == GGML_NVFP4) {
+                const uint64_t tail_off = down_off + static_cast<uint64_t>(m.n_embd) * row_bytes_for_type(el.d_type, m.n_ff);
+                if (f_bytes >= tail_off + 12) {
+                    std::memcpy(sl.nvfp4_scales, stage_ptr + tail_off, 12);
+                }
+            }
+            cudaError_t ce = cudaMemcpyAsync(sl.d_ptr, stage_ptr, f_bytes, cudaMemcpyHostToDevice, cst);
+            if (ce != cudaSuccess) {
+                err = std::string("expert H2D DMA failed: ") + cudaGetErrorString(ce);
+                return false;
+            }
+            cudaEventRecord(static_cast<cudaEvent_t>(copy_events_[mi]), cst);
+
+            sl.layer     = l;
+            sl.expert_id = eid;
+            lru_list_.push_front(slot_id);
+            expert_map_[key] = {slot_id, lru_list_.begin()};
+            misses[mi].d_blob    = sl.d_ptr;
+            misses[mi].scales[0] = sl.nvfp4_scales[0];
+            misses[mi].scales[1] = sl.nvfp4_scales[1];
+            misses[mi].scales[2] = sl.nvfp4_scales[2];
+        }
+
+        // Pass 3: Wait per-miss DMA event on `st` and launch each MISS expert
+        for (int mi = 0; mi < n_miss; ++mi) {
+            cudaStreamWaitEvent(st, static_cast<cudaEvent_t>(copy_events_[mi]), 0);
+            const int k = misses[mi].k;
+            const uint8_t* d_w_gate = misses[mi].d_blob;
+            const uint8_t* d_w_up   = misses[mi].d_blob + up_off;
+            const uint8_t* d_w_down = misses[mi].d_blob + down_off;
             float* d_part = d_exp_parts_ + static_cast<size_t>(k) * m.n_embd;
-
-            launch_gemv_sm61(static_cast<uint32_t>(el.gu_type), d_w_gate, d_mixed_, d_sh_gate_, m.n_ff, m.n_embd, st, exp_scales[0]);
-            launch_gemv_sm61(static_cast<uint32_t>(el.gu_type), d_w_up,   d_mixed_, d_sh_up_,   m.n_ff, m.n_embd, st, exp_scales[1]);
-            launch_swiglu_sm61(d_sh_gate_, d_sh_up_, d_sh_gate_, m.n_ff, st);
-            launch_gemv_sm61(static_cast<uint32_t>(el.d_type),  d_w_down, d_sh_gate_, d_part,   m.n_embd, m.n_ff, st, exp_scales[2]);
+            if (el.gu_type == GGML_NVFP4 && m.n_embd <= 2048) {
+                launch_nvfp4_gate_up_swiglu_sm61(d_w_gate, d_w_up, d_mixed_, d_sh_gate_, m.n_ff, m.n_embd,
+                                                 misses[mi].scales[0], misses[mi].scales[1], st);
+            } else {
+                launch_gemv_sm61(static_cast<uint32_t>(el.gu_type), d_w_gate, d_mixed_, d_sh_gate_, m.n_ff, m.n_embd, st, misses[mi].scales[0]);
+                launch_gemv_sm61(static_cast<uint32_t>(el.gu_type), d_w_up,   d_mixed_, d_sh_up_,   m.n_ff, m.n_embd, st, misses[mi].scales[1]);
+                launch_swiglu_sm61(d_sh_gate_, d_sh_up_, d_sh_gate_, m.n_ff, st);
+            }
+            launch_gemv_sm61(static_cast<uint32_t>(el.d_type),  d_w_down, d_sh_gate_, d_part,   m.n_embd, m.n_ff, st, misses[mi].scales[2]);
         }
 
         launch_moe_combine_sm61(d_exp_parts_, d_exp_wts_, d_sh_out_, d_block_out_, m.n_embd, m.n_expert_used, st);
@@ -753,6 +947,379 @@ bool PascalQwen4Engine::forward_token(int32_t token_id, int pos,
     cudaError_t ce = cudaGetLastError();
     if (ce != cudaSuccess) {
         err = std::string("CUDA kernel error in forward_token: ") + cudaGetErrorString(ce);
+        return false;
+    }
+    return true;
+}
+
+bool PascalQwen4Engine::forward_batch(const int32_t* token_ids, int start_pos, int T,
+                                      const std::vector<uint32_t>& page_table,
+                                      bool compute_last_logits,
+                                      std::string& err) {
+    if (!loaded_) { err = "Engine not loaded"; return false; }
+    if (T <= 0 || T > kMaxBatch) { err = "forward_batch invalid T"; return false; }
+    if (T == 1) {
+        return forward_token(token_ids[0], start_pos, page_table, compute_last_logits, err);
+    }
+
+    const Qwen4Meta& m = reader_.meta();
+    const int hc_dim   = m.hc * m.n_embd;
+    cudaStream_t st    = static_cast<cudaStream_t>(stream_);
+    cudaStream_t cst   = static_cast<cudaStream_t>(copy_stream_);
+
+    const int last_page_idx = (start_pos + T - 1) / static_cast<int>(cfg_.kv_page_tokens);
+    if (last_page_idx >= static_cast<int>(page_table.size())) {
+        err = "page_table too short for batch end pos";
+        return false;
+    }
+    cudaMemcpyAsync(d_page_table_, page_table.data(),
+                    page_table.size() * sizeof(uint32_t), cudaMemcpyHostToDevice, st);
+
+    // 0. Stage PLE n-gram rows for all T tokens in one upload
+    if (m.has_ple) {
+        if (!prepare_ple_batch(token_ids, T, err)) return false;
+    }
+
+    // 1. Embed all T tokens -> d_R_b_
+    for (int t = 0; t < T; ++t) {
+        launch_embed_broadcast_sm61(tok_embd_.type_id, tok_embd_.ptr, token_ids[t],
+                                    d_R_b_ + static_cast<size_t>(t) * hc_dim, m.n_embd, m.hc, st);
+    }
+
+    auto launch_dev_gemm = [&](const DevTensor& w, const float* X, float* Y, int B_n, int M, int K) {
+        if (w.type_id == BASALT_ROW_I8) {
+            launch_gemm_row_i8_batch_sm61(static_cast<const int8_t*>(w.ptr), w.scales_ptr, X, Y, B_n, M, K, st);
+        } else if (w.type_id == BASALT_ROW_FP8) {
+            launch_gemm_row_fp8_batch_sm61(static_cast<const uint8_t*>(w.ptr),
+                                           reinterpret_cast<const uint16_t*>(w.scales_ptr), X, Y, B_n, M, K, st);
+        } else {
+            for (int b = 0; b < B_n; ++b) {
+                launch_gemv_sm61(w.type_id, w.ptr, X + static_cast<size_t>(b) * K,
+                                 Y + static_cast<size_t>(b) * M, M, K, st);
+            }
+        }
+    };
+
+    auto run_gr_read_batch = [&](const DevTensor& w_norm, const DevTensor& w_down,
+                                 const DevTensor& w_up, const DevTensor* w_inject) {
+        for (int t = 0; t < T; ++t) {
+            launch_weighted_rmsnorm_sm61(d_R_b_ + static_cast<size_t>(t) * hc_dim,
+                                         static_cast<const float*>(w_norm.ptr),
+                                         d_xn_b_ + static_cast<size_t>(t) * hc_dim,
+                                         m.n_embd, m.hc, m.rms_eps, true, st);
+        }
+        launch_dev_gemm(w_down, d_xn_b_, d_lo_b_, T, m.hc_lr, hc_dim);
+        for (int t = 0; t < T; ++t) {
+            launch_gr_down_silu_sm61(d_lo_b_ + static_cast<size_t>(t) * m.hc_lr, m.hc_lr, m.hc, st);
+        }
+        launch_dev_gemm(w_up, d_lo_b_, d_gated_b_, T, hc_dim, m.hc_lr);
+        for (int t = 0; t < T; ++t) {
+            launch_gr_pre_gated_sm61(d_xn_b_ + static_cast<size_t>(t) * hc_dim,
+                                     d_gated_b_ + static_cast<size_t>(t) * hc_dim,
+                                     d_mixed_b_ + static_cast<size_t>(t) * m.n_embd,
+                                     m.n_embd, m.hc, st);
+        }
+        if (w_inject) {
+            launch_dev_gemm(*w_inject, d_xn_b_, d_inject_b_, T, m.hc, hc_dim);
+        }
+    };
+
+    // 2. Run all 40 layers batched across T tokens
+    int qsa_idx = 0;
+    for (int l = 0; l < m.n_layers; ++l) {
+        const LayerWeights& lw = layers_[static_cast<size_t>(l)];
+
+        // PLE block at Layer 1
+        if (m.has_ple && l == m.ple_layer) {
+            launch_dev_gemm(ple_key_,   d_ple_emb_b_, d_ple_key_b_, T, hc_dim,   m.n_embd);
+            launch_dev_gemm(ple_value_, d_ple_emb_b_, d_ple_val_b_, T, m.n_embd, m.n_embd);
+            for (int t = 0; t < T; ++t) {
+                float* d_Rt = d_R_b_ + static_cast<size_t>(t) * hc_dim;
+                launch_weighted_rmsnorm_sm61(d_ple_key_b_ + static_cast<size_t>(t) * hc_dim,
+                                             static_cast<const float*>(ple_norm_key_.ptr), d_ple_nk_, m.n_embd, m.hc, m.rms_eps, true, st);
+                launch_weighted_rmsnorm_sm61(d_Rt, static_cast<const float*>(ple_norm_query_.ptr), d_ple_nq_, m.n_embd, m.hc, m.rms_eps, true, st);
+                launch_ple_gate_sm61(d_ple_nk_, d_ple_nq_, d_ple_gate_, m.n_embd, m.hc, st);
+                launch_ple_broadcast_sm61(d_ple_val_b_ + static_cast<size_t>(t) * m.n_embd, d_ple_gate_, d_gated_, m.n_embd, m.hc, st);
+                launch_weighted_rmsnorm_sm61(d_gated_, static_cast<const float*>(ple_norm_conv_.ptr), d_ple_norm_, m.n_embd, m.hc, m.rms_eps, true, st);
+                launch_ple_conv_residual_sm61(d_ple_hist_, d_ple_norm_, static_cast<const uint16_t*>(ple_conv1d_.ptr),
+                                              d_Rt, d_gated_, d_Rt, hc_dim, st);
+                launch_ple_history_advance_sm61(d_ple_hist_, d_ple_norm_, hc_dim, st);
+            }
+        }
+
+        // --- Half 1: Mixer (GDN or QSA) ---
+        run_gr_read_batch(lw.hc_attn_norm, lw.hc_attn_down, lw.hc_attn_up, &lw.hc_attn_inject);
+
+        if (!lw.is_qsa) {
+            const int qk_dim = m.ssm_k_heads * m.ssm_state_size;
+            launch_dev_gemm(lw.attn_qkv,  d_mixed_b_, d_qkv_b_,       T, m.ssm_conv_ch, m.n_embd);
+            launch_dev_gemm(lw.ssm_alpha, d_mixed_b_, d_gdn_alpha_b_, T, m.ssm_v_heads, m.n_embd);
+            launch_dev_gemm(lw.ssm_beta,  d_mixed_b_, d_gdn_beta_b_,  T, m.ssm_v_heads, m.n_embd);
+            launch_dev_gemm(lw.attn_gate, d_mixed_b_, d_gdn_z_b_,     T, m.ssm_val_dim, m.n_embd);
+            for (int t = 0; t < T; ++t) {
+                launch_gdn_conv_silu_sm61(d_gdn_conv_state_[static_cast<size_t>(l)],
+                                          d_qkv_b_ + static_cast<size_t>(t) * m.ssm_conv_ch,
+                                          static_cast<const float*>(lw.ssm_conv1d.ptr),
+                                          d_gdn_h_, m.ssm_conv_ch, st);
+                launch_gdn_l2_norm_sm61(d_gdn_h_,          m.ssm_k_heads, m.ssm_state_size, m.rms_eps, st);
+                launch_gdn_l2_norm_sm61(d_gdn_h_ + qk_dim, m.ssm_k_heads, m.ssm_state_size, m.rms_eps, st);
+                launch_gdn_beta_gate_sm61(d_gdn_alpha_b_ + static_cast<size_t>(t) * m.ssm_v_heads,
+                                          d_gdn_beta_b_  + static_cast<size_t>(t) * m.ssm_v_heads,
+                                          static_cast<const float*>(lw.ssm_dt_bias.ptr),
+                                          static_cast<const float*>(lw.ssm_a.ptr),
+                                          d_gdn_gate_, m.ssm_v_heads, st);
+                launch_gdn_step_sm61(d_gdn_state_[static_cast<size_t>(l)],
+                                     d_gdn_h_, d_gdn_h_ + qk_dim, d_gdn_h_ + 2 * qk_dim,
+                                     d_gdn_gate_, d_gdn_beta_b_ + static_cast<size_t>(t) * m.ssm_v_heads,
+                                     d_gdn_o_, m.ssm_k_heads, m.ssm_v_heads, st);
+                launch_gdn_out_norm_sm61(d_gdn_o_,
+                                         d_gdn_z_b_ + static_cast<size_t>(t) * m.ssm_val_dim,
+                                         static_cast<const float*>(lw.ssm_norm.ptr),
+                                         d_gdn_y_b_ + static_cast<size_t>(t) * m.ssm_val_dim,
+                                         m.ssm_v_heads, m.ssm_state_size, m.rms_eps, st);
+            }
+            launch_dev_gemm(lw.ssm_out, d_gdn_y_b_, d_block_out_b_, T, m.n_embd, m.ssm_val_dim);
+        } else {
+            const int kv_dim = m.n_head_kv * m.head_dim;
+            const int q_dim  = m.n_head * m.head_dim;
+            launch_dev_gemm(lw.attn_k, d_mixed_b_, d_k_cur_b_,  T, kv_dim,    m.n_embd);
+            launch_dev_gemm(lw.attn_v, d_mixed_b_, d_v_cur_b_,  T, kv_dim,    m.n_embd);
+            launch_dev_gemm(lw.attn_q, d_mixed_b_, d_q_full_b_, T, 2 * q_dim, m.n_embd);
+            for (int t = 0; t < T; ++t) {
+                const int pos = start_pos + t;
+                const int p_idx = pos / static_cast<int>(cfg_.kv_page_tokens);
+                const int p_slot = pos % static_cast<int>(cfg_.kv_page_tokens);
+                const uint32_t phys = page_table[static_cast<size_t>(p_idx)];
+                float* kt = d_k_cur_b_ + static_cast<size_t>(t) * kv_dim;
+                float* vt = d_v_cur_b_ + static_cast<size_t>(t) * kv_dim;
+                float* qft = d_q_full_b_ + static_cast<size_t>(t) * (2 * q_dim);
+                launch_weighted_rmsnorm_sm61(kt, static_cast<const float*>(lw.attn_k_norm.ptr), kt,
+                                             m.head_dim, m.n_head_kv, m.rms_eps, false, st);
+                launch_rope_sm61(kt, m.n_head_kv, m.head_dim, m.n_rot, pos, m.rope_base, st);
+                launch_paged_kv_append_sm61(d_k_pool_, d_v_pool_, kt, vt,
+                                            static_cast<int>(phys), qsa_idx, n_qsa_layers_,
+                                            p_slot, static_cast<int>(cfg_.kv_page_tokens),
+                                            m.n_head_kv, m.head_dim, st);
+                launch_qsa_split_q_sm61(qft, d_q_cur_, m.n_head, m.head_dim, st);
+                launch_weighted_rmsnorm_sm61(d_q_cur_, static_cast<const float*>(lw.attn_q_norm.ptr), d_q_cur_,
+                                             m.head_dim, m.n_head, m.rms_eps, false, st);
+                launch_rope_sm61(d_q_cur_, m.n_head, m.head_dim, m.n_rot, pos, m.rope_base, st);
+                launch_paged_gqa_attn_sm61(d_q_cur_, d_k_pool_, d_v_pool_, d_page_table_,
+                                           pos + 1, static_cast<int>(cfg_.kv_page_tokens),
+                                           qsa_idx, n_qsa_layers_, m.n_head, m.n_head_kv, m.head_dim,
+                                           d_attn_out_, st);
+                launch_qsa_gate_apply_sm61(d_attn_out_, qft,
+                                           d_attn_gated_b_ + static_cast<size_t>(t) * q_dim,
+                                           m.n_head, m.head_dim, st);
+            }
+            launch_dev_gemm(lw.attn_output, d_attn_gated_b_, d_block_out_b_, T, m.n_embd, q_dim);
+            ++qsa_idx;
+        }
+
+        for (int t = 0; t < T; ++t) {
+            launch_gr_post_sm61(d_R_b_ + static_cast<size_t>(t) * hc_dim,
+                                d_block_out_b_ + static_cast<size_t>(t) * m.n_embd,
+                                d_inject_b_ + static_cast<size_t>(t) * m.hc,
+                                d_R_b_ + static_cast<size_t>(t) * hc_dim, m.n_embd, m.hc, st);
+        }
+
+        // --- Half 2: Batched MoE FFN (grouped by unique expert_id!) ---
+        run_gr_read_batch(lw.hc_ffn_norm, lw.hc_ffn_down, lw.hc_ffn_up, &lw.hc_ffn_inject);
+
+        launch_dev_gemm(lw.ffn_gate_inp, d_mixed_b_, d_router_log_b_, T, m.n_expert, m.n_embd);
+        for (int t = 0; t < T; ++t) {
+            launch_router_topk_sm61(d_router_log_b_ + static_cast<size_t>(t) * m.n_expert,
+                                    d_exp_ids_b_ + static_cast<size_t>(t) * 16,
+                                    d_exp_wts_b_ + static_cast<size_t>(t) * 16,
+                                    m.n_expert, m.n_expert_used, m.norm_topk, st);
+        }
+        cudaMemcpyAsync(h_exp_ids_b_, d_exp_ids_b_, static_cast<size_t>(T) * 16 * sizeof(int32_t),
+                        cudaMemcpyDeviceToHost, st);
+
+        // Batched shared expert (overlaps with single D2H of all T*8 router IDs)
+        launch_dev_gemm(lw.ffn_gate_shexp, d_mixed_b_, d_sh_gate_b_, T, m.n_ff,   m.n_embd);
+        launch_dev_gemm(lw.ffn_up_shexp,   d_mixed_b_, d_sh_up_b_,   T, m.n_ff,   m.n_embd);
+        for (int t = 0; t < T; ++t) {
+            launch_swiglu_sm61(d_sh_gate_b_ + static_cast<size_t>(t) * m.n_ff,
+                               d_sh_up_b_   + static_cast<size_t>(t) * m.n_ff,
+                               d_sh_gate_b_ + static_cast<size_t>(t) * m.n_ff, m.n_ff, st);
+        }
+        launch_dev_gemm(lw.ffn_down_shexp, d_sh_gate_b_, d_sh_out_b_, T, m.n_embd, m.n_ff);
+        for (int t = 0; t < T; ++t) {
+            launch_shared_gate_scale_sm61(d_mixed_b_ + static_cast<size_t>(t) * m.n_embd,
+                                          static_cast<const float*>(lw.ffn_gate_inp_shexp.ptr),
+                                          d_sh_out_b_ + static_cast<size_t>(t) * m.n_embd, m.n_embd, st);
+        }
+
+        // Single sync per layer for all T tokens!
+        cudaStreamSynchronize(st);
+
+        // Group all (t, k) assignments by expert_id (0..255)
+        std::vector<std::pair<int, int>> by_expert[256];
+        std::vector<int> active_eids;
+        active_eids.reserve(128);
+        for (int t = 0; t < T; ++t) {
+            const int32_t* ids = h_exp_ids_b_ + static_cast<size_t>(t) * 16;
+            for (int k = 0; k < m.n_expert_used; ++k) {
+                int eid = ids[k];
+                if (eid >= 0 && eid < 256) {
+                    if (by_expert[eid].empty()) active_eids.push_back(eid);
+                    by_expert[eid].emplace_back(t, k);
+                }
+            }
+        }
+
+        const ExpertLayerLayout& el = reader_.expert_layers()[static_cast<size_t>(l)];
+        const uint64_t up_off   = static_cast<uint64_t>(m.n_ff) * row_bytes_for_type(el.gu_type, m.n_embd);
+        const uint64_t down_off = up_off * 2;
+        const uint64_t f_bytes  = reader_.expert_blob_bytes(l);
+
+        auto run_expert_group = [&](const uint8_t* d_blob, const float scales[3],
+                                    const std::vector<std::pair<int, int>>& grp) {
+            const int gn = static_cast<int>(grp.size());
+            const uint8_t* d_w_gate = d_blob;
+            const uint8_t* d_w_up   = d_blob + up_off;
+            const uint8_t* d_w_down = d_blob + down_off;
+            if (gn == 1) {
+                const int t = grp[0].first, k = grp[0].second;
+                const float* xt = d_mixed_b_ + static_cast<size_t>(t) * m.n_embd;
+                float* d_part = d_exp_parts_b_ + (static_cast<size_t>(t) * m.n_expert_used + k) * m.n_embd;
+                if (el.gu_type == GGML_NVFP4 && m.n_embd <= 2048) {
+                    launch_nvfp4_gate_up_swiglu_sm61(d_w_gate, d_w_up, xt, d_sh_gate_, m.n_ff, m.n_embd,
+                                                     scales[0], scales[1], st);
+                } else {
+                    launch_gemv_sm61(static_cast<uint32_t>(el.gu_type), d_w_gate, xt, d_sh_gate_, m.n_ff, m.n_embd, st, scales[0]);
+                    launch_gemv_sm61(static_cast<uint32_t>(el.gu_type), d_w_up,   xt, d_sh_up_,   m.n_ff, m.n_embd, st, scales[1]);
+                    launch_swiglu_sm61(d_sh_gate_, d_sh_up_, d_sh_gate_, m.n_ff, st);
+                }
+                launch_gemv_sm61(static_cast<uint32_t>(el.d_type), d_w_down, d_sh_gate_, d_part, m.n_embd, m.n_ff, st, scales[2]);
+            } else {
+                // Pack gn input rows -> run batched NVFP4 GEMM (reads expert weights ONCE!) -> scatter outputs
+                for (int gi = 0; gi < gn; ++gi) {
+                    cudaMemcpyAsync(d_exp_x_pack_ + static_cast<size_t>(gi) * m.n_embd,
+                                    d_mixed_b_ + static_cast<size_t>(grp[gi].first) * m.n_embd,
+                                    static_cast<size_t>(m.n_embd) * sizeof(float), cudaMemcpyDeviceToDevice, st);
+                }
+                if (el.gu_type == GGML_NVFP4 && el.d_type == GGML_NVFP4) {
+                    launch_nvfp4_gate_up_swiglu_batch_sm61(d_w_gate, d_w_up, d_exp_x_pack_, d_exp_mid_pack_,
+                                                           gn, m.n_ff, m.n_embd, scales[0], scales[1], st);
+                    launch_nvfp4_batch_sm61(d_w_down, d_exp_mid_pack_, d_exp_y_pack_,
+                                            gn, m.n_embd, m.n_ff, scales[2], st);
+                } else {
+                    for (int gi = 0; gi < gn; ++gi) {
+                        const float* xgi = d_exp_x_pack_ + static_cast<size_t>(gi) * m.n_embd;
+                        float* mgi = d_exp_mid_pack_ + static_cast<size_t>(gi) * m.n_ff;
+                        float* ygi = d_exp_y_pack_ + static_cast<size_t>(gi) * m.n_embd;
+                        launch_gemv_sm61(static_cast<uint32_t>(el.gu_type), d_w_gate, xgi, mgi, m.n_ff, m.n_embd, st, scales[0]);
+                        launch_gemv_sm61(static_cast<uint32_t>(el.gu_type), d_w_up,   xgi, d_sh_up_, m.n_ff, m.n_embd, st, scales[1]);
+                        launch_swiglu_sm61(mgi, d_sh_up_, mgi, m.n_ff, st);
+                        launch_gemv_sm61(static_cast<uint32_t>(el.d_type),  d_w_down, mgi, ygi, m.n_embd, m.n_ff, st, scales[2]);
+                    }
+                }
+                for (int gi = 0; gi < gn; ++gi) {
+                    const int t = grp[gi].first, k = grp[gi].second;
+                    cudaMemcpyAsync(d_exp_parts_b_ + (static_cast<size_t>(t) * m.n_expert_used + k) * m.n_embd,
+                                    d_exp_y_pack_ + static_cast<size_t>(gi) * m.n_embd,
+                                    static_cast<size_t>(m.n_embd) * sizeof(float), cudaMemcpyDeviceToDevice, st);
+                }
+            }
+        };
+
+        // Pass 1: Launch all HIT unique experts immediately (moves them to MRU so Pass 2 won't evict them)
+        std::vector<int> miss_eids;
+        miss_eids.reserve(active_eids.size());
+        for (int eid : active_eids) {
+            const uint64_t key = (static_cast<uint64_t>(l) << 32) | static_cast<uint32_t>(eid);
+            auto it = expert_map_.find(key);
+            if (it != expert_map_.end()) {
+                expert_hits_ += by_expert[eid].size();
+                lru_list_.splice(lru_list_.begin(), lru_list_, it->second.second);
+                const ExpertSlot& sl = expert_slots_[static_cast<size_t>(it->second.first)];
+                run_expert_group(sl.d_ptr, sl.nvfp4_scales, by_expert[eid]);
+            } else {
+                miss_eids.push_back(eid);
+            }
+        }
+
+        // Pass 2 & 3: Stream MISS unique experts in chunks of kExpertStageSlots on `copy_stream_`
+        for (size_t base = 0; base < miss_eids.size(); base += kExpertStageSlots) {
+            const size_t cnt = std::min<size_t>(kExpertStageSlots, miss_eids.size() - base);
+            struct BatchMiss { int eid; uint8_t* d_blob; float scales[3]; };
+            BatchMiss bm[kExpertStageSlots];
+            for (size_t i = 0; i < cnt; ++i) {
+                const int eid = miss_eids[base + i];
+                const uint64_t key = (static_cast<uint64_t>(l) << 32) | static_cast<uint32_t>(eid);
+                expert_misses_ += 1;
+                if (by_expert[eid].size() > 1) expert_hits_ += (by_expert[eid].size() - 1);
+                int slot_id = lru_list_.back();
+                lru_list_.pop_back();
+                ExpertSlot& sl = expert_slots_[static_cast<size_t>(slot_id)];
+                if (sl.layer >= 0) {
+                    uint64_t old_key = (static_cast<uint64_t>(sl.layer) << 32) | static_cast<uint32_t>(sl.expert_id);
+                    expert_map_.erase(old_key);
+                }
+                uint8_t* stage_ptr = h_expert_stage_ + i * expert_slot_bytes_;
+                const uint64_t f_off = reader_.expert_file_offset(l, eid);
+                if (!reader_.pread_exact(f_off, stage_ptr, f_bytes, err)) return false;
+
+                sl.nvfp4_scales[0] = sl.nvfp4_scales[1] = sl.nvfp4_scales[2] = 1.0f;
+                if (el.gu_type == GGML_NVFP4 || el.d_type == GGML_NVFP4) {
+                    const uint64_t tail_off = down_off + static_cast<uint64_t>(m.n_embd) * row_bytes_for_type(el.d_type, m.n_ff);
+                    if (f_bytes >= tail_off + 12) std::memcpy(sl.nvfp4_scales, stage_ptr + tail_off, 12);
+                }
+                cudaError_t ce = cudaMemcpyAsync(sl.d_ptr, stage_ptr, f_bytes, cudaMemcpyHostToDevice, cst);
+                if (ce != cudaSuccess) {
+                    err = std::string("batch expert H2D DMA failed: ") + cudaGetErrorString(ce);
+                    return false;
+                }
+                cudaEventRecord(static_cast<cudaEvent_t>(copy_events_[i]), cst);
+                sl.layer = l;
+                sl.expert_id = eid;
+                lru_list_.push_front(slot_id);
+                expert_map_[key] = {slot_id, lru_list_.begin()};
+                bm[i].eid = eid;
+                bm[i].d_blob = sl.d_ptr;
+                bm[i].scales[0] = sl.nvfp4_scales[0];
+                bm[i].scales[1] = sl.nvfp4_scales[1];
+                bm[i].scales[2] = sl.nvfp4_scales[2];
+            }
+            for (size_t i = 0; i < cnt; ++i) {
+                cudaStreamWaitEvent(st, static_cast<cudaEvent_t>(copy_events_[i]), 0);
+                run_expert_group(bm[i].d_blob, bm[i].scales, by_expert[bm[i].eid]);
+            }
+            if (base + cnt < miss_eids.size()) {
+                cudaStreamSynchronize(cst);
+            }
+        }
+
+        for (int t = 0; t < T; ++t) {
+            launch_moe_combine_sm61(d_exp_parts_b_ + static_cast<size_t>(t) * m.n_expert_used * m.n_embd,
+                                    d_exp_wts_b_   + static_cast<size_t>(t) * 16,
+                                    d_sh_out_b_    + static_cast<size_t>(t) * m.n_embd,
+                                    d_block_out_b_ + static_cast<size_t>(t) * m.n_embd,
+                                    m.n_embd, m.n_expert_used, st);
+            launch_gr_post_sm61(d_R_b_ + static_cast<size_t>(t) * hc_dim,
+                                d_block_out_b_ + static_cast<size_t>(t) * m.n_embd,
+                                d_inject_b_ + static_cast<size_t>(t) * m.hc,
+                                d_R_b_ + static_cast<size_t>(t) * hc_dim, m.n_embd, m.hc, st);
+        }
+    }
+
+    // 3. LM Head on the last token of the batch (if requested)
+    if (compute_last_logits) {
+        const float* d_R_last = d_R_b_ + static_cast<size_t>(T - 1) * hc_dim;
+        launch_weighted_rmsnorm_sm61(d_R_last, static_cast<const float*>(output_hc_norm_.ptr),
+                                     d_xn_, m.n_embd, m.hc, m.rms_eps, true, st);
+        launch_dev_gemm(output_hc_down_, d_xn_, d_lo_, 1, m.hc_lr, hc_dim);
+        launch_gr_down_silu_sm61(d_lo_, m.hc_lr, m.hc, st);
+        launch_dev_gemm(output_hc_up_, d_lo_, d_gated_, 1, hc_dim, m.hc_lr);
+        launch_gr_pre_gated_sm61(d_xn_, d_gated_, d_mixed_, m.n_embd, m.hc, st);
+        launch_dev_gemm(output_w_, d_mixed_, d_logits_, 1, m.n_vocab, m.n_embd);
+    }
+
+    cudaError_t ce = cudaGetLastError();
+    if (ce != cudaSuccess) {
+        err = std::string("CUDA kernel error in forward_batch: ") + cudaGetErrorString(ce);
         return false;
     }
     return true;
@@ -839,13 +1406,14 @@ bool PascalQwen4Engine::generate(const std::vector<int32_t>& prompt_tokens,
         }
     };
 
-    // --- Prefill ---
+    // --- Batched Prefill (chunks of kMaxBatch = 32: batched dense GEMMs + grouped expert LRU!) ---
     auto t0 = std::chrono::steady_clock::now();
     stats.prompt_tokens = static_cast<int>(prompt_tokens.size());
-    for (int i = 0; i < stats.prompt_tokens; ++i) {
-        ensure_page_table_for(i);
-        bool want_logits = (i == stats.prompt_tokens - 1);
-        if (!forward_token(prompt_tokens[static_cast<size_t>(i)], i, page_table, want_logits, err)) {
+    ensure_page_table_for(stats.prompt_tokens - 1);
+    for (int i = 0; i < stats.prompt_tokens; i += kMaxBatch) {
+        const int chunk = std::min(kMaxBatch, stats.prompt_tokens - i);
+        const bool want_logits = (i + chunk >= stats.prompt_tokens);
+        if (!forward_batch(prompt_tokens.data() + i, i, chunk, page_table, want_logits, err)) {
             kv_cache_->release_lease(lease, now_ns());
             return false;
         }

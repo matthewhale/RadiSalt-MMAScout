@@ -77,6 +77,11 @@ public:
                        bool compute_logits,
                        std::string& err);
 
+    bool forward_batch(const int32_t* token_ids, int start_pos, int T,
+                       const std::vector<uint32_t>& page_table,
+                       bool compute_last_logits,
+                       std::string& err);
+
     // Sample next token from `d_logits_`
     int32_t sample_next(const SamplingParams& sp);
 
@@ -122,13 +127,16 @@ private:
     bool init_expert_cache(std::string& err);
     bool ensure_expert_resident(int layer, int expert_id, int stage_slot, uint8_t*& d_blob_out, float nvfp4_scales_out[3], std::string& err);
     bool prepare_ple_token(int32_t token_id, std::string& err);
+    bool prepare_ple_batch(const int32_t* token_ids, int T, std::string& err);
 
     PascalEngineConfig cfg_{};
     BasaltReader reader_;
     Qwen4Tokenizer tokenizer_;
     std::unique_ptr<SharedKvRadixCache> kv_cache_;
 
-    void* stream_ = nullptr; // cudaStream_t
+    void* stream_      = nullptr; // cudaStream_t (compute)
+    void* copy_stream_ = nullptr; // cudaStream_t (async H2D expert DMA)
+    void* copy_events_[16] = {};  // cudaEvent_t per expert stage slot
     bool loaded_  = false;
 
     // Dense weights in VRAM
@@ -193,6 +201,40 @@ private:
     float* d_exp_parts_  = nullptr; // [top_k * 2048]
     float* d_logits_     = nullptr; // [n_vocab]
     int32_t* d_argmax_   = nullptr; // [1]
+
+    // Batched Prefill / MTP Verification scratch buffers (kMaxBatch = 32, ~11 MiB total)
+    static constexpr int kMaxBatch = 32;
+    float* d_R_b_          = nullptr; // [kMaxBatch * 8192]
+    float* d_xn_b_         = nullptr; // [kMaxBatch * 8192]
+    float* d_lo_b_         = nullptr; // [kMaxBatch * 256]
+    float* d_gated_b_      = nullptr; // [kMaxBatch * 8192]
+    float* d_mixed_b_      = nullptr; // [kMaxBatch * 2048]
+    float* d_inject_b_     = nullptr; // [kMaxBatch * 4]
+    float* d_block_out_b_  = nullptr; // [kMaxBatch * 2048]
+    float* d_qkv_b_        = nullptr; // [kMaxBatch * 8192]
+    float* d_gdn_alpha_b_  = nullptr; // [kMaxBatch * 32]
+    float* d_gdn_beta_b_   = nullptr; // [kMaxBatch * 32]
+    float* d_gdn_z_b_      = nullptr; // [kMaxBatch * 4096]
+    float* d_gdn_y_b_      = nullptr; // [kMaxBatch * 4096]
+    float* d_q_full_b_     = nullptr; // [kMaxBatch * 8192]
+    float* d_k_cur_b_      = nullptr; // [kMaxBatch * 512]
+    float* d_v_cur_b_      = nullptr; // [kMaxBatch * 512]
+    float* d_attn_gated_b_ = nullptr; // [kMaxBatch * 4096]
+    float* d_ple_emb_b_    = nullptr; // [kMaxBatch * 2048]
+    float* h_ple_emb_b_pinned_ = nullptr; // pinned [kMaxBatch * 2048]
+    float* d_ple_key_b_    = nullptr; // [kMaxBatch * 8192]
+    float* d_ple_val_b_    = nullptr; // [kMaxBatch * 2048]
+    float* d_router_log_b_ = nullptr; // [kMaxBatch * 256]
+    int32_t* d_exp_ids_b_  = nullptr; // [kMaxBatch * 16]
+    float* d_exp_wts_b_    = nullptr; // [kMaxBatch * 16]
+    int32_t* h_exp_ids_b_  = nullptr; // pinned [kMaxBatch * 16]
+    float* d_sh_gate_b_    = nullptr; // [kMaxBatch * 512]
+    float* d_sh_up_b_      = nullptr; // [kMaxBatch * 512]
+    float* d_sh_out_b_     = nullptr; // [kMaxBatch * 2048]
+    float* d_exp_parts_b_  = nullptr; // [kMaxBatch * top_k * 2048]
+    float* d_exp_x_pack_   = nullptr; // [kMaxBatch * 2048]
+    float* d_exp_mid_pack_ = nullptr; // [kMaxBatch * 512]
+    float* d_exp_y_pack_   = nullptr; // [kMaxBatch * 2048]
 
     // Tier 1 VRAM Expert LRU Cache + Multi-Slot Pinned Host Staging Buffer (zero inter-expert sync!)
     static constexpr int kExpertStageSlots = 16;

@@ -43,6 +43,64 @@ void launch_gemv_row_fp8_sm61(
     int K,
     cudaStream_t stream = nullptr);
 
+// Fused NVFP4 Gate + Up + SwiGLU GEMV (caches x in shared memory, 1 launch instead of 3)
+void launch_nvfp4_gate_up_swiglu_sm61(
+    const uint8_t* W_gate,
+    const uint8_t* W_up,
+    const float* x,
+    float* y_out,
+    int M,
+    int K,
+    float scale_gate,
+    float scale_up,
+    cudaStream_t stream = nullptr);
+
+// Batched Per-Row INT8 + FP32 Scale GEMM using sm_61 __dp4a: Y[b, M] = W[M, K] * X[b, K]
+void launch_gemm_row_i8_batch_sm61(
+    const int8_t* codes,
+    const float* scales,
+    const float* X,
+    float* Y,
+    int B,
+    int M,
+    int K,
+    cudaStream_t stream = nullptr);
+
+// Batched Per-Row FP8 E4M3FN GEMM: Y[b, M] = W[M, K] * X[b, K]
+void launch_gemm_row_fp8_batch_sm61(
+    const uint8_t* codes,
+    const uint16_t* scales_bf16,
+    const float* X,
+    float* Y,
+    int B,
+    int M,
+    int K,
+    cudaStream_t stream = nullptr);
+
+// Batched NVFP4 Gate+Up+SwiGLU for n_tok tokens sharing one expert (reads W_gate/W_up ONCE per sub-batch)
+void launch_nvfp4_gate_up_swiglu_batch_sm61(
+    const uint8_t* W_gate,
+    const uint8_t* W_up,
+    const float* X_packed,
+    float* Y_mid,
+    int B,
+    int M,
+    int K,
+    float scale_gate,
+    float scale_up,
+    cudaStream_t stream = nullptr);
+
+// Batched NVFP4 Down projection for n_tok tokens sharing one expert (reads W_down ONCE per sub-batch)
+void launch_nvfp4_batch_sm61(
+    const uint8_t* W,
+    const float* X_packed,
+    float* Y_packed,
+    int B,
+    int M,
+    int K,
+    float tensor_scale,
+    cudaStream_t stream = nullptr);
+
 // Embedding row gather + 4-stream HC broadcast: R[c * n_embd + d] = emb[tok, d]
 void launch_embed_broadcast_sm61(
     uint32_t type_id,

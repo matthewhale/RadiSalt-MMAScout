@@ -326,6 +326,56 @@ __global__ void gemv_iq4_xs_kernel(const uint8_t* __restrict__ W, const float* _
     if (lane == 0) y[row] = acc;
 }
 
+// --- Fused NVFP4 Gate + Up + SwiGLU GEMV (caches x in shared memory, 1 launch instead of 3!) ---
+__global__ void gemv_nvfp4_gate_up_swiglu_kernel(const uint8_t* __restrict__ W_gate,
+                                                 const uint8_t* __restrict__ W_up,
+                                                 const float* __restrict__ x,
+                                                 float* __restrict__ y_out,
+                                                 int M, int K,
+                                                 float scale_gate, float scale_up) {
+    __shared__ float sLut[16];
+    __shared__ float sx[2048]; // K == 2048 for Qwen4 experts
+    if (threadIdx.x < 16) sLut[threadIdx.x] = kNvfp4Lut[threadIdx.x];
+    for (int i = threadIdx.x; i < K; i += blockDim.x) {
+        sx[i] = x[i];
+    }
+    __syncthreads();
+
+    const int row  = (blockIdx.x * blockDim.x + threadIdx.x) >> 5;
+    const int lane = threadIdx.x & 31;
+    if (row >= M) return;
+    const int n_blk = K >> 6;
+    const size_t row_off = static_cast<size_t>(row) * n_blk * 36;
+    const uint8_t* wg = W_gate + row_off;
+    const uint8_t* wu = W_up   + row_off;
+    const int s = lane >> 3;
+    const int j = lane & 7;
+    float acc_g = 0.0f;
+    float acc_u = 0.0f;
+    for (int b = 0; b < n_blk; ++b) {
+        const uint8_t* bg = wg + b * 36;
+        const uint8_t* bu = wu + b * 36;
+        const float sg = ue4m3_to_f32_half(__ldg(bg + s));
+        const float su = ue4m3_to_f32_half(__ldg(bu + s));
+        const uint8_t qg = __ldg(bg + 4 + lane);
+        const uint8_t qu = __ldg(bu + 4 + lane);
+        const int xbase = (b << 6) + (s << 4);
+        const float x0 = sx[xbase + j];
+        const float x1 = sx[xbase + j + 8];
+        acc_g = fmaf(sLut[qg & 0x0Fu] * sg, x0, acc_g);
+        acc_g = fmaf(sLut[qg >> 4]    * sg, x1, acc_g);
+        acc_u = fmaf(sLut[qu & 0x0Fu] * su, x0, acc_u);
+        acc_u = fmaf(sLut[qu >> 4]    * su, x1, acc_u);
+    }
+    acc_g = warp_sum_down(acc_g);
+    acc_u = warp_sum_down(acc_u);
+    if (lane == 0) {
+        const float g = acc_g * scale_gate;
+        const float u = acc_u * scale_up;
+        y_out[row] = (g / (1.0f + expf(-g))) * u;
+    }
+}
+
 // --- NVFP4 GEMV (64 elems per 36-byte GGML/Basalt block: uint8 d[4] + uint8 qs[32]) ---
 __global__ void gemv_nvfp4_blk_kernel(const uint8_t* __restrict__ W, const float* __restrict__ x,
                                       float* __restrict__ y, int M, int K, float tensor_scale) {
@@ -354,8 +404,63 @@ __global__ void gemv_nvfp4_blk_kernel(const uint8_t* __restrict__ W, const float
 }
 
 // --- Per-Row INT8 + FP32 Scale GEMV using native sm_61 __dp4a (head_i8 & dense_i8) ---
-// Layout: codes[M][K] row-major int8_t, scales[M] fp32.
-// Each warp processes 1 output row in 128-element tiles (4 elements/lane -> 1 __dp4a/lane/tile).
+// Fast path (K <= 8192, K % 128 == 0): cooperatively quantize x ONCE per block into shared memory,
+// then each warp processes 2 rows with pure __dp4a inner loops (zero redundant x quantizations!).
+__global__ void gemv_row_i8_dp4a_fast_kernel(const int8_t* __restrict__ codes,
+                                             const float* __restrict__ scales,
+                                             const float* __restrict__ x,
+                                             float* __restrict__ y,
+                                             int M, int K) {
+    __shared__ int32_t sxq[2048]; // up to K=8192 (8192 bytes)
+    __shared__ float   ssx[64];   // up to 64 tiles of 128
+
+    const int warp_id = threadIdx.x >> 5;
+    const int lane    = threadIdx.x & 31;
+    const int n_tiles = K >> 7; // K / 128
+
+    // Cooperative quantization of x into shared memory (8 warps across tiles)
+    for (int t = warp_id; t < n_tiles; t += 8) {
+        const int col = (t << 7) + (lane << 2);
+        const float4 xv = *reinterpret_cast<const float4*>(x + col);
+        const float local_amax = fmaxf(fmaxf(fabsf(xv.x), fabsf(xv.y)), fmaxf(fabsf(xv.z), fabsf(xv.w)));
+        const float tile_amax  = warp_max(local_amax);
+        int32_t xq = 0;
+        float sx = 0.0f;
+        if (tile_amax > 0.0f) {
+            const float inv_sx = 127.0f / tile_amax;
+            sx = tile_amax * (1.0f / 127.0f);
+            const int q0 = max(-127, min(127, __float2int_rn(xv.x * inv_sx)));
+            const int q1 = max(-127, min(127, __float2int_rn(xv.y * inv_sx)));
+            const int q2 = max(-127, min(127, __float2int_rn(xv.z * inv_sx)));
+            const int q3 = max(-127, min(127, __float2int_rn(xv.w * inv_sx)));
+            xq = (q0 & 0xFF) | ((q1 & 0xFF) << 8) | ((q2 & 0xFF) << 16) | ((q3 & 0xFF) << 24);
+        }
+        sxq[(t << 5) + lane] = xq;
+        if (lane == 0) ssx[t] = sx;
+    }
+    __syncthreads();
+
+    // Each warp computes 2 output rows using cached sxq/ssx
+    const int base_row = (blockIdx.x * 8 + warp_id) * 2;
+    #pragma unroll
+    for (int r_off = 0; r_off < 2; ++r_off) {
+        const int row = base_row + r_off;
+        if (row >= M) return;
+        const int32_t* wr4 = reinterpret_cast<const int32_t*>(codes + static_cast<size_t>(row) * K);
+        float acc = 0.0f;
+        for (int t = 0; t < n_tiles; ++t) {
+            const int idx = (t << 5) + lane;
+            const int32_t wq = __ldg(wr4 + idx);
+            const int32_t xq = sxq[idx];
+            const int32_t idot = __dp4a(wq, xq, 0);
+            acc = fmaf(ssx[t], static_cast<float>(idot), acc);
+        }
+        acc = warp_sum_down(acc);
+        if (lane == 0) y[row] = acc * scales[row];
+    }
+}
+
+// General fallback for any K
 __global__ void gemv_row_i8_dp4a_kernel(const int8_t* __restrict__ codes,
                                         const float* __restrict__ scales,
                                         const float* __restrict__ x,
@@ -1125,8 +1230,14 @@ void launch_gemv_row_i8_sm61(const int8_t* codes, const float* scales, const flo
                              int M, int K, cudaStream_t stream) {
     constexpr int kWarpsPerBlock = 8;
     const int threads = kWarpsPerBlock * 32;
-    const int blocks  = (M + kWarpsPerBlock - 1) / kWarpsPerBlock;
-    gemv_row_i8_dp4a_kernel<<<blocks, threads, 0, stream>>>(codes, scales, x, y, M, K);
+    if (K <= 8192 && (K & 127) == 0) {
+        const int rows_per_block = kWarpsPerBlock * 2;
+        const int blocks = (M + rows_per_block - 1) / rows_per_block;
+        gemv_row_i8_dp4a_fast_kernel<<<blocks, threads, 0, stream>>>(codes, scales, x, y, M, K);
+    } else {
+        const int blocks = (M + kWarpsPerBlock - 1) / kWarpsPerBlock;
+        gemv_row_i8_dp4a_kernel<<<blocks, threads, 0, stream>>>(codes, scales, x, y, M, K);
+    }
 }
 
 void launch_gemv_row_fp8_sm61(const uint8_t* codes, const uint16_t* scales_bf16, const float* x, float* y,
@@ -1135,6 +1246,328 @@ void launch_gemv_row_fp8_sm61(const uint8_t* codes, const uint16_t* scales_bf16,
     const int threads = kWarpsPerBlock * 32;
     const int blocks  = (M + kWarpsPerBlock - 1) / kWarpsPerBlock;
     gemv_row_fp8_e4m3_kernel<<<blocks, threads, 0, stream>>>(codes, scales_bf16, x, y, M, K);
+}
+
+void launch_nvfp4_gate_up_swiglu_sm61(const uint8_t* W_gate, const uint8_t* W_up,
+                                      const float* x, float* y_out, int M, int K,
+                                      float scale_gate, float scale_up, cudaStream_t stream) {
+    constexpr int kWarpsPerBlock = 8;
+    const int threads = kWarpsPerBlock * 32;
+    const int blocks  = (M + kWarpsPerBlock - 1) / kWarpsPerBlock;
+    gemv_nvfp4_gate_up_swiglu_kernel<<<blocks, threads, 0, stream>>>(
+        W_gate, W_up, x, y_out, M, K, scale_gate, scale_up);
+}
+
+// ============================================================================
+// Batched sm_61 GEMM kernels for Prefill & MTP Verification (reads W ONCE per sub-batch!)
+// ============================================================================
+template <int SUB_B>
+__global__ void gemm_row_i8_dp4a_subbatch_kernel(const int8_t* __restrict__ codes,
+                                                 const float* __restrict__ scales,
+                                                 const float* __restrict__ X,
+                                                 float* __restrict__ Y,
+                                                 int b_count, int M, int K) {
+    // Dynamic shared memory layout:
+    //   int32_t sxq[SUB_B * (K / 4)]
+    //   float   ssx[SUB_B * (K / 128)]
+    extern __shared__ uint8_t smem[];
+    const int n_tiles = K >> 7;
+    const int k4      = K >> 2;
+    int32_t* sxq = reinterpret_cast<int32_t*>(smem);
+    float*   ssx = reinterpret_cast<float*>(sxq + SUB_B * k4);
+
+    const int warp_id = threadIdx.x >> 5;
+    const int lane    = threadIdx.x & 31;
+
+    // Cooperatively quantize all b_count input vectors into shared memory
+    const int total_tiles = b_count * n_tiles;
+    for (int bt = warp_id; bt < total_tiles; bt += 8) {
+        const int b   = bt / n_tiles;
+        const int t   = bt - b * n_tiles;
+        const int col = (t << 7) + (lane << 2);
+        const float4 xv = *reinterpret_cast<const float4*>(X + static_cast<size_t>(b) * K + col);
+        const float local_amax = fmaxf(fmaxf(fabsf(xv.x), fabsf(xv.y)), fmaxf(fabsf(xv.z), fabsf(xv.w)));
+        const float tile_amax  = warp_max(local_amax);
+        int32_t xq = 0;
+        float sx = 0.0f;
+        if (tile_amax > 0.0f) {
+            const float inv_sx = 127.0f / tile_amax;
+            sx = tile_amax * (1.0f / 127.0f);
+            const int q0 = max(-127, min(127, __float2int_rn(xv.x * inv_sx)));
+            const int q1 = max(-127, min(127, __float2int_rn(xv.y * inv_sx)));
+            const int q2 = max(-127, min(127, __float2int_rn(xv.z * inv_sx)));
+            const int q3 = max(-127, min(127, __float2int_rn(xv.w * inv_sx)));
+            xq = (q0 & 0xFF) | ((q1 & 0xFF) << 8) | ((q2 & 0xFF) << 16) | ((q3 & 0xFF) << 24);
+        }
+        sxq[b * k4 + (t << 5) + lane] = xq;
+        if (lane == 0) ssx[b * n_tiles + t] = sx;
+    }
+    __syncthreads();
+
+    // Each warp computes 1 output row across ALL b_count tokens, reading W[row] ONCE!
+    const int row = blockIdx.x * 8 + warp_id;
+    if (row >= M) return;
+    const int32_t* wr4 = reinterpret_cast<const int32_t*>(codes + static_cast<size_t>(row) * K);
+    float acc[SUB_B];
+    #pragma unroll
+    for (int b = 0; b < SUB_B; ++b) acc[b] = 0.0f;
+
+    for (int t = 0; t < n_tiles; ++t) {
+        const int idx = (t << 5) + lane;
+        const int32_t wq = __ldg(wr4 + idx);
+        #pragma unroll
+        for (int b = 0; b < SUB_B; ++b) {
+            if (b < b_count) {
+                const int32_t idot = __dp4a(wq, sxq[b * k4 + idx], 0);
+                acc[b] = fmaf(ssx[b * n_tiles + t], static_cast<float>(idot), acc[b]);
+            }
+        }
+    }
+    const float sc = scales[row];
+    #pragma unroll
+    for (int b = 0; b < SUB_B; ++b) {
+        if (b < b_count) {
+            float v = warp_sum_down(acc[b]);
+            if (lane == 0) Y[static_cast<size_t>(b) * M + row] = v * sc;
+        }
+    }
+}
+
+void launch_gemm_row_i8_batch_sm61(const int8_t* codes, const float* scales,
+                                   const float* X, float* Y, int B, int M, int K,
+                                   cudaStream_t stream) {
+    if (B <= 1 || (K & 127) != 0 || K > 8192) {
+        for (int b = 0; b < B; ++b) {
+            launch_gemv_row_i8_sm61(codes, scales, X + static_cast<size_t>(b) * K,
+                                    Y + static_cast<size_t>(b) * M, M, K, stream);
+        }
+        return;
+    }
+    constexpr int kWarpsPerBlock = 8;
+    const int threads = kWarpsPerBlock * 32;
+    const int blocks  = (M + kWarpsPerBlock - 1) / kWarpsPerBlock;
+    // Choose sub-batch size so shared memory stays <= 16 KiB (high occupancy on sm_61)
+    const int max_sub = (K <= 2048) ? 8 : (K <= 4096 ? 4 : 2);
+    for (int b0 = 0; b0 < B; b0 += max_sub) {
+        const int bc = (b0 + max_sub <= B) ? max_sub : (B - b0);
+        const float* Xsub = X + static_cast<size_t>(b0) * K;
+        float* Ysub       = Y + static_cast<size_t>(b0) * M;
+        const size_t n_tiles = static_cast<size_t>(K >> 7);
+        if (max_sub == 8 && bc > 4) {
+            const size_t sm = 8 * (static_cast<size_t>(K) + n_tiles * sizeof(float));
+            gemm_row_i8_dp4a_subbatch_kernel<8><<<blocks, threads, sm, stream>>>(codes, scales, Xsub, Ysub, bc, M, K);
+        } else if (bc > 2) {
+            const size_t sm = 4 * (static_cast<size_t>(K) + n_tiles * sizeof(float));
+            gemm_row_i8_dp4a_subbatch_kernel<4><<<blocks, threads, sm, stream>>>(codes, scales, Xsub, Ysub, bc, M, K);
+        } else {
+            const size_t sm = 2 * (static_cast<size_t>(K) + n_tiles * sizeof(float));
+            gemm_row_i8_dp4a_subbatch_kernel<2><<<blocks, threads, sm, stream>>>(codes, scales, Xsub, Ysub, bc, M, K);
+        }
+    }
+}
+
+template <int SUB_B>
+__global__ void gemm_row_fp8_e4m3_subbatch_kernel(const uint8_t* __restrict__ codes,
+                                                  const uint16_t* __restrict__ scales_bf16,
+                                                  const float* __restrict__ X,
+                                                  float* __restrict__ Y,
+                                                  int b_count, int M, int K) {
+    const int row  = (blockIdx.x * blockDim.x + threadIdx.x) >> 5;
+    const int lane = threadIdx.x & 31;
+    if (row >= M) return;
+
+    const uint32_t* wr4 = reinterpret_cast<const uint32_t*>(codes + static_cast<size_t>(row) * K);
+    const int k4 = K >> 2;
+    float acc[SUB_B];
+    #pragma unroll
+    for (int b = 0; b < SUB_B; ++b) acc[b] = 0.0f;
+
+    for (int i = lane; i < k4; i += 32) {
+        const uint32_t pk = __ldg(wr4 + i);
+        const float w0 = e4m3fn_to_f32(static_cast<uint8_t>((pk >>  0) & 0xFFu));
+        const float w1 = e4m3fn_to_f32(static_cast<uint8_t>((pk >>  8) & 0xFFu));
+        const float w2 = e4m3fn_to_f32(static_cast<uint8_t>((pk >> 16) & 0xFFu));
+        const float w3 = e4m3fn_to_f32(static_cast<uint8_t>((pk >> 24) & 0xFFu));
+        #pragma unroll
+        for (int b = 0; b < SUB_B; ++b) {
+            if (b < b_count) {
+                const float4 xv = reinterpret_cast<const float4*>(X + static_cast<size_t>(b) * K)[i];
+                acc[b] = fmaf(w0, xv.x, acc[b]);
+                acc[b] = fmaf(w1, xv.y, acc[b]);
+                acc[b] = fmaf(w2, xv.z, acc[b]);
+                acc[b] = fmaf(w3, xv.w, acc[b]);
+            }
+        }
+    }
+    const float sc = bf16_to_f32(scales_bf16[row]);
+    #pragma unroll
+    for (int b = 0; b < SUB_B; ++b) {
+        if (b < b_count) {
+            float v = warp_sum_down(acc[b]);
+            if (lane == 0) Y[static_cast<size_t>(b) * M + row] = v * sc;
+        }
+    }
+}
+
+void launch_gemm_row_fp8_batch_sm61(const uint8_t* codes, const uint16_t* scales_bf16,
+                                    const float* X, float* Y, int B, int M, int K,
+                                    cudaStream_t stream) {
+    if (B <= 1) {
+        launch_gemv_row_fp8_sm61(codes, scales_bf16, X, Y, M, K, stream);
+        return;
+    }
+    constexpr int kWarpsPerBlock = 8;
+    const int threads = kWarpsPerBlock * 32;
+    const int blocks  = (M + kWarpsPerBlock - 1) / kWarpsPerBlock;
+    for (int b0 = 0; b0 < B; b0 += 4) {
+        const int bc = (b0 + 4 <= B) ? 4 : (B - b0);
+        gemm_row_fp8_e4m3_subbatch_kernel<4><<<blocks, threads, 0, stream>>>(
+            codes, scales_bf16, X + static_cast<size_t>(b0) * K,
+            Y + static_cast<size_t>(b0) * M, bc, M, K);
+    }
+}
+
+template <int SUB_B>
+__global__ void gemm_nvfp4_gate_up_swiglu_subbatch_kernel(const uint8_t* __restrict__ W_gate,
+                                                          const uint8_t* __restrict__ W_up,
+                                                          const float* __restrict__ X,
+                                                          float* __restrict__ Y_mid,
+                                                          int b_count, int M, int K,
+                                                          float scale_gate, float scale_up) {
+    __shared__ float sLut[16];
+    if (threadIdx.x < 16) sLut[threadIdx.x] = kNvfp4Lut[threadIdx.x];
+    __syncthreads();
+
+    const int row  = (blockIdx.x * blockDim.x + threadIdx.x) >> 5;
+    const int lane = threadIdx.x & 31;
+    if (row >= M) return;
+    const int n_blk = K >> 6;
+    const size_t row_off = static_cast<size_t>(row) * n_blk * 36;
+    const uint8_t* wg = W_gate + row_off;
+    const uint8_t* wu = W_up   + row_off;
+    const int s = lane >> 3;
+    const int j = lane & 7;
+    float acc_g[SUB_B], acc_u[SUB_B];
+    #pragma unroll
+    for (int b = 0; b < SUB_B; ++b) { acc_g[b] = 0.0f; acc_u[b] = 0.0f; }
+
+    for (int blk = 0; blk < n_blk; ++blk) {
+        const uint8_t* bg = wg + blk * 36;
+        const uint8_t* bu = wu + blk * 36;
+        const float sg = ue4m3_to_f32_half(__ldg(bg + s));
+        const float su = ue4m3_to_f32_half(__ldg(bu + s));
+        const uint8_t qg = __ldg(bg + 4 + lane);
+        const uint8_t qu = __ldg(bu + 4 + lane);
+        const float wg0 = sLut[qg & 0x0Fu] * sg;
+        const float wg1 = sLut[qg >> 4]    * sg;
+        const float wu0 = sLut[qu & 0x0Fu] * su;
+        const float wu1 = sLut[qu >> 4]    * su;
+        const int xbase = (blk << 6) + (s << 4) + j;
+        #pragma unroll
+        for (int b = 0; b < SUB_B; ++b) {
+            if (b < b_count) {
+                const float* xb = X + static_cast<size_t>(b) * K + xbase;
+                const float x0 = __ldg(xb);
+                const float x1 = __ldg(xb + 8);
+                acc_g[b] = fmaf(wg0, x0, acc_g[b]);
+                acc_g[b] = fmaf(wg1, x1, acc_g[b]);
+                acc_u[b] = fmaf(wu0, x0, acc_u[b]);
+                acc_u[b] = fmaf(wu1, x1, acc_u[b]);
+            }
+        }
+    }
+    #pragma unroll
+    for (int b = 0; b < SUB_B; ++b) {
+        if (b < b_count) {
+            float vg = warp_sum_down(acc_g[b]);
+            float vu = warp_sum_down(acc_u[b]);
+            if (lane == 0) {
+                const float g = vg * scale_gate;
+                const float u = vu * scale_up;
+                Y_mid[static_cast<size_t>(b) * M + row] = (g / (1.0f + expf(-g))) * u;
+            }
+        }
+    }
+}
+
+void launch_nvfp4_gate_up_swiglu_batch_sm61(const uint8_t* W_gate, const uint8_t* W_up,
+                                            const float* X_packed, float* Y_mid, int B, int M, int K,
+                                            float scale_gate, float scale_up, cudaStream_t stream) {
+    if (B <= 1) {
+        launch_nvfp4_gate_up_swiglu_sm61(W_gate, W_up, X_packed, Y_mid, M, K, scale_gate, scale_up, stream);
+        return;
+    }
+    constexpr int kWarpsPerBlock = 8;
+    const int threads = kWarpsPerBlock * 32;
+    const int blocks  = (M + kWarpsPerBlock - 1) / kWarpsPerBlock;
+    for (int b0 = 0; b0 < B; b0 += 4) {
+        const int bc = (b0 + 4 <= B) ? 4 : (B - b0);
+        gemm_nvfp4_gate_up_swiglu_subbatch_kernel<4><<<blocks, threads, 0, stream>>>(
+            W_gate, W_up, X_packed + static_cast<size_t>(b0) * K,
+            Y_mid + static_cast<size_t>(b0) * M, bc, M, K, scale_gate, scale_up);
+    }
+}
+
+template <int SUB_B>
+__global__ void gemm_nvfp4_subbatch_kernel(const uint8_t* __restrict__ W,
+                                           const float* __restrict__ X,
+                                           float* __restrict__ Y,
+                                           int b_count, int M, int K, float tensor_scale) {
+    __shared__ float sLut[16];
+    if (threadIdx.x < 16) sLut[threadIdx.x] = kNvfp4Lut[threadIdx.x];
+    __syncthreads();
+
+    const int row  = (blockIdx.x * blockDim.x + threadIdx.x) >> 5;
+    const int lane = threadIdx.x & 31;
+    if (row >= M) return;
+    const int n_blk = K >> 6;
+    const uint8_t* wr = W + static_cast<size_t>(row) * n_blk * 36;
+    const int s = lane >> 3;
+    const int j = lane & 7;
+    float acc[SUB_B];
+    #pragma unroll
+    for (int b = 0; b < SUB_B; ++b) acc[b] = 0.0f;
+
+    for (int blk = 0; blk < n_blk; ++blk) {
+        const uint8_t* bp = wr + blk * 36;
+        const float sc = ue4m3_to_f32_half(__ldg(bp + s));
+        const uint8_t qv = __ldg(bp + 4 + lane);
+        const float w0 = sLut[qv & 0x0Fu] * sc;
+        const float w1 = sLut[qv >> 4]    * sc;
+        const int xbase = (blk << 6) + (s << 4) + j;
+        #pragma unroll
+        for (int b = 0; b < SUB_B; ++b) {
+            if (b < b_count) {
+                const float* xb = X + static_cast<size_t>(b) * K + xbase;
+                acc[b] = fmaf(w0, __ldg(xb),     acc[b]);
+                acc[b] = fmaf(w1, __ldg(xb + 8), acc[b]);
+            }
+        }
+    }
+    #pragma unroll
+    for (int b = 0; b < SUB_B; ++b) {
+        if (b < b_count) {
+            float v = warp_sum_down(acc[b]);
+            if (lane == 0) Y[static_cast<size_t>(b) * M + row] = v * tensor_scale;
+        }
+    }
+}
+
+void launch_nvfp4_batch_sm61(const uint8_t* W, const float* X_packed, float* Y_packed,
+                             int B, int M, int K, float tensor_scale, cudaStream_t stream) {
+    if (B <= 1) {
+        launch_gemv_sm61(GGML_NVFP4, W, X_packed, Y_packed, M, K, stream, tensor_scale);
+        return;
+    }
+    constexpr int kWarpsPerBlock = 8;
+    const int threads = kWarpsPerBlock * 32;
+    const int blocks  = (M + kWarpsPerBlock - 1) / kWarpsPerBlock;
+    for (int b0 = 0; b0 < B; b0 += 4) {
+        const int bc = (b0 + 4 <= B) ? 4 : (B - b0);
+        gemm_nvfp4_subbatch_kernel<4><<<blocks, threads, 0, stream>>>(
+            W, X_packed + static_cast<size_t>(b0) * K,
+            Y_packed + static_cast<size_t>(b0) * M, bc, M, K, tensor_scale);
+    }
 }
 
 void launch_embed_broadcast_sm61(uint32_t type_id, const void* emb_table, int token_id,

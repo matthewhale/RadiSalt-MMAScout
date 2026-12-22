@@ -132,6 +132,8 @@ private:
     std::string path_;
     uint64_t file_bytes_ = 0;
     void* file_handle_   = nullptr; // Windows HANDLE or FILE*
+    void* map_handle_    = nullptr; // Windows FileMapping HANDLE
+    const uint8_t* mapped_base_ = nullptr; // MapViewOfFile / mmap base pointer
 
     std::vector<BasaltSection> sections_;
     std::unordered_map<std::string, size_t> section_map_;
