@@ -251,8 +251,21 @@ def get_server_status() -> dict:
         }
 
 
+def find_basalt_engine() -> tuple[str | None, str | None]:
+    """Locate basalt.exe + its serve root (supports both stock .basalt quants and MMAScout bookend packs)."""
+    candidates = [
+        (Path(r"E:\Projects\InferenceWork\basalt-latest\bin\basalt.exe"), Path(r"E:\Projects\InferenceWork\basalt-latest")),
+        (REPO_ROOT / "engines" / "cuda" / "basalt.exe", REPO_ROOT / "engines" / "cuda"),
+    ]
+    for exe_p, root_p in candidates:
+        if exe_p.exists():
+            return str(exe_p), str(root_p)
+    w = shutil.which("basalt") or shutil.which("basalt.exe")
+    return (w, str(Path(w).parent.parent)) if w else (None, None)
+
+
 def start_local_server(model_path: str, port: int = 8095, ctx: int = 32768, slots: int = 4, open_browser: bool = True) -> dict:
-    """Start llama-server for any local .gguf (auto-installing llama-server CUDA 12.4 on Windows if missing)."""
+    """Start RadiSalt CUDA (for .basalt) or llama-server (for .gguf) on any stock OR MMAScout bookend model."""
     mp = Path(model_path)
     if not mp.exists():
         return {"ok": False, "error": f"Model file not found: {model_path}"}
@@ -263,6 +276,7 @@ def start_local_server(model_path: str, port: int = 8095, ctx: int = 32768, slot
         if cand1.exists():
             mp = cand1
 
+    is_basalt = mp.suffix.lower() == ".basalt"
     stop_local_server()
     with _SRV_LOCK:
         _SRV_STATE["status"] = "starting"
@@ -270,11 +284,62 @@ def start_local_server(model_path: str, port: int = 8095, ctx: int = 32768, slot
         _SRV_STATE["model_name"] = mp.name
         _SRV_STATE["port"] = int(port)
         _SRV_STATE["url"] = f"http://127.0.0.1:{int(port)}"
-        _SRV_STATE["lines"] = [f"Preparing to launch {mp.name} on http://127.0.0.1:{int(port)} ..."]
+        mode_txt = "MMAScout Bookends" if _has_mmascout_bookends(mp.stem) else "Stock Quant (Engine Only)"
+        eng_txt = "RadiSalt CUDA (basalt)" if is_basalt else "llama.cpp (CUDA)"
+        _SRV_STATE["lines"] = [f"Preparing to launch {mp.stem} [{eng_txt} · {mode_txt}] on http://127.0.0.1:{int(port)} ..."]
         _SRV_STATE["error"] = ""
 
     def _runner():
         try:
+            if is_basalt:
+                b_exe, b_root = find_basalt_engine()
+                if not b_exe:
+                    raise RuntimeError("basalt.exe not found. Install RadiSalt CUDA or place basalt.exe on PATH.")
+                low = mp.name.lower()
+                kv_fmt = "nvfp4" if "qwen4" in low else "int8"
+                eff_slots = int(slots)
+                eff_ctx = int(ctx)
+                alias = mp.stem
+                cfg_obj = {
+                    "version": 2,
+                    "server": {"host": "127.0.0.1", "port": int(port)},
+                    "engine": {"gpu": 0, "vision": "off", "vram-reserve-mib": 350, "ram-reserve-mib": 0},
+                    "models": [{"model": str(mp), "alias": alias, "max-context": eff_ctx, "max-running": eff_slots, "kv": kv_fmt}],
+                }
+                cfg_file = Path(tempfile.gettempdir()) / f"mmascout_basalt_{int(port)}.json"
+                cfg_file.write_text(json.dumps(cfg_obj, indent=2), encoding="utf-8")
+                with _METRICS_LOCK:
+                    _ENGINE_METRICS["ctx"] = eff_ctx
+                    _ENGINE_METRICS["slots"] = eff_slots
+                cmd = [sys.executable, "-m", "serve.server", "--engine-bin", b_exe, "--config", str(cfg_file)]
+                _srv_log(f"Launching RadiSalt CUDA: {' '.join(cmd)}")
+                proc = subprocess.Popen(
+                    cmd,
+                    cwd=b_root,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.STDOUT,
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                )
+                with _SRV_LOCK:
+                    _SRV_STATE["proc"] = proc
+                for line in proc.stdout:  # type: ignore[union-attr]
+                    s = line.rstrip()
+                    if s:
+                        _srv_log(s)
+                        if "loaded" in s.lower() or "uvicorn running" in s.lower():
+                            with _SRV_LOCK:
+                                if _SRV_STATE["status"] == "starting":
+                                    _SRV_STATE["status"] = "running"
+                rc = proc.wait()
+                with _SRV_LOCK:
+                    if _SRV_STATE["proc"] is proc:
+                        _SRV_STATE["status"] = "stopped" if rc == 0 else "error"
+                        if rc != 0:
+                            _SRV_STATE["error"] = f"RadiSalt CUDA exited with code {rc}"
+                return
+
             exe = find_llama_server()
             if not exe:
                 if os.name == "nt":
@@ -715,6 +780,22 @@ _LOCAL_SHARD_RE = re.compile(
 )
 
 
+_BOOKEND_NAME_RE = re.compile(
+    r"(?:mmascout|bookend|[-_](?:1|2|3|4)l(?:[-_.]|$)|[-_]mx8(?:[-_.]|$)|[-_]mxfp4[-_](?:1|2|3|4)l|[-_]nvfp4[-_]mx8|[-_]df2(?:[-_.]|$))",
+    re.IGNORECASE,
+)
+
+
+def _has_mmascout_bookends(name: str) -> bool:
+    # Stock NVFP4-MMAScout / DF2 / Bookend / 1L..4L / MX8 spliced packs
+    low = name.lower()
+    if "mmascout" in low and ("2l" in low or "1l" in low or "3l" in low or "4l" in low or "mx8" in low or "bookend" in low or "df2" in low):
+        return True
+    if "mmascout" in low and ("nvfp4" in low or "mxfp4" in low) and "ud-iq" not in low:
+        return False  # Pure stock quant repackaged for RadiSalt engine (no mixed bookends)
+    return bool(_BOOKEND_NAME_RE.search(name))
+
+
 def _engine_for_format(fmt: str, hw: dict) -> str:
     if fmt == "basalt":
         return "RadiSalt CUDA (basalt)"
@@ -770,11 +851,14 @@ def scan_local_models(extra_dirs: list[str] | None = None, max_results: int = 25
 
         g = groups.get(gkey)
         if g is None:
+            has_bk = _has_mmascout_bookends(clean_name)
             g = {
                 "name": clean_name,
                 "path": str(path),
                 "format": fmt,
                 "engine": _engine_for_format(fmt, hw),
+                "has_bookends": has_bk,
+                "mode_label": "MMAScout Bookends" if has_bk else "Stock Quant (Engine Only)",
                 "compatible": fmt in supported,
                 "source": source,
                 "size_bytes": size_bytes,
@@ -1652,16 +1736,16 @@ function renderLocalModels() {
   grid.innerHTML = items.map((m, idx) => `
     <div class="card">
       <div class="row" style="justify-content:space-between; align-items:center; gap:6px;">
-        <div>
+        <div style="display:flex; flex-wrap:wrap; gap:4px;">
           <span class="pill ${m.format === 'basalt' ? 'acc' : (m.format === 'gguf' ? 'ok' : 'warn')}">${esc(m.engine || m.format.toUpperCase())}</span>
+          <span class="pill" style="${m.has_bookends ? 'color:#3fb950; border-color:#238636;' : 'color:#8b949e; border-color:#30363d;'}">${esc(m.mode_label || (m.has_bookends ? 'MMAScout Bookends' : 'Stock Quant (Engine Only)'))}</span>
         </div>
         <span class="meta">${m.size_gib} GiB${m.shards > 1 ? ` · ${m.shards} shards` : ''}</span>
       </div>
       <h3 style="word-break:break-word; margin-top:6px;">${esc(m.name)}</h3>
       <div class="row" style="margin-top:auto; padding-top:8px; gap:6px;">
-        ${m.format === 'gguf' ? `<button class="btn" style="flex:1; min-width:95px; padding:6px 10px; background:#238636;" onclick="serveLocal(${idx})">Serve &amp; Chat</button>` : ''}
-        ${m.format !== 'safetensors' ? `<button class="btn" style="flex:1; min-width:90px; padding:6px 10px;" onclick="pickLocal(${idx}, 'base')">Use as Base</button>` : ''}
-        <button class="btn sec" style="flex:1; min-width:90px; padding:6px 10px;" onclick="pickLocal(${idx}, 'donor')">Use as Donor</button>
+        ${(m.format === 'gguf' || m.format === 'basalt') ? `<button class="btn" style="flex:1; min-width:95px; padding:6px 10px; background:#238636;" onclick="serveLocal(${idx})">Serve &amp; Chat</button>` : ''}
+        ${!m.has_bookends && m.format !== 'safetensors' ? `<button class="btn sec" style="flex:1; min-width:95px; padding:6px 10px;" onclick="pickLocal(${idx}, 'base')">Add Bookends</button>` : ''}
         ${m.format !== 'safetensors' ? `<button class="btn sec" style="flex:0 0 auto; min-width:70px; padding:6px 10px;" onclick="pickLocal(${idx}, 'inspect')">Inspect</button>` : ''}
       </div>
     </div>
