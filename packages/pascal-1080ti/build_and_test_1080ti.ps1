@@ -30,6 +30,7 @@ Write-Host "[CUDA] Using: $nvcc" -ForegroundColor Green
 $vcvars = @(
     "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat",
     "C:\Program Files\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat",
+    "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat",
     "C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvars64.bat",
     "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
 ) | Where-Object { Test-Path $_ } | Select-Object -First 1
@@ -41,20 +42,39 @@ Write-Host "[MSVC] Using: $vcvars" -ForegroundColor Green
 
 New-Item -ItemType Directory -Force -Path "$PSScriptRoot\bin" | Out-Null
 
-# 4. Build mmascout_pascal_bench.exe (-arch=sm_61) + mmascout_shared_kv_bench.exe
-$cmd1 = "call `"$vcvars`" >nul && `"$nvcc`" -O3 -std=c++20 -arch=sm_61 -I`"$PSScriptRoot\include`" `"$PSScriptRoot\src\scout\pascal_kernels.cu`" `"$PSScriptRoot\src\scout\pascal_bench.cu`" -o `"$PSScriptRoot\bin\mmascout_pascal_bench.exe`""
-Write-Host "`n[BUILD 1/2] Compiling mmascout_pascal_bench.exe (-arch=sm_61)..." -ForegroundColor Yellow
+# Package folder ships the launcher only; sources live in engines/cuda.
+$srcRoot = $PSScriptRoot
+if (-not (Test-Path "$PSScriptRoot\src\scout\pascal_kernels.cu")) {
+    $engineRoot = (Resolve-Path "$PSScriptRoot\..\..\engines\cuda").Path
+    if (-not (Test-Path "$engineRoot\src\scout\pascal_kernels.cu")) {
+        throw "Pascal sources not found in $PSScriptRoot or $engineRoot"
+    }
+    $srcRoot = $engineRoot
+}
+Write-Host "[SRC] Using: $srcRoot" -ForegroundColor Green
+
+# 4. Build mmascout_pascal_bench.exe (-arch=sm_61) + mmascout_shared_kv_bench.exe + mmascout_pascal_serve.exe
+$cmd1 = "call `"$vcvars`" >nul && `"$nvcc`" -O3 -std=c++20 -arch=sm_61 -Wno-deprecated-gpu-targets -I`"$srcRoot\include`" `"$srcRoot\src\scout\pascal_kernels.cu`" `"$srcRoot\src\scout\pascal_bench.cu`" -o `"$PSScriptRoot\bin\mmascout_pascal_bench.exe`""
+Write-Host "`n[BUILD 1/3] Compiling mmascout_pascal_bench.exe (-arch=sm_61)..." -ForegroundColor Yellow
 cmd /c $cmd1
 if ($LASTEXITCODE -ne 0) { throw "Failed to build mmascout_pascal_bench.exe" }
 
-$cmd2 = "call `"$vcvars`" >nul && cl /O2 /EHsc /std:c++20 /I`"$PSScriptRoot\include`" `"$PSScriptRoot\src\scout\shared_kv_radix.cpp`" `"$PSScriptRoot\src\scout\shared_kv_bench.cpp`" /Fe:`"$PSScriptRoot\bin\mmascout_shared_kv_bench.exe`""
-Write-Host "[BUILD 2/2] Compiling mmascout_shared_kv_bench.exe (C++20 SharedKvRadixCache)..." -ForegroundColor Yellow
+$cmd2 = "call `"$vcvars`" >nul && cl /O2 /EHsc /std:c++20 /I`"$srcRoot\include`" `"$srcRoot\src\scout\shared_kv_radix.cpp`" `"$srcRoot\src\scout\shared_kv_bench.cpp`" /Fe:`"$PSScriptRoot\bin\mmascout_shared_kv_bench.exe`""
+Write-Host "[BUILD 2/3] Compiling mmascout_shared_kv_bench.exe (C++20 SharedKvRadixCache)..." -ForegroundColor Yellow
 cmd /c $cmd2
 if ($LASTEXITCODE -ne 0) { throw "Failed to build mmascout_shared_kv_bench.exe" }
 
-# 5. Run Both Benchmarks!
+$cmd3 = "call `"$vcvars`" >nul && `"$nvcc`" -O3 -std=c++20 -arch=sm_61 --use_fast_math -Wno-deprecated-gpu-targets -I`"$srcRoot\include`" `"$srcRoot\src\scout\shared_kv_radix.cpp`" `"$srcRoot\src\scout\pascal\basalt_reader.cpp`" `"$srcRoot\src\scout\pascal\tokenizer.cpp`" `"$srcRoot\src\scout\pascal\pascal_qwen4_kernels.cu`" `"$srcRoot\src\scout\pascal\pascal_qwen4_engine.cpp`" `"$srcRoot\src\scout\pascal\pascal_serve.cpp`" -lws2_32 -o `"$PSScriptRoot\bin\mmascout_pascal_serve.exe`""
+Write-Host "[BUILD 3/3] Compiling mmascout_pascal_serve.exe (Standalone Qwen4 sm_61 Runner + OpenAI Server)..." -ForegroundColor Yellow
+cmd /c $cmd3
+if ($LASTEXITCODE -ne 0) { throw "Failed to build mmascout_pascal_serve.exe" }
+
+# 5. Run Benchmarks & Qwen4 Kernel Parity Self-Test!
 Write-Host "`n================ RUNNING PASCAL (sm_61) KERNEL & DMA BENCHMARK ================" -ForegroundColor Cyan
 & "$PSScriptRoot\bin\mmascout_pascal_bench.exe"
 
 Write-Host "`n================ RUNNING GEN 6 SHARED RADIX KV BENCHMARK ================" -ForegroundColor Cyan
 & "$PSScriptRoot\bin\mmascout_shared_kv_bench.exe"
+
+Write-Host "`n================ RUNNING QWEN4 SM_61 KERNEL PARITY SELF-TEST ================" -ForegroundColor Cyan
+& "$PSScriptRoot\bin\mmascout_pascal_serve.exe" --self-test
