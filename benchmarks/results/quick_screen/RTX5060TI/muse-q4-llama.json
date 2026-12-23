@@ -1,0 +1,126 @@
+{
+ "test": "quick_probe_v1",
+ "label": "muse-q4-llama",
+ "machine": "RTX5060TI",
+ "hw": "RTX 5060 Ti 16G + 64G RAM",
+ "model": "Muse-Glimmer-1.5-30B",
+ "pack": "Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf",
+ "pack_gib": 14.6,
+ "engine": "llama.cpp b13468",
+ "method": "",
+ "flags": {},
+ "note": "",
+ "baseline": null,
+ "runs": [
+  {
+   "temperature": 0.7,
+   "effort": "low",
+   "seed": 42,
+   "n": 9,
+   "right": 8,
+   "by_kind": {
+    "knowledge": "4/5",
+    "math": "2/2",
+    "language": "2/2"
+   },
+   "tokens": 5979,
+   "seconds": 306.0,
+   "tok_s": 19.5,
+   "cut_off": 0,
+   "errors": 0,
+   "thought_on": 9,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 706,
+     "seconds": 35.15,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": true,
+     "tokens": 462,
+     "seconds": 23.45,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 950,
+     "seconds": 48.76,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": true,
+     "tokens": 372,
+     "seconds": 19.44,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-923",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 260,
+     "seconds": 13.89,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-02",
+     "kind": "math",
+     "ok": true,
+     "tokens": 871,
+     "seconds": 45.38,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-5896",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 208,
+     "seconds": 10.67,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-02",
+     "kind": "language",
+     "ok": true,
+     "tokens": 173,
+     "seconds": 8.75,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12241",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 1977,
+     "seconds": 100.48,
+     "finish": "stop",
+     "thought": true
+    }
+   ],
+   "measured": "2026-12-23 10:00"
+  }
+ ],
+ "resources": {
+  "load_s": 24,
+  "load_drive_read_gib": 14.71,
+  "vram_before_mib": 361,
+  "vram_peak_mib": 14430,
+  "ram_added_gib": 28.31,
+  "run_drive_read_gib": 17.89
+ }
+}

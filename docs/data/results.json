@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T14:55:06Z",
+ "updated": "2026-12-23T15:01:12Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -3129,6 +3129,43 @@
    "family": "Inkling-2-Mini",
    "screen": "passed",
    "screen_score": 78
+  },
+  {
+   "record_id": "screen:muse-q4-llama.json:low-t0.7",
+   "kind": "screen",
+   "source_file": "benchmarks/results/quick_screen/RTX5060TI/muse-q4-llama.json",
+   "suite": "Quick screen v1 (9)",
+   "type": "quick screen",
+   "label": "muse-q4-llama",
+   "reference": true,
+   "model": "Muse-Glimmer-1.5-30B Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf",
+   "pack": "Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf",
+   "pack_gib": 14.6,
+   "engine": "llama.cpp b13468",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "change": "effort low, temperature 0.7",
+   "effort": "low",
+   "temperature": 0.7,
+   "seeds": [
+    42
+   ],
+   "thinking": "on",
+   "passed": 8,
+   "n": 9,
+   "score_pct": 88.9,
+   "tok_s": 19.5,
+   "tokens": 5979,
+   "seconds": 306.0,
+   "per_item": "111111011",
+   "vram_mib": 14430,
+   "ram_added_gib": 28.31,
+   "drive_read_gib": 17.89,
+   "load_s": 24,
+   "status": "complete",
+   "measured": "2026-12-23",
+   "first_published": "2026-12-23T15:01:12Z",
+   "in_current_source": true,
+   "family": "Muse-Glimmer"
   },
   {
    "record_id": "screen:qwen4-iq3xxs.json:low-t0.7",
