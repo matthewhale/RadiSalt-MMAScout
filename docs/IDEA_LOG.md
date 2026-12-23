@@ -8,11 +8,9 @@ The screen tables are built from saved runs. The result text of each idea was co
 
 ## Candidates for mainline
 
-From quick screens: clearly better answers, or 10% faster without losing more than one question. Each still needs the longer tests and the owner's go-ahead.
+From quick screens: clearly better answers, or 15% faster without losing more than one question. The same settings run twice on Qwen4 differed by 9% in speed and 7 of 32 answers. Each still needs the longer tests and the owner's go-ahead.
 
-| Change | Chip | Model | Engine | Right | Gained / lost | Answers | Speed |
-|---|---|---|---|---|---|---|---|
-| KV cache int8 instead of fp8 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 16/19 | +2 / -1 | no difference seen | +12% |
+None yet.
 
 ## Works
 
@@ -50,7 +48,7 @@ Screens running or queued.
 
 | Idea | Goal | What it is | Where measured | Result |
 |---|---|---|---|---|
-| **Int8 KV instead of fp8 for Mistral** (`int8-kv-over-fp8`) | faster | Use int8 KV in place of the model's fp8 KV. | RTX 5060 Ti, Mistral-5-Nano (32-question screen) | One partial screen: 16/19 (+2/-1) and about 12% faster; not confirmed. Quick screens: 1, listed below. |
+| **Int8 KV instead of fp8 for Mistral** (`int8-kv-over-fp8`) | faster | Use int8 KV in place of the model's fp8 KV. | RTX 5060 Ti, Mistral-5-Nano (32-question screen) | One partial screen: 16/19 (+2/-1) and about 12% faster, which is close to run-to-run noise; not confirmed. Quick screens: 1, listed below. Next: repeat both arms before believing the speed gain. |
 | **Bias or skip routing to cold experts** (`lossy-expert-routing`) † | faster | Favour experts already in VRAM or drop low-weight ones that would need copying. | Published upstream: Flash-Next (RTX 5090 + 5060 Ti) and EXL3 (RTX 5080); local screen queued | EXL3 conv/struct/prose: 108/172/109 tok/s off, 118/191/118 tail-skip, 136/392/138 route-prior. Flash-Next NVFP4: 281.6 to 289 tok/s with KLD 0.061 to 0.224; on IQ3_S it got slower (341 to 314). |
 | **Remove a steering direction** (`direction-ablation`) | smarter | Project a direction out of the hidden state instead of adding it. | RTX 5060 Ti, Qwen4 (queued) | No recorded measurement. |
 | **Dynamic temperature and quadratic smoothing** (`dynamic-temperature-smoothing`) | smarter | Vary temperature with model uncertainty or reshape the probability curve. | RTX 5060 Ti, Qwen4 (queued) | No recorded measurement. |

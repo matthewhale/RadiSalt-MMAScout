@@ -205,6 +205,12 @@ The first 100 ids in [`question_sets/mmlu_pro_fixed_300.json`](question_sets/mml
 For a new engine method or a precision change, run a baseline and the change with standard test 3, and add test 2 if
 there is time. Both go in `tests`, the change pointing at the baseline through `baseline_id`.
 
+## How big a difference is real
+
+Run the baseline a second time with nothing changed (`--method "Repeat of the baseline (run-to-run noise)"`). On Qwen4
+(RTX 5060 Ti, temperature 0.7) the repeat flipped 7 of 32 answers (+4 / -3) and its tok/s differed by 9%. Treat
+differences of that size as nothing. To claim a speed gain under about 15%, run both arms again.
+
 ## Ideas, new features and new architectures
 
 Every idea for making a model smarter, faster or smaller goes in the log: one file each,

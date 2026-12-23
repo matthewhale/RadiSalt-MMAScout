@@ -50,8 +50,10 @@ def measured() -> list[dict]:
 
 
 def candidate(row: dict) -> bool:
-    """Worth longer tests: clearly better answers, or at least 10% faster without losing more than one question."""
-    faster = row["speed"] is not None and row["speed"] >= 10 and row["lost"] - row["gained"] <= 1
+    """Worth longer tests: clearly better answers, or at least 15% faster without losing more than one question.
+
+    The same settings run twice on Qwen4 differed by 9% in tok/s and 7 of 32 answers, so smaller gaps are noise."""
+    faster = row["speed"] is not None and row["speed"] >= 15 and row["lost"] - row["gained"] <= 1
     return row["verdict"] == "helps" or faster
 
 
@@ -79,8 +81,9 @@ def write() -> Path:
                        f"{sum(d['state'] == state for d in log.values())}"
                        for state, title, _ in SECTIONS if any(d["state"] == state for d in log.values())) + "\n"
     good = [r for r in rows if candidate(r)]
-    text += ("\n## Candidates for mainline\n\nFrom quick screens: clearly better answers, or 10% faster without losing "
-             "more than one question. Each still needs the longer tests and the owner's go-ahead.\n\n")
+    text += ("\n## Candidates for mainline\n\nFrom quick screens: clearly better answers, or 15% faster without losing "
+             "more than one question. The same settings run twice on Qwen4 differed by 9% in speed and 7 of 32 "
+             "answers. Each still needs the longer tests and the owner's go-ahead.\n\n")
     text += table(head, [cells(r) for r in good]) if good else "None yet.\n"
     for state, title, meaning in SECTIONS:
         found = [(k, d) for k, d in log.items() if d["state"] == state]
