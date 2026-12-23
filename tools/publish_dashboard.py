@@ -457,7 +457,7 @@ function renderFrontier() {{
 
   if (frontierMode === "gauntlet") {{
     const rows = g.results || [];
-    let html = `<div class="sub" style="margin-bottom:8px;">${{esc(g.benchmark)}} · Timestamp: ${{esc(g.timestamp_utc)}} · Identical 1-shot prompt, zero tools, deterministic Python grader. Local rows are graded on the first complete answer object; a run cut off before giving one is unscored.</div>`;
+    let html = `<div class="sub" style="margin-bottom:8px;">${{esc(g.benchmark)}} · Timestamp: ${{esc(g.timestamp_utc)}} · Identical 1-shot prompt, zero tools, deterministic Python grader. Local rows are graded on the first complete answer object; a run cut off before giving one is unscored. Cloud rows are one attempt each; local rows marked "middle of attempts" had three. With eight questions, a one-point gap does not show that one model is better.</div>`;
     html += `<div class="tbl-wrap"><table><thead><tr><th>Model</th><th>Provider</th><th class="num">Score</th><th class="num">Pass %</th><th>Per-Question Breakdown (Q1–Q8)</th></tr></thead><tbody>`;
     for (const r of rows) {{
       const cls = r.provider.includes("Local") ? "tone-ok" : (r.passed === 8 ? "tone-info" : "");
