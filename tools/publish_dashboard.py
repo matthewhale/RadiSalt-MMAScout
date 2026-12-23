@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -66,6 +67,7 @@ HF_HUB = [
 ]
 
 BASE_HISTORY = [
+    {"ts": "2026-12-23 06:42 EST", "tag": "BENCH", "title": "Strix Halo: Qwen4-35B-A3B DF2 scores 6/8 on the Hard Gauntlet", "detail": "Radiance HIP at 184 tok/s (1 slot) and 443 tok/s (4 slots), 119 W package power. NemoChonk Nano bookend packs measured for throughput; their gauntlet runs are not finished, so they are unscored."},
     {"ts": "2026-12-23 06:05 EST", "tag": "BENCH", "title": "Mistral-5-Nano Choice-Point A/B: no accuracy change, draft gate slower", "detail": "Hard-14, SimpleQA-25 and a 100-question MMLU-Pro sample at effort low. Accuracy differences within noise; the draft gate added wasted guesses per step."},
     {"ts": "2026-12-23 04:37 EST", "tag": "BENCH", "title": "Inkling-2-Mini effort sweep: low 77%, medium 81%, high 82%, max 82%", "detail": "Same 100 MMLU-Pro questions. Medium takes most of the gain at about 1,700 tokens per question; high and max use about 3,200 and 4,100."},
     {"ts": "2026-12-23 02:30 EST", "tag": "BENCH", "title": "Inkling-2-Mini Choice-Point A/B: none of six settings beat baseline", "detail": "300 MMLU-Pro questions per setting, thinking on. Baseline 82.7%; temperature, draft-gate, no-wait, glue and pivot/modal settings scored 80.7% to 82.7%."},
@@ -122,6 +124,56 @@ def load_harbor_summary() -> list[dict]:
             except Exception:
                 pass
     return out
+
+
+def load_strix() -> dict:
+    """The JSON block of the Strix Halo ingest file; only its records marked publish are used."""
+    p = RESULTS_DIR / "STRIX_HALO_TESTING_DATA.md"
+    if not p.exists():
+        return {}
+    block = re.search(r"```json\s*(\{.*?\})\s*```", p.read_text(encoding="utf-8"), re.S)
+    return json.loads(block.group(1)) if block else {}
+
+
+def strix_bench_rows(strix: dict) -> list[dict]:
+    rows = []
+    for i, t in enumerate(r for r in strix.get("throughput", []) if r.get("publish")):
+        rows.append({
+            "order": 20 + i, "latest": True,
+            "short": t["label"].replace("Strix Halo ", "Strix ").replace("-35B-A3B MMAScout", ""),
+            "label": t["label"] + (" (provisional)" if t.get("provisional") else ""), "family": t["family"],
+            "hw": strix["hw"], "hwLabel": strix["hwLabel"], "engine": f"Radiance HIP {strix['engine_version']}",
+            "packGib": t["pack_gib"], "vramMib": t.get("unified_mib") if t.get("memory_publish", True) else None,
+            "tps1": t["tps1"], "tps4": t["tps4"], "watts": t.get("watts"), "ifeval": None, "gsm": None, "he": None,
+            "heTok": None, "tone": "info",
+        })
+    return rows
+
+
+def strix_cards(strix: dict) -> list[dict]:
+    speed = {t.get("id"): t for t in strix.get("throughput", []) if t.get("publish")}.get("strix-qwen4-df2", {})
+    return [{
+        "model": "MMAScout · Qwen4-35B-A3B DF2 (Strix Halo)", "short": "Strix DF2", "provider": "Local (MMAScout)",
+        "runtime": f"AMD Strix Halo 128 GB ({speed.get('tps1', 0):.0f} / {speed.get('tps4', 0):.0f} t/s)",
+        "ctx": "128K", "aime25": None, "lcb": a["pct"], "he": None,
+        "notes": f"LiveCodeBench v5 {a['passed']}/{a['n']}, reasoning effort {a['effort']}", "cost": "$0 / M",
+        "tone": "ok",
+    } for a in strix.get("aa", []) if a.get("publish") and a["suite"].startswith("LiveCodeBench")]
+
+
+def gauntlet_with_local(gauntlet: dict, strix: dict) -> dict:
+    """Frontier rows as published, then every finished local run, best first."""
+    local = [r for r in gauntlet["results"] if r["provider"].startswith("Local")]
+    others = [r for r in gauntlet["results"] if not r["provider"].startswith("Local")]
+    for g in strix.get("gauntlet", []):
+        if g.get("publish") and g.get("valid"):
+            local.append({"model": g["model"], "provider": g["provider"], "passed": g["passed"], "total": g["total"],
+                          "pct": g["pct"], "checks": {k: {"pass": v} for k, v in g["checks"].items()}})
+    path = RESULTS_DIR / "local_gauntlet_5060ti.json"
+    if path.exists():
+        local += json.loads(path.read_text(encoding="utf-8"))["results"]
+    local.sort(key=lambda r: -r["passed"])
+    return {**gauntlet, "results": others + local}
 
 
 def load_ab() -> dict:
@@ -235,7 +287,7 @@ def build_html(data: dict) -> str:
     <a class="pill" href="https://huggingface.co/FlopSterStudios/RadiSalt-MMAScout" target="_blank">Hugging Face Hub</a>
   </div>
   <div class="sub" style="margin-top:6px;">
-    Local consumer hardware (1x RTX 5060 Ti 16 GB + 64 GB RAM, $0/M tokens) vs. Mainstream Frontier APIs (Anthropic Claude 5.6, OpenAI GPT-6.3 Astra / o3, xAI Grok 4.7).
+    Local consumer hardware (RTX 5060 Ti 16 GB + 64 GB RAM, and AMD Strix Halo 128 GB unified; $0/M tokens) vs. Mainstream Frontier APIs (Anthropic Claude 5.6, OpenAI GPT-6.3 Astra / o3, xAI Grok 4.7).
   </div>
 
   <div class="grid4">
@@ -341,7 +393,7 @@ function renderFrontier() {{
 
   if (frontierMode === "gauntlet") {{
     const rows = g.results || [];
-    let html = `<div class="sub" style="margin-bottom:8px;">${{esc(g.benchmark)}} · Timestamp: ${{esc(g.timestamp_utc)}} · Identical 1-shot prompt, zero tools, deterministic Python grader.</div>`;
+    let html = `<div class="sub" style="margin-bottom:8px;">${{esc(g.benchmark)}} · Timestamp: ${{esc(g.timestamp_utc)}} · Identical 1-shot prompt, zero tools, deterministic Python grader. Local rows are graded on the first complete answer object; a run cut off before giving one is unscored.</div>`;
     html += `<div class="tbl-wrap"><table><thead><tr><th>Model</th><th>Provider</th><th class="num">Score</th><th class="num">Pass %</th><th>Per-Question Breakdown (Q1–Q8)</th></tr></thead><tbody>`;
     for (const r of rows) {{
       const cls = r.provider.includes("Local") ? "tone-ok" : (r.passed === 8 ? "tone-info" : "");
@@ -390,12 +442,12 @@ function renderBench() {{
     return sortAsc ? d : -d;
   }});
 
-  const cols = [["label","Model / Variant",false],["hwLabel","Card / Memory",false],["engine","Engine",false],["packGib","Pack (GiB)",true],["vramMib","VRAM (MiB)",true],["tps1","1-Slot (t/s)",true],["tps4","4-Slot (t/s)",true],["gsm","GSM8K-50",true],["he","HumanEval-50",true],["heTok","Mean HE Tok",true]];
+  const cols = [["label","Model / Variant",false],["hwLabel","Card / Memory",false],["engine","Engine",false],["packGib","Pack (GiB)",true],["vramMib","Memory (MiB)",true],["tps1","1-Slot (t/s)",true],["tps4","4-Slot (t/s)",true],["watts","Package W",true],["gsm","GSM8K-50",true],["he","HumanEval-50",true],["heTok","Mean HE Tok",true]];
   let th = cols.map(([k, lbl, num]) => `<th class="${{num?'num':''}}" onclick="toggleSort('${{k}}')">${{lbl}}${{sortKey===k ? (sortAsc?' ▲':' ▼') : ''}}</th>`).join("");
   let tb = rows.map(r => `<tr class="${{r.tone ? 'tone-'+r.tone : ''}}">
-    <td>${{esc(r.label)}}</td><td>${{esc(r.hwLabel || r.hw || '—')}}</td><td>${{esc(r.engine)}}</td><td class="num">${{r.packGib.toFixed(2)}}</td><td class="num">${{r.vramMib}}</td>
+    <td>${{esc(r.label)}}</td><td>${{esc(r.hwLabel || r.hw || '—')}}</td><td>${{esc(r.engine)}}</td><td class="num">${{r.packGib.toFixed(2)}}</td><td class="num">${{r.vramMib != null ? Math.round(r.vramMib) : '—'}}</td>
     <td class="num">${{r.tps1.toFixed(1)}}</td><td class="num">${{r.tps4 != null ? r.tps4.toFixed(1) : esc(r.tps4Note || '—')}}</td>
-    <td class="num">${{r.gsm.toFixed(1)}}%</td><td class="num">${{r.he.toFixed(1)}}%</td><td class="num">${{r.heTok}}</td></tr>`).join("");
+    <td class="num">${{r.watts != null ? r.watts.toFixed(0) : '—'}}</td><td class="num">${{r.gsm != null ? r.gsm.toFixed(1)+'%' : '—'}}</td><td class="num">${{r.he != null ? r.he.toFixed(1)+'%' : '—'}}</td><td class="num">${{r.heTok ?? '—'}}</td></tr>`).join("");
   document.getElementById("bench-table").innerHTML = `<thead><tr>${{th}}</tr></thead><tbody>${{tb}}</tbody>`;
 
   const maxTps = Math.max(100, ...rows.map(r => Math.max(r.tps1 || 0, r.tps4 || 0)));
@@ -408,7 +460,7 @@ function renderBench() {{
       <div class="num">${{r.tps1.toFixed(0)}} / ${{r.tps4 ? r.tps4.toFixed(0) : '—'}}</div>
     </div>`).join("");
 
-  document.getElementById("chart-acc").innerHTML = rows.map(r => `
+  document.getElementById("chart-acc").innerHTML = rows.filter(r => r.gsm != null).map(r => `
     <div class="bar-row"><div>${{esc(r.short)}}</div>
       <div class="bar-track">
         <div class="bar-fill" style="width:${{r.gsm}}%;background:var(--info);" title="GSM8K: ${{r.gsm}}%"></div>
@@ -492,11 +544,13 @@ def main() -> None:
             "detail": f"Completed {h['completed']}/{h['total']} trials ({h['running']} running, {h['errors']} errors).",
         })
 
+    strix = load_strix()
+    first_cloud = next(i for i, c in enumerate(FRONTIER_CARDS) if not c["provider"].startswith("Local"))
     data = {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
-        "bench_rows": BENCH_ROWS,
-        "frontier_cards": FRONTIER_CARDS,
-        "gauntlet": gauntlet,
+        "bench_rows": BENCH_ROWS + strix_bench_rows(strix),
+        "frontier_cards": FRONTIER_CARDS[:first_cloud] + strix_cards(strix) + FRONTIER_CARDS[first_cloud:],
+        "gauntlet": gauntlet_with_local(gauntlet, strix),
         "hw_matrix": HW_MATRIX,
         "hf_hub": HF_HUB,
         "history": history,

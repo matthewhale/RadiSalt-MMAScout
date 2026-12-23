@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T11:36:44.148982+00:00",
+  "generated_utc": "2026-12-23T11:46:38.861999+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -229,6 +229,66 @@
       "he": 60.0,
       "heTok": 2822,
       "tone": "bad"
+    },
+    {
+      "order": 20,
+      "latest": true,
+      "short": "Strix Qwen4 DF2",
+      "label": "Strix Halo Qwen4-35B-A3B MMAScout DF2",
+      "family": "qwen4-35b",
+      "hw": "strix-halo-128g",
+      "hwLabel": "AMD Strix Halo 128G Unified",
+      "engine": "Radiance HIP 2.10.1",
+      "packGib": 39.58,
+      "vramMib": null,
+      "tps1": 184.33,
+      "tps4": 443.4,
+      "watts": 119.35,
+      "ifeval": null,
+      "gsm": null,
+      "he": null,
+      "heTok": null,
+      "tone": "info"
+    },
+    {
+      "order": 21,
+      "latest": true,
+      "short": "Strix NemoChonk Nano IQ1_S + 2L BF16",
+      "label": "Strix Halo NemoChonk Nano IQ1_S + 2L BF16",
+      "family": "nemochonk",
+      "hw": "strix-halo-128g",
+      "hwLabel": "AMD Strix Halo 128G Unified",
+      "engine": "Radiance HIP 2.10.1",
+      "packGib": 46.58,
+      "vramMib": 53553.8,
+      "tps1": 11.45,
+      "tps4": 31.15,
+      "watts": 115.35,
+      "ifeval": null,
+      "gsm": null,
+      "he": null,
+      "heTok": null,
+      "tone": "info"
+    },
+    {
+      "order": 22,
+      "latest": true,
+      "short": "Strix NemoChonk Nano IQ1_S + 1F3B BF16",
+      "label": "Strix Halo NemoChonk Nano IQ1_S + 1F3B BF16 (provisional)",
+      "family": "nemochonk",
+      "hw": "strix-halo-128g",
+      "hwLabel": "AMD Strix Halo 128G Unified",
+      "engine": "Radiance HIP 2.10.1",
+      "packGib": 46.58,
+      "vramMib": 53760.7,
+      "tps1": 10.7,
+      "tps4": 31.68,
+      "watts": null,
+      "ifeval": null,
+      "gsm": null,
+      "he": null,
+      "heTok": null,
+      "tone": "info"
     }
   ],
   "frontier_cards": [
@@ -255,6 +315,19 @@
       "lcb": null,
       "he": 98.0,
       "notes": "98.0% GSM8K \u00b7 100% IFEval",
+      "cost": "$0 / M",
+      "tone": "ok"
+    },
+    {
+      "model": "MMAScout \u00b7 Qwen4-35B-A3B DF2 (Strix Halo)",
+      "short": "Strix DF2",
+      "provider": "Local (MMAScout)",
+      "runtime": "AMD Strix Halo 128 GB (184 / 443 t/s)",
+      "ctx": "128K",
+      "aime25": null,
+      "lcb": 33.3,
+      "he": null,
+      "notes": "LiveCodeBench v5 10/30, reasoning effort none",
       "cost": "$0 / M",
       "tone": "ok"
     },
@@ -679,6 +752,39 @@
         }
       },
       {
+        "model": "Strix Halo Qwen4-35B-A3B MMAScout DF2",
+        "provider": "Local (Strix Halo)",
+        "passed": 6,
+        "total": 8,
+        "pct": 75.0,
+        "checks": {
+          "q1": {
+            "pass": true
+          },
+          "q2": {
+            "pass": true
+          },
+          "q3": {
+            "pass": false
+          },
+          "q4": {
+            "pass": true
+          },
+          "q5": {
+            "pass": true
+          },
+          "q6": {
+            "pass": false
+          },
+          "q7": {
+            "pass": true
+          },
+          "q8": {
+            "pass": true
+          }
+        }
+      },
+      {
         "model": "MMAScout \u00b7 Mistral-5-Nano IQ2_XS+2L (Local 16 GB)",
         "provider": "Local (MMAScout)",
         "elapsed_s": 149.9,
@@ -829,6 +935,12 @@
       "tag": "HARBOR",
       "title": "Terminal-Bench 2.0 \u00b7 tb20_mistral5-iq2xs-2l_10t \u00b7 0/10 PASSED (0%)",
       "detail": "Completed 10/10 trials (0 running, 9 errors)."
+    },
+    {
+      "ts": "2026-12-23 06:42 EST",
+      "tag": "BENCH",
+      "title": "Strix Halo: Qwen4-35B-A3B DF2 scores 6/8 on the Hard Gauntlet",
+      "detail": "Radiance HIP at 184 tok/s (1 slot) and 443 tok/s (4 slots), 119 W package power. NemoChonk Nano bookend packs measured for throughput; their gauntlet runs are not finished, so they are unscored."
     },
     {
       "ts": "2026-12-23 06:05 EST",
