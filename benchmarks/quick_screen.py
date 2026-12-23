@@ -1,6 +1,6 @@
 """The under-5-minute screen: is a model, engine change or setting worth testing further?
 
-Works against any OpenAI-compatible server. Same 48 questions every time, so two runs can be compared question by
+Works against any OpenAI-compatible server. Same questions in the same order every time, so two runs can be compared question by
 question. Records score, tok/s, peak VRAM, peak RAM and drive reads. Model replies are kept outside the repo.
 
   server already running:
@@ -204,8 +204,9 @@ def main():
     p.add_argument("--stop-below-right", type=int, default=0, help="or scores fewer than this")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--max-tokens", type=int, default=4096)
+    p.add_argument("--append", action="store_true", help="add these settings to an existing result file")
     p.add_argument("--time-limit", type=float, default=300, help="seconds per setting")
-    p.add_argument("--n", type=int, default=48, help="use only the first n questions for a faster look")
+    p.add_argument("--n", type=int, default=32, help="questions, in order; 32 is the standard screen, 48 all of them")
     p.add_argument("--extra", help="JSON merged into each request")
     p.add_argument("--launch", help="command that starts the server")
     p.add_argument("--env", action="append", default=[], help="NAME=VALUE for the launched server; recorded")
@@ -226,6 +227,8 @@ def main():
               "model": args.model, "pack": args.pack, "pack_gib": args.pack_gib, "engine": args.engine, "method": args.method,
               "flags": flags, "note": args.note, "baseline": Path(args.baseline).stem if args.baseline else None,
               "runs": []}
+    if args.append and out.exists():
+        result["runs"] = json.loads(out.read_text(encoding="utf-8"))["runs"]
     raw_path = Path(tempfile.gettempdir()) / f"quick_screen_{args.label}.jsonl"
     try:
         start = time.time()
@@ -235,8 +238,9 @@ def main():
             proc = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, env={**os.environ, **flags})
         if not ready(args.url, proc, args.load_timeout):
             sys.exit(f"server not ready at {args.url}")
-        resources = result["resources"] = {}
-        if args.launch:
+        resources = result["resources"] = (json.loads(out.read_text(encoding="utf-8")).get("resources", {})
+                                          if args.append and out.exists() else {})
+        if args.launch and not args.append:
             resources["load_s"] = round(time.time() - start)
             resources["load_drive_read_gib"] = meter.disk_gib(meter.base_disk)
         try:
@@ -244,7 +248,7 @@ def main():
         except Exception as exc:
             print(f"    warm-up failed: {exc}", flush=True)
         run_disk = meter.disk()
-        with raw_path.open("w", encoding="utf-8") as raw:
+        with raw_path.open("a" if args.append else "w", encoding="utf-8") as raw:
             if args.settings:
                 grid = [(s.split(":")[0], float(s.split(":")[1])) for s in args.settings.split(",")]
             else:

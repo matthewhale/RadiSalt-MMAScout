@@ -17,18 +17,20 @@ def rows(machine=None):
         d = json.loads(f.read_text(encoding="utf-8"))
         if d.get("method"):
             continue
-        for r in d["runs"]:
+        for index, r in enumerate(d["runs"]):
             if r["n"] >= 12 and not r["errors"]:
                 yield {"machine": d["machine"], "label": d["label"], "model": d["model"], "pack": d["pack"],
                        "effort": r["effort"], "temp": r["temperature"], "pct": 100 * r["right"] / r["n"],
-                       "n": r["n"], "tok_s": r["tok_s"] or 0}
+                       "n": r["n"], "tok_s": r["tok_s"] or 0, "reference": index == 0}
 
 
 def judge(found, min_tps=40, within=12):
-    """{(machine, label): (passed, reason, the one or two settings to carry on with, its best setting)}"""
+    """{(machine, label): (passed, reason, the one or two settings to carry on with, its best setting)}
+
+    Pass or fail is decided on the reference setting (the first run), the same for every model."""
     if not found:
         return {}
-    fast_all = [r["pct"] for r in found if r["tok_s"] >= min_tps]
+    fast_all = [r["pct"] for r in found if r["reference"] and r["tok_s"] >= min_tps]
     best = max(fast_all or [r["pct"] for r in found])
     by_label = {}
     for r in found:
@@ -37,7 +39,7 @@ def judge(found, min_tps=40, within=12):
     for key, settings in by_label.items():
         fast = [r for r in settings if r["tok_s"] >= min_tps]
         picks = sorted(fast, key=lambda r: (-r["pct"], -r["n"], -r["tok_s"]))[:2]
-        passed = bool(picks) and picks[0]["pct"] >= best - within
+        passed = any(r["reference"] and r["pct"] >= best - within for r in fast)
         reason = "passed" if passed else (f"under {min_tps:.0f} tok/s" if not fast else "scores too low")
         out[key] = (passed, reason, picks, max(settings, key=lambda r: r["pct"]))
     return out

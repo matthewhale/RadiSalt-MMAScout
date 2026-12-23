@@ -96,34 +96,37 @@ A screen is one small sample. Use it to decide what to test next, not to rank cl
 
 ## Quick screen (under 5 minutes)
 
-[`quick_screen.py`](quick_screen.py) asks the same 48 questions every time
-([`question_sets/quick_probe_v1.json`](question_sets/quick_probe_v1.json): 24 MMLU-Pro questions that earlier runs
-disagreed on, 12 math and 12 language puzzles with computed answers). It works against any OpenAI-compatible server and
-records score, tok/s, peak VRAM, added RAM and drive reads. Install `psutil` for the memory and drive figures.
+[`quick_screen.py`](quick_screen.py) asks the same questions in the same order every time: the first 32 of
+[`question_sets/quick_probe_v1.json`](question_sets/quick_probe_v1.json) (16 MMLU-Pro questions that earlier runs
+disagreed on, 8 math and 8 language puzzles with computed answers; `--n 48` asks all of them). It works against any
+OpenAI-compatible server and records score, tok/s, peak VRAM, added RAM and drive reads. Install `psutil` for the
+memory and drive figures.
 
 ```bash
-# triage one model, then sweep settings only if the first setting is fast and good enough
+# 1. triage: one setting, every model
 python benchmarks/quick_screen.py --machine MYPC --hw "GPU and RAM" --label qwen4-iq3 \
   --model Qwen4-35B-A3B --pack Qwen4-35B-A3B-UD-IQ3_XXS.gguf --pack-gib 26.7 --engine "llama.cpp b13468" \
-  --url http://127.0.0.1:8080 --settings low:0.7,low:0,low:0.3,low:1.0,medium:0.6,medium:0,high:0.6 \
-  --sweep-n 24 --sweep-time 150 --max-tokens 6144 --stop-below-tps 40 --stop-below-right 20
+  --url http://127.0.0.1:8080 --settings low:0.7
 python benchmarks/pick_settings.py
+# 2. only for setups marked KEEP: the same command again with these added, which appends to the same file
+#    --append --settings low:0,low:0.3,low:1.0,medium:0.6,medium:0,high:0.6 --n 16 --time-limit 150
 ```
 
 Add `--launch "<server command>"` to have the script start and stop the server, which also measures load time and drive
 reads while loading.
 
-- **Screen score (0-100):** percent right at the reference setting, effort low and temperature 0.7, on all 48 questions.
+- **Screen score (0-100):** percent right at the reference setting, effort low and temperature 0.7, 4,096 answer tokens.
+  A run stopped by the 5-minute limit is scored on the questions it reached and shows that number.
   This is the number shown and sorted on the page.
-- **Pass:** some setting runs at 40 tok/s or more and scores within 12 points of the best model screened. Otherwise the
-  setup is marked failed, and the page hides its runs by default. Setups never screened stay visible. The mark applies to
-  the machine that ran the screen, since speed depends on hardware.
-- **Settings to keep:** `pick_settings.py` names the best one or two. Sweep settings use 24 questions, so confirm a
+- **Pass:** the reference setting runs at 40 tok/s or more and scores within 12 points of the best model screened.
+  Otherwise the setup is marked failed, and the page hides its runs by default. Setups never screened stay visible. The
+  mark applies to the machine that ran the screen, since speed depends on hardware.
+- **Settings to keep:** `pick_settings.py` names the best one or two. Sweep settings use 16 questions, so confirm a
   narrow winner on all 48 with another `--seed`.
 - **Testing a change:** run the change with `--method "<what changed>" --baseline <baseline result file>`, one setting,
-  same machine. 48 questions only show large effects: `helps` or `hurts` needs a split such as 6 gained and 0 lost.
+  same machine. So few questions only show large effects: `helps` or `hurts` needs a split such as 6 gained and 0 lost.
   `leans` means test it on MMLU-Pro. Check thinking stayed on and replies were not cut off before blaming the method.
-- **Unclear result:** rerun the change and the baseline over several temperatures with `--n 24` to see whether it
+- **Unclear result:** rerun the change and the baseline over several temperatures with `--n 16` to see whether it
   behaves differently anywhere, and record every try.
 
 Result files go in `benchmarks/results/quick_screen/<MACHINE>/`; commit them with your testing file. Replies stay in
