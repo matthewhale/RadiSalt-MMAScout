@@ -26,7 +26,7 @@ def rows(machine=None):
             continue
         reference = reference_index(d["runs"])
         for index, r in enumerate(d["runs"]):
-            if r["n"] >= 12 and not r["errors"]:
+            if not r["errors"] and (r["n"] >= 12 or (r["tok_s"] or 0) < 40):   # too slow is a result even on few questions
                 yield {"machine": d["machine"], "label": d["label"], "model": d["model"], "pack": d["pack"],
                        "effort": r["effort"], "temp": r["temperature"], "pct": 100 * r["right"] / r["n"],
                        "n": r["n"], "tok_s": r["tok_s"] or 0, "reference": index == reference}
