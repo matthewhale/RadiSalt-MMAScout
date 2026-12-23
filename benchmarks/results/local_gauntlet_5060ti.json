@@ -136,6 +136,74 @@
           "pass": true
         }
       }
+    },
+    {
+      "model": "MMAScout-Nvidia \u00b7 Qwen4-35B-A3B IQ3_XXS (5060 Ti, 28.8 GiB; middle of attempts 7, 8, 6)",
+      "provider": "Local (MMAScout)",
+      "elapsed_s": 177.3,
+      "passed": 7,
+      "total": 8,
+      "pct": 87.5,
+      "checks": {
+        "q1": {
+          "pass": true
+        },
+        "q2": {
+          "pass": true
+        },
+        "q3": {
+          "pass": true
+        },
+        "q4": {
+          "pass": true
+        },
+        "q5": {
+          "pass": true
+        },
+        "q6": {
+          "pass": false
+        },
+        "q7": {
+          "pass": true
+        },
+        "q8": {
+          "pass": true
+        }
+      }
+    },
+    {
+      "model": "MMAScout-Nvidia \u00b7 Qwen4-35B-A3B IQ1_S (no bookends) (5060 Ti, 21.8 GiB; middle of attempts 0, 2, 2)",
+      "provider": "Local (MMAScout)",
+      "elapsed_s": 106.0,
+      "passed": 2,
+      "total": 8,
+      "pct": 25.0,
+      "checks": {
+        "q1": {
+          "pass": true
+        },
+        "q2": {
+          "pass": false
+        },
+        "q3": {
+          "pass": false
+        },
+        "q4": {
+          "pass": false
+        },
+        "q5": {
+          "pass": false
+        },
+        "q6": {
+          "pass": true
+        },
+        "q7": {
+          "pass": false
+        },
+        "q8": {
+          "pass": false
+        }
+      }
     }
   ]
 }

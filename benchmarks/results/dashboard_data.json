@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T12:21:39.512921+00:00",
+  "generated_utc": "2026-12-23T12:38:35.653354+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -506,9 +506,9 @@
   ],
   "frontier_cards": [
     {
-      "model": "MMAScout \u00b7 Mistral-5-Nano IQ2_XS + 2L MXFP4 (38 GiB)",
-      "short": "MMAScout M5",
-      "provider": "Local (MMAScout)",
+      "model": "RadiSalt \u00b7 Mistral-5-Nano IQ2_XS + 2L MXFP4 (38 GiB)",
+      "short": "RadiSalt M5",
+      "provider": "Local (RadiSalt)",
       "runtime": "1x RTX 5060 Ti 16 GB (95 / 204 t/s)",
       "ctx": "128K (int8 KV)",
       "aime25": 85.7,
@@ -519,9 +519,9 @@
       "tone": "ok"
     },
     {
-      "model": "MMAScout \u00b7 Qwen4-35B NVFP4 + 2L MXFP8 (35.2 GiB)",
-      "short": "MMAScout Q4-35B",
-      "provider": "Local (MMAScout)",
+      "model": "RadiSalt \u00b7 Qwen4-35B NVFP4 + 2L MXFP8 (35.2 GiB)",
+      "short": "RadiSalt Q4-35B",
+      "provider": "Local (RadiSalt)",
       "runtime": "1x RTX 5060 Ti 16 GB (136.6 / 250 t/s)",
       "ctx": "256K (NVFP4 KV)",
       "aime25": null,
@@ -1033,6 +1033,40 @@
         }
       },
       {
+        "model": "MMAScout-Nvidia \u00b7 Qwen4-35B-A3B IQ3_XXS (5060 Ti, 28.8 GiB; middle of attempts 7, 8, 6)",
+        "provider": "Local (MMAScout)",
+        "elapsed_s": 177.3,
+        "passed": 7,
+        "total": 8,
+        "pct": 87.5,
+        "checks": {
+          "q1": {
+            "pass": true
+          },
+          "q2": {
+            "pass": true
+          },
+          "q3": {
+            "pass": true
+          },
+          "q4": {
+            "pass": true
+          },
+          "q5": {
+            "pass": true
+          },
+          "q6": {
+            "pass": false
+          },
+          "q7": {
+            "pass": true
+          },
+          "q8": {
+            "pass": true
+          }
+        }
+      },
+      {
         "model": "Strix Halo Qwen4-35B-A3B MMAScout DF2",
         "provider": "Local (Strix Halo)",
         "passed": 6,
@@ -1255,6 +1289,40 @@
         "model": "MMAScout-Nvidia \u00b7 Qwen4-35B-A3B IQ1_S + bookends (5060 Ti, 24.2 GiB; middle of attempts 0, 2, 5; 1 answered without thinking)",
         "provider": "Local (MMAScout)",
         "elapsed_s": 128.6,
+        "passed": 2,
+        "total": 8,
+        "pct": 25.0,
+        "checks": {
+          "q1": {
+            "pass": true
+          },
+          "q2": {
+            "pass": false
+          },
+          "q3": {
+            "pass": false
+          },
+          "q4": {
+            "pass": false
+          },
+          "q5": {
+            "pass": false
+          },
+          "q6": {
+            "pass": true
+          },
+          "q7": {
+            "pass": false
+          },
+          "q8": {
+            "pass": false
+          }
+        }
+      },
+      {
+        "model": "MMAScout-Nvidia \u00b7 Qwen4-35B-A3B IQ1_S (no bookends) (5060 Ti, 21.8 GiB; middle of attempts 0, 2, 2)",
+        "provider": "Local (MMAScout)",
+        "elapsed_s": 106.0,
         "passed": 2,
         "total": 8,
         "pct": 25.0,
