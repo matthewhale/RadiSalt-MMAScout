@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T14:36:50.639966+00:00",
+  "generated_utc": "2026-12-23T14:40:54.288336+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -3747,7 +3747,7 @@
       "t": "",
       "d": "2026-12-23",
       "src": "benchmarks/results/local_gauntlet_5060ti.json",
-      "g": "",
+      "g": "72 - passed",
       "mem": "",
       "c": 0
     },
@@ -5977,6 +5977,26 @@
       "f": "Inkling-2-Mini",
       "k": "screen",
       "s": "Quick screen v1 (32)",
+      "m": "Inkling-2-Mini Inkling-2-Mini-NVFP4-MX8.basalt",
+      "w": "effort low, temperature 0.7, effort low",
+      "e": "MMAScout-Nvidia",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "71.9% (23/32)",
+      "p": 71.9,
+      "v": "",
+      "t": "129.3",
+      "d": "2026-12-23",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/inkling-nvfp4-mx8.json",
+      "g": "72 - passed",
+      "mem": "14.7 GB VRAM / +8.65 GB RAM / 0.02 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Inkling-2-Mini",
+      "k": "screen",
+      "s": "Quick screen v1 (32)",
       "m": "Inkling-2-Mini Inkling-2-Mini-Unbound-v3.1-NVFP4-q8.basalt",
       "w": "effort low, temperature 0.7, effort low",
       "e": "MMAScout-Nvidia",
@@ -8107,7 +8127,7 @@
       "t": "126.3",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
-      "g": "",
+      "g": "72 - passed",
       "mem": "",
       "c": 0
     },
@@ -8127,7 +8147,7 @@
       "t": "121.1",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
-      "g": "",
+      "g": "72 - passed",
       "mem": "",
       "c": 0
     },
@@ -8147,7 +8167,7 @@
       "t": "125.6",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
-      "g": "",
+      "g": "72 - passed",
       "mem": "",
       "c": 0
     },
@@ -8167,7 +8187,7 @@
       "t": "131.9",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
-      "g": "",
+      "g": "72 - passed",
       "mem": "",
       "c": 0
     },
@@ -8407,7 +8427,7 @@
       "t": "118.4",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
-      "g": "",
+      "g": "72 - passed",
       "mem": "",
       "c": 0
     },
@@ -8427,7 +8447,7 @@
       "t": "118.9",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
-      "g": "",
+      "g": "72 - passed",
       "mem": "",
       "c": 0
     },
@@ -8447,7 +8467,7 @@
       "t": "121.3",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
-      "g": "",
+      "g": "72 - passed",
       "mem": "",
       "c": 0
     },
@@ -8467,7 +8487,7 @@
       "t": "115.6",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
-      "g": "",
+      "g": "72 - passed",
       "mem": "",
       "c": 0
     },
@@ -8487,7 +8507,7 @@
       "t": "116.8",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
-      "g": "",
+      "g": "72 - passed",
       "mem": "",
       "c": 0
     },
@@ -8507,7 +8527,7 @@
       "t": "116.6",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
-      "g": "",
+      "g": "72 - passed",
       "mem": "",
       "c": 0
     },
@@ -8527,7 +8547,7 @@
       "t": "117.4",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
-      "g": "",
+      "g": "72 - passed",
       "mem": "",
       "c": 0
     },

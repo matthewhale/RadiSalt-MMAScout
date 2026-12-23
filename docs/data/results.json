@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T14:36:50Z",
+ "updated": "2026-12-23T14:40:54Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -753,7 +753,9 @@
    },
    "first_published": "2026-12-23T14:09:57Z",
    "in_current_source": true,
-   "family": "Inkling-2-Mini"
+   "family": "Inkling-2-Mini",
+   "screen": "passed",
+   "screen_score": 72
   },
   {
    "record_id": "gauntlet:local_gauntlet_5060ti.json:MMAScout-Nvidia · Inkling-2-Mini Unbound v3.1 NVFP4",
@@ -3008,6 +3010,45 @@
    "first_published": "2026-12-23T14:33:58Z",
    "in_current_source": true,
    "family": "Qwen4-35B-A3B"
+  },
+  {
+   "record_id": "screen:inkling-nvfp4-mx8.json:low-t0.7",
+   "kind": "screen",
+   "source_file": "benchmarks/results/quick_screen/RTX5060TI/inkling-nvfp4-mx8.json",
+   "suite": "Quick screen v1 (32)",
+   "type": "quick screen",
+   "label": "inkling-nvfp4-mx8",
+   "reference": true,
+   "model": "Inkling-2-Mini Inkling-2-Mini-NVFP4-MX8.basalt",
+   "pack": "Inkling-2-Mini-NVFP4-MX8.basalt",
+   "pack_gib": 18.3,
+   "engine": "MMAScout-Nvidia",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "change": "effort low, temperature 0.7",
+   "effort": "low",
+   "temperature": 0.7,
+   "seeds": [
+    42
+   ],
+   "thinking": "on",
+   "passed": 23,
+   "n": 32,
+   "score_pct": 71.9,
+   "tok_s": 129.3,
+   "tokens": 32153,
+   "seconds": 248.8,
+   "per_item": "01011100110101110111010111111111",
+   "vram_mib": 15100,
+   "ram_added_gib": 8.65,
+   "drive_read_gib": 0.02,
+   "load_s": 25,
+   "status": "complete",
+   "measured": "2026-12-23",
+   "first_published": "2026-12-23T14:40:54Z",
+   "in_current_source": true,
+   "family": "Inkling-2-Mini",
+   "screen": "passed",
+   "screen_score": 72
   },
   {
    "record_id": "screen:inkling-unbound-nvfp4.json:low-t0.7",
@@ -5735,7 +5776,9 @@
    "baseline_score_pct": 77.0,
    "diff_pts": 5.0,
    "gained": 6,
-   "lost": 1
+   "lost": 1,
+   "screen": "passed",
+   "screen_score": 72
   },
   {
    "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-effort-inkling2-baseline-low",
@@ -5766,7 +5809,9 @@
    "engine": "MMAScout-Nvidia (development build)",
    "first_published": "2026-12-23T14:09:57Z",
    "in_current_source": true,
-   "family": "Inkling-2-Mini"
+   "family": "Inkling-2-Mini",
+   "screen": "passed",
+   "screen_score": 72
   },
   {
    "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-effort-inkling2-baseline-max",
@@ -5836,7 +5881,9 @@
    "baseline_score_pct": 77.0,
    "diff_pts": 5.0,
    "gained": 6,
-   "lost": 1
+   "lost": 1,
+   "screen": "passed",
+   "screen_score": 72
   },
   {
    "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-effort-inkling2-baseline-medium",
@@ -5906,7 +5953,9 @@
    "baseline_score_pct": 77.0,
    "diff_pts": 4.0,
    "gained": 5,
-   "lost": 1
+   "lost": 1,
+   "screen": "passed",
+   "screen_score": 72
   },
   {
    "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-hard14-mistral5-baseline-low",
@@ -6539,7 +6588,9 @@
    "engine": "MMAScout-Nvidia (development build)",
    "first_published": "2026-12-23T14:09:57Z",
    "in_current_source": true,
-   "family": "Inkling-2-Mini"
+   "family": "Inkling-2-Mini",
+   "screen": "passed",
+   "screen_score": 72
   },
   {
    "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-mmlu300-inkling2-cp_calibrated-low",
@@ -6609,7 +6660,9 @@
    "baseline_score_pct": 82.7,
    "diff_pts": -0.7,
    "gained": 7,
-   "lost": 9
+   "lost": 9,
+   "screen": "passed",
+   "screen_score": 72
   },
   {
    "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-mmlu300-inkling2-cp_glue045-low",
@@ -6679,7 +6732,9 @@
    "baseline_score_pct": 82.7,
    "diff_pts": -1.7,
    "gained": 5,
-   "lost": 10
+   "lost": 10,
+   "screen": "passed",
+   "screen_score": 72
   },
   {
    "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-mmlu300-inkling2-cp_nowait-low",
@@ -6749,7 +6804,9 @@
    "baseline_score_pct": 82.7,
    "diff_pts": -0.7,
    "gained": 6,
-   "lost": 8
+   "lost": 8,
+   "screen": "passed",
+   "screen_score": 72
   },
   {
    "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-mmlu300-inkling2-cp_phase-low",
@@ -6819,7 +6876,9 @@
    "baseline_score_pct": 82.7,
    "diff_pts": -2.0,
    "gained": 7,
-   "lost": 13
+   "lost": 13,
+   "screen": "passed",
+   "screen_score": 72
   },
   {
    "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-mmlu300-inkling2-cp_sample-low",
@@ -6889,7 +6948,9 @@
    "baseline_score_pct": 82.7,
    "diff_pts": -0.7,
    "gained": 6,
-   "lost": 8
+   "lost": 8,
+   "screen": "passed",
+   "screen_score": 72
   },
   {
    "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-mmlu300-inkling2-cp_sample_draft-low",
@@ -6959,7 +7020,9 @@
    "baseline_score_pct": 82.7,
    "diff_pts": -1.4,
    "gained": 6,
-   "lost": 10
+   "lost": 10,
+   "screen": "passed",
+   "screen_score": 72
   },
   {
    "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-mmlu300-qwen4-weights_cal_mx8-low",
