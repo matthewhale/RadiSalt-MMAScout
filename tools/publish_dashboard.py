@@ -102,6 +102,9 @@ def load_gauntlet() -> dict:
 def load_harbor_summary() -> list[dict]:
     out = []
     hb = RESULTS_DIR / "harbor_tb"
+    if not any(hb.glob("*/result.json")):  # not on this machine: keep what was last published
+        saved = RESULTS_DIR / "dashboard_data.json"
+        return json.loads(saved.read_text(encoding="utf-8")).get("harbor", []) if saved.exists() else []
     if hb.exists():
         for rj in sorted(hb.glob("*/result.json")):
             try:
@@ -161,7 +164,7 @@ def strix_cards(strix: dict) -> list[dict]:
     } for a in strix.get("aa", []) if a.get("publish") and a["suite"].startswith("LiveCodeBench")]
 
 
-def gauntlet_with_local(gauntlet: dict, strix: dict) -> dict:
+def gauntlet_with_local(gauntlet: dict, strix: dict, pascal: dict) -> dict:
     """Frontier rows as published, then every finished local run, best first."""
     local = [r for r in gauntlet["results"] if r["provider"].startswith("Local")]
     others = [r for r in gauntlet["results"] if not r["provider"].startswith("Local")]
@@ -172,8 +175,30 @@ def gauntlet_with_local(gauntlet: dict, strix: dict) -> dict:
     path = RESULTS_DIR / "local_gauntlet_5060ti.json"
     if path.exists():
         local += json.loads(path.read_text(encoding="utf-8"))["results"]
+    scored = [a for a in pascal.get("gauntlet", []) if a.get("passed") is not None]
+    if scored:
+        local.append({"model": f"MMAScout · {pascal['model']} (GTX 1080 Ti 11 GB)", "provider": "Local (Pascal)",
+                      "passed": scored[0]["passed"], "total": 8, "pct": scored[0]["pct"], "checks": scored[0]["checks"]})
     local.sort(key=lambda r: -r["passed"])
     return {**gauntlet, "results": others + local}
+
+
+def load_pascal() -> dict:
+    """Result pushed by benchmarks/run_pascal_1080ti.py from the GTX 1080 Ti machine."""
+    p = RESULTS_DIR / "pascal_1080ti.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def pascal_bench_rows(pascal: dict) -> list[dict]:
+    if not pascal.get("tps1"):
+        return []
+    return [{
+        "order": 40, "latest": True, "short": "1080Ti Q4-35B", "label": f"{pascal['model']} ({pascal['context'] // 1024}K context)",
+        "family": "qwen4-35b", "hw": "1080ti-11g", "hwLabel": f"{pascal['gpu'].replace('NVIDIA GeForce ', '')} 11G",
+        "engine": pascal["engine"], "packGib": pascal.get("pack_gib") or 0.0, "vramMib": pascal.get("peak_vram_mib"),
+        "tps1": pascal["tps1"], "tps4": None, "tps4Note": "1-slot", "watts": None, "ifeval": None, "gsm": None,
+        "he": None, "heTok": None, "tone": "info",
+    }]
 
 
 def load_ab() -> dict:
@@ -544,13 +569,21 @@ def main() -> None:
             "detail": f"Completed {h['completed']}/{h['total']} trials ({h['running']} running, {h['errors']} errors).",
         })
 
+    pascal = load_pascal()
+    if pascal.get("tps1"):
+        score = next((f", Hard Gauntlet {a['passed']}/8" for a in pascal.get("gauntlet", []) if a.get("passed") is not None), "")
+        history.insert(0, {"ts": pascal["measured_utc"][:16].replace("T", " ") + " UTC", "tag": "BENCH",
+                           "title": f"GTX 1080 Ti: {pascal['model']} at {pascal['tps1']:.1f} tok/s{score}",
+                           "detail": f"{pascal['engine']}, {pascal['settings']}."})
+
     strix = load_strix()
     first_cloud = next(i for i, c in enumerate(FRONTIER_CARDS) if not c["provider"].startswith("Local"))
     data = {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
-        "bench_rows": BENCH_ROWS + strix_bench_rows(strix),
+        "bench_rows": BENCH_ROWS + strix_bench_rows(strix) + pascal_bench_rows(pascal),
         "frontier_cards": FRONTIER_CARDS[:first_cloud] + strix_cards(strix) + FRONTIER_CARDS[first_cloud:],
-        "gauntlet": gauntlet_with_local(gauntlet, strix),
+        "gauntlet": gauntlet_with_local(gauntlet, strix, pascal),
+        "harbor": harbor,
         "hw_matrix": HW_MATRIX,
         "hf_hub": HF_HUB,
         "history": history,
