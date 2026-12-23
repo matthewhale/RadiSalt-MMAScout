@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T14:44:57Z",
+ "updated": "2026-12-23T14:49:01Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -973,7 +973,9 @@
    },
    "first_published": "2026-12-23T14:09:57Z",
    "in_current_source": true,
-   "family": "Qwen4-35B-A3B"
+   "family": "Qwen4-35B-A3B",
+   "screen": "passed",
+   "screen_score": 72
   },
   {
    "record_id": "gauntlet:local_gauntlet_5060ti.json:MMAScout-Nvidia · Qwen4-35B-A3B NVFP4 (no bookends)",
@@ -3090,6 +3092,45 @@
    "screen_score": 78
   },
   {
+   "record_id": "screen:qwen4-iq3xxs.json:low-t0.7",
+   "kind": "screen",
+   "source_file": "benchmarks/results/quick_screen/RTX5060TI/qwen4-iq3xxs.json",
+   "suite": "Quick screen v1 (32)",
+   "type": "quick screen",
+   "label": "qwen4-iq3xxs",
+   "reference": true,
+   "model": "Qwen4-35B-A3B Qwen4-35B-A3B-UD-IQ3_XXS.basalt",
+   "pack": "Qwen4-35B-A3B-UD-IQ3_XXS.basalt",
+   "pack_gib": 28.8,
+   "engine": "MMAScout-Nvidia",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "change": "effort low, temperature 0.7",
+   "effort": "low",
+   "temperature": 0.7,
+   "seeds": [
+    42
+   ],
+   "thinking": "on",
+   "passed": 23,
+   "n": 32,
+   "score_pct": 71.9,
+   "tok_s": 184.2,
+   "tokens": 35008,
+   "seconds": 190.0,
+   "per_item": "11010111010101111101010111110111",
+   "vram_mib": 15200,
+   "ram_added_gib": 12.57,
+   "drive_read_gib": 1.05,
+   "load_s": 47,
+   "status": "complete",
+   "measured": "2026-12-23",
+   "first_published": "2026-12-23T14:49:01Z",
+   "in_current_source": true,
+   "family": "Qwen4-35B-A3B",
+   "screen": "passed",
+   "screen_score": 72
+  },
+  {
    "record_id": "screen:qwen4-nvfp4.json:low-t0.7",
    "kind": "screen",
    "source_file": "benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4.json",
@@ -3635,7 +3676,9 @@
    "pack_gib": 28.793,
    "first_published": "2026-12-23T14:11:58Z",
    "in_current_source": true,
-   "family": "Qwen4-35B-A3B"
+   "family": "Qwen4-35B-A3B",
+   "screen": "passed",
+   "screen_score": 72
   },
   {
    "record_id": "speed:iq1s_bookend_Base_NVFP4.json:speed",
@@ -4727,7 +4770,9 @@
    "baseline_score_pct": 70.0,
    "diff_pts": 30.0,
    "gained": 3,
-   "lost": 0
+   "lost": 0,
+   "screen": "passed",
+   "screen_score": 72
   },
   {
    "record_id": "test:iq1s_bookend_Base_IQ3.json:gsm8k50",
@@ -4753,7 +4798,9 @@
    "baseline_score_pct": 98.0,
    "diff_pts": 0.0,
    "gained": 1,
-   "lost": 1
+   "lost": 1,
+   "screen": "passed",
+   "screen_score": 72
   },
   {
    "record_id": "test:iq1s_bookend_Base_IQ3.json:humaneval50",
@@ -4779,7 +4826,9 @@
    "baseline_score_pct": 96.0,
    "diff_pts": 0.0,
    "gained": 2,
-   "lost": 2
+   "lost": 2,
+   "screen": "passed",
+   "screen_score": 72
   },
   {
    "record_id": "test:iq1s_bookend_Base_IQ3.json:ifeval",
@@ -4805,7 +4854,9 @@
    "baseline_score_pct": 75.0,
    "diff_pts": 25.0,
    "gained": 1,
-   "lost": 0
+   "lost": 0,
+   "screen": "passed",
+   "screen_score": 72
   },
   {
    "record_id": "test:iq1s_bookend_Base_NVFP4.json:aime10",

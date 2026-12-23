@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T14:44:57.792337+00:00",
+  "generated_utc": "2026-12-23T14:49:01.304220+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -3827,7 +3827,7 @@
       "t": "",
       "d": "2026-12-23",
       "src": "benchmarks/results/local_gauntlet_5060ti.json",
-      "g": "",
+      "g": "72 - passed",
       "mem": "",
       "c": 0
     },
@@ -6017,6 +6017,26 @@
       "f": "Qwen4-35B-A3B",
       "k": "screen",
       "s": "Quick screen v1 (32)",
+      "m": "Qwen4-35B-A3B Qwen4-35B-A3B-UD-IQ3_XXS.basalt",
+      "w": "effort low, temperature 0.7, effort low",
+      "e": "MMAScout-Nvidia",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "71.9% (23/32)",
+      "p": 71.9,
+      "v": "",
+      "t": "184.2",
+      "d": "2026-12-23",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/qwen4-iq3xxs.json",
+      "g": "72 - passed",
+      "mem": "14.8 GB VRAM / +12.57 GB RAM / 1.05 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Qwen4-35B-A3B",
+      "k": "screen",
+      "s": "Quick screen v1 (32)",
       "m": "Qwen4-35B-A3B Qwen4-35B-A3B-NVFP4-MMAScout.basalt",
       "w": "effort low, temperature 0.7, effort low",
       "e": "MMAScout-Nvidia",
@@ -6567,7 +6587,7 @@
       "t": "108.5 / 190.1",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Base_IQ3.json",
-      "g": "",
+      "g": "72 - passed",
       "mem": "14.6 GB VRAM",
       "c": 0
     },
@@ -7507,7 +7527,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Base_IQ3.json",
-      "g": "",
+      "g": "72 - passed",
       "mem": "",
       "c": 0
     },
@@ -7527,7 +7547,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Base_IQ3.json",
-      "g": "",
+      "g": "72 - passed",
       "mem": "",
       "c": 0
     },
@@ -7547,7 +7567,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Base_IQ3.json",
-      "g": "",
+      "g": "72 - passed",
       "mem": "",
       "c": 0
     },
@@ -7567,7 +7587,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Base_IQ3.json",
-      "g": "",
+      "g": "72 - passed",
       "mem": "",
       "c": 0
     },
