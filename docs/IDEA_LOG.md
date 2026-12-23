@@ -204,6 +204,7 @@ Why is given in the result column.
 | Separate thinking temperature 0.3 (answer stays 0.7) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 24/32 | +3 / -5 | no difference seen | -3% |
 | Separate thinking temperature 1.0 (answer stays 0.7) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 22/32 | +2 / -6 | leans worse, test more | -26% |
 | Speculative decoding off | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 24/30 | +3 / -3 | no difference seen | -62% |
+| Speculative decoding off (speed recheck) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 24/29 | +1 / -3 | no difference seen | -41% |
 | Steering vector calibration: toward formal, strength +0.12, layers 14-34 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 5/8 | +0 / -1 | no difference seen | +3% |
 | Steering vector calibration: toward formal, strength +0.25, layers 14-34 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 4/8 | +1 / -3 | no difference seen | -34% |
 | Steering vector calibration: toward formal, strength +0.5, layers 14-34 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 0/8 | +0 / -6 | hurts | -1% |
