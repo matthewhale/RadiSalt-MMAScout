@@ -249,7 +249,7 @@ def main() -> None:
     RESULT.write_text(json.dumps({
         "measured_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "gpu": name, "driver": gpu("driver_version"), "vram_total_mib": int(total) if total.isdigit() else None,
-        "engine": "MMAScout-Pascal (sm_61)", "model": "Qwen4-35B-A3B NVFP4",
+        "engine": "MMAScout-Nvidia-Pascal (sm_61)", "model": "Qwen4-35B-A3B NVFP4",
         "pack": pack.name if pack else None,
         "pack_gib": round(pack.stat().st_size / 2**30, 2) if pack and pack.exists() else None,
         "context": args.kv_pages * 64, "tps1": tps, "peak_vram_mib": peak[0] or None,

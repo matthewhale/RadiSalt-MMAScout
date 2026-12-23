@@ -2,7 +2,7 @@
   "settings": "effort high, temperature 0.6, 48K token limit, RTX 5060 Ti 16 GB",
   "results": [
     {
-      "model": "MMAScout \u00b7 Inkling-2-Mini NVFP4-MX8 (5060 Ti, 18.3 GiB; middle of attempts 2, 3, 5)",
+      "model": "MMAScout-Nvidia \u00b7 Inkling-2-Mini NVFP4-MX8 (5060 Ti, 18.3 GiB; middle of attempts 2, 3, 5)",
       "provider": "Local (MMAScout)",
       "elapsed_s": 164.1,
       "passed": 3,
@@ -36,7 +36,7 @@
       }
     },
     {
-      "model": "MMAScout \u00b7 Qwen4-35B-A3B NVFP4 + 2L MXFP8 (5060 Ti, 35.2 GiB; middle of attempts 7, 7, 8)",
+      "model": "MMAScout-Nvidia \u00b7 Qwen4-35B-A3B NVFP4 + 2L MXFP8 (5060 Ti, 35.2 GiB; middle of attempts 7, 7, 8)",
       "provider": "Local (MMAScout)",
       "elapsed_s": 81.1,
       "passed": 7,
@@ -70,7 +70,7 @@
       }
     },
     {
-      "model": "MMAScout \u00b7 Qwen4-35B-A3B IQ1_S + bookends (5060 Ti, 24.2 GiB; middle of attempts 0, 2, 5; 1 answered without thinking)",
+      "model": "MMAScout-Nvidia \u00b7 Qwen4-35B-A3B IQ1_S + bookends (5060 Ti, 24.2 GiB; middle of attempts 0, 2, 5; 1 answered without thinking)",
       "provider": "Local (MMAScout)",
       "elapsed_s": 128.6,
       "passed": 2,
@@ -104,7 +104,7 @@
       }
     },
     {
-      "model": "MMAScout \u00b7 Qwen4-35B-A3B NVFP4 (no bookends) (5060 Ti, 32.0 GiB; middle of attempts 8, 8, 5)",
+      "model": "MMAScout-Nvidia \u00b7 Qwen4-35B-A3B NVFP4 (no bookends) (5060 Ti, 32.0 GiB; middle of attempts 8, 8, 5)",
       "provider": "Local (MMAScout)",
       "elapsed_s": 230.7,
       "passed": 8,

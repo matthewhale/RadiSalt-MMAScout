@@ -142,12 +142,23 @@ def load_ingests() -> list[dict]:
     return found
 
 
+NEW_ENGINE_SINCE = "2026-12-23"
+
+
+def renamed(record: dict) -> dict:
+    """A Pascal-engine record measured since the rename is MMAScout-Nvidia-Pascal; older records are left alone."""
+    if (record.get("measured") or "") < NEW_ENGINE_SINCE:
+        return record
+    return {k: v.replace("MMAScout-Pascal", "MMAScout-Nvidia-Pascal") if isinstance(v, str) else v
+            for k, v in record.items()}
+
+
 def ingest_bench_rows(ingests: list[dict]) -> list[dict]:
     rows = []
     for n, d in enumerate(ingests):
         version = d.get("engine_version", "")
         engine = f"{d.get('engine', '').replace(' (.rad)', '')} {version}".strip()
-        for i, t in enumerate(r for r in d.get("throughput", []) if r.get("publish") and r.get("tps1")):
+        for i, t in enumerate(renamed(r) for r in d.get("throughput", []) if r.get("publish") and r.get("tps1")):
             own = t.get("engine")
             if own and own.startswith("MMAScout"):
                 own = f"{own} {version}".strip()
@@ -196,7 +207,7 @@ def gauntlet_with_local(gauntlet: dict, ingests: list[dict], pascal: dict) -> di
     """Frontier rows as published, then every finished local run, best first."""
     local = [r for r in gauntlet["results"] if r["provider"].startswith("Local")]
     others = [r for r in gauntlet["results"] if not r["provider"].startswith("Local")]
-    for g in one_run_per_model(g for d in ingests for g in d.get("gauntlet", [])):
+    for g in one_run_per_model(renamed(g) for d in ingests for g in d.get("gauntlet", [])):
             local.append({"model": g["model"], "provider": g["provider"], "passed": g["passed"], "total": g["total"],
                           "pct": g.get("pct") or round(100 * g["passed"] / g["total"], 1),
                           "checks": {k: {"pass": v} for k, v in (g.get("checks") or {}).items()}})
@@ -205,7 +216,7 @@ def gauntlet_with_local(gauntlet: dict, ingests: list[dict], pascal: dict) -> di
         local += json.loads(path.read_text(encoding="utf-8"))["results"]
     scored = [a for a in pascal.get("gauntlet", []) if a.get("passed") is not None]
     if scored:
-        local.append({"model": f"MMAScout · {pascal['model']} (GTX 1080 Ti 11 GB)", "provider": "Local (Pascal)",
+        local.append({"model": f"MMAScout-Nvidia-Pascal · {pascal['model']} (GTX 1080 Ti 11 GB)", "provider": "Local (Pascal)",
                       "passed": scored[0]["passed"], "total": 8, "pct": scored[0]["pct"], "checks": scored[0]["checks"]})
     local.sort(key=lambda r: -r["passed"])
     return {**gauntlet, "results": others + local}
@@ -245,7 +256,7 @@ def ab_section(ab: dict) -> str:
         return ""
     note = '<div class="sub" style="margin:8px 0 14px;">'
     return "".join([
-        '<div class="section"><h2 style="margin-bottom:8px;">Choice-Point &amp; Reasoning-Effort A/B</h2>',
+        '<div class="section"><h2 style="margin-bottom:8px;">MMAScout-Nvidia: Choice-Point &amp; Reasoning-Effort A/B</h2>',
         note, html.escape(ab["measured"]), ". MMLU-Pro figures use a fixed sample of short questions, so they are "
         "not comparable with full-set leaderboard scores.</div>",
         note, "<b>", html.escape(ab["inkling_model"]), "</b>: Choice-Point settings, 300 MMLU-Pro questions, effort "
