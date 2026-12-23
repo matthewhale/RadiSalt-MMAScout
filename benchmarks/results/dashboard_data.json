@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T16:08:23.122257+00:00",
+  "generated_utc": "2026-12-23T16:14:26.623384+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -6349,6 +6349,26 @@
       "src": "benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4cal-mx8.json",
       "g": "75 - passed",
       "mem": "14.8 GB VRAM / +17.79 GB RAM / 1.19 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Qwen4-35B-A3B",
+      "k": "screen",
+      "s": "Quick screen v1 (6)",
+      "m": "Qwen4-35B-A3B Qwen4-35B-A3B-UD-IQ3_XXS.gguf",
+      "w": "Steering vector toward direct (strength +1, layers 14-34), effort low, temperature 0.7, effort low",
+      "e": "llama.cpp b13468",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "0% (0/6)",
+      "p": 0.0,
+      "v": "-66.7 pts vs 66.7%, +0/-4: No clear difference",
+      "t": "71.7",
+      "d": "2026-12-23",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/qwen4-steer-pragmatic_directness-plus.json",
+      "g": "",
+      "mem": "14.4 GB VRAM / +17.48 GB RAM / 0.17 GB read",
       "c": 0
     },
     {
