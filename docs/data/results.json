@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T19:11:41Z",
+ "updated": "2026-12-23T19:15:45Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -1998,7 +1998,9 @@
      }
     }
    ],
-   "family": "Qwen4-35B-A3B"
+   "family": "Qwen4-35B-A3B",
+   "screen": "failed: scores too low",
+   "screen_score": 56
   },
   {
    "record_id": "gauntlet:local_gauntlet_5060ti.json:MMAScout-Nvidia · Qwen4-35B-A3B IQ3_XXS",
@@ -8573,6 +8575,47 @@
    "screen_score": 59
   },
   {
+   "record_id": "screen:qwen4-iq1s-2l.json:low-t0.7",
+   "kind": "screen",
+   "source_file": "benchmarks/results/quick_screen/RTX5060TI/qwen4-iq1s-2l.json",
+   "suite": "Quick screen v1 (32)",
+   "type": "quick screen",
+   "label": "qwen4-iq1s-2l",
+   "reference": true,
+   "model": "Qwen4-35B-A3B Qwen4-35B-A3B-UD-IQ1_S-MX8-Bookends.basalt",
+   "pack": "Qwen4-35B-A3B-UD-IQ1_S-MX8-Bookends.basalt",
+   "engine_version": "v0.9.0",
+   "pack_gib": 24.2,
+   "engine": "MMAScout-Nvidia v0.9.0",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "change": "effort low, temperature 0.7",
+   "effort": "low",
+   "temperature": 0.7,
+   "seeds": [
+    42
+   ],
+   "thinking": "on",
+   "passed": 18,
+   "n": 32,
+   "score_pct": 56.2,
+   "tok_s": 209.1,
+   "tokens": 46772,
+   "seconds": 223.7,
+   "per_item": "11010011010001100111001101100111",
+   "vram_mib": 13192,
+   "ram_added_gib": 11.69,
+   "drive_read_gib": 1.35,
+   "load_s": 43,
+   "status": "complete",
+   "measured": "2026-12-23 14:14",
+   "origin": "MMAScout build (Unsloth quant with our MXFP8 edge layers)",
+   "first_published": "2026-12-23T19:15:45Z",
+   "in_current_source": true,
+   "family": "Qwen4-35B-A3B",
+   "screen": "failed: scores too low",
+   "screen_score": 56
+  },
+  {
    "record_id": "speed:STRIX_HALO_TESTING_DATA.md:strix-nemochonk-flash-iq1",
    "kind": "speed",
    "source_file": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
@@ -9624,7 +9667,9 @@
      "origin": "build not recorded"
     }
    ],
-   "family": "Qwen4-35B-A3B"
+   "family": "Qwen4-35B-A3B",
+   "screen": "failed: scores too low",
+   "screen_score": 56
   },
   {
    "record_id": "speed:iq1s_bookend_Base_IQ3.json:speed",
@@ -12099,7 +12144,9 @@
    "baseline_score_pct": 70.0,
    "diff_pts": 10.0,
    "gained": 2,
-   "lost": 1
+   "lost": 1,
+   "screen": "failed: scores too low",
+   "screen_score": 56
   },
   {
    "record_id": "test:iq1s_bookend_B_2L.json:gsm8k50",
@@ -12168,7 +12215,9 @@
    "baseline_score_pct": 98.0,
    "diff_pts": 0.0,
    "gained": 1,
-   "lost": 1
+   "lost": 1,
+   "screen": "failed: scores too low",
+   "screen_score": 56
   },
   {
    "record_id": "test:iq1s_bookend_B_2L.json:humaneval50",
@@ -12237,7 +12286,9 @@
    "baseline_score_pct": 96.0,
    "diff_pts": 0.0,
    "gained": 1,
-   "lost": 1
+   "lost": 1,
+   "screen": "failed: scores too low",
+   "screen_score": 56
   },
   {
    "record_id": "test:iq1s_bookend_B_2L.json:ifeval",
@@ -12306,7 +12357,9 @@
    "baseline_score_pct": 75.0,
    "diff_pts": 25.0,
    "gained": 1,
-   "lost": 0
+   "lost": 0,
+   "screen": "failed: scores too low",
+   "screen_score": 56
   },
   {
    "record_id": "test:iq1s_bookend_Base_IQ3.json:aime10",

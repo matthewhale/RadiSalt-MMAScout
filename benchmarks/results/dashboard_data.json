@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T19:11:41.178628+00:00",
+  "generated_utc": "2026-12-23T19:15:45.293269+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -3790,7 +3790,7 @@
       "t": "",
       "d": "2026-12-23",
       "src": "benchmarks/results/local_gauntlet_5060ti.json",
-      "g": "",
+      "g": "56 - failed: scores too low",
       "mem": "",
       "c": 0
     },
@@ -7037,6 +7037,26 @@
     {
       "b": "",
       "u": "",
+      "f": "Qwen4-35B-A3B",
+      "k": "screen",
+      "s": "Quick screen v1 (32)",
+      "m": "Qwen4-35B-A3B Qwen4-35B-A3B-UD-IQ1_S-MX8-Bookends.basalt",
+      "w": "effort low, temperature 0.7",
+      "e": "MMAScout-Nvidia v0.9.0 \u00b7 MMAScout build (Unsloth quant with our MXFP8 edge layers)",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "56.2% (18/32)",
+      "p": 56.2,
+      "v": "",
+      "t": "209.1",
+      "d": "2026-12-23 14:14",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/qwen4-iq1s-2l.json",
+      "g": "56 - failed: scores too low",
+      "mem": "12.9 GB VRAM / +11.69 GB RAM / 1.35 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
       "f": "DeepSeek V4.1 Flash",
       "k": "speed",
       "s": "Speed (tok/s, 1 / 4 requests)",
@@ -7430,7 +7450,7 @@
       "t": "127.5 / 230.6",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_B_2L.json",
-      "g": "",
+      "g": "56 - failed: scores too low",
       "mem": "12.2 GB VRAM",
       "c": 0
     },
@@ -8330,7 +8350,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_B_2L.json",
-      "g": "",
+      "g": "56 - failed: scores too low",
       "mem": "",
       "c": 0
     },
@@ -8350,7 +8370,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_B_2L.json",
-      "g": "",
+      "g": "56 - failed: scores too low",
       "mem": "",
       "c": 0
     },
@@ -8370,7 +8390,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_B_2L.json",
-      "g": "",
+      "g": "56 - failed: scores too low",
       "mem": "",
       "c": 0
     },
@@ -8390,7 +8410,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_B_2L.json",
-      "g": "",
+      "g": "56 - failed: scores too low",
       "mem": "",
       "c": 0
     },
