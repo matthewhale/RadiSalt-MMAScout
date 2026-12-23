@@ -1,6 +1,6 @@
 # Strix Halo testing data
 
-Snapshot: 2026-12-23 06:42 EST (2026-12-23 11:42 UTC)
+Snapshot: 2026-12-23 07:00 EST (2026-12-23 12:00 UTC)
 
 This file is the ingest dataset for the MMAScout dashboard agent. Read the JSON block at the bottom. Publish only rows with `"publish": true`. Do not turn a truncated or unfinished run into a score.
 
@@ -19,7 +19,7 @@ Target page: https://matthewhale.github.io/RadiSalt-MMAScout/
 
 ## What is happening now
 
-Nano 1F3B BF16 is serving on `http://127.0.0.1:8095`. Throughput is measured. The Hard Gauntlet is still decoding: 111,427 of 120,000 tokens at about 9.51 tok/s, reasoning effort high. No answer has been saved yet. Do not publish a gauntlet score for this run until the result JSON exists and `"valid"` is not false.
+Nano 1F3B BF16 finished its bench. Throughput is 10.7 / 31.68 tok/s. Unified memory is 53,544.2 MiB. Average RAPL package power across throughput and the gauntlet is 113.45 W. The Hard Gauntlet hit 120,000 tokens with empty content and is unscored. Do not publish 0/8.
 
 Flash IQ1_S and MXFP4 2L / 1F3B bookend GGUFs are split and ready on `R:\RadiSalt-MMAScout\sources\nemochonk-flash-422b-a24b\`. They are not converted or served yet. Full MXFP4 Flash is about 233 GB and does not fit in this machine's GPU memory.
 
@@ -33,7 +33,7 @@ W4NL-I8, BF16-DF2, and Qwen3.8-Flash-Next packs are local and not yet re-benched
 | --- | ---: | ---: | ---: | --- | ---: | ---: | --- |
 | Qwen4-35B-A3B MMAScout DF2 | 184.33 | 443.4 | 39.58 | Unified memory not remeasured. Old sample `gpu_shared_mib` 5094.8 is not a valid unified total. | 119.35 | 131072 | Speed and watts yes. Memory no. |
 | NemoChonk Nano IQ1_S + 2L BF16 bookends | 11.45 | 31.15 | 46.58 | 53,553.8 MiB unified (51,120.1 dedicated + 2,433.7 shared) | 115.35 | 131072 | Yes |
-| NemoChonk Nano IQ1_S + 1F3B BF16 bookends | 10.7 | 31.68 | 46.58 | Live sample during the gauntlet: 53,760.7 MiB unified (51,316.9 dedicated + 2,443.8 shared). Server held 48.29 GiB on the card at load. Bench JSON not saved yet. | Pending | 131072 | Speed and this memory sample yes, marked provisional until the bench JSON is saved. Watts and gauntlet no. |
+| NemoChonk Nano IQ1_S + 1F3B BF16 bookends | 10.7 | 31.68 | 46.58 | 53,544.2 MiB unified (51,129.5 dedicated + 2,414.7 shared) | 113.45 | 131072 | Yes for speed, memory, and watts. Gauntlet is unscored. |
 
 CUDA baseline already on the dashboard, for comparison only:
 
@@ -57,7 +57,7 @@ Same 8-question prompt. A score is valid only when the model finished an answer.
 | MMAScout Mistral-5-Nano IQ2_XS+2L | RTX 5060 Ti | 3/8 | yes | Already on the dashboard. Failed Q1, Q4, Q6, Q7 |
 | Strix Halo Qwen4 MMAScout DF2 | Strix Halo | 6/8 | yes | Finished in 21,083 tokens. Failed Q3 and Q6. Source: `strix_halo_qwen4_df2.json` |
 | Strix Halo NemoChonk Nano 2L BF16 | Strix Halo | unscored | no | 49,152-token run and 120,000-token rerun both hit the cap with empty content. Do not publish 0/8. |
-| Strix Halo NemoChonk Nano 1F3B BF16 | Strix Halo | in progress | no | Still decoding. Do not publish a score. |
+| Strix Halo NemoChonk Nano 1F3B BF16 | Strix Halo | unscored | no | 120,000-token run hit the cap with empty content after 12,744 s. Do not publish 0/8. |
 
 DF2 question results: Q1 pass, Q2 pass, Q3 fail, Q4 pass, Q5 pass, Q6 fail, Q7 pass, Q8 pass.
 
@@ -87,14 +87,14 @@ CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA n
 - `benchmarks/results/strix_halo_nemochonk_2l_bf16.json`
 - `benchmarks/results/strix_halo_nemochonk_2l_bf16_gauntlet.json`
 - `benchmarks/results/frontier_hard_gauntlet.json`
-- Live 1F3B bench log, result file not written yet: `benchmarks/results/strix_halo_nemochonk_1f3b_bf16.json`
+- `benchmarks/results/strix_halo_nemochonk_1f3b_bf16.json`
 
 ## Ingest JSON
 
 ```json
 {
   "schema": "mmascout.strix_halo.testing_data.v1",
-  "snapshot_utc": "2026-12-23T11:42:00Z",
+  "snapshot_utc": "2026-12-23T12:00:00Z",
   "dashboard": "https://matthewhale.github.io/RadiSalt-MMAScout/",
   "hw": "strix-halo-128g",
   "hwLabel": "AMD Strix Halo 128G Unified",
@@ -108,12 +108,9 @@ CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA n
     "Do not publish the old DF2 gpu_shared_mib sample as unified memory."
   ],
   "live": {
-    "model": "nemochonk-1f3b-bf16",
-    "endpoint": "http://127.0.0.1:8095/v1",
-    "gauntlet_status": "decoding",
-    "gauntlet_output_tokens": 111836,
-    "gauntlet_max_tokens": 120000,
-    "gauntlet_tok_s": 9.5
+    "model": null,
+    "status": "1F3B bench finished; server still holding the GPU until the next pack is loaded",
+    "endpoint": "http://127.0.0.1:8095/v1"
   },
   "throughput": [
     {
@@ -148,20 +145,16 @@ CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA n
     {
       "id": "strix-nemochonk-nano-1f3b-bf16",
       "publish": true,
-      "provisional": true,
       "label": "Strix Halo NemoChonk Nano IQ1_S + 1F3B BF16",
       "family": "nemochonk",
       "pack_gib": 46.58,
       "context": 131072,
       "tps1": 10.7,
       "tps4": 31.68,
-      "watts": null,
-      "unified_mib": 53760.7,
-      "memory_note": "Live sample during the gauntlet, not the finished bench JSON.",
-      "card_hold_gib": 48.29,
+      "watts": 113.45,
+      "unified_mib": 53544.2,
       "kv": "i8",
-      "note": "Throughput printed by the live bench. Result JSON is not saved until the gauntlet finishes.",
-      "source": "benchmarks/run_strix_halo_local.py live run nemochonk_1f3b_bf16"
+      "source": "benchmarks/results/strix_halo_nemochonk_1f3b_bf16.json"
     }
   ],
   "gauntlet": [
@@ -207,8 +200,14 @@ CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA n
       "model": "Strix Halo NemoChonk Nano IQ1_S + 1F3B BF16",
       "provider": "Local (Strix Halo)",
       "passed": null,
+      "total": 8,
+      "pct": null,
       "valid": false,
-      "status": "in_progress"
+      "invalid_reason": "reasoning hit max_tokens before an answer",
+      "caps_tried": [120000],
+      "completion_tokens": 120000,
+      "content_chars": 0,
+      "source": "benchmarks/results/strix_halo_nemochonk_1f3b_bf16.json"
     }
   ],
   "frontier_gauntlet_already_published": [
