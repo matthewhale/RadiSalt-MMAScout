@@ -55,7 +55,7 @@ Screens running or queued.
 | **Min-p and tight top-k** (`min-p-top-k`) | smarter | Cut unlikely tokens with min-p 0.05 or top-k 8. | RTX 5060 Ti, Qwen4 (queued) | No recorded measurement. Quick screens: 2, listed below. |
 | **Repetition, presence and frequency penalties** (`repetition-penalties`) | smarter | Penalise tokens already used, which may stop reasoning loops. | GTX 1080 Ti, Ornith-9B on llama.cpp; RTX 5060 Ti, Qwen4 queued | One 8-question run each: 4/8 with presence penalty vs 2/8 without on the 1080 Ti. |
 | **Steering vectors for tone and certainty** (`steering-vectors`), branch `feat/linguistic-steering` | smarter | Add difference-of-means vectors (formality, directness, certainty, focus) to middle layers. | RTX 5060 Ti, Qwen4-35B-A3B | At strength 1 on layers 14-34 the formal vector breaks the model: replies turn into stiff legal phrasing and loop until the token limit (0 right of the first 17). Lower strengths are being tried. Earlier runs with vectors from the generator's default method were discarded: each layer had a random sign. Quick screens: 2, listed below. Next: find the largest strength at which replies still end, then screen all four directions both ways. |
-| **Typical, tail-free and top-a sampling** (`tail-trimming-samplers`) | smarter | Alternative rules for trimming the token distribution. | RTX 5060 Ti, Qwen4 (queued) | No recorded measurement. |
+| **Typical, tail-free and top-a sampling** (`tail-trimming-samplers`) | smarter | Alternative rules for trimming the token distribution. | RTX 5060 Ti, Qwen4 (queued) | No recorded measurement. Quick screens: 1, listed below. |
 | **Separate temperature for thinking** (`thinking-only-temperature`) | smarter | Use a different temperature (0.3 or 1.0) inside the reasoning block. | RTX 5060 Ti, Qwen4 (queued) | No recorded measurement. Quick screens: 2, listed below. |
 | **XTC sampling** (`xtc-sampling`) | smarter | Sometimes remove the most likely choices to force variety. | RTX 5060 Ti, Qwen4 (queued) | No recorded measurement. |
 
@@ -177,5 +177,6 @@ Why is given in the result column.
 | Steering vector toward direct (strength +1, layers 14-34) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 0/14 | +0 / -10 | hurts | -32% |
 | Steering vector toward formal (strength +1, layers 14-34) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 0/17 | +0 / -13 | hurts | -21% |
 | Thinking budget 1024 tokens | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 26/32 | +2 / -2 | no difference seen | -4% |
+| Typical sampling 0.9 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 24/32 | +2 / -4 | no difference seen | -40% |
 | min-p 0.05 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 26/32 | +3 / -3 | no difference seen | -4% |
 | top-k 8 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 26/32 | +3 / -3 | no difference seen | -13% |
