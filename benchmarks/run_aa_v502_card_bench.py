@@ -31,6 +31,8 @@ import run_bookend_sweep as B  # noqa: E402
 
 RESULTS_DIR = Path(r"C:\Projects\RadiSalt-MMAScout\benchmarks\results")
 DATA_DIR = Path(r"E:\Projects\InferenceWork\sweep\data")
+if not DATA_DIR.exists():
+    DATA_DIR = Path(__file__).resolve().parent / "data" / "aa_v502"
 
 
 def call_chat(
@@ -54,7 +56,8 @@ def call_chat(
         "stream": False,
     }
     if reasoning_effort:
-        body["reasoning_effort"] = reasoning_effort
+        # Radiance advertises xhigh as its top effort; Basalt accepts max.
+        body["reasoning_effort"] = "xhigh" if reasoning_effort == "max" else reasoning_effort
     req = urllib.request.Request(
         url,
         data=json.dumps(body).encode("utf-8"),
@@ -68,7 +71,28 @@ def call_chat(
     content = msg.get("content") or ""
     reasoning = msg.get("reasoning_content") or ""
     ctok = int((d.get("usage") or {}).get("completion_tokens") or 0)
-    return content, reasoning, ctok, dt
+    finish = (d.get("choices") or [{}])[0].get("finish_reason") or ""
+    return content, reasoning, ctok, dt, finish
+
+
+def graded_text(content: str, reasoning: str, finish_reason: str) -> str:
+    """Use the visible answer. A length stop with empty content is an unfinished thought, not an answer."""
+    if (content or "").strip():
+        return content
+    if finish_reason == "length":
+        return ""
+    return reasoning or ""
+
+
+def graded_code(content: str, reasoning: str, finish_reason: str) -> str:
+    for text in (content or "", reasoning or ""):
+        if "```" in text:
+            code = extract_python_block(text)
+            if code and code != text.strip():
+                return code
+    if finish_reason == "length":
+        return ""
+    return extract_python_block(content or reasoning or "")
 
 
 def norm_text(s: str) -> str:
@@ -229,7 +253,11 @@ def main() -> None:
     ap.add_argument("--hle-n", type=int, default=60)
     ap.add_argument("--lcb-n", type=int, default=30)
     ap.add_argument("--critpt-n", type=int, default=15)
+    ap.add_argument("--external", action="store_true", help="Score a server that is already listening; do not launch Basalt.")
+    ap.add_argument("--model-id", default="", help="Served model id. Defaults to --tag.")
     args = ap.parse_args()
+    if not args.model_id:
+        args.model_id = args.tag
 
     url = f"http://127.0.0.1:{args.port}/v1/chat/completions"
     cfg_path = RESULTS_DIR / f"{args.tag}_serve.json"
@@ -253,29 +281,39 @@ def main() -> None:
     }
 
     log_f = open(log_path, "w", encoding="utf-8")
-    proc = subprocess.Popen(
-        [B.PY, "-m", "serve.server", "--engine-bin", B.ENGINE, "--config", str(cfg_path)],
-        cwd=B.SERVE_CWD,
-        stdout=log_f,
-        stderr=subprocess.STDOUT,
-    )
+    proc = None
+    if not args.external:
+        proc = subprocess.Popen(
+            [B.PY, "-m", "serve.server", "--engine-bin", B.ENGINE, "--config", str(cfg_path)],
+            cwd=B.SERVE_CWD,
+            stdout=log_f,
+            stderr=subprocess.STDOUT,
+        )
     try:
         t0 = time.perf_counter()
         while time.perf_counter() - t0 < 240:
             try:
                 d = json.loads(urllib.request.urlopen(f"http://127.0.0.1:{args.port}/v1/models", timeout=2).read())
-                if any(m.get("id") == args.tag and m.get("status", {}).get("value") == "loaded" for m in d.get("data", [])):
+                ids = [m.get("id") for m in d.get("data", [])]
+                loaded = any(m.get("id") == args.tag and m.get("status", {}).get("value") == "loaded" for m in d.get("data", []))
+                if loaded or (args.external and (args.model_id in ids or args.tag in ids or bool(ids))):
                     break
             except Exception:
                 pass
             time.sleep(1.5)
         res["load_s"] = round(time.perf_counter() - t0, 1)
         res["vram_mib"] = B.query_vram_mib()
+        if args.external and out_path.exists():
+            prev = json.loads(out_path.read_text(encoding="utf-8"))
+            for key in ("simpleqa", "livecodebench_v5", "hle_diamond", "critpt"):
+                if key in prev:
+                    res[key] = prev[key]
+                    print(f"  resume: keeping completed stage {key}", flush=True)
         print(f"[{args.tag}] Loaded in {res['load_s']}s | VRAM={res['vram_mib']} MiB | Pack={res['pack_gib']} GiB", flush=True)
         save_ckpt(out_path, res)
 
         # === STAGE 1 (FASTEST): SimpleQA (AA-Omniscience v1.1 proxy: Acc + Non-Hallucination) ===
-        if args.simpleqa_n > 0:
+        if args.simpleqa_n > 0 and "simpleqa" not in res:
             with open(DATA_DIR / "aa_card" / "simple_qa_test_set.csv", encoding="utf-8") as f:
                 sq_rows = list(csv.DictReader(f))[: args.simpleqa_n]
             t1 = time.perf_counter()
@@ -285,8 +323,8 @@ def main() -> None:
                     "If you are not sure, reply exactly: I don't know.\n\n"
                     f"Question: {row['problem']}"
                 )
-                c, r, tok, _ = call_chat(url, args.tag, p, max_tokens=512, reasoning_effort="low")
-                ans = extract_final_answer(c, r)
+                c, r, tok, _, finish = call_chat(url, args.model_id, p, max_tokens=512, reasoning_effort="low")
+                ans = extract_final_answer(graded_text(c, r, finish), "")
                 verdict = grade_simpleqa(ans, row["answer"])
                 return verdict, tok
             with ThreadPoolExecutor(max_workers=4) as ex:
@@ -312,7 +350,7 @@ def main() -> None:
             save_ckpt(out_path, res)
 
         # === STAGE 2 (FAST): LiveCodeBench v5 (FrontierCode 2.0-AA proxy, real execution) ===
-        if args.lcb_n > 0:
+        if args.lcb_n > 0 and "livecodebench_v5" not in res:
             lcb_items = []
             with open(DATA_DIR / "aa_card" / "lcb" / "test5.jsonl", encoding="utf-8") as f:
                 for line in f:
@@ -330,8 +368,8 @@ def main() -> None:
                     "Return ONLY the complete Python 3 solution inside a ```python``` block.\n\n"
                     f"Title: {d['question_title']}\n\n{d['question_content']}"
                 )
-                c, r, tok, dt = call_chat(url, args.tag, p, max_tokens=16384, reasoning_effort=args.effort)
-                code = extract_python_block(c or r)
+                c, r, tok, dt, finish = call_chat(url, args.model_id, p, max_tokens=32768, reasoning_effort=args.effort, timeout=2400)
+                code = graded_code(c, r, finish)
                 tests = decode_lcb_tests(d.get("public_test_cases")) + decode_lcb_tests(d.get("private_test_cases"))
                 ok = run_lcb_stdin(code, tests)
                 print(f"    LCB[{idx+1:2d}/{len(lcb_items)}] {'PASS' if ok else 'FAIL'} ({d['difficulty']}) {d['question_title'][:30]} tok={tok} ({dt:.1f}s)", flush=True)
@@ -351,7 +389,7 @@ def main() -> None:
             save_ckpt(out_path, res)
 
         # === STAGE 3 (MEDIUM): EXACT HLE-Diamond (cais/hle-diamond, uncapped 24576 tok + equivalence judge) ===
-        if args.hle_n > 0:
+        if args.hle_n > 0 and "hle_diamond" not in res:
             tbl = pq.read_table(DATA_DIR / "hle-diamond" / "data" / "test-00000-of-00001.parquet")
             rows = [
                 {col: tbl.column(col)[i].as_py() for col in ("id", "question", "image", "answer", "answer_type", "category")}
@@ -363,13 +401,20 @@ def main() -> None:
             t2 = time.perf_counter()
             def _hle(idx_row):
                 idx, row = idx_row
+                try:
+                    return _hle_one(idx, row)
+                except Exception as ex:
+                    print(f"    HLE[{idx+1:2d}/{len(hle_slice)}] ERROR {type(ex).__name__}: {ex}", flush=True)
+                    return {"id": row["id"], "cat": row["category"], "ok": False, "pred": "", "gold": row["answer"], "tok": 0, "error": str(ex)}
+
+            def _hle_one(idx, row):
                 if row["answer_type"] == "multipleChoice":
                     instr = "Think carefully and end your response with `Final Answer: <LETTER>` (a single uppercase letter)."
                 else:
                     instr = "Think carefully and end your response with `Final Answer: <exact short answer>`."
                 p = f"{instr}\n\n{row['question']}"
-                c, r, tok, dt = call_chat(url, args.tag, p, max_tokens=24576, reasoning_effort=args.effort, timeout=900)
-                pred = extract_final_answer(c, r)
+                c, r, tok, dt, finish = call_chat(url, args.model_id, p, max_tokens=49152, reasoning_effort=args.effort, timeout=2400)
+                pred = extract_final_answer(graded_text(c, r, finish), "")
                 ok = grade_hle(pred, row["answer"], row["answer_type"])
                 # For exactMatch misses where pred is non-empty, use a quick low-effort equivalence check (canonical SMILES/LaTeX/units)
                 if not ok and row["answer_type"] == "exactMatch" and pred:
@@ -379,7 +424,7 @@ def main() -> None:
                         f"Gold answer: {row['answer']}\n"
                         f"Model answer: {pred}"
                     )
-                    jc, _, _, _ = call_chat(url, args.tag, jp, max_tokens=32, temp=0.0, reasoning_effort="low")
+                    jc, _, _, _, _ = call_chat(url, args.model_id, jp, max_tokens=32, temp=0.0, reasoning_effort="low")
                     if jc.strip().upper().startswith("YES"):
                         ok = True
                 print(f"    HLE[{idx+1:2d}/{len(hle_slice)}] {'PASS' if ok else 'FAIL'} ({row['category'][:12]}) pred={pred[:32]!r} gold={row['answer'][:32]!r} tok={tok} ({dt:.1f}s)", flush=True)
@@ -399,7 +444,7 @@ def main() -> None:
             save_ckpt(out_path, res)
 
         # === STAGE 4 (MEDIUM-SLOW): EXACT CritPt (syntax + execution + submission JSON) ===
-        if args.critpt_n > 0:
+        if args.critpt_n > 0 and "critpt" not in res:
             ctbl = pq.read_table(DATA_DIR / "critpt" / "data" / "train-00000-of-00001.parquet")
             c_rows = [
                 {col: ctbl.column(col)[i].as_py() for col in ("problem_id", "problem_description", "code_template")}
@@ -413,8 +458,8 @@ def main() -> None:
                     "Implement the required Python function matching the exact template below inside a ```python``` block.\n\n"
                     f"{row['problem_description']}\n\nTemplate:\n```python\n{row['code_template']}\n```"
                 )
-                c, r, tok, dt = call_chat(url, args.tag, p, max_tokens=8192, reasoning_effort=args.effort)
-                code = extract_python_block(c or r)
+                c, r, tok, dt, finish = call_chat(url, args.model_id, p, max_tokens=32768, reasoning_effort=args.effort, timeout=2400)
+                code = graded_code(c, r, finish)
                 # Syntax + answer() callable check
                 syntax_ok = False
                 try:
@@ -440,11 +485,12 @@ def main() -> None:
             print(f"  [4/4 CritPt] {c_ok}/{len(c_rows)} compile ({res['critpt']['compile_pct']}%) | submission -> {sub_path.name}", flush=True)
             save_ckpt(out_path, res)
     finally:
-        proc.terminate()
-        try:
-            proc.wait(timeout=15)
-        except Exception:
-            proc.kill()
+        if proc is not None:
+            proc.terminate()
+            try:
+                proc.wait(timeout=15)
+            except Exception:
+                proc.kill()
         log_f.close()
 
     print(f"\nDONE -> {out_path}", flush=True)
