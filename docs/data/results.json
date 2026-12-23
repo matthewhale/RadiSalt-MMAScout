@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:14:26Z",
+ "updated": "2026-12-23T16:15:35Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -287,6 +287,12 @@
     "q7": true,
     "q8": true
    },
+   "measured": "2026-12-22",
+   "thinking": "on",
+   "effort": "high",
+   "attempts": [
+    6
+   ],
    "n": 8,
    "tokens": 21083,
    "score_pct": 75.0,
@@ -294,51 +300,36 @@
    "engine": "Radiance HIP (.rad) 2.10.1",
    "first_published": "2026-12-23T14:09:57Z",
    "in_current_source": true,
-   "family": "Qwen4-35B-A3B"
-  },
-  {
-   "record_id": "gauntlet:STRIX_HALO_TESTING_DATA.md:strix-qwen4-w4nl-i8",
-   "kind": "gauntlet",
-   "source_file": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
-   "result_file": "benchmarks/results/strix_halo_qwen4_w4nl_i8.json",
-   "machine": "AMD Strix Halo 128G Unified",
-   "model": "Strix Halo Qwen4-35B-A3B W4NL-I8",
-   "provider": "Local (Strix Halo)",
-   "passed": 8,
-   "valid": true,
-   "checks": {
-    "q1": true,
-    "q2": true,
-    "q3": true,
-    "q4": true,
-    "q5": true,
-    "q6": true,
-    "q7": true,
-    "q8": true
-   },
-   "n": 8,
-   "tokens": 21469,
-   "score_pct": 100.0,
-   "suite": "Hard Gauntlet (8 questions)",
-   "engine": "Radiance HIP (.rad) 2.10.1",
-   "first_published": "2026-12-23T14:09:57Z",
-   "in_current_source": true,
-   "updated": "2026-12-23T14:23:25Z",
+   "updated": "2026-12-23T16:15:05Z",
    "history": [
     {
-     "replaced": "2026-12-23T14:23:25Z",
-     "record_id": "gauntlet:STRIX_HALO_TESTING_DATA.md:strix-qwen4-w4nl-i8",
+     "replaced": "2026-12-23T16:15:05Z",
+     "record_id": "gauntlet:STRIX_HALO_TESTING_DATA.md:strix-qwen4-df2",
      "kind": "gauntlet",
      "source_file": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
-     "result_file": "benchmarks/results/strix_halo_qwen4_w4nl_i8.json",
+     "result_file": "benchmarks/results/strix_halo_qwen4_df2.json",
      "machine": "AMD Strix Halo 128G Unified",
-     "model": "Strix Halo Qwen4-35B-A3B W4NL-I8",
+     "model": "Strix Halo Qwen4-35B-A3B MMAScout DF2",
      "provider": "Local (Strix Halo)",
-     "passed": 8,
+     "passed": 6,
      "valid": true,
+     "failed": [
+      "q3",
+      "q6"
+     ],
+     "checks": {
+      "q1": true,
+      "q2": true,
+      "q3": false,
+      "q4": true,
+      "q5": true,
+      "q6": false,
+      "q7": true,
+      "q8": true
+     },
      "n": 8,
-     "tokens": 21469,
-     "score_pct": 100.0,
+     "tokens": 21083,
+     "score_pct": 75.0,
      "suite": "Hard Gauntlet (8 questions)",
      "engine": "Radiance HIP (.rad) 2.10.1"
     }
@@ -700,6 +691,162 @@
    "first_published": "2026-12-23T14:09:57Z",
    "in_current_source": true,
    "family": "Grok"
+  },
+  {
+   "record_id": "gauntlet:STRIX_HALO_TESTING_DATA.md:strix-qwen38-flash-next-i4i8",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
+   "result_file": "benchmarks/results/strix_halo_qwen38_flash_next_i4i8.json",
+   "machine": "AMD Strix Halo 128G Unified",
+   "model": "Strix Halo Qwen3.8-Flash-Next I4I8",
+   "provider": "Local (Strix Halo)",
+   "passed": 8,
+   "valid": true,
+   "note": "The 49152-token run was unscored. This score is the 120000-token rerun.",
+   "measured": "2026-12-23",
+   "thinking": "on",
+   "effort": "high",
+   "max_tokens": 120000,
+   "attempts": [
+    8
+   ],
+   "checks": {
+    "q1": true,
+    "q2": true,
+    "q3": true,
+    "q4": true,
+    "q5": true,
+    "q6": true,
+    "q7": true,
+    "q8": true
+   },
+   "n": 8,
+   "tokens": 49290,
+   "score_pct": 100.0,
+   "suite": "Hard Gauntlet (8 questions)",
+   "engine": "Radiance HIP (.rad) 2.10.1",
+   "first_published": "2026-12-23T16:15:05Z",
+   "in_current_source": true,
+   "family": "Qwen3.8-Flash-Next"
+  },
+  {
+   "record_id": "gauntlet:STRIX_HALO_TESTING_DATA.md:strix-qwen4-bf16-df2",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
+   "result_file": "benchmarks/results/strix_halo_qwen4_bf16_df2.json",
+   "machine": "AMD Strix Halo 128G Unified",
+   "model": "Strix Halo Qwen4-35B-A3B BF16-DF2",
+   "provider": "Local (Strix Halo)",
+   "passed": 8,
+   "valid": true,
+   "measured": "2026-12-23",
+   "thinking": "on",
+   "effort": "high",
+   "max_tokens": 49152,
+   "attempts": [
+    8
+   ],
+   "checks": {
+    "q1": true,
+    "q2": true,
+    "q3": true,
+    "q4": true,
+    "q5": true,
+    "q6": true,
+    "q7": true,
+    "q8": true
+   },
+   "n": 8,
+   "tokens": 21951,
+   "score_pct": 100.0,
+   "suite": "Hard Gauntlet (8 questions)",
+   "engine": "Radiance HIP (.rad) 2.10.1",
+   "first_published": "2026-12-23T16:15:05Z",
+   "in_current_source": true,
+   "family": "Qwen4-35B-A3B"
+  },
+  {
+   "record_id": "gauntlet:STRIX_HALO_TESTING_DATA.md:strix-qwen4-w4nl-i8",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
+   "result_file": "benchmarks/results/strix_halo_qwen4_w4nl_i8.json",
+   "machine": "AMD Strix Halo 128G Unified",
+   "model": "Strix Halo Qwen4-35B-A3B W4NL-I8",
+   "provider": "Local (Strix Halo)",
+   "passed": 8,
+   "valid": true,
+   "measured": "2026-12-23",
+   "thinking": "on",
+   "effort": "high",
+   "max_tokens": 49152,
+   "attempts": [
+    8
+   ],
+   "checks": {
+    "q1": true,
+    "q2": true,
+    "q3": true,
+    "q4": true,
+    "q5": true,
+    "q6": true,
+    "q7": true,
+    "q8": true
+   },
+   "n": 8,
+   "tokens": 21469,
+   "score_pct": 100.0,
+   "suite": "Hard Gauntlet (8 questions)",
+   "engine": "Radiance HIP (.rad) 2.10.1",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true,
+   "updated": "2026-12-23T16:15:05Z",
+   "history": [
+    {
+     "replaced": "2026-12-23T14:23:25Z",
+     "record_id": "gauntlet:STRIX_HALO_TESTING_DATA.md:strix-qwen4-w4nl-i8",
+     "kind": "gauntlet",
+     "source_file": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
+     "result_file": "benchmarks/results/strix_halo_qwen4_w4nl_i8.json",
+     "machine": "AMD Strix Halo 128G Unified",
+     "model": "Strix Halo Qwen4-35B-A3B W4NL-I8",
+     "provider": "Local (Strix Halo)",
+     "passed": 8,
+     "valid": true,
+     "n": 8,
+     "tokens": 21469,
+     "score_pct": 100.0,
+     "suite": "Hard Gauntlet (8 questions)",
+     "engine": "Radiance HIP (.rad) 2.10.1"
+    },
+    {
+     "replaced": "2026-12-23T16:15:05Z",
+     "record_id": "gauntlet:STRIX_HALO_TESTING_DATA.md:strix-qwen4-w4nl-i8",
+     "kind": "gauntlet",
+     "source_file": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
+     "result_file": "benchmarks/results/strix_halo_qwen4_w4nl_i8.json",
+     "machine": "AMD Strix Halo 128G Unified",
+     "model": "Strix Halo Qwen4-35B-A3B W4NL-I8",
+     "provider": "Local (Strix Halo)",
+     "passed": 8,
+     "valid": true,
+     "checks": {
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "q4": true,
+      "q5": true,
+      "q6": true,
+      "q7": true,
+      "q8": true
+     },
+     "n": 8,
+     "tokens": 21469,
+     "score_pct": 100.0,
+     "suite": "Hard Gauntlet (8 questions)",
+     "engine": "Radiance HIP (.rad) 2.10.1"
+    }
+   ],
+   "family": "Qwen4-35B-A3B"
   },
   {
    "record_id": "gauntlet:local_gauntlet_5060ti.json:MMAScout-Nvidia · Inkling-2-Mini NVFP4-MX8",
@@ -3885,7 +4032,7 @@
    "model": "Strix Halo NemoChonk Flash 422B IQ1_S, disk tier",
    "engine": "Radiance HIP (.rad) 2.10.1",
    "first_published": "2026-12-23T14:09:57Z",
-   "in_current_source": true
+   "in_current_source": false
   },
   {
    "record_id": "speed:STRIX_HALO_TESTING_DATA.md:strix-nemochonk-nano-1f3b-bf16",
@@ -3904,7 +4051,7 @@
    "model": "Strix Halo NemoChonk Nano IQ1_S + 1F3B BF16",
    "engine": "Radiance HIP (.rad) 2.10.1",
    "first_published": "2026-12-23T14:09:57Z",
-   "in_current_source": true
+   "in_current_source": false
   },
   {
    "record_id": "speed:STRIX_HALO_TESTING_DATA.md:strix-nemochonk-nano-2l-bf16",
@@ -3923,7 +4070,7 @@
    "model": "Strix Halo NemoChonk Nano IQ1_S + 2L BF16",
    "engine": "Radiance HIP (.rad) 2.10.1",
    "first_published": "2026-12-23T14:09:57Z",
-   "in_current_source": true
+   "in_current_source": false
   },
   {
    "record_id": "speed:STRIX_HALO_TESTING_DATA.md:strix-qwen4-df2",
@@ -3943,7 +4090,7 @@
    "model": "Strix Halo Qwen4-35B-A3B MMAScout DF2",
    "engine": "Radiance HIP (.rad) 2.10.1",
    "first_published": "2026-12-23T14:09:57Z",
-   "in_current_source": true
+   "in_current_source": false
   },
   {
    "record_id": "speed:STRIX_HALO_TESTING_DATA.md:strix-qwen4-w4nl-i8",
@@ -3963,7 +4110,7 @@
    "model": "Strix Halo Qwen4-35B-A3B W4NL-I8",
    "engine": "Radiance HIP (.rad) 2.10.1",
    "first_published": "2026-12-23T14:09:57Z",
-   "in_current_source": true
+   "in_current_source": false
   },
   {
    "record_id": "speed:DeepSeek_V41_UD_IQ1M_2L_MXFP4.json:speed",
@@ -4516,6 +4663,23 @@
    "measured": "2026-12-22",
    "pack_gib": 35.191,
    "first_published": "2026-12-23T14:11:58Z",
+   "in_current_source": true,
+   "family": "Qwen4-35B-A3B"
+  },
+  {
+   "record_id": "test:STRIX_HALO_TESTING_DATA.md:strix-qwen4-df2-lcb-none",
+   "kind": "test",
+   "source_file": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
+   "result_file": "benchmarks/results/strix_halo_qwen4_df2_aa.json",
+   "machine": "AMD Strix Halo 128G Unified",
+   "effort": "none",
+   "suite": "LiveCodeBench v5 (30)",
+   "passed": 10,
+   "n": 30,
+   "model": "Strix Halo Qwen4-35B-A3B MMAScout DF2",
+   "score_pct": 33.3,
+   "engine": "Radiance HIP (.rad) 2.10.1",
+   "first_published": "2026-12-23T16:15:35Z",
    "in_current_source": true,
    "family": "Qwen4-35B-A3B"
   },

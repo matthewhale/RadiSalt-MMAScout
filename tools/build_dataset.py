@@ -46,11 +46,16 @@ def from_testing_files() -> list[dict]:
             continue
         common = {"machine": data.get("hwLabel") or data.get("hw")}
         engine = f"{data.get('engine', '')} {data.get('engine_version', '')}".strip()
-        for section, kind in (("throughput", "speed"), ("gauntlet", "gauntlet"), ("tests", "test")):
+        for section, kind in (("throughput", "speed"), ("gauntlet", "gauntlet"), ("tests", "test"), ("aa", "test")):
             for n, r in enumerate(data.get(section, [])):
                 if not r.get("publish") or (kind != "speed" and r.get("thinking") == "off"):
                     continue
                 fields = {k: v for k, v in r.items() if k not in ("id", "publish", "source")}
+                if section == "aa":   # names its pack only by the id of a throughput row
+                    pack = max((s for s in data.get("throughput", []) if r.get("id", "").startswith(s.get("id") or "?")),
+                               key=lambda s: len(s["id"]), default={})
+                    fields.update(model=pack.get("label"), score_pct=fields.pop("pct", None),
+                                  suite=f"{r.get('suite')} ({r.get('n')})")
                 if kind == "gauntlet":
                     fields.update(n=fields.pop("total", None), tokens=fields.pop("completion_tokens", None),
                                   score_pct=fields.pop("pct", None), suite="Hard Gauntlet (8 questions)")
