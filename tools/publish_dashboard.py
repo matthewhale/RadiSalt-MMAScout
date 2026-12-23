@@ -561,7 +561,7 @@ function renderFrontier() {{
     let html = `<div class="sub" style="margin-bottom:8px;">Scores published by others, each linked to the page it was read from. They were not measured here. A test or question set with a different name is a different test, so do not set them against our small samples.</div>`;
     html += `<div class="tbl-wrap" style="max-height:640px;overflow:auto;"><table><thead><tr><th>Model</th><th>Test</th><th class="num">Score</th><th>Published by</th><th>Source</th></tr></thead><tbody>`;
     for (const r of [...DATA.published].sort((a, b) => a.s.localeCompare(b.s) || b.p - a.p)) {{
-      html += `<tr><td>${{esc(r.m)}}</td><td>${{esc(r.s)}}</td><td class="num">${{esc(r.sc)}}</td><td>${{esc(r.w)}}</td><td><a href="${{esc(r.u)}}">${{esc(new URL(r.u).hostname)}}</a></td></tr>`;
+      html += `<tr><td>${{esc(r.m)}}</td><td>${{esc(r.s)}}</td><td class="num">${{esc(r.sc)}}</td><td>${{esc(r.w.replace('published by ', ''))}}</td><td><a href="${{esc(r.u)}}">${{esc(new URL(r.u).hostname)}}</a></td></tr>`;
     }}
     html += `</tbody></table></div>`;
     el.innerHTML = html;
