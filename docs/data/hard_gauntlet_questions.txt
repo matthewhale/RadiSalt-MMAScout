@@ -1,0 +1,10 @@
+Solve all 8 problems and return ONLY a single valid JSON object with keys "q1" through "q8" (no markdown fences, no commentary).
+
+q1 (integer): Exact count of integers n in 1..100000 such that (n % 6 == 0 or n % 10 == 0), n % 15 != 0, and the sum of base-10 digits of n is divisible by 3.
+q2 (string): A single English sentence of EXACTLY 9 words where: (a) first letters of the 9 words spell "MMASCOUTS" (case-insensitive), (b) NO word contains the letter 'e' or 'E', (c) every word's letter-only length is between 3 and 7 inclusive.
+q3 (string): Complete Python code defining `def solve_intervals(events):` where each event is `(start, end, priority, value)` for half-open `[start, end)`. Higher priority wins on overlap (ties broken by later index in `events`). Return minimal sorted list of `[start, end, value]` lists, merging adjacent equal-value intervals, ignoring `start >= end`, handling negative and 10^9 coordinates in O(N log N).
+q4 (integer): Sequence a_0=1, a_1=2, a_n = 3*a_{n-1} - 2*a_{n-2} + n^2 for n>=2. Return a_25 mod 1000000007.
+q5 (object): Exactly one Knight (truth), one Knave (lies), one Spy (either) among A, B, C. A says "B is the Knave." B says "C is not the Spy." C says "A is the Spy." Return {"A": "...", "B": "...", "C": "..."} using "Knight", "Knave", "Spy".
+q6 (string): Complete Python code defining `def extract_top_level_calls(code: str) -> list[str]:` returning names of top-level function calls `ident(...)` in order, ignoring calls inside single/double-quoted strings (handling escapes like \" \' \\), `# ...` line comments, or nested inside (), [], {}.
+q7 (integer): Laser starts at (0,0) heading East (+x) on a 5x5 grid (0<=x,y<5, +y South). Mirrors: (2,0)='\', (2,2)='/', (0,2)='/', (0,4)='\', (2,4)='/'. On hitting a mirror, reflect ('\' swaps dx,dy; '/' maps dx,dy -> -dy,-dx) AND flip that mirror ('\' <-> '/') after reflecting. Return total steps (including the final step exiting the grid).
+q8 (object): Return {"items": [4 distinct primes ascending summing to 60], "product": exact product, "parity_bits": 4-char '0'/'1' string where bit i is '1' iff items[i]%4==1, "sha_hint": sum(items[i]*(i+1) for i in range(4))}.

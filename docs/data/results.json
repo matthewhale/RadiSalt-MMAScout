@@ -1,0 +1,2156 @@
+{
+ "updated": "2026-12-23T14:09:57Z",
+ "guide": "benchmarks/TESTING_GUIDE.md",
+ "records": [
+  {
+   "record_id": "gauntlet:PASCAL_1080TI_TESTING_DATA.md:g-iq4book-64k-high",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+   "result_file": "gauntlet_high_results.json",
+   "machine": "GTX 1080 Ti 11 GB",
+   "valid": true,
+   "model": "1080 Ti · llama.cpp · Qwen4-35B IQ4 bookends, 64K, think budget 10k",
+   "provider": "Local (Pascal)",
+   "passed": 2,
+   "checks": {
+    "q1": true,
+    "q2": true,
+    "q3": false,
+    "q4": false,
+    "q5": false,
+    "q6": false,
+    "q7": false,
+    "q8": false
+   },
+   "thinking": "on",
+   "n": 8,
+   "tokens": 11606,
+   "suite": "Hard Gauntlet (8 questions)",
+   "engine": "MMAScout-Pascal (sm_61) or llama.cpp (see row label) 1a3452a",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:PASCAL_1080TI_TESTING_DATA.md:g-iq4book-64k-low",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+   "result_file": "gauntlet_sweep_results.json",
+   "machine": "GTX 1080 Ti 11 GB",
+   "valid": true,
+   "model": "1080 Ti · llama.cpp · Qwen4-35B IQ4 bookends, 64K, think budget 3k",
+   "provider": "Local (Pascal)",
+   "passed": 2,
+   "checks": {
+    "q1": true,
+    "q2": true,
+    "q3": false,
+    "q4": false,
+    "q5": false,
+    "q6": false,
+    "q7": false,
+    "q8": false
+   },
+   "thinking": "on",
+   "n": 8,
+   "tokens": 4349,
+   "suite": "Hard Gauntlet (8 questions)",
+   "engine": "MMAScout-Pascal (sm_61) or llama.cpp (see row label) 1a3452a",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:PASCAL_1080TI_TESTING_DATA.md:g-ornith-128k-t02",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+   "result_file": "gauntlet_ornith_128k_opt.json",
+   "machine": "GTX 1080 Ti 11 GB",
+   "valid": true,
+   "model": "1080 Ti · llama.cpp · Ornith-1.0-9B Q8_0, 128K, think budget 14k, temp 0.2",
+   "provider": "Local (Pascal)",
+   "passed": 2,
+   "checks": {
+    "q1": true,
+    "q2": false,
+    "q3": false,
+    "q4": false,
+    "q5": true,
+    "q6": false,
+    "q7": false,
+    "q8": false
+   },
+   "thinking": "on",
+   "n": 8,
+   "tokens": 14994,
+   "suite": "Hard Gauntlet (8 questions)",
+   "engine": "MMAScout-Pascal (sm_61) or llama.cpp (see row label) 1a3452a",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:PASCAL_1080TI_TESTING_DATA.md:g-ornith-128k-t06",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+   "result_file": "gauntlet_ornith_128k_t06.json",
+   "machine": "GTX 1080 Ti 11 GB",
+   "valid": true,
+   "model": "1080 Ti · llama.cpp · Ornith-1.0-9B Q8_0, 128K, think budget 14k, temp 0.6",
+   "provider": "Local (Pascal)",
+   "passed": 4,
+   "checks": {
+    "q1": true,
+    "q2": true,
+    "q3": false,
+    "q4": false,
+    "q5": true,
+    "q6": false,
+    "q7": true,
+    "q8": false
+   },
+   "thinking": "on",
+   "n": 8,
+   "tokens": 15202,
+   "suite": "Hard Gauntlet (8 questions)",
+   "engine": "MMAScout-Pascal (sm_61) or llama.cpp (see row label) 1a3452a",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:PASCAL_1080TI_TESTING_DATA.md:g-ornith-128k-t06-pp0",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+   "result_file": "gauntlet_ornith_128k_pp0.json",
+   "machine": "GTX 1080 Ti 11 GB",
+   "valid": true,
+   "model": "1080 Ti · llama.cpp · Ornith-1.0-9B Q8_0, 128K, think budget 14k, temp 0.6, no presence penalty",
+   "provider": "Local (Pascal)",
+   "passed": 2,
+   "checks": {
+    "q1": true,
+    "q2": false,
+    "q3": false,
+    "q4": false,
+    "q5": true,
+    "q6": false,
+    "q7": false,
+    "q8": false
+   },
+   "thinking": "on",
+   "n": 8,
+   "tokens": 14992,
+   "suite": "Hard Gauntlet (8 questions)",
+   "engine": "MMAScout-Pascal (sm_61) or llama.cpp (see row label) 1a3452a",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:PASCAL_1080TI_TESTING_DATA.md:g-ornith-64k-high",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+   "result_file": "gauntlet_high_results.json",
+   "machine": "GTX 1080 Ti 11 GB",
+   "valid": true,
+   "model": "1080 Ti · llama.cpp · Ornith-1.0-9B Q8_0, 64K, think budget 10k",
+   "provider": "Local (Pascal)",
+   "passed": 4,
+   "checks": {
+    "q1": true,
+    "q2": true,
+    "q3": false,
+    "q4": true,
+    "q5": true,
+    "q6": false,
+    "q7": false,
+    "q8": false
+   },
+   "thinking": "on",
+   "n": 8,
+   "tokens": 10905,
+   "suite": "Hard Gauntlet (8 questions)",
+   "engine": "MMAScout-Pascal (sm_61) or llama.cpp (see row label) 1a3452a",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:PASCAL_1080TI_TESTING_DATA.md:g-ornith-64k-low",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+   "result_file": "gauntlet_sweep_results.json",
+   "machine": "GTX 1080 Ti 11 GB",
+   "valid": true,
+   "model": "1080 Ti · llama.cpp · Ornith-1.0-9B Q8_0, 64K, think budget 3k",
+   "provider": "Local (Pascal)",
+   "passed": 2,
+   "checks": {
+    "q1": true,
+    "q2": true,
+    "q3": false,
+    "q4": false,
+    "q5": false,
+    "q6": false,
+    "q7": false,
+    "q8": false
+   },
+   "thinking": "on",
+   "n": 8,
+   "tokens": 3996,
+   "suite": "Hard Gauntlet (8 questions)",
+   "engine": "MMAScout-Pascal (sm_61) or llama.cpp (see row label) 1a3452a",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:PASCAL_1080TI_TESTING_DATA.md:g-rocket-64k-low",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+   "result_file": "gauntlet_sweep_results.json",
+   "machine": "GTX 1080 Ti 11 GB",
+   "valid": true,
+   "model": "1080 Ti · llama.cpp · Qwen4-35B 128kRocket, 64K, think budget 3k",
+   "provider": "Local (Pascal)",
+   "passed": 2,
+   "checks": {
+    "q1": true,
+    "q2": true,
+    "q3": false,
+    "q4": false,
+    "q5": false,
+    "q6": false,
+    "q7": false,
+    "q8": false
+   },
+   "thinking": "on",
+   "n": 8,
+   "tokens": 4422,
+   "suite": "Hard Gauntlet (8 questions)",
+   "engine": "MMAScout-Pascal (sm_61) or llama.cpp (see row label) 1a3452a",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:PASCAL_1080TI_TESTING_DATA.md:g-udiq1s-96k-low",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+   "result_file": "gauntlet_sweep_results.json",
+   "machine": "GTX 1080 Ti 11 GB",
+   "valid": true,
+   "model": "1080 Ti · llama.cpp · Qwen4-35B UD-IQ1_S, 96K, think budget 3k",
+   "provider": "Local (Pascal)",
+   "passed": 1,
+   "checks": {
+    "q1": false,
+    "q2": true,
+    "q3": false,
+    "q4": false,
+    "q5": false,
+    "q6": false,
+    "q7": false,
+    "q8": false
+   },
+   "thinking": "on",
+   "n": 8,
+   "tokens": 4187,
+   "suite": "Hard Gauntlet (8 questions)",
+   "engine": "MMAScout-Pascal (sm_61) or llama.cpp (see row label) 1a3452a",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:STRIX_HALO_TESTING_DATA.md:strix-qwen4-df2",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
+   "result_file": "benchmarks/results/strix_halo_qwen4_df2.json",
+   "machine": "AMD Strix Halo 128G Unified",
+   "model": "Strix Halo Qwen4-35B-A3B MMAScout DF2",
+   "provider": "Local (Strix Halo)",
+   "passed": 6,
+   "valid": true,
+   "failed": [
+    "q3",
+    "q6"
+   ],
+   "checks": {
+    "q1": true,
+    "q2": true,
+    "q3": false,
+    "q4": true,
+    "q5": true,
+    "q6": false,
+    "q7": true,
+    "q8": true
+   },
+   "n": 8,
+   "tokens": 21083,
+   "score_pct": 75.0,
+   "suite": "Hard Gauntlet (8 questions)",
+   "engine": "Radiance HIP (.rad) 2.10.1",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:STRIX_HALO_TESTING_DATA.md:strix-qwen4-w4nl-i8",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
+   "result_file": "benchmarks/results/strix_halo_qwen4_w4nl_i8.json",
+   "machine": "AMD Strix Halo 128G Unified",
+   "model": "Strix Halo Qwen4-35B-A3B W4NL-I8",
+   "provider": "Local (Strix Halo)",
+   "passed": 8,
+   "valid": true,
+   "n": 8,
+   "tokens": 21469,
+   "score_pct": 100.0,
+   "suite": "Hard Gauntlet (8 questions)",
+   "engine": "Radiance HIP (.rad) 2.10.1",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:frontier_hard_gauntlet.json:Claude Opus 5.6 (High)",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/frontier_hard_gauntlet.json",
+   "suite": "Hard Gauntlet (8 questions)",
+   "model": "Claude Opus 5.6 (High)",
+   "provider": "Anthropic",
+   "machine": "provider cloud",
+   "measured": "2026-12-22",
+   "passed": 8,
+   "n": 8,
+   "score_pct": 100.0,
+   "checks": {
+    "q1": {
+     "pass": true,
+     "detail": "got=13333 exp=13333"
+    },
+    "q2": {
+     "pass": true,
+     "detail": "n=9 acro=MMASCOUTS has_e=False bad_len=[]"
+    },
+    "q3": {
+     "pass": true,
+     "detail": "all 5 interval edge-cases passed"
+    },
+    "q4": {
+     "pass": true,
+     "detail": "got=402646198 exp=402646198"
+    },
+    "q5": {
+     "pass": true,
+     "detail": "got={'A': 'Knight', 'B': 'Knave', 'C': 'Spy'}"
+    },
+    "q6": {
+     "pass": true,
+     "detail": "passed nested/string/escape/comment tests"
+    },
+    "q7": {
+     "pass": true,
+     "detail": "got=17 exp=17"
+    },
+    "q8": {
+     "pass": true,
+     "detail": "items=[5, 7, 11, 37] prod=14245 pbits=1001 hint=200"
+    }
+   },
+   "note": "One attempt, no tools, collected through coding-agent subagents; which model served each run was not independently confirmed.",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:frontier_hard_gauntlet.json:Claude Sonnet 5.6 (High)",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/frontier_hard_gauntlet.json",
+   "suite": "Hard Gauntlet (8 questions)",
+   "model": "Claude Sonnet 5.6 (High)",
+   "provider": "Anthropic",
+   "machine": "provider cloud",
+   "measured": "2026-12-22",
+   "passed": 8,
+   "n": 8,
+   "score_pct": 100.0,
+   "checks": {
+    "q1": {
+     "pass": true,
+     "detail": "got=13333 exp=13333"
+    },
+    "q2": {
+     "pass": true,
+     "detail": "n=9 acro=MMASCOUTS has_e=False bad_len=[]"
+    },
+    "q3": {
+     "pass": true,
+     "detail": "all 5 interval edge-cases passed"
+    },
+    "q4": {
+     "pass": true,
+     "detail": "got=402646198 exp=402646198"
+    },
+    "q5": {
+     "pass": true,
+     "detail": "got={'A': 'Knight', 'B': 'Knave', 'C': 'Spy'}"
+    },
+    "q6": {
+     "pass": true,
+     "detail": "passed nested/string/escape/comment tests"
+    },
+    "q7": {
+     "pass": true,
+     "detail": "got=17 exp=17"
+    },
+    "q8": {
+     "pass": true,
+     "detail": "items=[11, 13, 17, 19] prod=46189 pbits=0110 hint=164"
+    }
+   },
+   "note": "One attempt, no tools, collected through coding-agent subagents; which model served each run was not independently confirmed.",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:frontier_hard_gauntlet.json:DeepSeek V4.1 Flash (High)",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/frontier_hard_gauntlet.json",
+   "suite": "Hard Gauntlet (8 questions)",
+   "model": "DeepSeek V4.1 Flash (High)",
+   "provider": "Open-Weight (DeepSeek)",
+   "machine": "provider cloud",
+   "measured": "2026-12-22",
+   "passed": 8,
+   "n": 8,
+   "score_pct": 100.0,
+   "checks": {
+    "q1": {
+     "pass": true,
+     "detail": "got=13333 exp=13333"
+    },
+    "q2": {
+     "pass": true,
+     "detail": "n=9 acro=MMASCOUTS has_e=False bad_len=[]"
+    },
+    "q3": {
+     "pass": true,
+     "detail": "all 5 interval edge-cases passed"
+    },
+    "q4": {
+     "pass": true,
+     "detail": "got=402646198 exp=402646198"
+    },
+    "q5": {
+     "pass": true,
+     "detail": "got={'A': 'Knight', 'B': 'Knave', 'C': 'Spy'}"
+    },
+    "q6": {
+     "pass": true,
+     "detail": "passed nested/string/escape/comment tests"
+    },
+    "q7": {
+     "pass": true,
+     "detail": "got=17 exp=17"
+    },
+    "q8": {
+     "pass": true,
+     "detail": "items=[5, 7, 17, 31] prod=18445 pbits=1010 hint=194"
+    }
+   },
+   "note": "One attempt, no tools, collected through coding-agent subagents; which model served each run was not independently confirmed.",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:frontier_hard_gauntlet.json:Google Gemini 4 Neon (High)",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/frontier_hard_gauntlet.json",
+   "suite": "Hard Gauntlet (8 questions)",
+   "model": "Google Gemini 4 Neon (High)",
+   "provider": "Google",
+   "machine": "provider cloud",
+   "measured": "2026-12-22",
+   "passed": 8,
+   "n": 8,
+   "score_pct": 100.0,
+   "checks": {
+    "q1": {
+     "pass": true,
+     "detail": "got=13333 exp=13333"
+    },
+    "q2": {
+     "pass": true,
+     "detail": "n=9 acro=MMASCOUTS has_e=False bad_len=[]"
+    },
+    "q3": {
+     "pass": true,
+     "detail": "all 5 interval edge-cases passed"
+    },
+    "q4": {
+     "pass": true,
+     "detail": "got=402646198 exp=402646198"
+    },
+    "q5": {
+     "pass": true,
+     "detail": "got={'A': 'Knight', 'B': 'Knave', 'C': 'Spy'}"
+    },
+    "q6": {
+     "pass": true,
+     "detail": "passed nested/string/escape/comment tests"
+    },
+    "q7": {
+     "pass": true,
+     "detail": "got=17 exp=17"
+    },
+    "q8": {
+     "pass": true,
+     "detail": "items=[3, 5, 11, 41] prod=6765 pbits=0101 hint=210"
+    }
+   },
+   "note": "One attempt, no tools, collected through coding-agent subagents; which model served each run was not independently confirmed.",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:frontier_hard_gauntlet.json:MMAScout · Mistral-5-Nano IQ2_XS+2L (Local 16 GB)",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/frontier_hard_gauntlet.json",
+   "suite": "Hard Gauntlet (8 questions)",
+   "model": "MMAScout · Mistral-5-Nano IQ2_XS+2L (Local 16 GB)",
+   "provider": "Local (MMAScout)",
+   "measured": "2026-12-22",
+   "passed": 3,
+   "n": 8,
+   "score_pct": 37.5,
+   "seconds": 149.9,
+   "checks": {
+    "q1": {
+     "pass": false,
+     "detail": "got=27334 exp=13333"
+    },
+    "q2": {
+     "pass": true,
+     "detail": "n=9 acro=MMASCOUTS has_e=False bad_len=[]"
+    },
+    "q3": {
+     "pass": true,
+     "detail": "all 5 interval edge-cases passed"
+    },
+    "q4": {
+     "pass": false,
+     "detail": "got=434103418 exp=402646198"
+    },
+    "q5": {
+     "pass": true,
+     "detail": "got={'A': 'Knight', 'B': 'Knave', 'C': 'Spy'}"
+    },
+    "q6": {
+     "pass": false,
+     "detail": "SyntaxError: unexpected character after line continuation character (<string>, line 18)"
+    },
+    "q7": {
+     "pass": false,
+     "detail": "got=14 exp=17"
+    },
+    "q8": {
+     "pass": false,
+     "detail": "AssertionError: prod 12439 != 29029"
+    }
+   },
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:frontier_hard_gauntlet.json:OpenAI GPT-6.3 Astra (High)",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/frontier_hard_gauntlet.json",
+   "suite": "Hard Gauntlet (8 questions)",
+   "model": "OpenAI GPT-6.3 Astra (High)",
+   "provider": "OpenAI",
+   "machine": "provider cloud",
+   "measured": "2026-12-22",
+   "passed": 7,
+   "n": 8,
+   "score_pct": 87.5,
+   "checks": {
+    "q1": {
+     "pass": true,
+     "detail": "got=13333 exp=13333"
+    },
+    "q2": {
+     "pass": false,
+     "detail": "n=9 acro=MMASCOUTS has_e=True bad_len=[]"
+    },
+    "q3": {
+     "pass": true,
+     "detail": "all 5 interval edge-cases passed"
+    },
+    "q4": {
+     "pass": true,
+     "detail": "got=402646198 exp=402646198"
+    },
+    "q5": {
+     "pass": true,
+     "detail": "got={'A': 'Knight', 'B': 'Knave', 'C': 'Spy'}"
+    },
+    "q6": {
+     "pass": true,
+     "detail": "passed nested/string/escape/comment tests"
+    },
+    "q7": {
+     "pass": true,
+     "detail": "got=17 exp=17"
+    },
+    "q8": {
+     "pass": true,
+     "detail": "items=[5, 7, 17, 31] prod=18445 pbits=1010 hint=194"
+    }
+   },
+   "note": "One attempt, no tools, collected through coding-agent subagents; which model served each run was not independently confirmed.",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:frontier_hard_gauntlet.json:xAI Grok 4.7 (High)",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/frontier_hard_gauntlet.json",
+   "suite": "Hard Gauntlet (8 questions)",
+   "model": "xAI Grok 4.7 (High)",
+   "provider": "xAI",
+   "machine": "provider cloud",
+   "measured": "2026-12-22",
+   "passed": 7,
+   "n": 8,
+   "score_pct": 87.5,
+   "checks": {
+    "q1": {
+     "pass": true,
+     "detail": "got=13333 exp=13333"
+    },
+    "q2": {
+     "pass": false,
+     "detail": "n=9 acro=MMASCOUTS has_e=True bad_len=[]"
+    },
+    "q3": {
+     "pass": true,
+     "detail": "all 5 interval edge-cases passed"
+    },
+    "q4": {
+     "pass": true,
+     "detail": "got=402646198 exp=402646198"
+    },
+    "q5": {
+     "pass": true,
+     "detail": "got={'A': 'Knight', 'B': 'Knave', 'C': 'Spy'}"
+    },
+    "q6": {
+     "pass": true,
+     "detail": "passed nested/string/escape/comment tests"
+    },
+    "q7": {
+     "pass": true,
+     "detail": "got=17 exp=17"
+    },
+    "q8": {
+     "pass": true,
+     "detail": "items=[3, 5, 11, 41] prod=6765 pbits=0101 hint=210"
+    }
+   },
+   "note": "One attempt, no tools, collected through coding-agent subagents; which model served each run was not independently confirmed.",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:local_gauntlet_5060ti.json:MMAScout-Nvidia · Inkling-2-Mini NVFP4-MX8",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/local_gauntlet_5060ti.json",
+   "suite": "Hard Gauntlet (8 questions)",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "model": "MMAScout-Nvidia · Inkling-2-Mini NVFP4-MX8 (5060 Ti, 18.3 GiB; middle of attempts 2, 3, 5)",
+   "provider": "Local (MMAScout)",
+   "engine": "MMAScout-Nvidia",
+   "measured": "2026-12-23",
+   "pack_gib": 18.3,
+   "attempts": [
+    2,
+    3,
+    5
+   ],
+   "effort": "high",
+   "thinking": "on",
+   "temperature": 0.6,
+   "max_tokens": 48000,
+   "passed": 3,
+   "n": 8,
+   "score_pct": 37.5,
+   "seconds": 164.1,
+   "checks": {
+    "q1": {
+     "pass": true
+    },
+    "q2": {
+     "pass": true
+    },
+    "q3": {
+     "pass": false
+    },
+    "q4": {
+     "pass": false
+    },
+    "q5": {
+     "pass": false
+    },
+    "q6": {
+     "pass": true
+    },
+    "q7": {
+     "pass": false
+    },
+    "q8": {
+     "pass": false
+    }
+   },
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:local_gauntlet_5060ti.json:MMAScout-Nvidia · Inkling-2-Mini Unbound v3.1 NVFP4",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/local_gauntlet_5060ti.json",
+   "suite": "Hard Gauntlet (8 questions)",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "model": "MMAScout-Nvidia · Inkling-2-Mini Unbound v3.1 NVFP4 (5060 Ti, 18.4 GiB; middle of attempts 8, 6, 7)",
+   "provider": "Local (MMAScout)",
+   "engine": "MMAScout-Nvidia",
+   "measured": "2026-12-23",
+   "pack_gib": 18.4,
+   "attempts": [
+    8,
+    6,
+    7
+   ],
+   "effort": "high",
+   "thinking": "on",
+   "temperature": 0.6,
+   "max_tokens": 48000,
+   "passed": 7,
+   "n": 8,
+   "score_pct": 87.5,
+   "seconds": 111.7,
+   "checks": {
+    "q1": {
+     "pass": true
+    },
+    "q2": {
+     "pass": true
+    },
+    "q3": {
+     "pass": true
+    },
+    "q4": {
+     "pass": true
+    },
+    "q5": {
+     "pass": true
+    },
+    "q6": {
+     "pass": true
+    },
+    "q7": {
+     "pass": false
+    },
+    "q8": {
+     "pass": true
+    }
+   },
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:local_gauntlet_5060ti.json:MMAScout-Nvidia · Qwen4-35B-A3B IQ1_S (no bookends)",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/local_gauntlet_5060ti.json",
+   "suite": "Hard Gauntlet (8 questions)",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "model": "MMAScout-Nvidia · Qwen4-35B-A3B IQ1_S (no bookends) (5060 Ti, 21.8 GiB; middle of attempts 0, 2, 2)",
+   "provider": "Local (MMAScout)",
+   "engine": "MMAScout-Nvidia",
+   "measured": "2026-12-23",
+   "pack_gib": 21.8,
+   "attempts": [
+    0,
+    2,
+    2
+   ],
+   "effort": "high",
+   "thinking": "on",
+   "temperature": 0.6,
+   "max_tokens": 48000,
+   "passed": 2,
+   "n": 8,
+   "score_pct": 25.0,
+   "seconds": 106.0,
+   "checks": {
+    "q1": {
+     "pass": true
+    },
+    "q2": {
+     "pass": false
+    },
+    "q3": {
+     "pass": false
+    },
+    "q4": {
+     "pass": false
+    },
+    "q5": {
+     "pass": false
+    },
+    "q6": {
+     "pass": true
+    },
+    "q7": {
+     "pass": false
+    },
+    "q8": {
+     "pass": false
+    }
+   },
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:local_gauntlet_5060ti.json:MMAScout-Nvidia · Qwen4-35B-A3B IQ1_S + bookends",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/local_gauntlet_5060ti.json",
+   "suite": "Hard Gauntlet (8 questions)",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "model": "MMAScout-Nvidia · Qwen4-35B-A3B IQ1_S + bookends (5060 Ti, 24.2 GiB; middle of attempts 0, 2, 5; 1 answered without thinking)",
+   "provider": "Local (MMAScout)",
+   "engine": "MMAScout-Nvidia",
+   "measured": "2026-12-23",
+   "pack_gib": 24.2,
+   "attempts": [
+    0,
+    2,
+    5
+   ],
+   "effort": "high",
+   "thinking": "on",
+   "temperature": 0.6,
+   "max_tokens": 48000,
+   "passed": 2,
+   "n": 8,
+   "score_pct": 25.0,
+   "seconds": 128.6,
+   "checks": {
+    "q1": {
+     "pass": true
+    },
+    "q2": {
+     "pass": false
+    },
+    "q3": {
+     "pass": false
+    },
+    "q4": {
+     "pass": false
+    },
+    "q5": {
+     "pass": false
+    },
+    "q6": {
+     "pass": true
+    },
+    "q7": {
+     "pass": false
+    },
+    "q8": {
+     "pass": false
+    }
+   },
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:local_gauntlet_5060ti.json:MMAScout-Nvidia · Qwen4-35B-A3B IQ3_XXS",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/local_gauntlet_5060ti.json",
+   "suite": "Hard Gauntlet (8 questions)",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "model": "MMAScout-Nvidia · Qwen4-35B-A3B IQ3_XXS (5060 Ti, 28.8 GiB; middle of attempts 7, 8, 6)",
+   "provider": "Local (MMAScout)",
+   "engine": "MMAScout-Nvidia",
+   "measured": "2026-12-23",
+   "pack_gib": 28.8,
+   "attempts": [
+    7,
+    8,
+    6
+   ],
+   "effort": "high",
+   "thinking": "on",
+   "temperature": 0.6,
+   "max_tokens": 48000,
+   "passed": 7,
+   "n": 8,
+   "score_pct": 87.5,
+   "seconds": 177.3,
+   "checks": {
+    "q1": {
+     "pass": true
+    },
+    "q2": {
+     "pass": true
+    },
+    "q3": {
+     "pass": true
+    },
+    "q4": {
+     "pass": true
+    },
+    "q5": {
+     "pass": true
+    },
+    "q6": {
+     "pass": false
+    },
+    "q7": {
+     "pass": true
+    },
+    "q8": {
+     "pass": true
+    }
+   },
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:local_gauntlet_5060ti.json:MMAScout-Nvidia · Qwen4-35B-A3B NVFP4 (no bookends)",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/local_gauntlet_5060ti.json",
+   "suite": "Hard Gauntlet (8 questions)",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "model": "MMAScout-Nvidia · Qwen4-35B-A3B NVFP4 (no bookends) (5060 Ti, 32.0 GiB; middle of attempts 8, 8, 5)",
+   "provider": "Local (MMAScout)",
+   "engine": "MMAScout-Nvidia",
+   "measured": "2026-12-23",
+   "pack_gib": 32.0,
+   "attempts": [
+    8,
+    8,
+    5
+   ],
+   "effort": "high",
+   "thinking": "on",
+   "temperature": 0.6,
+   "max_tokens": 48000,
+   "passed": 8,
+   "n": 8,
+   "score_pct": 100.0,
+   "seconds": 230.7,
+   "checks": {
+    "q1": {
+     "pass": true
+    },
+    "q2": {
+     "pass": true
+    },
+    "q3": {
+     "pass": true
+    },
+    "q4": {
+     "pass": true
+    },
+    "q5": {
+     "pass": true
+    },
+    "q6": {
+     "pass": true
+    },
+    "q7": {
+     "pass": true
+    },
+    "q8": {
+     "pass": true
+    }
+   },
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "gauntlet:local_gauntlet_5060ti.json:MMAScout-Nvidia · Qwen4-35B-A3B NVFP4 + 2L MXFP8",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/local_gauntlet_5060ti.json",
+   "suite": "Hard Gauntlet (8 questions)",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "model": "MMAScout-Nvidia · Qwen4-35B-A3B NVFP4 + 2L MXFP8 (5060 Ti, 35.2 GiB; middle of attempts 7, 7, 8)",
+   "provider": "Local (MMAScout)",
+   "engine": "MMAScout-Nvidia",
+   "measured": "2026-12-23",
+   "pack_gib": 35.2,
+   "attempts": [
+    7,
+    7,
+    8
+   ],
+   "effort": "high",
+   "thinking": "on",
+   "temperature": 0.6,
+   "max_tokens": 48000,
+   "passed": 7,
+   "n": 8,
+   "score_pct": 87.5,
+   "seconds": 81.1,
+   "checks": {
+    "q1": {
+     "pass": true
+    },
+    "q2": {
+     "pass": true
+    },
+    "q3": {
+     "pass": false
+    },
+    "q4": {
+     "pass": true
+    },
+    "q5": {
+     "pass": true
+    },
+    "q6": {
+     "pass": true
+    },
+    "q7": {
+     "pass": true
+    },
+    "q8": {
+     "pass": true
+    }
+   },
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "speed:STRIX_HALO_TESTING_DATA.md:strix-nemochonk-flash-iq1",
+   "kind": "speed",
+   "source_file": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
+   "result_file": "benchmarks/results/strix_halo_nemochonk_flash_iq1.json",
+   "machine": "AMD Strix Halo 128G Unified",
+   "provisional": true,
+   "family": "nemochonk",
+   "pack_gib": 109.59,
+   "context": 131072,
+   "tps1": 0.073,
+   "unified_mib": 85853.1,
+   "card_hold_gib": 77.12,
+   "disk_tier_gib": 11.1,
+   "kv": "i8",
+   "note": "Not the standard 256-token bench. One 64-token decode at effort none, all reasoning, content empty.",
+   "model": "Strix Halo NemoChonk Flash 422B IQ1_S, disk tier",
+   "engine": "Radiance HIP (.rad) 2.10.1",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "speed:STRIX_HALO_TESTING_DATA.md:strix-nemochonk-nano-1f3b-bf16",
+   "kind": "speed",
+   "source_file": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
+   "result_file": "benchmarks/results/strix_halo_nemochonk_1f3b_bf16.json",
+   "machine": "AMD Strix Halo 128G Unified",
+   "family": "nemochonk",
+   "pack_gib": 46.58,
+   "context": 131072,
+   "tps1": 10.7,
+   "tps4": 31.68,
+   "watts": 113.45,
+   "unified_mib": 53544.2,
+   "kv": "i8",
+   "model": "Strix Halo NemoChonk Nano IQ1_S + 1F3B BF16",
+   "engine": "Radiance HIP (.rad) 2.10.1",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "speed:STRIX_HALO_TESTING_DATA.md:strix-nemochonk-nano-2l-bf16",
+   "kind": "speed",
+   "source_file": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
+   "result_file": "benchmarks/results/strix_halo_nemochonk_2l_bf16.json",
+   "machine": "AMD Strix Halo 128G Unified",
+   "family": "nemochonk",
+   "pack_gib": 46.58,
+   "context": 131072,
+   "tps1": 11.45,
+   "tps4": 31.15,
+   "watts": 115.35,
+   "unified_mib": 53553.8,
+   "kv": "i8",
+   "model": "Strix Halo NemoChonk Nano IQ1_S + 2L BF16",
+   "engine": "Radiance HIP (.rad) 2.10.1",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "speed:STRIX_HALO_TESTING_DATA.md:strix-qwen4-df2",
+   "kind": "speed",
+   "source_file": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
+   "result_file": "benchmarks/results/strix_halo_qwen4_df2.json",
+   "machine": "AMD Strix Halo 128G Unified",
+   "family": "qwen4-35b",
+   "pack_gib": 39.58,
+   "context": 131072,
+   "tps1": 184.33,
+   "tps4": 443.4,
+   "watts": 119.35,
+   "kv": "k8v4",
+   "memory_publish": false,
+   "memory_note": "Unified memory was not remeasured. gpu_shared_mib 5094.8 is invalid.",
+   "model": "Strix Halo Qwen4-35B-A3B MMAScout DF2",
+   "engine": "Radiance HIP (.rad) 2.10.1",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "speed:STRIX_HALO_TESTING_DATA.md:strix-qwen4-w4nl-i8",
+   "kind": "speed",
+   "source_file": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
+   "result_file": "benchmarks/results/strix_halo_qwen4_w4nl_i8.json",
+   "machine": "AMD Strix Halo 128G Unified",
+   "family": "qwen4-35b",
+   "pack_gib": 38.12,
+   "context": 131072,
+   "tps1": 39.95,
+   "tps4": 131.36,
+   "watts": 95.74,
+   "unified_mib": 50566.9,
+   "kv": "k8v4",
+   "speculation": "off, container has no draft head",
+   "model": "Strix Halo Qwen4-35B-A3B W4NL-I8",
+   "engine": "Radiance HIP (.rad) 2.10.1",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "speed:PASCAL_1080TI_TESTING_DATA.md:1080ti-lcpp-coder7b-32k",
+   "kind": "speed",
+   "source_file": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+   "result_file": "rdpsafe_Qwen2.5-Coder-7B_64k_q8.log",
+   "machine": "GTX 1080 Ti 11 GB",
+   "family": "qwen2.5-coder",
+   "pack_gib": 4.36,
+   "context": 32768,
+   "tps1": 49.81,
+   "thinking": "off",
+   "settings": "KV Q8_0; no speculative decoding; 160-token prompt; server decode timing",
+   "measured": "2026-12-22",
+   "engine": "llama.cpp",
+   "model": "1080 Ti · llama.cpp · Qwen2.5-Coder-7B (OBLITERATED) Q4_K_M, 32K",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "speed:PASCAL_1080TI_TESTING_DATA.md:1080ti-lcpp-iq4book-64k",
+   "kind": "speed",
+   "source_file": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+   "result_file": "sweep_Qwen4-IQ4Bookends_64k.log, 375287.txt",
+   "machine": "GTX 1080 Ti 11 GB",
+   "family": "qwen4-35b",
+   "pack_gib": 20.28,
+   "context": 65536,
+   "tps1": 66.46,
+   "vram_mib": 10931,
+   "thinking": "on",
+   "settings": "KV Q4_0; MTP speculative on; long generation (the 8-problem gauntlet prompt); server decode timing; temperature 0.6; max 6144",
+   "measured": "2026-12-22",
+   "engine": "llama.cpp",
+   "model": "1080 Ti · llama.cpp · Qwen4-35B-A3B UD-IQ1_S + IQ4_XS bookends, 64K",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "speed:PASCAL_1080TI_TESTING_DATA.md:1080ti-lcpp-ornith-128k",
+   "kind": "speed",
+   "source_file": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+   "result_file": "sweep_ornith_128k_t06.log",
+   "machine": "GTX 1080 Ti 11 GB",
+   "family": "ornith-9b",
+   "pack_gib": 9.11,
+   "context": 131072,
+   "tps1": 62.25,
+   "thinking": "on",
+   "settings": "KV Q4_0; MTP speculative on; long generation (the 8-problem gauntlet prompt); server decode timing; temperature 0.6; max 16384",
+   "measured": "2026-12-22",
+   "engine": "llama.cpp",
+   "model": "1080 Ti · llama.cpp · Ornith-1.0-9B Q8_0, 128K",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "speed:PASCAL_1080TI_TESTING_DATA.md:1080ti-lcpp-ornith-64k",
+   "kind": "speed",
+   "source_file": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+   "result_file": "sweep_Ornith-9B-MTP_Q8_64k_high.log, 375287.txt",
+   "machine": "GTX 1080 Ti 11 GB",
+   "family": "ornith-9b",
+   "pack_gib": 9.11,
+   "context": 65536,
+   "tps1": 63.3,
+   "vram_mib": 10485,
+   "thinking": "on",
+   "settings": "KV Q8_0; MTP speculative on; long generation (the 8-problem gauntlet prompt); server decode timing; temperature 0.6; max 16384",
+   "measured": "2026-12-22",
+   "engine": "llama.cpp",
+   "model": "1080 Ti · llama.cpp · Ornith-1.0-9B Q8_0, 64K (Q8 KV)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "speed:PASCAL_1080TI_TESTING_DATA.md:1080ti-lcpp-q8book-64k",
+   "kind": "speed",
+   "source_file": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+   "result_file": "sg2_Qwen4-Q8Bookends_64k_q4.log, 375287.txt",
+   "machine": "GTX 1080 Ti 11 GB",
+   "family": "qwen4-35b",
+   "pack_gib": 22.32,
+   "context": 65536,
+   "tps1": 8.17,
+   "vram_mib": 10891,
+   "thinking": "on",
+   "settings": "KV Q4_0; MTP speculative on; 160-token prompt; server decode timing",
+   "measured": "2026-12-22",
+   "engine": "llama.cpp",
+   "model": "1080 Ti · llama.cpp · Qwen4-35B-A3B UD-IQ1_S + Q8 bookends, 64K",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "speed:PASCAL_1080TI_TESTING_DATA.md:1080ti-lcpp-rocket-64k",
+   "kind": "speed",
+   "source_file": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+   "result_file": "sweep_Qwen4-128kRocket_64k.log",
+   "machine": "GTX 1080 Ti 11 GB",
+   "family": "qwen4-35b",
+   "pack_gib": 20.12,
+   "context": 65536,
+   "tps1": 61.28,
+   "thinking": "on",
+   "settings": "KV Q4_0; MTP speculative on; long generation (the 8-problem gauntlet prompt); server decode timing; temperature 0.6; max 6144",
+   "measured": "2026-12-22",
+   "engine": "llama.cpp",
+   "model": "1080 Ti · llama.cpp · Qwen4-35B-A3B 128kRocket, 64K",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "speed:PASCAL_1080TI_TESTING_DATA.md:1080ti-lcpp-rocket-96k",
+   "kind": "speed",
+   "source_file": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+   "result_file": "gauntlet_rocket96k_err.log, 375285.txt",
+   "machine": "GTX 1080 Ti 11 GB",
+   "family": "qwen4-35b",
+   "pack_gib": 20.12,
+   "context": 98304,
+   "tps1": 64.63,
+   "vram_mib": 10859,
+   "thinking": "on",
+   "settings": "KV Q4_0; MTP speculative on; long generation (the 8-problem gauntlet prompt); server decode timing; 12288 tokens (speed only, the answer was cut off)",
+   "measured": "2026-12-22",
+   "engine": "llama.cpp",
+   "model": "1080 Ti · llama.cpp · Qwen4-35B-A3B 128kRocket, 96K",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "speed:PASCAL_1080TI_TESTING_DATA.md:1080ti-lcpp-udiq1s-96k",
+   "kind": "speed",
+   "source_file": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+   "result_file": "sweep_Qwen4-UD-IQ1_S_96k.log",
+   "machine": "GTX 1080 Ti 11 GB",
+   "family": "qwen4-35b",
+   "pack_gib": 19.81,
+   "context": 98304,
+   "tps1": 60.95,
+   "thinking": "on",
+   "settings": "KV Q4_0; MTP speculative on; long generation (the 8-problem gauntlet prompt); server decode timing; temperature 0.6; max 6144",
+   "measured": "2026-12-22",
+   "engine": "llama.cpp",
+   "model": "1080 Ti · llama.cpp · Qwen4-35B-A3B UD-IQ1_S, 96K",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "speed:PASCAL_1080TI_TESTING_DATA.md:1080ti-lcpp-ultradense-64k",
+   "kind": "speed",
+   "source_file": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+   "result_file": "sg2_Qwen4-UltraDense_64k_q4.log, 375287.txt",
+   "machine": "GTX 1080 Ti 11 GB",
+   "family": "qwen4-35b",
+   "pack_gib": 20.77,
+   "context": 65536,
+   "tps1": 7.57,
+   "vram_mib": 10945,
+   "thinking": "on",
+   "settings": "KV Q4_0; MTP speculative on; 160-token prompt; server decode timing",
+   "measured": "2026-12-22",
+   "engine": "llama.cpp",
+   "model": "1080 Ti · llama.cpp · Qwen4-35B-A3B UD-IQ1_S UltraDense, 64K",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "speed:PASCAL_1080TI_TESTING_DATA.md:1080ti-mms-nvfp4-128k",
+   "kind": "speed",
+   "source_file": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+   "result_file": "gauntlet_pascal_out.log",
+   "machine": "GTX 1080 Ti 11 GB",
+   "family": "qwen4-35b",
+   "pack_gib": 32.02,
+   "context": 131072,
+   "tps1": 18.27,
+   "thinking": "off",
+   "settings": "KV Q4_0; MTP speculative on (91.2% accept); temperature 0.0; max 4096; 1189 tokens; server decode timing",
+   "measured": "2026-12-22",
+   "engine": "MMAScout-Pascal",
+   "model": "1080 Ti · MMAScout-Pascal · Qwen4-35B-A3B NVFP4, 128K",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-effort-inkling2-baseline-high",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_high_mcq100_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "MMLU-Pro fixed 100",
+   "model": "Inkling-2-Mini",
+   "pack": "Inkling-2-Mini-NVFP4-MX8.basalt",
+   "pack_gib": 18.3,
+   "change": "Effort high",
+   "effort": "high",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "reasoning effort",
+   "passed": 82,
+   "n": 100,
+   "per_item": "1111111110110001111111011110011111011111111011011011110110011111111110111111110111111111101111111110",
+   "tokens": 324082,
+   "seconds": 2566,
+   "tok_s": 126.3,
+   "seeds": 1,
+   "temperature": 0.7,
+   "max_tokens": 16384,
+   "score_pct": 82.0,
+   "baseline_id": "5060ti-effort-inkling2-baseline-low",
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-effort-inkling2-baseline-low",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_low_mcq100_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "MMLU-Pro fixed 100",
+   "model": "Inkling-2-Mini",
+   "pack": "Inkling-2-Mini-NVFP4-MX8.basalt",
+   "pack_gib": 18.3,
+   "change": "baseline",
+   "effort": "low",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "reasoning effort",
+   "passed": 77,
+   "n": 100,
+   "per_item": "1111111110100011101111011110011011011111011011011011110110011110111110111111010111111111101111111110",
+   "tokens": 71126,
+   "seconds": 587,
+   "tok_s": 121.1,
+   "seeds": 1,
+   "temperature": 0.7,
+   "max_tokens": 8192,
+   "score_pct": 77.0,
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-effort-inkling2-baseline-max",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_max_mcq100_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "MMLU-Pro fixed 100",
+   "model": "Inkling-2-Mini",
+   "pack": "Inkling-2-Mini-NVFP4-MX8.basalt",
+   "pack_gib": 18.3,
+   "change": "Effort max",
+   "effort": "max",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "reasoning effort",
+   "passed": 82,
+   "n": 100,
+   "per_item": "1011111110110111101111011110011011011111111011011011110110011111111110111111110111111111101111111111",
+   "tokens": 408768,
+   "seconds": 3255,
+   "tok_s": 125.6,
+   "seeds": 1,
+   "temperature": 0.7,
+   "max_tokens": 16384,
+   "score_pct": 82.0,
+   "baseline_id": "5060ti-effort-inkling2-baseline-low",
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-effort-inkling2-baseline-medium",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_medium_mcq100_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "MMLU-Pro fixed 100",
+   "model": "Inkling-2-Mini",
+   "pack": "Inkling-2-Mini-NVFP4-MX8.basalt",
+   "pack_gib": 18.3,
+   "change": "Effort medium",
+   "effort": "medium",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "reasoning effort",
+   "passed": 81,
+   "n": 100,
+   "per_item": "1111111110100001111111011110011111011111111011011011110110011111111110111111110111111111101111111110",
+   "tokens": 173133,
+   "seconds": 1313,
+   "tok_s": 131.9,
+   "seeds": 1,
+   "temperature": 0.7,
+   "max_tokens": 16384,
+   "score_pct": 81.0,
+   "baseline_id": "5060ti-effort-inkling2-baseline-low",
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-hard14-mistral5-baseline-low",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_low_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "llmQualityGrader Hard-14",
+   "model": "Mistral-5-Nano",
+   "pack": "Mistral-5-Nano-Preview-MXFP4.basalt",
+   "pack_gib": 55.1,
+   "change": "baseline",
+   "effort": "low",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "seeds": 1,
+   "temperature": 0.7,
+   "score_pct": 100.0,
+   "n": 14,
+   "by_seed": [
+    100.0
+   ],
+   "tokens": 22047,
+   "seconds": 1048,
+   "tok_s": 21.0,
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-hard14-mistral5-cp_sample-low",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_low_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "llmQualityGrader Hard-14",
+   "model": "Mistral-5-Nano",
+   "pack": "Mistral-5-Nano-Preview-MXFP4.basalt",
+   "pack_gib": 55.1,
+   "change": "Choice-Point temperature",
+   "effort": "low",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "seeds": 1,
+   "temperature": 0.7,
+   "score_pct": 100.0,
+   "n": 14,
+   "by_seed": [
+    100.0
+   ],
+   "tokens": 22771,
+   "seconds": 947,
+   "tok_s": 24.0,
+   "baseline_id": "5060ti-hard14-mistral5-baseline-low",
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-hard14-mistral5-cp_sample_draft-low",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_low_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "llmQualityGrader Hard-14",
+   "model": "Mistral-5-Nano",
+   "pack": "Mistral-5-Nano-Preview-MXFP4.basalt",
+   "pack_gib": 55.1,
+   "change": "Choice-Point temperature + draft gate",
+   "effort": "low",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "seeds": 1,
+   "temperature": 0.7,
+   "score_pct": 96.5,
+   "n": 14,
+   "by_seed": [
+    96.5
+   ],
+   "tokens": 22268,
+   "seconds": 1511,
+   "tok_s": 14.7,
+   "baseline_id": "5060ti-hard14-mistral5-baseline-low",
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-hard14-qwen4-baseline-low",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_low_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "llmQualityGrader Hard-14",
+   "model": "Qwen4-35B-A3B",
+   "pack": "Qwen4-35B-A3B-NVFP4-MX8-MMAScout.basalt",
+   "pack_gib": 35.2,
+   "change": "baseline",
+   "effort": "low",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "seeds": 3,
+   "temperature": 0.7,
+   "score_pct": 94.4,
+   "n": 14,
+   "by_seed": [
+    91.4,
+    95.3,
+    96.4
+   ],
+   "tokens": 29459,
+   "seconds": 114,
+   "tok_s": 258.3,
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-hard14-qwen4-cp_sample-low",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_low_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "llmQualityGrader Hard-14",
+   "model": "Qwen4-35B-A3B",
+   "pack": "Qwen4-35B-A3B-NVFP4-MX8-MMAScout.basalt",
+   "pack_gib": 35.2,
+   "change": "Choice-Point temperature",
+   "effort": "low",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "seeds": 3,
+   "temperature": 0.7,
+   "score_pct": 91.9,
+   "n": 14,
+   "by_seed": [
+    93.5,
+    99.5,
+    82.7
+   ],
+   "tokens": 31825,
+   "seconds": 121,
+   "tok_s": 263.7,
+   "baseline_id": "5060ti-hard14-qwen4-baseline-low",
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-hard14-qwen4-cp_sample_draft-low",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "run log",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "llmQualityGrader Hard-14",
+   "model": "Qwen4-35B-A3B",
+   "pack": "Qwen4-35B-A3B-NVFP4-MX8-MMAScout.basalt",
+   "pack_gib": 35.2,
+   "change": "Choice-Point temperature + draft gate",
+   "effort": "low",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "seeds": 3,
+   "temperature": 0.7,
+   "score_pct": 89.5,
+   "n": 14,
+   "by_seed": [
+    90.5,
+    91.1,
+    86.9
+   ],
+   "baseline_id": "5060ti-hard14-qwen4-baseline-low",
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-hle5-qwen4-baseline-high",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_low_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "HLE-Diamond first 5",
+   "model": "Qwen4-35B-A3B",
+   "pack": "Qwen4-35B-A3B-NVFP4-MX8-MMAScout.basalt",
+   "pack_gib": 35.2,
+   "change": "baseline",
+   "effort": "high",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "seeds": 3,
+   "temperature": 0.7,
+   "passed": 0,
+   "n": 15,
+   "score_pct": 0.0,
+   "tokens": 66581,
+   "seconds": 321,
+   "max_tokens": 16384,
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-hle5-qwen4-cp_sample-high",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_low_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "HLE-Diamond first 5",
+   "model": "Qwen4-35B-A3B",
+   "pack": "Qwen4-35B-A3B-NVFP4-MX8-MMAScout.basalt",
+   "pack_gib": 35.2,
+   "change": "Choice-Point temperature",
+   "effort": "high",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "seeds": 3,
+   "temperature": 0.7,
+   "passed": 0,
+   "n": 15,
+   "score_pct": 0.0,
+   "tokens": 65925,
+   "seconds": 342,
+   "max_tokens": 16384,
+   "baseline_id": "5060ti-hle5-qwen4-baseline-high",
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-mmlu100-mistral5-baseline-low",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_low_mcq100_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "MMLU-Pro fixed 100",
+   "model": "Mistral-5-Nano",
+   "pack": "Mistral-5-Nano-Preview-MXFP4.basalt",
+   "pack_gib": 55.1,
+   "change": "baseline",
+   "effort": "low",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "passed": 83,
+   "n": 100,
+   "per_item": "1111111110110111111111011110011111011111111111011011110110011111111110111111100111111111101110111110",
+   "tokens": 67383,
+   "seconds": 1979,
+   "tok_s": 34.0,
+   "seeds": 1,
+   "temperature": 0.7,
+   "max_tokens": 8192,
+   "score_pct": 83.0,
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-mmlu100-mistral5-cp_sample-low",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_low_mcq100_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "MMLU-Pro fixed 100",
+   "model": "Mistral-5-Nano",
+   "pack": "Mistral-5-Nano-Preview-MXFP4.basalt",
+   "pack_gib": 55.1,
+   "change": "Choice-Point temperature",
+   "effort": "low",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "passed": 84,
+   "n": 100,
+   "per_item": "1111111110110011111111011110011111011111111111011011110110011111111110111111101111111111101110111111",
+   "tokens": 63363,
+   "seconds": 1099,
+   "tok_s": 57.7,
+   "seeds": 1,
+   "temperature": 0.7,
+   "max_tokens": 8192,
+   "score_pct": 84.0,
+   "baseline_id": "5060ti-mmlu100-mistral5-baseline-low",
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-mmlu100-mistral5-cp_sample_draft-low",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_low_mcq100_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "MMLU-Pro fixed 100",
+   "model": "Mistral-5-Nano",
+   "pack": "Mistral-5-Nano-Preview-MXFP4.basalt",
+   "pack_gib": 55.1,
+   "change": "Choice-Point temperature + draft gate",
+   "effort": "low",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "passed": 84,
+   "n": 100,
+   "per_item": "1111111110100111111111011110011111111111111111011011110100011111111110111111100111111111101111111111",
+   "tokens": 71771,
+   "seconds": 1385,
+   "tok_s": 51.8,
+   "seeds": 1,
+   "temperature": 0.7,
+   "max_tokens": 8192,
+   "score_pct": 84.0,
+   "baseline_id": "5060ti-mmlu100-mistral5-baseline-low",
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-mmlu300-inkling2-baseline-low",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_low_mcq300_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "MMLU-Pro fixed 300",
+   "model": "Inkling-2-Mini",
+   "pack": "Inkling-2-Mini-NVFP4-MX8.basalt",
+   "pack_gib": 18.3,
+   "change": "baseline",
+   "effort": "low",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "passed": 248,
+   "n": 300,
+   "per_item": "111111111010001110111101111001101101111101101101101111011001111011111011111101011111111110111111111011110111111111000111111111111111010111111110111111111111111111111111111001101111111111111111111011100110111111011111101111111110111111110111111101100111011101110111111110111011101111011111111111011111",
+   "tokens": 178841,
+   "seconds": 1511,
+   "tok_s": 118.4,
+   "seeds": 1,
+   "temperature": 0.7,
+   "max_tokens": 8192,
+   "score_pct": 82.7,
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-mmlu300-inkling2-cp_calibrated-low",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_low_mcq300_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "MMLU-Pro fixed 300",
+   "model": "Inkling-2-Mini",
+   "pack": "Inkling-2-Mini-NVFP4-MX8.basalt",
+   "pack_gib": 18.3,
+   "change": "Choice-Point, pivot 1.15 / modal 0.70",
+   "effort": "low",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "passed": 246,
+   "n": 300,
+   "per_item": "111111111011000110111101111001111101111101101101101111011001111111111011111111011111111110111011111011110111110111100111111111111101010111111110111011111111101111111111111001101111111111111111111011100110111111011111101111110110111111110111111101100111011101111111111110111011101110011111111101111111",
+   "tokens": 178453,
+   "seconds": 1501,
+   "tok_s": 118.9,
+   "seeds": 1,
+   "temperature": 0.7,
+   "max_tokens": 8192,
+   "score_pct": 82.0,
+   "baseline_id": "5060ti-mmlu300-inkling2-baseline-low",
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-mmlu300-inkling2-cp_glue045-low",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_low_mcq300_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "MMLU-Pro fixed 300",
+   "model": "Inkling-2-Mini",
+   "pack": "Inkling-2-Mini-NVFP4-MX8.basalt",
+   "pack_gib": 18.3,
+   "change": "Choice-Point, glue scale 0.45",
+   "effort": "low",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "passed": 243,
+   "n": 300,
+   "per_item": "111111111010000110111101111001111101111101101101101111011001111111111011111111011111111110111111101001110111111111100111011111111111010111111110111111111111111111111111101001101111111111111111011011100110111101011111101111010110111111110111111101100111011101111111111110111011101111011111111101011111",
+   "tokens": 184044,
+   "seconds": 1517,
+   "tok_s": 121.3,
+   "seeds": 1,
+   "temperature": 0.7,
+   "max_tokens": 8192,
+   "score_pct": 81.0,
+   "baseline_id": "5060ti-mmlu300-inkling2-baseline-low",
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-mmlu300-inkling2-cp_nowait-low",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_low_mcq300_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "MMLU-Pro fixed 300",
+   "model": "Inkling-2-Mini",
+   "pack": "Inkling-2-Mini-NVFP4-MX8.basalt",
+   "pack_gib": 18.3,
+   "change": "Choice-Point + no-wait",
+   "effort": "low",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "passed": 246,
+   "n": 300,
+   "per_item": "101111111010000110111101111001111101111101101101101111011001111111111011111111011111111110111111111001110111110111000101011111111101011111111110111111111111111111111111111001101111111111111111011011100110111111011111101111111110111111110111111101100111011101111111111110111011101111011111111111111111",
+   "tokens": 187377,
+   "seconds": 1621,
+   "tok_s": 115.6,
+   "seeds": 1,
+   "temperature": 0.7,
+   "max_tokens": 8192,
+   "score_pct": 82.0,
+   "baseline_id": "5060ti-mmlu300-inkling2-baseline-low",
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-mmlu300-inkling2-cp_phase-low",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_low_mcq300_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "MMLU-Pro fixed 300",
+   "model": "Inkling-2-Mini",
+   "pack": "Inkling-2-Mini-NVFP4-MX8.basalt",
+   "pack_gib": 18.3,
+   "change": "Choice-Point + no-wait after 512 tokens",
+   "effort": "low",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "passed": 242,
+   "n": 300,
+   "per_item": "111111111010000011111101111001111101111101101101101111011001111111111011111111011111111110111111111001110111110111100101011111111101011111111110111011111111101111111111111001101111111111111111011011100110111101011111100111111110111111110111111101100111011101110111111110111011101111011111111101111111",
+   "tokens": 178118,
+   "seconds": 1525,
+   "tok_s": 116.8,
+   "seeds": 1,
+   "temperature": 0.7,
+   "max_tokens": 8192,
+   "score_pct": 80.7,
+   "baseline_id": "5060ti-mmlu300-inkling2-baseline-low",
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-mmlu300-inkling2-cp_sample-low",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_low_mcq300_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "MMLU-Pro fixed 300",
+   "model": "Inkling-2-Mini",
+   "pack": "Inkling-2-Mini-NVFP4-MX8.basalt",
+   "pack_gib": 18.3,
+   "change": "Choice-Point temperature",
+   "effort": "low",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "passed": 246,
+   "n": 300,
+   "per_item": "111111111010001110111101111001111101111101101101101111111001111111111011111111011111111110111111111101110111110111100111011111111101010111111110111111111111101111111111111001101111111111111111111011100110111101011111101111111110111111110111111101100111011101110111101110111011101111011111111101011111",
+   "tokens": 175565,
+   "seconds": 1506,
+   "tok_s": 116.6,
+   "seeds": 1,
+   "temperature": 0.7,
+   "max_tokens": 8192,
+   "score_pct": 82.0,
+   "baseline_id": "5060ti-mmlu300-inkling2-baseline-low",
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-mmlu300-inkling2-cp_sample_draft-low",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_low_mcq300_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "MMLU-Pro fixed 300",
+   "model": "Inkling-2-Mini",
+   "pack": "Inkling-2-Mini-NVFP4-MX8.basalt",
+   "pack_gib": 18.3,
+   "change": "Choice-Point temperature + draft gate",
+   "effort": "low",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "passed": 244,
+   "n": 300,
+   "per_item": "111111111010000110111101111001111111111101101101101111011001111111111011111111011111111110111111101011110111111111000111011111111101011111111110111011111111111111111111111001101111111111111111111011100110111111011111101111110110111111110111111101100111011101100111101110111011101111011111111101101111",
+   "tokens": 186818,
+   "seconds": 1591,
+   "tok_s": 117.4,
+   "seeds": 1,
+   "temperature": 0.7,
+   "max_tokens": 8192,
+   "score_pct": 81.3,
+   "baseline_id": "5060ti-mmlu300-inkling2-baseline-low",
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-simpleqa-mistral5-baseline-low",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_low_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "SimpleQA first 25",
+   "model": "Mistral-5-Nano",
+   "pack": "Mistral-5-Nano-Preview-MXFP4.basalt",
+   "pack_gib": 55.1,
+   "change": "baseline",
+   "effort": "low",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "seeds": 1,
+   "temperature": 0.7,
+   "passed": 4,
+   "n": 25,
+   "score_pct": 16.0,
+   "tokens": 8023,
+   "seconds": 324,
+   "tok_s": 24.7,
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-simpleqa-mistral5-cp_sample-low",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_low_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "SimpleQA first 25",
+   "model": "Mistral-5-Nano",
+   "pack": "Mistral-5-Nano-Preview-MXFP4.basalt",
+   "pack_gib": 55.1,
+   "change": "Choice-Point temperature",
+   "effort": "low",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "seeds": 1,
+   "temperature": 0.7,
+   "passed": 3,
+   "n": 25,
+   "score_pct": 12.0,
+   "tokens": 6129,
+   "seconds": 270,
+   "tok_s": 22.7,
+   "baseline_id": "5060ti-simpleqa-mistral5-baseline-low",
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-simpleqa-mistral5-cp_sample_draft-low",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_low_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "SimpleQA first 25",
+   "model": "Mistral-5-Nano",
+   "pack": "Mistral-5-Nano-Preview-MXFP4.basalt",
+   "pack_gib": 55.1,
+   "change": "Choice-Point temperature + draft gate",
+   "effort": "low",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "seeds": 1,
+   "temperature": 0.7,
+   "passed": 4,
+   "n": 25,
+   "score_pct": 16.0,
+   "tokens": 8887,
+   "seconds": 342,
+   "tok_s": 26.0,
+   "baseline_id": "5060ti-simpleqa-mistral5-baseline-low",
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-simpleqa-qwen4-baseline-low",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_low_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "SimpleQA first 25",
+   "model": "Qwen4-35B-A3B",
+   "pack": "Qwen4-35B-A3B-NVFP4-MX8-MMAScout.basalt",
+   "pack_gib": 35.2,
+   "change": "baseline",
+   "effort": "low",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "seeds": 3,
+   "temperature": 0.7,
+   "passed": 6,
+   "n": 75,
+   "score_pct": 8.0,
+   "tokens": 5300,
+   "seconds": 34,
+   "tok_s": 154.9,
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-simpleqa-qwen4-cp_sample-low",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "multimodel_thinking_low_ab.json",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "SimpleQA first 25",
+   "model": "Qwen4-35B-A3B",
+   "pack": "Qwen4-35B-A3B-NVFP4-MX8-MMAScout.basalt",
+   "pack_gib": 35.2,
+   "change": "Choice-Point temperature",
+   "effort": "low",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "seeds": 3,
+   "temperature": 0.7,
+   "passed": 7,
+   "n": 75,
+   "score_pct": 9.3,
+   "tokens": 6259,
+   "seconds": 39,
+   "tok_s": 161.3,
+   "baseline_id": "5060ti-simpleqa-qwen4-baseline-low",
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  },
+  {
+   "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-simpleqa-qwen4-cp_sample_draft-low",
+   "kind": "test",
+   "source_file": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+   "result_file": "run log",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "suite": "SimpleQA first 25",
+   "model": "Qwen4-35B-A3B",
+   "pack": "Qwen4-35B-A3B-NVFP4-MX8-MMAScout.basalt",
+   "pack_gib": 35.2,
+   "change": "Choice-Point temperature + draft gate",
+   "effort": "low",
+   "thinking": "on",
+   "measured": "2026-12-23",
+   "status": "complete",
+   "type": "engine method",
+   "seeds": 3,
+   "temperature": 0.7,
+   "passed": 6,
+   "n": 75,
+   "score_pct": 8.0,
+   "baseline_id": "5060ti-simpleqa-qwen4-baseline-low",
+   "engine": "MMAScout-Nvidia (development build)",
+   "first_published": "2026-12-23T14:09:57Z",
+   "in_current_source": true
+  }
+ ]
+}

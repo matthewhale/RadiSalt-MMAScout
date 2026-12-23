@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T14:07:25.165089+00:00",
+  "generated_utc": "2026-12-23T14:09:57.493459+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -1017,6 +1017,14 @@
       {
         "model": "MMAScout-Nvidia \u00b7 Qwen4-35B-A3B NVFP4 (no bookends) (5060 Ti, 32.0 GiB; middle of attempts 8, 8, 5)",
         "provider": "Local (MMAScout)",
+        "engine": "MMAScout-Nvidia",
+        "pack_gib": 32.0,
+        "measured": "2026-12-23",
+        "attempts": [
+          8,
+          8,
+          5
+        ],
         "elapsed_s": 230.7,
         "passed": 8,
         "total": 8,
@@ -1051,6 +1059,14 @@
       {
         "model": "MMAScout-Nvidia \u00b7 Qwen4-35B-A3B NVFP4 + 2L MXFP8 (5060 Ti, 35.2 GiB; middle of attempts 7, 7, 8)",
         "provider": "Local (MMAScout)",
+        "engine": "MMAScout-Nvidia",
+        "pack_gib": 35.2,
+        "measured": "2026-12-23",
+        "attempts": [
+          7,
+          7,
+          8
+        ],
         "elapsed_s": 81.1,
         "passed": 7,
         "total": 8,
@@ -1085,6 +1101,14 @@
       {
         "model": "MMAScout-Nvidia \u00b7 Qwen4-35B-A3B IQ3_XXS (5060 Ti, 28.8 GiB; middle of attempts 7, 8, 6)",
         "provider": "Local (MMAScout)",
+        "engine": "MMAScout-Nvidia",
+        "pack_gib": 28.8,
+        "measured": "2026-12-23",
+        "attempts": [
+          7,
+          8,
+          6
+        ],
         "elapsed_s": 177.3,
         "passed": 7,
         "total": 8,
@@ -1119,6 +1143,14 @@
       {
         "model": "MMAScout-Nvidia \u00b7 Inkling-2-Mini Unbound v3.1 NVFP4 (5060 Ti, 18.4 GiB; middle of attempts 8, 6, 7)",
         "provider": "Local (MMAScout)",
+        "engine": "MMAScout-Nvidia",
+        "pack_gib": 18.4,
+        "measured": "2026-12-23",
+        "attempts": [
+          8,
+          6,
+          7
+        ],
         "elapsed_s": 111.7,
         "passed": 7,
         "total": 8,
@@ -1272,6 +1304,14 @@
       {
         "model": "MMAScout-Nvidia \u00b7 Inkling-2-Mini NVFP4-MX8 (5060 Ti, 18.3 GiB; middle of attempts 2, 3, 5)",
         "provider": "Local (MMAScout)",
+        "engine": "MMAScout-Nvidia",
+        "pack_gib": 18.3,
+        "measured": "2026-12-23",
+        "attempts": [
+          2,
+          3,
+          5
+        ],
         "elapsed_s": 164.1,
         "passed": 3,
         "total": 8,
@@ -1372,6 +1412,14 @@
       {
         "model": "MMAScout-Nvidia \u00b7 Qwen4-35B-A3B IQ1_S + bookends (5060 Ti, 24.2 GiB; middle of attempts 0, 2, 5; 1 answered without thinking)",
         "provider": "Local (MMAScout)",
+        "engine": "MMAScout-Nvidia",
+        "pack_gib": 24.2,
+        "measured": "2026-12-23",
+        "attempts": [
+          0,
+          2,
+          5
+        ],
         "elapsed_s": 128.6,
         "passed": 2,
         "total": 8,
@@ -1406,6 +1454,14 @@
       {
         "model": "MMAScout-Nvidia \u00b7 Qwen4-35B-A3B IQ1_S (no bookends) (5060 Ti, 21.8 GiB; middle of attempts 0, 2, 2)",
         "provider": "Local (MMAScout)",
+        "engine": "MMAScout-Nvidia",
+        "pack_gib": 21.8,
+        "measured": "2026-12-23",
+        "attempts": [
+          0,
+          2,
+          2
+        ],
         "elapsed_s": 106.0,
         "passed": 2,
         "total": 8,

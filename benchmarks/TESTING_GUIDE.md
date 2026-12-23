@@ -3,6 +3,18 @@
 Every test machine reports in the same format, so results can be compared and shown on the
 [public page](https://matthewhale.github.io/RadiSalt-MMAScout/).
 
+## The dataset
+
+Everything published goes into one running dataset, rebuilt each time the page is published:
+[results.json](https://matthewhale.github.io/RadiSalt-MMAScout/data/results.json),
+[results.csv](https://matthewhale.github.io/RadiSalt-MMAScout/data/results.csv) and the
+[Hard Gauntlet questions](https://matthewhale.github.io/RadiSalt-MMAScout/data/hard_gauntlet_questions.txt). Each record
+names its source file, when it was measured and when it was first published. Records are not deleted: a changed one
+keeps its earlier values in `history`.
+
+Frontier and other cloud models belong in it too. Run them on the same questions and settings where the provider allows,
+and say in `note` how the answers were collected.
+
 ## Rules
 
 1. **Measured only.** No mock, simulated, estimated, copied or hard-coded numbers. If something was not measured, use

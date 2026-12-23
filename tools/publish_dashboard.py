@@ -10,11 +10,15 @@ from __future__ import annotations
 import html
 import json
 import math
+import sys
 import re
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_dataset  # noqa: E402
+
 RESULTS_DIR = ROOT / "benchmarks" / "results"
 DOCS_OUT = ROOT / "docs" / "index.html"
 
@@ -304,9 +308,18 @@ def tests_section(rows: list[list]) -> str:
     ])
 
 
+DOWNLOADS = (
+    '<div class="section"><h2 style="margin-bottom:8px;">Download the dataset</h2>'
+    '<div class="sub">Every published result, local and frontier, with its source file and timestamps: '
+    '<a href="data/results.json" download>results.json</a> &middot; <a href="data/results.csv" download>results.csv</a>'
+    ' &middot; <a href="data/hard_gauntlet_questions.txt">Hard Gauntlet questions</a> &middot; '
+    '<a href="https://github.com/matthewhale/RadiSalt-MMAScout/blob/main/benchmarks/TESTING_GUIDE.md">how to add yours</a>'
+    '</div></div>')
+
+
 def build_html(data: dict) -> str:
     data_json = json.dumps(data, ensure_ascii=False)
-    ab_html = tests_section(data.get("tests") or [])
+    ab_html = DOWNLOADS + tests_section(data.get("tests") or [])
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -644,6 +657,7 @@ def main() -> None:
 
     ingests = load_ingests()
     tests = test_rows(ingests)
+    print(f"Dataset: {build_dataset.build()} records")
     strix = next((d for d in ingests if d.get("hw") == "strix-halo-128g"), {})
     first_cloud = next(i for i, c in enumerate(FRONTIER_CARDS) if not c["provider"].startswith("Local"))
     data = {
