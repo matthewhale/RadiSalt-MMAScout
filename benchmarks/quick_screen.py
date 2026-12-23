@@ -92,6 +92,8 @@ def ready(url, proc, timeout_s):
 
 
 def ask(args, prompt, temp, effort):
+    if "pascal" in args.engine.lower():
+        return ask_raw(args, prompt, temp)
     body = {"model": args.api_model, "messages": [{"role": "user", "content": prompt}], "temperature": temp,
             "top_p": 0.95, "max_tokens": args.max_tokens, "seed": args.seed, "reasoning_effort": effort}
     if args.engine.lower().startswith("llama"):  # llama.cpp takes the effort level through the chat template
@@ -108,6 +110,21 @@ def ask(args, prompt, temp, effort):
     return (message.get("content") or "", message.get("reasoning_content") or message.get("reasoning") or "",
             choice.get("finish_reason"), int(reply.get("usage", {}).get("completion_tokens", 0)),
             time.perf_counter() - start)
+
+
+def ask_raw(args, prompt, temp):
+    """MMAScout-Pascal's chat route writes an empty think block, so send the prompt ourselves to keep thinking on."""
+    body = {"temperature": temp, "top_p": 0.95, "max_tokens": args.max_tokens,
+            "prompt": f"<|im_start|>user\n{prompt}<|im_end|>\n<|im_start|>assistant\n<think>\n"}
+    req = urllib.request.Request(args.url + "/v1/completions", data=json.dumps(body, ensure_ascii=False).encode(),
+                                 headers={"Content-Type": "application/json"})
+    start = time.perf_counter()
+    with urllib.request.urlopen(req, timeout=3600) as r:
+        reply = json.loads(r.read().decode("utf-8", errors="replace"))
+    choice = reply["choices"][0]
+    thinking, ended, answer = choice.get("text", "").partition("</think>")
+    return (answer, thinking, choice.get("finish_reason"),
+            int(reply.get("usage", {}).get("completion_tokens", 0)), time.perf_counter() - start)
 
 
 def final_answer(text):

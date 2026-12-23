@@ -206,7 +206,8 @@ Then run benchmarks/quick_screen.py on every pack and every switchable method, a
   python benchmarks/quick_screen.py --machine STRIXHALO --hw "AMD Strix Halo 128 GB" --label <name> --model <family>
     --pack <pack file name> --pack-gib <size> --engine "Radiance HIP" --engine-version "2.10.1, MMAScout-Strix-Halo <version> (<commit>)"
     --origin mmascout|stock-converted|stock --url http://127.0.0.1:<port> --settings low:0.7
-Thinking on. Record speed with thinking on, so it can be published.
+Thinking on: thought_on in each result should equal n. If it does not, add
+--extra with chat_template_kwargs enable_thinking true. Record speed with thinking on, so it can be published.
 Run benchmarks/pick_settings.py, sweep settings only for setups marked KEEP, then the longer tests for those.
 Test a method with --method "<what changed>" --baseline <its baseline result file>.
 Only measured numbers; keep failed runs, marked as failed. Run python tools/check_results.py, fix every error,
@@ -217,14 +218,24 @@ commit only your result files and push to main.
 
 ```text
 Pull the latest main of github.com/matthewhale/RadiSalt-MMAScout and read benchmarks/TESTING_GUIDE.md.
-Our Pascal code is kernel benchmarks only and cannot serve a model, so run models on llama.cpp and label them as
-llama.cpp, never as our engine. Pass --engine "llama.cpp" --engine-version "<output of llama-server --version>"
---origin stock (or mmascout if we changed the file, and say how in --note).
-Run benchmarks/quick_screen.py on every model that fits, one setting first:
-  python benchmarks/quick_screen.py --machine PASCAL1080TI --hw "GTX 1080 Ti 11 GB" --label <name> --model <family>
-    --pack <file name> --pack-gib <size> --engine "llama.cpp" --engine-version "<version>" --origin stock
-    --url http://127.0.0.1:<port> --settings low:0.7
-Thinking on. Run benchmarks/pick_settings.py, sweep settings only for setups marked KEEP, then the longer tests.
-Only measured numbers; keep failed runs, marked as failed. Run python tools/check_results.py, fix every error,
-commit only your result files and push to main.
+Use our own engine, MMAScout-Nvidia-Pascal (mmascout_pascal_serve.exe, branch pascal-sm61-serve). Do not use
+llama.cpp in its place. If our engine cannot run something, record that and why.
+Build it:
+  git fetch origin pascal-sm61-serve
+  git worktree add --detach ../RadiSalt-pascal-build origin/pascal-sm61-serve
+  powershell -ExecutionPolicy Bypass -File ../RadiSalt-pascal-build/packages/pascal-1080ti/build_and_test_1080ti.ps1
+It reads Qwen4-35B-A3B NVFP4 packs without MXFP8 layers. Screen it (one command, use full paths in --launch):
+  python benchmarks/quick_screen.py --machine PASCAL1080TI --hw "GTX 1080 Ti 11 GB" --label qwen4-nvfp4
+    --model Qwen4-35B-A3B --pack Qwen4-35B-A3B-NVFP4-MMAScout.basalt --pack-gib 32.0
+    --engine "MMAScout-Nvidia-Pascal" --engine-version "pascal-sm61-serve <git commit --trailer "Co-authored-by: Grok Build <cursoragent@cursor.com>" you built>" --origin mmascout
+    --launch "<exe> --model <pack> --port 8097 --kv-pages 1024 --vram-reserve 512" --url http://127.0.0.1:8097
+    --settings default:0.7 --time-limit 3600
+This takes far longer than 5 minutes on this card (about 18 tok/s). The server has no effort setting and no seed,
+so effort is "default". Then, with the same command:
+  1. temperatures: --append --settings default:0,default:0.3,default:1.0 --n 16
+  2. MTP off: --label qwen4-nvfp4-nomtp --method "MTP off" --baseline <the qwen4-nvfp4.json result>, and add
+     --no-mtp inside --launch
+  3. python benchmarks/pick_settings.py --machine PASCAL1080TI --min-tps 10
+Longer tests only for setups marked KEEP. Only measured numbers; keep failed runs, marked as failed.
+Run python tools/check_results.py, fix every error, commit only your result files and push to main.
 ```
