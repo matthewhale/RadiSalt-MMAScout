@@ -150,6 +150,12 @@ All comparisons below exclude tiny-context / token-cap truncations (only **clean
 
 ---
 
+## Submitting Test Results
+
+Every test machine records the same fields and runs the same standard tests. See
+[`benchmarks/TESTING_GUIDE.md`](benchmarks/TESTING_GUIDE.md); results appear on the
+[public page](https://matthewhale.github.io/RadiSalt-MMAScout/).
+
 ## Architecture & Generational Gains
 
 ![RadiSalt-MMAScout Unified Platform Architecture](docs/assets/radisalt-mmascout-platform-architecture.png)

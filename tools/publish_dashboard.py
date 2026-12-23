@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import html
 import json
+import math
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -241,52 +242,71 @@ def pascal_bench_rows(pascal: dict) -> list[dict]:
     }]
 
 
-def load_ab() -> dict:
-    p = RESULTS_DIR / "choice_point_effort_ab.json"
-    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
-
-
 def ab_table(headers: list[str], rows: list[list]) -> str:
     head = "".join(f"<th>{html.escape(h)}</th>" for h in headers)
     body = "".join("<tr>" + "".join(f"<td>{html.escape(str(c))}</td>" for c in r) + "</tr>" for r in rows)
     return f'<div class="tbl-wrap"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
-def ab_section(ab: dict) -> str:
-    if not ab:
+def sign_test(gained: int, lost: int) -> float:
+    """Chance of a split at least this uneven if the change made no difference (two-sided)."""
+    n = gained + lost
+    if not n:
+        return 1.0
+    return min(1.0, 2 * sum(math.comb(n, k) for k in range(min(gained, lost) + 1)) / 2 ** n)
+
+
+def test_rows(ingests: list[dict]) -> list[list]:
+    """One row per individual test. A difference from baseline is worked out here, never typed in."""
+    tests = [{**x, "hw": d.get("hwLabel", d.get("hw", ""))} for d in ingests for x in d.get("tests", []) if x.get("publish")]
+    by_id = {x["id"]: x for x in tests}
+    rows = []
+    for x in sorted(tests, key=lambda x: (x["type"], x["suite"], x["model"], x["hw"], x.get("baseline_id") is not None)):
+        base = by_id.get(x.get("baseline_id"))
+        score = f'{x["score_pct"]}%' if x.get("score_pct") is not None else ""
+        if x.get("passed") is not None:
+            score += f' ({x["passed"]}/{x["n"]})'
+        diff = changed = speed = ""
+        result = "Baseline" if base is None else "Not judged: no per-question results"
+        if base:
+            if x.get("score_pct") is not None and base.get("score_pct") is not None:
+                diff = f'{x["score_pct"] - base["score_pct"]:+.1f} pts'
+            a, b = base.get("per_item"), x.get("per_item")
+            if a and b and len(a) == len(b):
+                gained = sum(o == "0" and n == "1" for o, n in zip(a, b))
+                lost = sum(o == "1" and n == "0" for o, n in zip(a, b))
+                changed = f"+{gained} / -{lost}"
+                result = "No clear difference" if sign_test(gained, lost) >= 0.05 else "Better" if gained > lost else "Worse"
+        if x.get("tok_s"):
+            speed = f'{x["tok_s"]}' + (f' (baseline {base["tok_s"]})' if base and base.get("tok_s") else "")
+        if x.get("status", "complete") != "complete":
+            result += f' ({x["status"]})'
+        rows.append([x["type"], x["suite"], x["model"], x["change"] + (f', effort {x["effort"]}' if x.get("effort") and x["type"] != "reasoning effort" else ""),
+                     x["hw"], score, f'{base["score_pct"]}%' if base and base.get("score_pct") is not None else "",
+                     diff, changed, speed, result])
+    return rows
+
+
+def tests_section(rows: list[list]) -> str:
+    if not rows:
         return ""
     note = '<div class="sub" style="margin:8px 0 14px;">'
     return "".join([
-        '<div class="section"><h2 style="margin-bottom:8px;">MMAScout-Nvidia: Choice-Point (dropped) &amp; Reasoning-Effort A/B</h2>',
-        note, "<b>Choice-Point is dropped.</b> It showed no gain beyond noise on Inkling, Mistral or Qwen4, and "
-        "stays off by default.</div>",
-        note, html.escape(ab["measured"]), ". MMLU-Pro figures use a fixed sample of short questions, so they are "
-        "not comparable with full-set leaderboard scores.</div>",
-        note, "<b>", html.escape(ab["inkling_model"]), "</b>: Choice-Point settings, 300 MMLU-Pro questions, effort "
-        "low. No setting beat baseline beyond chance.</div>",
-        ab_table(["Setting", "Score %", "Gained / lost vs baseline", "Result"],
-                 [[r["setting"], r["score"], r["vs_baseline"], r["result"]] for r in ab["inkling_settings"]]),
-        note, "<b>", html.escape(ab["inkling_model"]), "</b>: reasoning effort, same 100 questions. The gain over low "
-        "is not yet statistically certain at this size.</div>",
-        ab_table(["Effort", "Score %", "Gained / lost vs low", "Tokens per question"],
-                 [[r["effort"], r["score"], r["vs_low"], f'{r["tokens_per_question"]:,}']
-                  for r in ab["inkling_effort"]]),
-        note, "<b>", html.escape(ab["mistral_model"]), "</b>: effort low. Accuracy differences are within noise. The "
-        "draft gate was slower on Hard-14 but faster on MMLU-Pro, so these single-run speeds show no reliable "
-        "difference.</div>",
-        ab_table(["Setting", "Hard-14", "SimpleQA-25 correct", "MMLU-Pro (100)", "Decode tok/s (Hard-14 run)"],
-                 [[r["setting"], r["hard14"], r["simpleqa"], r["mmlu"], r["tps_hard14_run"]] for r in ab["mistral"]]),
-        note, "<b>", html.escape(ab["qwen4_model"]), "</b>: three seeds. Hard-14 and SimpleQA-25 at effort low, "
-        "HLE-Diamond-5 at effort high with 16K answer tokens.</div>",
-        ab_table(["Setting", "Hard-14 mean", "Hard-14 by seed %", "SimpleQA correct", "HLE correct"],
-                 [[r["setting"], r["hard14"], r["hard14_seeds"], r["simpleqa"], r["hle"]] for r in ab["qwen4"]]),
+        '<div class="section"><h2 style="margin-bottom:8px;">Individual tests against their baselines</h2>',
+        note, "One row per test. <b>Better</b> or <b>Worse</b> means the questions gained and lost are unlikely to be "
+        "chance (sign test, 5%). Speeds come from single runs and are not judged. MMLU-Pro uses a fixed sample of short "
+        "questions, so it is not comparable with leaderboard scores. Choice-Point was dropped on 2026-12-23: no gain "
+        'beyond noise. <a href="https://github.com/matthewhale/RadiSalt-MMAScout/blob/main/benchmarks/TESTING_GUIDE.md">'
+        "How to submit results</a>.</div>",
+        ab_table(["Type", "Test", "Model", "What was run", "Hardware", "Score", "Baseline", "Difference",
+                  "Gained / lost", "tok/s", "Result"], rows),
         "</div>",
     ])
 
 
 def build_html(data: dict) -> str:
     data_json = json.dumps(data, ensure_ascii=False)
-    ab_html = ab_section(data.get("ab") or {})
+    ab_html = tests_section(data.get("tests") or [])
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -623,6 +643,7 @@ def main() -> None:
                            "detail": f"{pascal['engine']}, {pascal['settings']}."})
 
     ingests = load_ingests()
+    tests = test_rows(ingests)
     strix = next((d for d in ingests if d.get("hw") == "strix-halo-128g"), {})
     first_cloud = next(i for i, c in enumerate(FRONTIER_CARDS) if not c["provider"].startswith("Local"))
     data = {
@@ -634,7 +655,7 @@ def main() -> None:
         "hw_matrix": HW_MATRIX,
         "hf_hub": HF_HUB,
         "history": history,
-        "ab": load_ab(),
+        "tests": tests,
     }
     DOCS_OUT.parent.mkdir(parents=True, exist_ok=True)
     DOCS_OUT.write_text(build_html(data), encoding="utf-8")

@@ -63,7 +63,7 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
 
 ```json
 {
-  "schema": "mmascout.pascal.testing_data.v1",
+  "schema": 2,
   "snapshot_utc": "2026-12-23T12:07:51Z",
   "hw": "1080ti-11g",
   "hwLabel": "GTX 1080 Ti 11 GB",
@@ -87,7 +87,10 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       "settings": "KV Q4_0; MTP speculative on (91.2% accept); temperature 0.0; max 4096; 1189 tokens; server decode timing",
       "measured": "2026-12-22",
       "source": "gauntlet_pascal_out.log",
-      "engine": "MMAScout-Pascal"
+      "engine": "MMAScout-Pascal",
+      "prefill_tps": null,
+      "load_s": null,
+      "ram_mib": null
     },
     {
       "id": "1080ti-lcpp-rocket-96k",
@@ -106,7 +109,10 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       "settings": "KV Q4_0; MTP speculative on; long generation (the 8-problem gauntlet prompt); server decode timing; 12288 tokens (speed only, the answer was cut off)",
       "measured": "2026-12-22",
       "source": "gauntlet_rocket96k_err.log, 375285.txt",
-      "engine": "llama.cpp"
+      "engine": "llama.cpp",
+      "prefill_tps": null,
+      "load_s": null,
+      "ram_mib": null
     },
     {
       "id": "1080ti-lcpp-rocket-64k",
@@ -125,7 +131,10 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       "settings": "KV Q4_0; MTP speculative on; long generation (the 8-problem gauntlet prompt); server decode timing; temperature 0.6; max 6144",
       "measured": "2026-12-22",
       "source": "sweep_Qwen4-128kRocket_64k.log",
-      "engine": "llama.cpp"
+      "engine": "llama.cpp",
+      "prefill_tps": null,
+      "load_s": null,
+      "ram_mib": null
     },
     {
       "id": "1080ti-lcpp-udiq1s-96k",
@@ -144,7 +153,10 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       "settings": "KV Q4_0; MTP speculative on; long generation (the 8-problem gauntlet prompt); server decode timing; temperature 0.6; max 6144",
       "measured": "2026-12-22",
       "source": "sweep_Qwen4-UD-IQ1_S_96k.log",
-      "engine": "llama.cpp"
+      "engine": "llama.cpp",
+      "prefill_tps": null,
+      "load_s": null,
+      "ram_mib": null
     },
     {
       "id": "1080ti-lcpp-iq4book-64k",
@@ -163,7 +175,10 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       "settings": "KV Q4_0; MTP speculative on; long generation (the 8-problem gauntlet prompt); server decode timing; temperature 0.6; max 6144",
       "measured": "2026-12-22",
       "source": "sweep_Qwen4-IQ4Bookends_64k.log, 375287.txt",
-      "engine": "llama.cpp"
+      "engine": "llama.cpp",
+      "prefill_tps": null,
+      "load_s": null,
+      "ram_mib": null
     },
     {
       "id": "1080ti-lcpp-ornith-64k",
@@ -182,7 +197,10 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       "settings": "KV Q8_0; MTP speculative on; long generation (the 8-problem gauntlet prompt); server decode timing; temperature 0.6; max 16384",
       "measured": "2026-12-22",
       "source": "sweep_Ornith-9B-MTP_Q8_64k_high.log, 375287.txt",
-      "engine": "llama.cpp"
+      "engine": "llama.cpp",
+      "prefill_tps": null,
+      "load_s": null,
+      "ram_mib": null
     },
     {
       "id": "1080ti-lcpp-ornith-128k",
@@ -201,7 +219,10 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       "settings": "KV Q4_0; MTP speculative on; long generation (the 8-problem gauntlet prompt); server decode timing; temperature 0.6; max 16384",
       "measured": "2026-12-22",
       "source": "sweep_ornith_128k_t06.log",
-      "engine": "llama.cpp"
+      "engine": "llama.cpp",
+      "prefill_tps": null,
+      "load_s": null,
+      "ram_mib": null
     },
     {
       "id": "1080ti-lcpp-q8book-64k",
@@ -220,7 +241,10 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       "settings": "KV Q4_0; MTP speculative on; 160-token prompt; server decode timing",
       "measured": "2026-12-22",
       "source": "sg2_Qwen4-Q8Bookends_64k_q4.log, 375287.txt",
-      "engine": "llama.cpp"
+      "engine": "llama.cpp",
+      "prefill_tps": null,
+      "load_s": null,
+      "ram_mib": null
     },
     {
       "id": "1080ti-lcpp-ultradense-64k",
@@ -239,7 +263,10 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       "settings": "KV Q4_0; MTP speculative on; 160-token prompt; server decode timing",
       "measured": "2026-12-22",
       "source": "sg2_Qwen4-UltraDense_64k_q4.log, 375287.txt",
-      "engine": "llama.cpp"
+      "engine": "llama.cpp",
+      "prefill_tps": null,
+      "load_s": null,
+      "ram_mib": null
     },
     {
       "id": "1080ti-lcpp-coder7b-32k",
@@ -258,7 +285,10 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       "settings": "KV Q8_0; no speculative decoding; 160-token prompt; server decode timing",
       "measured": "2026-12-22",
       "source": "rdpsafe_Qwen2.5-Coder-7B_64k_q8.log",
-      "engine": "llama.cpp"
+      "engine": "llama.cpp",
+      "prefill_tps": null,
+      "load_s": null,
+      "ram_mib": null
     },
     {
       "id": "1080ti-lcpp-udiq1s-128k-probe",
@@ -277,7 +307,10 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       "settings": "KV Q4_0; MTP speculative on; 160-token prompt; server decode timing. Not representative: very predictable prompt, 96% draft acceptance",
       "measured": "2026-12-22",
       "source": "sg2_Qwen4-UD-IQ1_S_128k_q4.log, 375287.txt",
-      "engine": "llama.cpp"
+      "engine": "llama.cpp",
+      "prefill_tps": null,
+      "load_s": null,
+      "ram_mib": null
     },
     {
       "id": "1080ti-lcpp-rocket-64k-q8kv-probe",
@@ -296,7 +329,10 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       "settings": "KV Q8_0; MTP speculative on; 128-token probe. Not representative of long generation",
       "measured": "2026-12-22",
       "source": "probe_64k_q8_fa_on.log",
-      "engine": "llama.cpp"
+      "engine": "llama.cpp",
+      "prefill_tps": null,
+      "load_s": null,
+      "ram_mib": null
     },
     {
       "id": "1080ti-lcpp-rocket-128k-q4",
@@ -315,7 +351,10 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       "settings": "KV Q4_0; MTP speculative on. Held back: a GPU driver error was logged during this period",
       "measured": "2026-12-22",
       "source": "gauntlet_rocket_err.log",
-      "engine": "llama.cpp"
+      "engine": "llama.cpp",
+      "prefill_tps": null,
+      "load_s": null,
+      "ram_mib": null
     },
     {
       "id": "1080ti-lcpp-rocket-128k-q8kv",
@@ -334,7 +373,10 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       "settings": "KV Q8_0; MTP speculative on; 128-token probe. Held back: GPU driver error just before",
       "measured": "2026-12-22",
       "source": "probe_128k_q8_fa_on.log",
-      "engine": "llama.cpp"
+      "engine": "llama.cpp",
+      "prefill_tps": null,
+      "load_s": null,
+      "ram_mib": null
     },
     {
       "id": "1080ti-lcpp-udiq1s-196k",
@@ -353,7 +395,10 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       "settings": "KV Q4_0; MTP speculative on; 160-token prompt; server decode timing. Held back: GPU driver errors minutes earlier; needs a re-run",
       "measured": "2026-12-22",
       "source": "sg_Qwen4-UD-IQ1_S_196k_q4.log, 375285.txt",
-      "engine": "llama.cpp"
+      "engine": "llama.cpp",
+      "prefill_tps": null,
+      "load_s": null,
+      "ram_mib": null
     }
   ],
   "gauntlet": [
@@ -377,7 +422,12 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       },
       "thinking": "on",
       "completion_tokens": 3996,
-      "source": "gauntlet_sweep_results.json"
+      "source": "gauntlet_sweep_results.json",
+      "measured": null,
+      "attempts": [],
+      "effort": null,
+      "temperature": null,
+      "max_tokens": null
     },
     {
       "id": "g-rocket-64k-low",
@@ -399,7 +449,12 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       },
       "thinking": "on",
       "completion_tokens": 4422,
-      "source": "gauntlet_sweep_results.json"
+      "source": "gauntlet_sweep_results.json",
+      "measured": null,
+      "attempts": [],
+      "effort": null,
+      "temperature": null,
+      "max_tokens": null
     },
     {
       "id": "g-udiq1s-96k-low",
@@ -421,7 +476,12 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       },
       "thinking": "on",
       "completion_tokens": 4187,
-      "source": "gauntlet_sweep_results.json"
+      "source": "gauntlet_sweep_results.json",
+      "measured": null,
+      "attempts": [],
+      "effort": null,
+      "temperature": null,
+      "max_tokens": null
     },
     {
       "id": "g-iq4book-64k-low",
@@ -443,7 +503,12 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       },
       "thinking": "on",
       "completion_tokens": 4349,
-      "source": "gauntlet_sweep_results.json"
+      "source": "gauntlet_sweep_results.json",
+      "measured": null,
+      "attempts": [],
+      "effort": null,
+      "temperature": null,
+      "max_tokens": null
     },
     {
       "id": "g-iq4book-64k-high",
@@ -465,7 +530,12 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       },
       "thinking": "on",
       "completion_tokens": 11606,
-      "source": "gauntlet_high_results.json"
+      "source": "gauntlet_high_results.json",
+      "measured": null,
+      "attempts": [],
+      "effort": null,
+      "temperature": null,
+      "max_tokens": null
     },
     {
       "id": "g-ornith-64k-high",
@@ -487,7 +557,12 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       },
       "thinking": "on",
       "completion_tokens": 10905,
-      "source": "gauntlet_high_results.json"
+      "source": "gauntlet_high_results.json",
+      "measured": null,
+      "attempts": [],
+      "effort": null,
+      "temperature": null,
+      "max_tokens": null
     },
     {
       "id": "g-ornith-128k-t02",
@@ -509,7 +584,12 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       },
       "thinking": "on",
       "completion_tokens": 14994,
-      "source": "gauntlet_ornith_128k_opt.json"
+      "source": "gauntlet_ornith_128k_opt.json",
+      "measured": null,
+      "attempts": [],
+      "effort": null,
+      "temperature": null,
+      "max_tokens": null
     },
     {
       "id": "g-ornith-128k-t06",
@@ -531,7 +611,12 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       },
       "thinking": "on",
       "completion_tokens": 15202,
-      "source": "gauntlet_ornith_128k_t06.json"
+      "source": "gauntlet_ornith_128k_t06.json",
+      "measured": null,
+      "attempts": [],
+      "effort": null,
+      "temperature": null,
+      "max_tokens": null
     },
     {
       "id": "g-ornith-128k-t06-pp0",
@@ -553,7 +638,12 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       },
       "thinking": "on",
       "completion_tokens": 14992,
-      "source": "gauntlet_ornith_128k_pp0.json"
+      "source": "gauntlet_ornith_128k_pp0.json",
+      "measured": null,
+      "attempts": [],
+      "effort": null,
+      "temperature": null,
+      "max_tokens": null
     },
     {
       "id": "g-mms-nvfp4-128k",
@@ -575,7 +665,12 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       },
       "thinking": "off",
       "completion_tokens": 1189,
-      "source": "gauntlet_1080ti_nvfp4.json"
+      "source": "gauntlet_1080ti_nvfp4.json",
+      "measured": null,
+      "attempts": [],
+      "effort": null,
+      "temperature": null,
+      "max_tokens": null
     },
     {
       "id": "g-rocket-96k-cutoff",
@@ -588,7 +683,12 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       "checks": {},
       "thinking": "on",
       "completion_tokens": 12288,
-      "source": "gauntlet_1080ti_rocket96k.json"
+      "source": "gauntlet_1080ti_rocket96k.json",
+      "measured": null,
+      "attempts": [],
+      "effort": null,
+      "temperature": null,
+      "max_tokens": null
     },
     {
       "id": "g-rocket-96k-timeout",
@@ -601,7 +701,12 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       "checks": {},
       "thinking": "on",
       "completion_tokens": null,
-      "source": "hg_128kRocket_96k_low.log"
+      "source": "hg_128kRocket_96k_low.log",
+      "measured": null,
+      "attempts": [],
+      "effort": null,
+      "temperature": null,
+      "max_tokens": null
     },
     {
       "id": "g-ornith-64k-nofile",
@@ -614,7 +719,12 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       "checks": {},
       "thinking": "on",
       "completion_tokens": null,
-      "source": "hg_Ornith9B_Q8_64k_low.log"
+      "source": "hg_Ornith9B_Q8_64k_low.log",
+      "measured": null,
+      "attempts": [],
+      "effort": null,
+      "temperature": null,
+      "max_tokens": null
     },
     {
       "id": "g-ornith-64k-t02-crash",
@@ -627,7 +737,12 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       "checks": {},
       "thinking": "on",
       "completion_tokens": null,
-      "source": "sweep_Ornith-9B_64k_q8_t02_14k.log"
+      "source": "sweep_Ornith-9B_64k_q8_t02_14k.log",
+      "measured": null,
+      "attempts": [],
+      "effort": null,
+      "temperature": null,
+      "max_tokens": null
     },
     {
       "id": "g-ornith-96k-crash",
@@ -640,7 +755,12 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
       "checks": {},
       "thinking": "on",
       "completion_tokens": null,
-      "source": "sweep_ornith_96k_pp05.log"
+      "source": "sweep_ornith_96k_pp05.log",
+      "measured": null,
+      "attempts": [],
+      "effort": null,
+      "temperature": null,
+      "max_tokens": null
     }
   ],
   "other_results": [
@@ -693,6 +813,7 @@ Nothing. GPU testing is paused after two display driver timeouts on 2026-12-22, 
     "nvidia-smi GPU memory for MMAScout-Pascal",
     "MMAScout-Pascal Hard Gauntlet with thinking on",
     "benchmarks/run_pascal_1080ti.py (official one-command run)"
-  ]
+  ],
+  "tests": []
 }
 ```

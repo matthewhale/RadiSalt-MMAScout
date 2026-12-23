@@ -1,0 +1,110 @@
+# Testing guide: what to record for every test
+
+Every test machine reports in the same format, so results can be compared and shown on the
+[public page](https://matthewhale.github.io/RadiSalt-MMAScout/).
+
+## Rules
+
+1. **Measured only.** No mock, simulated, estimated, copied or hard-coded numbers. If something was not measured, use
+   `null`, never `0`.
+2. **Thinking on.** Runs with thinking off or effort `none` are not published.
+3. **One change per comparison.** A test and its baseline use the same machine, pack, engine build, questions, seeds and
+   settings, except for the one thing being tested. If the pack changes, say exactly which layers differ.
+4. **Record failures.** A crashed or unfinished run is a result: set `status` to `partial` or `failed` and explain in
+   `note`.
+5. **Nothing private.** This repository is public: no model replies, local paths, user names, IP addresses or tokens.
+
+## Where results go
+
+One file per machine: `benchmarks/results/<MACHINE>_TESTING_DATA.md`. It may contain any notes you like, plus **one**
+`json` block, which is what the page reads. Start from [`TEST_TEMPLATE.md`](TEST_TEMPLATE.md).
+
+Before pushing, run `python tools/check_results.py` and fix every error it reports.
+
+## Fields
+
+### Top of the block
+
+`schema` (2), `hw` (short id such as `strix-halo-128g`), `hwLabel` (GPU and memory as shown on the page), `engine`,
+`engine_version` (version or commit), `snapshot_utc`, then three lists: `throughput`, `gauntlet`, `tests`.
+
+### Every record, in all three lists
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Unique within its list, for example `strix-mmlu100-qwen4-df2-baseline-low` |
+| `publish` | `true` only if it follows the rules above |
+| `measured` | Date of the run, `YYYY-MM-DD` |
+| `engine` | Only if it differs from the top of the block |
+| `thinking` | `on` or `off` |
+| `source` | Name of the result file the numbers came from |
+
+### `throughput`: speed and memory
+
+`label`, `family`, `pack_gib`, `context`, `tps1` and `tps4` (decode tokens per second with 1 and 4 requests),
+`prefill_tps`, `load_s`, `vram_mib` (peak), `ram_mib` (peak), `watts`, `settings` (KV format, speculation, temperature,
+anything else that affects speed).
+
+### `gauntlet`: the 8-question Hard Gauntlet
+
+`model`, `provider`, `passed` (middle score of the attempts), `total` (8), `attempts` (every score), `checks`
+(`q1`..`q8` for the middle attempt), `valid`, `completion_tokens`, `effort`, `temperature`, `max_tokens`.
+
+### `tests`: one entry per individual test
+
+| Field | Meaning |
+| --- | --- |
+| `type` | `precision`, `engine method`, `reasoning effort`, `quality`, `speed`, `memory` or `agent` |
+| `suite` | Exact test name, for example `MMLU-Pro fixed 100` |
+| `model`, `pack`, `pack_gib` | Model name, pack file name (no folder), size |
+| `change` | `baseline`, or what differs from the baseline in plain words |
+| `baseline_id` | `id` of the run it is compared with; `null` for a baseline |
+| `effort`, `temperature`, `max_tokens`, `seeds` | Run settings |
+| `passed`, `n`, `score_pct` | Right answers, questions asked, percentage |
+| `per_item` | One `1` or `0` per question, in question order. Needed to judge a difference |
+| `by_seed` | Scores for each seed, when there is more than one |
+| `tokens`, `seconds`, `tok_s` | Tokens written, time, speed |
+| `status`, `note` | `complete`, `partial` or `failed`, and why |
+
+Do not type in differences from the baseline. The page works them out from `baseline_id` and `per_item`: a change is
+called **Better** or **Worse** only when the questions gained and lost are unlikely to be chance (sign test, 5%).
+
+## Standard tests
+
+Run these for every model and pack, so machines can be compared.
+
+### 1. Speed
+
+Decode speed with 1 and 4 requests, prefill speed, load time and peak memory. Put them in `throughput`.
+
+### 2. Hard Gauntlet
+
+Prompt and grader: [`run_frontier_gauntlet.py`](run_frontier_gauntlet.py). Effort high, temperature 0.6, up to 48,000
+answer tokens, three attempts with seeds 42, 43 and 44. Grade the first complete JSON object in the reply. A reply cut
+off by the token limit with no answer is unscored, not zero.
+
+### 3. MMLU-Pro fixed 100
+
+The first 100 ids in [`question_sets/mmlu_pro_fixed_300.json`](question_sets/mmlu_pro_fixed_300.json), from the
+`TIGER-Lab/MMLU-Pro` test split, in that order. Use all 300 when a small difference matters.
+
+- Prompt: the question, a blank line, the options as `A) ...` one per line, a blank line, then
+  `Think it through, then end with one line: ANSWER: <letter>`
+- Effort low, temperature 0.7, 8,192 answer tokens (16,384 above low), seed `900 + index` (index starts at 0).
+- Count the last `ANSWER: <letter>` or `\boxed{<letter>}` in the reply. No letter counts as wrong.
+
+### 4. Testing a change
+
+For a new engine method or a precision change, run a baseline and the change with standard test 3, and add test 2 if
+there is time. Both go in `tests`, the change pointing at the baseline through `baseline_id`.
+
+## Copy and paste to a testing agent
+
+```text
+Pull the latest main of github.com/matthewhale/RadiSalt-MMAScout and read benchmarks/TESTING_GUIDE.md.
+Run the standard tests on this machine for the models you have, following the guide exactly.
+Put every result in benchmarks/results/<MACHINE>_TESTING_DATA.md using benchmarks/TEST_TEMPLATE.md.
+If your file is already there, keep its results and add the new fields and tests.
+Only measured numbers. Use null for anything not measured. Keep failed runs, marked as failed.
+Run python tools/check_results.py, fix every error, then commit only your results file and push to main.
+```

@@ -100,7 +100,7 @@ CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA n
 
 ```json
 {
-  "schema": "mmascout.strix_halo.testing_data.v1",
+  "schema": 2,
   "snapshot_utc": "2026-12-23T13:44:00Z",
   "dashboard": "https://matthewhale.github.io/RadiSalt-MMAScout/",
   "hw": "strix-halo-128g",
@@ -133,7 +133,13 @@ CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA n
       "kv": "k8v4",
       "memory_publish": false,
       "memory_note": "Unified memory was not remeasured. gpu_shared_mib 5094.8 is invalid.",
-      "source": "benchmarks/results/strix_halo_qwen4_df2.json"
+      "source": "benchmarks/results/strix_halo_qwen4_df2.json",
+      "measured": null,
+      "prefill_tps": null,
+      "load_s": null,
+      "ram_mib": null,
+      "thinking": null,
+      "settings": null
     },
     {
       "id": "strix-qwen4-w4nl-i8",
@@ -148,7 +154,13 @@ CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA n
       "unified_mib": 50566.9,
       "kv": "k8v4",
       "speculation": "off, container has no draft head",
-      "source": "benchmarks/results/strix_halo_qwen4_w4nl_i8.json"
+      "source": "benchmarks/results/strix_halo_qwen4_w4nl_i8.json",
+      "measured": null,
+      "prefill_tps": null,
+      "load_s": null,
+      "ram_mib": null,
+      "thinking": null,
+      "settings": null
     },
     {
       "id": "strix-nemochonk-nano-2l-bf16",
@@ -162,7 +174,13 @@ CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA n
       "watts": 115.35,
       "unified_mib": 53553.8,
       "kv": "i8",
-      "source": "benchmarks/results/strix_halo_nemochonk_2l_bf16.json"
+      "source": "benchmarks/results/strix_halo_nemochonk_2l_bf16.json",
+      "measured": null,
+      "prefill_tps": null,
+      "load_s": null,
+      "ram_mib": null,
+      "thinking": null,
+      "settings": null
     },
     {
       "id": "strix-nemochonk-nano-1f3b-bf16",
@@ -176,7 +194,13 @@ CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA n
       "watts": 113.45,
       "unified_mib": 53544.2,
       "kv": "i8",
-      "source": "benchmarks/results/strix_halo_nemochonk_1f3b_bf16.json"
+      "source": "benchmarks/results/strix_halo_nemochonk_1f3b_bf16.json",
+      "measured": null,
+      "prefill_tps": null,
+      "load_s": null,
+      "ram_mib": null,
+      "thinking": null,
+      "settings": null
     },
     {
       "id": "strix-nemochonk-flash-iq1",
@@ -191,10 +215,16 @@ CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA n
       "watts": null,
       "unified_mib": 85853.1,
       "card_hold_gib": 77.12,
-      "disk_tier_gib": 11.10,
+      "disk_tier_gib": 11.1,
       "kv": "i8",
       "note": "Not the standard 256-token bench. One 64-token decode at effort none, all reasoning, content empty.",
-      "source": "benchmarks/results/strix_halo_nemochonk_flash_iq1.json"
+      "source": "benchmarks/results/strix_halo_nemochonk_flash_iq1.json",
+      "measured": null,
+      "prefill_tps": null,
+      "load_s": null,
+      "ram_mib": null,
+      "thinking": null,
+      "settings": null
     }
   ],
   "gauntlet": [
@@ -208,7 +238,10 @@ CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA n
       "pct": 75.0,
       "valid": true,
       "completion_tokens": 21083,
-      "failed": ["q3", "q6"],
+      "failed": [
+        "q3",
+        "q6"
+      ],
       "checks": {
         "q1": true,
         "q2": true,
@@ -219,7 +252,13 @@ CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA n
         "q7": true,
         "q8": true
       },
-      "source": "benchmarks/results/strix_halo_qwen4_df2.json"
+      "source": "benchmarks/results/strix_halo_qwen4_df2.json",
+      "measured": null,
+      "thinking": null,
+      "attempts": [],
+      "effort": null,
+      "temperature": null,
+      "max_tokens": null
     },
     {
       "id": "strix-qwen4-w4nl-i8",
@@ -232,7 +271,13 @@ CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA n
       "valid": true,
       "completion_tokens": 21469,
       "failed": [],
-      "source": "benchmarks/results/strix_halo_qwen4_w4nl_i8.json"
+      "source": "benchmarks/results/strix_halo_qwen4_w4nl_i8.json",
+      "measured": null,
+      "thinking": null,
+      "attempts": [],
+      "effort": null,
+      "temperature": null,
+      "max_tokens": null
     },
     {
       "id": "strix-nemochonk-nano-2l-bf16",
@@ -244,8 +289,17 @@ CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA n
       "pct": null,
       "valid": false,
       "invalid_reason": "reasoning hit max_tokens before an answer",
-      "caps_tried": [49152, 120000],
-      "source": "benchmarks/results/strix_halo_nemochonk_2l_bf16_gauntlet.json"
+      "caps_tried": [
+        49152,
+        120000
+      ],
+      "source": "benchmarks/results/strix_halo_nemochonk_2l_bf16_gauntlet.json",
+      "measured": null,
+      "thinking": null,
+      "attempts": [],
+      "effort": null,
+      "temperature": null,
+      "max_tokens": null
     },
     {
       "id": "strix-nemochonk-nano-1f3b-bf16",
@@ -257,20 +311,56 @@ CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA n
       "pct": null,
       "valid": false,
       "invalid_reason": "reasoning hit max_tokens before an answer",
-      "caps_tried": [120000],
+      "caps_tried": [
+        120000
+      ],
       "completion_tokens": 120000,
       "content_chars": 0,
-      "source": "benchmarks/results/strix_halo_nemochonk_1f3b_bf16.json"
+      "source": "benchmarks/results/strix_halo_nemochonk_1f3b_bf16.json",
+      "measured": null,
+      "thinking": null,
+      "attempts": [],
+      "effort": null,
+      "temperature": null,
+      "max_tokens": null
     }
   ],
   "frontier_gauntlet_already_published": [
-    {"model": "Claude Opus 5.6 (High)", "passed": 8, "total": 8},
-    {"model": "Claude Sonnet 5.6 (High)", "passed": 8, "total": 8},
-    {"model": "DeepSeek V4.1 Flash (High)", "passed": 8, "total": 8},
-    {"model": "Google Gemini 4 Neon (High)", "passed": 8, "total": 8},
-    {"model": "OpenAI GPT-6.3 Astra (High)", "passed": 7, "total": 8},
-    {"model": "xAI Grok 4.7 (High)", "passed": 7, "total": 8},
-    {"model": "MMAScout Mistral-5-Nano IQ2_XS+2L, RTX 5060 Ti", "passed": 3, "total": 8}
+    {
+      "model": "Claude Opus 5.6 (High)",
+      "passed": 8,
+      "total": 8
+    },
+    {
+      "model": "Claude Sonnet 5.6 (High)",
+      "passed": 8,
+      "total": 8
+    },
+    {
+      "model": "DeepSeek V4.1 Flash (High)",
+      "passed": 8,
+      "total": 8
+    },
+    {
+      "model": "Google Gemini 4 Neon (High)",
+      "passed": 8,
+      "total": 8
+    },
+    {
+      "model": "OpenAI GPT-6.3 Astra (High)",
+      "passed": 7,
+      "total": 8
+    },
+    {
+      "model": "xAI Grok 4.7 (High)",
+      "passed": 7,
+      "total": 8
+    },
+    {
+      "model": "MMAScout Mistral-5-Nano IQ2_XS+2L, RTX 5060 Ti",
+      "passed": 3,
+      "total": 8
+    }
   ],
   "aa": [
     {
@@ -299,6 +389,7 @@ CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA n
     "NemoChonk Flash 422B IQ1_S + MXFP4 1F3B",
     "128K/256K mega-context",
     "Terminal-Bench 2.0 Strix Halo slice"
-  ]
+  ],
+  "tests": []
 }
 ```
