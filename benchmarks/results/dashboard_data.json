@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T19:15:45.293269+00:00",
+  "generated_utc": "2026-12-23T19:19:49.022385+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -7057,6 +7057,26 @@
     {
       "b": "",
       "u": "",
+      "f": "Qwen4-35B-A3B",
+      "k": "screen",
+      "s": "Quick screen v1 (32)",
+      "m": "Qwen4-35B-A3B Qwen4-35B-A3B-UD-IQ1_S-MX8-3L.basalt",
+      "w": "effort low, temperature 0.7",
+      "e": "MMAScout-Nvidia v0.9.0 \u00b7 MMAScout build (Unsloth quant with our MXFP8 edge layers)",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "59.4% (19/32)",
+      "p": 59.4,
+      "v": "",
+      "t": "207.9",
+      "d": "2026-12-23 14:19",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/qwen4-iq1s-3l.json",
+      "g": "59 - failed: scores too low",
+      "mem": "13.6 GB VRAM / +12 GB RAM / 1.49 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
       "f": "DeepSeek V4.1 Flash",
       "k": "speed",
       "s": "Speed (tok/s, 1 / 4 requests)",
@@ -7510,7 +7530,7 @@
       "t": "124 / 228.1",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_C_3L.json",
-      "g": "",
+      "g": "59 - failed: scores too low",
       "mem": "13.4 GB VRAM",
       "c": 0
     },
@@ -8590,7 +8610,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_C_3L.json",
-      "g": "",
+      "g": "59 - failed: scores too low",
       "mem": "",
       "c": 0
     },
@@ -8610,7 +8630,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_C_3L.json",
-      "g": "",
+      "g": "59 - failed: scores too low",
       "mem": "",
       "c": 0
     },
@@ -8630,7 +8650,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_C_3L.json",
-      "g": "",
+      "g": "59 - failed: scores too low",
       "mem": "",
       "c": 0
     },
@@ -8650,7 +8670,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_C_3L.json",
-      "g": "",
+      "g": "59 - failed: scores too low",
       "mem": "",
       "c": 0
     },
