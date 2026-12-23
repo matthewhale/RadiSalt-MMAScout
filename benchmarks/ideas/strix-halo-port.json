@@ -1,0 +1,10 @@
+{
+ "title": "Bring the engine ideas to Strix Halo",
+ "goal": "faster, smaller",
+ "kind": "hardware",
+ "what": "Run quantized MoE models in the HIP engine on unified memory.",
+ "state": "works",
+ "where": "Strix Halo, Qwen4-35B-A3B",
+ "outcome": "W4NL-I8 ran 39.95/131.36 tok/s without a draft head and passed 8/8 on the gauntlet; a drafted BF16 build ran 184.33/443.4 tok/s with 6/8.",
+ "evidence": "benchmarks/results/STRIX_HALO_TESTING_DATA.md; engines/hip/docs/SWARM-KV.md"
+}

@@ -1,0 +1,11 @@
+{
+ "title": "Temperature by token type",
+ "goal": "smarter, faster",
+ "kind": "sampling",
+ "what": "Lower temperature inside fixed phrases and raise it at decision words, optionally gating draft length.",
+ "state": "ruled out",
+ "where": "RTX 5060 Ti; Inkling-2-Mini, Mistral-5-Nano, Qwen4",
+ "outcome": "No gain with the hook working: Inkling 81.3-82.0% vs 82.7% baseline; Mistral 83 vs 84; Qwen4 Hard-14 across three seeds 94.4/91.9/89.5%. Earlier +28% speed and +6 point claims were invalid because the temperature hook never ran on the server path.",
+ "evidence": "local files on the test machine, not published",
+ "branch": "feat/choice-point-decoding"
+}

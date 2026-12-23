@@ -1,0 +1,10 @@
+{
+ "title": "Intel Arc Pro port",
+ "goal": "faster, smaller",
+ "kind": "hardware",
+ "what": "Port to Arc Pro cards for more VRAM using INT8 matrix units.",
+ "state": "idea",
+ "where": "",
+ "outcome": "No recorded measurement; chat speeds are estimates.",
+ "evidence": "discussion notes, no saved result file"
+}

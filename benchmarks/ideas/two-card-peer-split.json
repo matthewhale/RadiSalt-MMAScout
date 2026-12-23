@@ -1,0 +1,10 @@
+{
+ "title": "Second card as expert tier or layer split",
+ "goal": "faster",
+ "kind": "hardware",
+ "what": "Use a second GPU to hold experts or part of each mixer, or to run the drafter.",
+ "state": "built, not measured",
+ "where": "Published upstream: two-card CUDA rig (quality only)",
+ "outcome": "Quality unchanged within noise against one card; no isolated speed gain recorded. A drafter-on-one, verifier-on-other split is only an idea.",
+ "evidence": "engines/cuda/docs/precision/qwen38-flash-next.md"
+}

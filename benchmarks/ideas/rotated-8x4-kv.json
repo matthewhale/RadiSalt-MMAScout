@@ -1,0 +1,11 @@
+{
+ "title": "k8v4 KV (8-bit keys, 4-bit values)",
+ "goal": "smaller",
+ "kind": "precision",
+ "what": "Rotate and store keys at 8 bits and values at 4 bits.",
+ "state": "mixed",
+ "where": "Published upstream: RTX 5090, Flash-Next; local screen queued",
+ "outcome": "816 vs 1,056 bytes per cell for int8, but measurably worse (KLD +0.0056, top-1 -0.20 points). One Strix Halo model rejected the format for its head shape.",
+ "evidence": "engines/cuda/docs/precision/qwen38-flash-next.md; benchmarks/results/STRIX_HALO_TESTING_DATA.md",
+ "match": "^KV cache k8v4"
+}

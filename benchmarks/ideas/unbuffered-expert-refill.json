@@ -1,0 +1,10 @@
+{
+ "title": "Read experts bypassing the file cache",
+ "goal": "smaller",
+ "kind": "engine",
+ "what": "Use unbuffered disk reads so the operating system does not cache expert data.",
+ "state": "mixed",
+ "where": "RTX 5060 Ti, Mistral-5-Nano",
+ "outcome": "File cache fell from 5.6 to 0.1 GiB but decode fell from 50.9 to 42.2 tok/s on the first item; opt-in only.",
+ "evidence": "local files on the test machine, not published"
+}

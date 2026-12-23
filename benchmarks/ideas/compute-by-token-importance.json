@@ -1,0 +1,10 @@
+{
+ "title": "More compute on pivotal tokens",
+ "goal": "smarter, faster",
+ "kind": "model structure",
+ "what": "Use more experts on decision words and fewer on predictable filler.",
+ "state": "idea",
+ "where": "",
+ "outcome": "No recorded measurement.",
+ "evidence": "discussion notes, no saved result file"
+}

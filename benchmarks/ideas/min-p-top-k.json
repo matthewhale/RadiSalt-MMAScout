@@ -1,0 +1,11 @@
+{
+ "title": "Min-p and tight top-k",
+ "goal": "smarter",
+ "kind": "sampling",
+ "what": "Cut unlikely tokens with min-p 0.05 or top-k 8.",
+ "state": "testing",
+ "where": "RTX 5060 Ti, Qwen4 (queued)",
+ "outcome": "No recorded measurement.",
+ "evidence": "local files on the test machine, not published",
+ "match": "^(min-p|top-k)"
+}

@@ -1,0 +1,11 @@
+{
+ "title": "Int8 KV instead of fp8 for Mistral",
+ "goal": "faster",
+ "kind": "precision",
+ "what": "Use int8 KV in place of the model's fp8 KV.",
+ "state": "testing",
+ "where": "RTX 5060 Ti, Mistral-5-Nano (32-question screen)",
+ "outcome": "One partial screen: 16/19 (+2/-1) and about 12% faster; not confirmed.",
+ "evidence": "benchmarks/results/quick_screen/RTX5060TI",
+ "match": "^KV cache int8 instead of fp8"
+}

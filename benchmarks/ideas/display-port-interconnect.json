@@ -1,0 +1,10 @@
+{
+ "title": "Link boards through the display port",
+ "goal": "faster",
+ "kind": "hardware",
+ "what": "Use DisplayPort or adapters as a fast board-to-board link.",
+ "state": "not testable",
+ "where": "",
+ "outcome": "No recorded measurement; analysis says the main lanes only transmit, so two boards cannot receive from each other.",
+ "evidence": "discussion notes, no saved result file"
+}

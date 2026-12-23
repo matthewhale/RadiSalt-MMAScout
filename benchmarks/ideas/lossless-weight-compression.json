@@ -1,0 +1,10 @@
+{
+ "title": "Lossless in-memory weight compression",
+ "goal": "smaller, faster",
+ "kind": "engine",
+ "what": "Keep cold weights losslessly compressed and decompress them on use.",
+ "state": "idea",
+ "where": "",
+ "outcome": "No recorded measurement.",
+ "evidence": "discussion notes, no saved result file"
+}

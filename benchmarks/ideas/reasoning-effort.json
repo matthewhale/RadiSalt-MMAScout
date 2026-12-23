@@ -1,0 +1,10 @@
+{
+ "title": "Think longer",
+ "goal": "smarter",
+ "kind": "reasoning",
+ "what": "Raise the reasoning effort level.",
+ "state": "works",
+ "where": "RTX 5060 Ti; Inkling-2-Mini, Qwen4",
+ "outcome": "Inkling MMLU-Pro 100: low 77%, medium 81%, high 82%, max 82% (711 to 4,088 tokens per question). Qwen4 xhigh gave no gain over high (98.2 vs 99.0) at twice the time.",
+ "evidence": "benchmarks/results; local files on the test machine, not published"
+}

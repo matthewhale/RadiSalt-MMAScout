@@ -1,0 +1,10 @@
+{
+ "title": "Prune unused vocabulary",
+ "goal": "smaller, faster",
+ "kind": "model structure",
+ "what": "Remove tokens a specialised use never needs.",
+ "state": "idea",
+ "where": "",
+ "outcome": "No recorded measurement.",
+ "evidence": "local files on the test machine, not published"
+}

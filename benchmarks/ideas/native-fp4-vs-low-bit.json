@@ -1,0 +1,10 @@
+{
+ "title": "Native 4-bit float vs 2-bit GGUF weights",
+ "goal": "faster, smaller",
+ "kind": "precision",
+ "what": "Compare the model's native 4-bit format with a much smaller 2-bit pack plus bookends.",
+ "state": "mixed",
+ "where": "RTX 5060 Ti, Mistral-5-Nano",
+ "outcome": "MXFP4 55.15 GiB, 29.3/100.9 tok/s, GSM 49/50, HE 50/50; IQ2_XXS with 2 layers 35.83 GiB, 86.9/206.3 tok/s, 48/50 and 49/50. The 2-bit pack was faster and smaller for one item lost on each set.",
+ "evidence": "benchmarks/results/NemoChonk_*"
+}

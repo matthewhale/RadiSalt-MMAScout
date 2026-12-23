@@ -1,5 +1,0 @@
-{
- "branch": "feat/choice-point-decoding (MMAScout repo)",
- "state": "rejected",
- "what": "Re-picks tokens at branching points; no gain beyond noise on Inkling, Mistral and Qwen4"
-}

@@ -1,0 +1,10 @@
+{
+ "title": "Keep punctuation as its own tokens",
+ "goal": "smarter",
+ "kind": "model structure",
+ "what": "Stop the tokenizer merging punctuation into words so structure stays visible.",
+ "state": "idea",
+ "where": "",
+ "outcome": "No recorded measurement.",
+ "evidence": "discussion notes, no saved result file"
+}

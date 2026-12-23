@@ -1,0 +1,10 @@
+{
+ "title": "Keep every expert in VRAM",
+ "goal": "faster",
+ "kind": "engine",
+ "what": "Choose a pack small enough that no expert streams from RAM.",
+ "state": "works",
+ "where": "RTX 5060 Ti, Inkling-2-Mini",
+ "outcome": "Fully resident GSQ packs ran 93.4 and 84.4 tok/s; packs with experts in RAM ran 79.3, 68.0 and 51.9 tok/s. The packs also differ in format.",
+ "evidence": "discussion notes, no saved result file"
+}

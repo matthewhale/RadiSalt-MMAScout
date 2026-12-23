@@ -1,0 +1,10 @@
+{
+ "title": "Tune the number of drafted tokens",
+ "goal": "faster",
+ "kind": "engine",
+ "what": "Set the MTP draft depth per model instead of leaving it on auto.",
+ "state": "works",
+ "where": "Published upstream: one Radeon R9700, Qwen4-35B-A3B IQ4R-V4",
+ "outcome": "Depth 0/2/3/4/5 gave 138/215/204/192/173 tok/s; depth 2 was best.",
+ "evidence": "engines/hip/docs/QWEN4-35B.md"
+}

@@ -1,0 +1,10 @@
+{
+ "title": "Two-stage output head during verify",
+ "goal": "faster",
+ "kind": "engine",
+ "what": "Screen the output head with a few bits and score only rows that could reach the top candidates exactly.",
+ "state": "works",
+ "where": "Published upstream: Flash-Next NVFP4 (RTX 5090 + 5060 Ti setup)",
+ "outcome": "350 us vs 439 us per verify window with provably identical results; the approximate variant for another head format adds 0.0022 KLD.",
+ "evidence": "engines/cuda/docs/precision/qwen38-flash-next.md"
+}

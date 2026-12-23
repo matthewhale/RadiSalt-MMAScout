@@ -1,0 +1,10 @@
+{
+ "title": "4-bit (NVFP4) KV cache",
+ "goal": "smaller",
+ "kind": "precision",
+ "what": "Store attention keys and values in NVFP4.",
+ "state": "works",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B",
+ "outcome": "At 262k context: 145.6k tokens per GiB of KV vs 87.4k for the int8 layout, decoding 98-215 tok/s on 3 items.",
+ "evidence": "benchmarks/results/qwen4_1m_single_slot.json; benchmarks/results; README.md"
+}

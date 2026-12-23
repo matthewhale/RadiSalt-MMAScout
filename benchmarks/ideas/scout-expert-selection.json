@@ -1,0 +1,10 @@
+{
+ "title": "Drafter chooses which experts to fetch",
+ "goal": "faster",
+ "kind": "engine",
+ "what": "The low-bit draft pass records which MoE experts are needed so only those are read from slow storage.",
+ "state": "mixed",
+ "where": "RTX 5060 Ti; OLMoE-1B-7B, Granite-1B-A400M, Qwen4 geometry",
+ "outcome": "OLMoE: 356 vs 12,885 MB read per token (36.2x less); GSM8K-8 was 4/8 BF16, 2/8 drafter alone, 4/8 verified. Throughput (0.6 to 247 tok/s by VRAM share) is from a synthetic component bench with random routing and zero inputs.",
+ "evidence": "local files on the test machine, not published"
+}

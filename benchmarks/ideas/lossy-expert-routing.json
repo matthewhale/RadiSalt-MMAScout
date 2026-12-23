@@ -1,0 +1,11 @@
+{
+ "title": "Bias or skip routing to cold experts",
+ "goal": "faster",
+ "kind": "engine",
+ "what": "Favour experts already in VRAM or drop low-weight ones that would need copying.",
+ "state": "testing",
+ "where": "Published upstream: Flash-Next (RTX 5090 + 5060 Ti) and EXL3 (RTX 5080); local screen queued",
+ "outcome": "EXL3 conv/struct/prose: 108/172/109 tok/s off, 118/191/118 tail-skip, 136/392/138 route-prior. Flash-Next NVFP4: 281.6 to 289 tok/s with KLD 0.061 to 0.224; on IQ3_S it got slower (341 to 314).",
+ "evidence": "engines/cuda/docs/precision/exl3.md; engines/cuda/docs/precision/qwen38-flash-next.md",
+ "match": "^Route (prior|tail)"
+}

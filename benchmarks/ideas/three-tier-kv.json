@@ -1,0 +1,10 @@
+{
+ "title": "VRAM, RAM and NVMe KV tiers",
+ "goal": "smaller",
+ "kind": "engine",
+ "what": "Keep recent and sink tokens in VRAM, older KV in RAM or NVMe, found through a 4-bit index.",
+ "state": "idea",
+ "where": "",
+ "outcome": "No recorded measurement.",
+ "evidence": "discussion notes, no saved result file"
+}

@@ -1,0 +1,10 @@
+{
+ "title": "Magnitude-pruned or 3-bit drafter",
+ "goal": "faster, smaller",
+ "kind": "precision",
+ "what": "Make the drafter even cheaper with magnitude pruning or INT3 weights.",
+ "state": "ruled out",
+ "where": "RTX 5060 Ti, SmolLM2-135M",
+ "outcome": "Acceptance was 4.5% with magnitude pruning and 3.8% with INT3.",
+ "evidence": "local files on the test machine, not published"
+}

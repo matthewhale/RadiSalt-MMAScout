@@ -1,0 +1,10 @@
+{
+ "title": "Higher precision for key tokens' KV",
+ "goal": "smarter, smaller",
+ "kind": "precision",
+ "what": "Keep about 5-10% of tokens (modals, negations, entities, discourse words) in int8 or fp16 KV and the rest in 4-bit.",
+ "state": "idea",
+ "where": "",
+ "outcome": "No recorded measurement.",
+ "evidence": "discussion notes, no saved result file"
+}

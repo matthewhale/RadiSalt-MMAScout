@@ -1,0 +1,10 @@
+{
+ "title": "Cluster of cheap console-class boards",
+ "goal": "smaller",
+ "kind": "hardware",
+ "what": "Join 8-16 BC-250 boards over a network with NVMe expert streaming.",
+ "state": "idea",
+ "where": "",
+ "outcome": "No recorded measurement; no hardware tested.",
+ "evidence": "discussion notes, no saved result file"
+}

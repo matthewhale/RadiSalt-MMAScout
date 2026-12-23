@@ -1,0 +1,10 @@
+{
+ "title": "Calibrated 2:4 sparsity",
+ "goal": "faster, smaller",
+ "kind": "model structure",
+ "what": "Recover accuracy with per-expert Wanda masks, SparseGPT refit, experts-only pruning and mask-locked block distillation.",
+ "state": "idea",
+ "where": "",
+ "outcome": "No recorded measurement.",
+ "evidence": "discussion notes, no saved result file"
+}

@@ -1,0 +1,10 @@
+{
+ "title": "Tensor parallel across three or four cards",
+ "goal": "faster, smaller",
+ "kind": "hardware",
+ "what": "Split attention heads across cards even when the counts do not divide evenly.",
+ "state": "works",
+ "where": "Published upstream: Radeon R9700 x3, Flash-Next",
+ "outcome": "1/4/8 streams: 191/309/353 tok/s on three ranks vs 177/308/377 on two; long-context per stream 42.7 vs 33.8.",
+ "evidence": "engines/hip/docs/TP3.md"
+}

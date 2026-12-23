@@ -1,0 +1,10 @@
+{
+ "title": "2:4 and 4:8 sparse tensor-core kernels",
+ "goal": "faster",
+ "kind": "engine",
+ "what": "Use hardware structured sparsity to double matrix math throughput.",
+ "state": "built, not measured",
+ "where": "RTX 5060 Ti, synthetic kernel microbenchmark",
+ "outcome": "Microbenchmark only: FP16 50.69 to 101.37 TFLOPS, INT8 193.08 to 390.64 TOPS, NVFP4 4:8 369.67 to 739.55 TFLOPS. Not used by the serving engine.",
+ "evidence": "local files on the test machine, not published"
+}

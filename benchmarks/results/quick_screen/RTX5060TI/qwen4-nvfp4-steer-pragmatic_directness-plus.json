@@ -1,0 +1,182 @@
+{
+ "test": "quick_probe_v1",
+ "label": "qwen4-nvfp4-steer-pragmatic_directness-plus",
+ "machine": "RTX5060TI",
+ "hw": "RTX 5060 Ti 16G + 64G RAM",
+ "model": "Qwen4-35B-A3B",
+ "pack": "Qwen4-35B-A3B-NVFP4-MMAScout.basalt",
+ "pack_gib": 32.0,
+ "engine": "MMAScout-Nvidia",
+ "method": "Steering vector toward direct (strength +1, layers 14-34)",
+ "engine_version": "v0.9.0",
+ "origin": null,
+ "feature": "",
+ "flags": {},
+ "note": "Vector: difference of means, made with llama.cpp's generator from the IQ3_XXS GGUF of the same model.",
+ "baseline": "qwen4-nvfp4",
+ "runs": [
+  {
+   "temperature": 0.7,
+   "effort": "low",
+   "seed": 42,
+   "n": 14,
+   "right": 0,
+   "by_kind": {
+    "knowledge": "0/7",
+    "math": "0/4",
+    "language": "0/3"
+   },
+   "tokens": 57344,
+   "seconds": 303.0,
+   "tok_s": 189.2,
+   "cut_off": 14,
+   "errors": 0,
+   "thought_on": 14,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 18.42,
+     "finish": "length",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 20.75,
+     "finish": "length",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 20.14,
+     "finish": "length",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 18.83,
+     "finish": "length",
+     "thought": true
+    },
+    {
+     "id": "mmlu-923",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 20.36,
+     "finish": "length",
+     "thought": true
+    },
+    {
+     "id": "math-02",
+     "kind": "math",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 26.56,
+     "finish": "length",
+     "thought": true
+    },
+    {
+     "id": "mmlu-5896",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 22.63,
+     "finish": "length",
+     "thought": true
+    },
+    {
+     "id": "lang-02",
+     "kind": "language",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 17.91,
+     "finish": "length",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12241",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 20.41,
+     "finish": "length",
+     "thought": true
+    },
+    {
+     "id": "math-03",
+     "kind": "math",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 25.5,
+     "finish": "length",
+     "thought": true
+    },
+    {
+     "id": "mmlu-10053",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 22.71,
+     "finish": "length",
+     "thought": true
+    },
+    {
+     "id": "lang-03",
+     "kind": "language",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 24.49,
+     "finish": "length",
+     "thought": true
+    },
+    {
+     "id": "mmlu-4614",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 20.04,
+     "finish": "length",
+     "thought": true
+    },
+    {
+     "id": "math-04",
+     "kind": "math",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 24.28,
+     "finish": "length",
+     "thought": true
+    }
+   ],
+   "measured": "2026-12-23 11:55",
+   "against_baseline": {
+    "questions": 14,
+    "gained": 0,
+    "lost": 10,
+    "p": 0.002,
+    "verdict": "hurts",
+    "tok_s_change_pct": -32.0
+   }
+  }
+ ],
+ "resources": {
+  "load_s": 51,
+  "load_drive_read_gib": 25.09,
+  "vram_before_mib": 437,
+  "vram_peak_mib": 15238,
+  "ram_added_gib": 14.11,
+  "run_drive_read_gib": 0.29
+ }
+}

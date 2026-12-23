@@ -1,0 +1,10 @@
+{
+ "title": "Indexed sparse attention (QSA)",
+ "goal": "faster, smaller",
+ "kind": "model structure",
+ "what": "A small indexer picks the best history blocks so attention reads a fixed amount.",
+ "state": "built, not measured",
+ "where": "",
+ "outcome": "Shipped as part of the model; no before/after measurement was recorded here.",
+ "evidence": "engines/hip/docs/QSA.md"
+}

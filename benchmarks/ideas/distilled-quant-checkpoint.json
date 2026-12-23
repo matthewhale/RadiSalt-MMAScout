@@ -1,0 +1,10 @@
+{
+ "title": "Quantization-aware distilled checkpoint",
+ "goal": "smarter",
+ "kind": "model structure",
+ "what": "Use a checkpoint distilled with quantization in mind instead of converting the original.",
+ "state": "mixed",
+ "where": "Published upstream: Flash-Next",
+ "outcome": "Perplexity improved (3.1516 vs 3.3076) but KLD to the BF16 model was worse (0.0833 vs 0.0628) and top-1 90.49% vs 91.55%.",
+ "evidence": "engines/cuda/docs/precision/qwen38-flash-next.md"
+}

@@ -1,0 +1,10 @@
+{
+ "title": "Restrict the drafter vocabulary",
+ "goal": "faster",
+ "kind": "engine",
+ "what": "Let the drafter predict only a subset of the vocabulary.",
+ "state": "built, not measured",
+ "where": "",
+ "outcome": "No recorded measurement was gathered.",
+ "evidence": "engines/cuda/docs/configuration"
+}

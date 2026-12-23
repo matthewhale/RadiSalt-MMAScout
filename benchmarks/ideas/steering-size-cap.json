@@ -1,0 +1,11 @@
+{
+ "title": "Cap how hard steering pushes",
+ "goal": "smarter",
+ "kind": "engine",
+ "what": "Limit the added vector to a set share of the hidden state's size on each layer.",
+ "state": "built, not measured",
+ "where": "",
+ "outcome": "The cap is in the steering library on its branch; the serving path does not apply it.",
+ "evidence": "",
+ "branch": "feat/linguistic-steering"
+}

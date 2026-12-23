@@ -1,0 +1,10 @@
+{
+ "title": "2:4 sparse drafter",
+ "goal": "faster, smaller",
+ "kind": "model structure",
+ "what": "Prune the Scout drafter to 2:4 sparsity without retraining.",
+ "state": "ruled out",
+ "where": "RTX 5060 Ti; SmolLM2-135M, Qwen2.5-0.5B, Granite-1B-A400M (few prompts)",
+ "outcome": "Acceptance fell from 65.1% to 25.0% or lower, 74.8% to 23.6%, and 89.4% to 19.1% compared with dense 4-bit drafters.",
+ "evidence": "local files on the test machine, not published"
+}

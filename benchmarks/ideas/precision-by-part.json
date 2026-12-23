@@ -1,0 +1,10 @@
+{
+ "title": "Different precision for attention and experts",
+ "goal": "smarter, smaller",
+ "kind": "precision",
+ "what": "Keep attention at higher precision while experts use 4-bit.",
+ "state": "mixed",
+ "where": "RTX 5060 Ti, OLMoE-1B-7B (8 questions per set)",
+ "outcome": "GSM8K/HumanEval: BF16 4/8 and 2/8; all NVFP4 2/8 and 2/8; INT8 attention 4/8 and 2/8; BF16 attention with NVFP4 experts 5/8 and 2/8.",
+ "evidence": "local files on the test machine, not published"
+}

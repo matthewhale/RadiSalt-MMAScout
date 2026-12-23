@@ -1,0 +1,11 @@
+{
+ "title": "Cap thinking or output tokens",
+ "goal": "faster",
+ "kind": "reasoning",
+ "what": "Limit how long the model may reason.",
+ "state": "mixed",
+ "where": "RTX 5060 Ti, Qwen4; GTX 1080 Ti, Ornith-9B and Qwen4 on llama.cpp",
+ "outcome": "AIME 2026: 11/30 with a 4,096 cap vs 29/30 with 131,072 (temperature also changed). On 1080 Ti, Ornith scored 2/8 at a 3k budget vs 4/8 at 10k; a Qwen4 bookend pack scored 2/8 at both.",
+ "evidence": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md; local files on the test machine, not published",
+ "match": "^Thinking budget"
+}

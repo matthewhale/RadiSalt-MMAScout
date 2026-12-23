@@ -1,0 +1,10 @@
+{
+ "title": "MXFP8 experts instead of Q8",
+ "goal": "smarter, faster",
+ "kind": "precision",
+ "what": "Store experts in the hardware 8-bit float format rather than Q8_0.",
+ "state": "ruled out",
+ "where": "Published upstream: RTX 5090, Qwen4 (quality only)",
+ "outcome": "MXFP8 experts were worse than Q8_0 by 0.0046 KLD.",
+ "evidence": "engines/cuda/docs/precision/qwen4-35b-a3b.md"
+}

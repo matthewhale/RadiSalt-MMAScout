@@ -1,0 +1,10 @@
+{
+ "title": "Stride and exponential draft jumps",
+ "goal": "faster",
+ "kind": "engine",
+ "what": "Draft every Nth or exponentially spaced position first, then fill the gaps ('lightning' drafting).",
+ "state": "mixed",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B",
+ "outcome": "Math set 252 tok/s contiguous vs 268-269 with stride, but knowledge fell from 9/10 to 8/10; a later comparison showed 198-200 vs 200 tok/s. An earlier '80% faster' figure was one short sample and was retracted.",
+ "evidence": "discussion notes, no saved result file; local files on the test machine, not published"
+}

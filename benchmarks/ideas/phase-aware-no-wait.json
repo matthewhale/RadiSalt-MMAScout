@@ -1,0 +1,10 @@
+{
+ "title": "Penalise second-guessing words",
+ "goal": "faster, smarter",
+ "kind": "reasoning",
+ "what": "Bias against words like 'wait' and 'actually', including a phase-aware variant, to curb overthinking.",
+ "state": "ruled out",
+ "where": "RTX 5060 Ti, Inkling-2-Mini",
+ "outcome": "MMLU-Pro 300: baseline 82.7%, no-wait 82.0%, phase-aware 80.7%. Mistral and Qwen4 runs also showed no Choice-Point-family gain.",
+ "evidence": "local files on the test machine, not published"
+}

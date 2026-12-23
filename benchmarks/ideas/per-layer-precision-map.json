@@ -1,0 +1,10 @@
+{
+ "title": "Precision chosen layer by layer",
+ "goal": "smarter",
+ "kind": "precision",
+ "what": "Measure which layers gain from higher precision and give only those more bits.",
+ "state": "idea",
+ "where": "",
+ "outcome": "No recorded measurement.",
+ "evidence": ""
+}

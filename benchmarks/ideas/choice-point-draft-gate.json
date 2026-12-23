@@ -1,0 +1,10 @@
+{
+ "title": "Shorten drafts at decision words",
+ "goal": "faster",
+ "kind": "engine",
+ "what": "Draft long bursts inside predictable phrases and verify early at discourse pivots.",
+ "state": "ruled out",
+ "where": "RTX 5060 Ti, Qwen4 and Inkling-2-Mini",
+ "outcome": "First version was 11.35% slower on 5 tasks, a later one +4.06%; in the valid retest the sample-plus-draft mode showed no quality gain (81.3% vs 82.7%) and the feature was dropped.",
+ "evidence": "local files on the test machine, not published"
+}

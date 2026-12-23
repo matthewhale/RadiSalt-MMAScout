@@ -1,0 +1,10 @@
+{
+ "title": "Uneven bookends (1 first, 3 last)",
+ "goal": "smarter",
+ "kind": "precision",
+ "what": "Spend more high-precision layers at the output end than at the input end.",
+ "state": "built, not measured",
+ "where": "Strix Halo, NemoChonk Nano IQ1_S",
+ "outcome": "Speed only: 10.7 / 31.68 tok/s vs 11.45 / 31.15 for two layers per end; the quality run hit its token cap and is unscored.",
+ "evidence": "benchmarks/results/STRIX_HALO_TESTING_DATA.md"
+}

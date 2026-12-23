@@ -205,33 +205,40 @@ The first 100 ids in [`question_sets/mmlu_pro_fixed_300.json`](question_sets/mml
 For a new engine method or a precision change, run a baseline and the change with standard test 3, and add test 2 if
 there is time. Both go in `tests`, the change pointing at the baseline through `baseline_id`.
 
-## Trying new features
+## Ideas, new features and new architectures
 
-A new feature or enhancement to the engine or to a model's structure (layers, precision mix, routing) is tried on its
-own branch, so that everything tried stays on record.
+Every idea for making a model smarter, faster or smaller goes in the log: one file each,
+`benchmarks/ideas/<id>.json`, read as [`docs/IDEA_LOG.md`](../docs/IDEA_LOG.md). Its fields are `title`, `goal`
+(`smarter`, `faster`, `smaller`), `kind`, `what`, `state`, `where` (chips and models measured), `outcome` (measured
+numbers only), `evidence`, and when they apply `branch`, `next` and `match` (pattern for its quick-screen `--method`
+names). `state` is `idea`, `built, not measured`, `testing`, `works`, `mixed`, `ruled out`, `not testable` or
+`mainlined`.
 
-1. **One branch per feature:** `feat/<short-name>` from the latest `main` of this repository. If another machine already
+1. **Look before you try.** Do not re-run an idea that is ruled out on the same chip and model unless something material
+   changed; write what changed in its file.
+2. **Log the idea when you have it**, as `idea`, even if nobody will try it soon.
+3. **One branch per code change:** `feat/<id>` from the latest `main` of this repository. If another machine already
    pushed that branch, pull it and build on it. Never force-push.
-2. **Off by default.** Put the change behind a flag or request setting, so one build measures with and without it.
-3. **Register it:** `benchmarks/features/<short-name>.json` on `main` with `branch`, `state` (`testing`) and `what`.
-4. **Measure it** against the same build with it off:
-   `quick_screen.py ... --feature <short-name> --method "<what changed>" --baseline <result with it off>`.
-5. **Push the branch.** Push result files and the feature file to `main`. Never merge engine code into `main`.
-6. **Keep failed branches** and their results. They say what not to try again, and on which chip.
+4. **Off by default.** Put the change behind a flag or request setting, so one build measures with and without it.
+5. **Measure it** the same way as everything else: against the same build with it off,
+   `quick_screen.py ... --idea <id> --method "<what changed>" --baseline <result with it off>`, then the settings check
+   and longer tests before judging it.
+6. **Write down what happened** in the idea's file, including failures, and keep the branch. A quick screen alone does
+   not rule anything out.
+7. **Push the branch.** Push result and idea files to `main`. Never merge engine code into `main`.
+
+**A new architecture or model family follows the same protocol.** Start with the ideas marked `works`, then `mixed` and
+untried ones. An idea ruled out elsewhere is tried last, and only with a reason it could differ here.
 
 **A result holds only for the chip, model and engine it was measured on.** NVIDIA and AMD chips, and different
-generations of each, differ in which math is fast and exact, and models react differently. Screen a feature on each chip
-and model separately; never copy a verdict across.
-
-[`docs/FEATURE_STATUS.md`](../docs/FEATURE_STATUS.md) is written from these results: what has been tried, where it
-worked, and which changes are candidates for mainline.
+generations of each, differ in which math is fast and exact, and models react differently. Never copy a verdict across.
 
 ### Mainlining (RTX 5060 Ti machine only)
 
 Only the 5060 Ti machine merges features into `main`, and only after the owner says yes. For each candidate it shows
 the chips and models where it helped and where it did not, then: run the longer tests there, merge
 `feat/<short-name>`, keep it off by default, turn it on only for the chips and models where it was measured to help,
-and set its `state` to `mainlined` (or `rejected`, with the reason in `what`).
+and set its `state` to `mainlined` (or `ruled out`, with the reason in `outcome`).
 
 ## Copy and paste to a testing agent
 
@@ -278,7 +285,7 @@ so effort is "default". Then, with the same command:
      --no-mtp inside --launch
   3. python benchmarks/pick_settings.py --machine PASCAL1080TI --min-tps 10
 Longer tests only for setups marked KEEP. Only measured numbers; keep failed runs, marked as failed.
-New engine or model-structure work goes on its own feat/<name> branch ("Trying new features"): push the branch,
-register it, pass --feature <name>, and never merge it into main.
+Before trying anything, read docs/IDEA_LOG.md. Log new ideas in benchmarks/ideas/, put code changes on feat/<id>
+branches, pass --idea <id>, write down what happened, and never merge engine code into main.
 Run python tools/check_results.py, fix every error, commit only your result files and push to main.
 ```

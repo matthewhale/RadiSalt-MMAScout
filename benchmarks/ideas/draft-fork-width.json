@@ -1,0 +1,10 @@
+{
+ "title": "Several forks per draft leader",
+ "goal": "faster",
+ "kind": "engine",
+ "what": "Each jump landing opens several candidate forks and only the surviving skeleton is filled in.",
+ "state": "idea",
+ "where": "",
+ "outcome": "No recorded measurement.",
+ "evidence": "discussion notes, no saved result file"
+}

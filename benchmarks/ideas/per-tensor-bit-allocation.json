@@ -1,0 +1,10 @@
+{
+ "title": "Per-tensor bit allocation (GSQ-RCO)",
+ "goal": "smarter, smaller",
+ "kind": "precision",
+ "what": "Give each tensor its own low-bit type under one size budget.",
+ "state": "works",
+ "where": "Published upstream: Flash-Next; local RTX 5060 Ti, Inkling-2-Mini (speed only)",
+ "outcome": "At 39.97 GiB of experts, KLD 0.2405 for GSQ-RCO vs 0.4560 for a matched-allocation imatrix encode. Locally GSQ IQ3_XXS ran 93.4 tok/s vs 79.3 for the other IQ3_XXS pack, and fit fully in VRAM.",
+ "evidence": "engines/cuda/docs/precision/qwen38-flash-next.md"
+}

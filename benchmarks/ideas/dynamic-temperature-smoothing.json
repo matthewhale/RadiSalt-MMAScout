@@ -1,0 +1,11 @@
+{
+ "title": "Dynamic temperature and quadratic smoothing",
+ "goal": "smarter",
+ "kind": "sampling",
+ "what": "Vary temperature with model uncertainty or reshape the probability curve.",
+ "state": "testing",
+ "where": "RTX 5060 Ti, Qwen4 (queued)",
+ "outcome": "No recorded measurement.",
+ "evidence": "local files on the test machine, not published",
+ "match": "^(Dynamic temperature|Quadratic smoothing)"
+}

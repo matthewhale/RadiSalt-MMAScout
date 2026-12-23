@@ -1,0 +1,11 @@
+{
+ "title": "Remove a steering direction",
+ "goal": "smarter",
+ "kind": "reasoning",
+ "what": "Project a direction out of the hidden state instead of adding it.",
+ "state": "testing",
+ "where": "RTX 5060 Ti, Qwen4 (queued)",
+ "outcome": "No recorded measurement.",
+ "evidence": "local files on the test machine, not published",
+ "match": "^Direction removed"
+}

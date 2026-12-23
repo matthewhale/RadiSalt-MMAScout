@@ -1,0 +1,10 @@
+{
+ "title": "Suffix / n-gram lookup drafts",
+ "goal": "faster",
+ "kind": "engine",
+ "what": "Draft by copying continuations already seen in the context, also as a fallback for a low-bit drafter.",
+ "state": "built, not measured",
+ "where": "",
+ "outcome": "Present upstream; no recorded speed measurement. The fallback for the Scout drafter is only an idea.",
+ "evidence": "engines/cuda/docs/precision/qwen38-27b.md"
+}

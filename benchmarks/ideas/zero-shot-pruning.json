@@ -1,0 +1,10 @@
+{
+ "title": "Sparsify a trained model without retraining",
+ "goal": "faster, smaller",
+ "kind": "model structure",
+ "what": "Force 2:4 or 4:8 patterns onto existing attention or expert weights with no calibration.",
+ "state": "ruled out",
+ "where": "RTX 5060 Ti, OLMoE-1B-7B",
+ "outcome": "2:4 pruned attention scored 0/4 on GSM8K with repetition loops. A 4:8 pruned-expert failure was claimed with no saved result.",
+ "evidence": "discussion notes, no saved result file; local files on the test machine, not published"
+}

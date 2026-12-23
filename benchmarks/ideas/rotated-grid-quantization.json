@@ -1,0 +1,10 @@
+{
+ "title": "Rotated grid quantization (IQR)",
+ "goal": "smarter, smaller",
+ "kind": "precision",
+ "what": "Quantize rotated weights onto grids calibrated with GPTQ.",
+ "state": "works",
+ "where": "Published upstream: Radeon R9700, Qwen3.8-27B",
+ "outcome": "Lower KL than same-size GGUF packs (e.g. 0.00092 vs 0.00129 near 7 bits); IQ8R KL 0.00039 vs block fp8 0.00363 at 47.9 vs 48.7 ms per step.",
+ "evidence": "engines/hip/docs/IQR.md"
+}

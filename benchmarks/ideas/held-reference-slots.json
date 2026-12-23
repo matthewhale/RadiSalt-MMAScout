@@ -1,0 +1,10 @@
+{
+ "title": "Held slots for references and omissions",
+ "goal": "smarter",
+ "kind": "model structure",
+ "what": "Keep explicit open slots for forward references and left-out words.",
+ "state": "idea",
+ "where": "",
+ "outcome": "No recorded measurement.",
+ "evidence": "discussion notes, no saved result file"
+}

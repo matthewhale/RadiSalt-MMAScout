@@ -1,0 +1,10 @@
+{
+ "title": "Int8 activations into projections and experts",
+ "goal": "faster",
+ "kind": "precision",
+ "what": "Feed int8 activations to the matrix kernels instead of higher precision.",
+ "state": "works",
+ "where": "Published upstream: RTX 5090 + 5060 Ti, Flash-Next (quality only)",
+ "outcome": "KLD change within noise for experts, shared expert and attention projections; the head change adds 0.1% of KLD.",
+ "evidence": "engines/cuda/docs/precision/qwen38-flash-next.md"
+}

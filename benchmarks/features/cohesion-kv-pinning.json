@@ -1,5 +1,0 @@
-{
- "branch": "feat/cohesion-kv-pinning (MMAScout repo)",
- "state": "speed only, not wired into serving",
- "what": "Chooses which KV pages stay cached"
-}

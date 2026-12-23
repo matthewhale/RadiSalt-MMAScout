@@ -1,0 +1,10 @@
+{
+ "title": "High-precision end layers in the drafter",
+ "goal": "smarter, faster",
+ "kind": "precision",
+ "what": "Keep the drafter's first and last layers in BF16.",
+ "state": "ruled out",
+ "where": "RTX 5060 Ti, OLMoE-1B-7B",
+ "outcome": "Acceptance 85.2% vs 86.6% without, standalone GSM 1/8 vs 2/8, at 784.4 MB extra.",
+ "evidence": "local files on the test machine, not published"
+}

@@ -1,0 +1,11 @@
+{
+ "title": "Repetition, presence and frequency penalties",
+ "goal": "smarter",
+ "kind": "sampling",
+ "what": "Penalise tokens already used, which may stop reasoning loops.",
+ "state": "testing",
+ "where": "GTX 1080 Ti, Ornith-9B on llama.cpp; RTX 5060 Ti, Qwen4 queued",
+ "outcome": "One 8-question run each: 4/8 with presence penalty vs 2/8 without on the 1080 Ti.",
+ "evidence": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md; local files on the test machine, not published",
+ "match": "penalty"
+}

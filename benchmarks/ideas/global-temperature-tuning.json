@@ -1,0 +1,10 @@
+{
+ "title": "Find one best temperature",
+ "goal": "smarter",
+ "kind": "sampling",
+ "what": "Sweep temperature from 0.5 to 1.25.",
+ "state": "mixed",
+ "where": "RTX 5060 Ti, Qwen4 and Flash-Next",
+ "outcome": "Qwen4 AIME25 without thinking ranged 5-13/30 with no clear trend; grid totals 29-32/36 (best at 1.0), speed unaffected; Flash-Next 47/64 across 16 settings.",
+ "evidence": "discussion notes, no saved result file; local files on the test machine, not published"
+}

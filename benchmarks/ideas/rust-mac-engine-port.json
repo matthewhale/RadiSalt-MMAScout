@@ -1,0 +1,10 @@
+{
+ "title": "Port the Magnitude engine to Windows",
+ "goal": "faster",
+ "kind": "engine",
+ "what": "Reuse a Rust engine written for Macs on Windows hardware.",
+ "state": "idea",
+ "where": "",
+ "outcome": "No recorded measurement; only an unmodified copy exists.",
+ "evidence": "local files on the test machine, not published"
+}

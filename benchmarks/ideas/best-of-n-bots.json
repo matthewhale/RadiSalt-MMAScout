@@ -1,0 +1,10 @@
+{
+ "title": "Run several bots and pick the best",
+ "goal": "smarter",
+ "kind": "reasoning",
+ "what": "Generate the same task with multiple parallel agents sharing a prefix.",
+ "state": "mixed",
+ "where": "RTX 5060 Ti, Qwen4",
+ "outcome": "Peak 672.6 tok/s aggregate; 1 vs 4 bots over 6 prompts went both ways (one prompt 36 to 100, another 95 to 57).",
+ "evidence": "local files on the test machine, not published"
+}

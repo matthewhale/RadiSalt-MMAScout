@@ -1,0 +1,10 @@
+{
+ "title": "Exact-match request cache",
+ "goal": "faster",
+ "kind": "engine",
+ "what": "Return a stored answer when an identical request arrives again.",
+ "state": "built, not measured",
+ "where": "",
+ "outcome": "No recorded measurement.",
+ "evidence": "local files on the test machine, not published"
+}

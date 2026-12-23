@@ -1,0 +1,10 @@
+{
+ "title": "1-3 bit weights to fit memory",
+ "goal": "smaller, faster",
+ "kind": "precision",
+ "what": "Shrink weights far below 4 bits so more of the model fits in VRAM.",
+ "state": "mixed",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B",
+ "outcome": "Smaller but weaker: hard 8-item set 8/8 NVFP4, 7/8 IQ3_XXS, 2/8 IQ1_S; grader scores 99.0/99.6/97.5 (35.19 GiB) vs 88.8/93.3/77.4 for IQ1_S (24.21 GiB), both with bookends.",
+ "evidence": "benchmarks/results/quick_screen/RTX5060TI; README.md"
+}

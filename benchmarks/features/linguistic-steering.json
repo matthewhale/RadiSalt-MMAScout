@@ -1,6 +1,0 @@
-{
- "branch": "feat/linguistic-steering (MMAScout repo)",
- "state": "testing",
- "match": "^(Steering vector|Direction removed)",
- "what": "Contrastive steering directions; screened through the engine's control-vector option"
-}

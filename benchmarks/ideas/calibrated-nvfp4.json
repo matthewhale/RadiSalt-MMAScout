@@ -1,0 +1,10 @@
+{
+ "title": "Calibrated 4-bit weights with error feedback",
+ "goal": "smarter",
+ "kind": "precision",
+ "what": "Re-quantize NVFP4 weights using calibration and error feedback instead of plain rounding.",
+ "state": "mixed",
+ "where": "Published upstream: RTX 5090, Qwen4; local RTX 5060 Ti, Qwen4",
+ "outcome": "Upstream KLD fell by 0.0225 and top-1 rose 0.99 points. Locally, calibrated NVFP4 with MXFP8 scored 84.7% vs 83.7% on 300 MMLU-Pro items at 212.9 vs 219.6 tok/s.",
+ "evidence": "engines/cuda/docs/precision/qwen4-35b-a3b.md; benchmarks/results/quick_screen/RTX5060TI"
+}

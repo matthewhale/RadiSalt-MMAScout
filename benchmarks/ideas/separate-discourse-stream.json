@@ -1,0 +1,10 @@
+{
+ "title": "Separate stream for intent and register",
+ "goal": "smarter",
+ "kind": "model structure",
+ "what": "Give slow-moving discourse state its own residual lane, apart from local syntax.",
+ "state": "idea",
+ "where": "",
+ "outcome": "No recorded measurement.",
+ "evidence": "discussion notes, no saved result file"
+}

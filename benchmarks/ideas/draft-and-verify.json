@@ -1,0 +1,10 @@
+{
+ "title": "Block drafter with verify (DFlash2 / MTP)",
+ "goal": "faster",
+ "kind": "engine",
+ "what": "A small drafter proposes a block of tokens and the full model checks them in one pass.",
+ "state": "works",
+ "where": "Published upstream: RTX 5090, Qwen4-35B-A3B; RTX 5090 + 5060 Ti, Qwen Flash-Next",
+ "outcome": "Qwen4: 313 tok/s without drafter; 369 prose, 445 conversation, 1,080 structured with it. Flash-Next IQ3_XXS: 183.9 to 319.8 tok/s with bit-identical greedy output.",
+ "evidence": "engines/cuda/docs/models/qwen4-35b-a3b.md; engines/cuda/docs/precision/qwen38-flash-next.md"
+}

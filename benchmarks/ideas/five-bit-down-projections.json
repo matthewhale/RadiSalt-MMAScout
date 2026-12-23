@@ -1,0 +1,10 @@
+{
+ "title": "5-bit expert down projections",
+ "goal": "smarter",
+ "kind": "precision",
+ "what": "Give only the expert down projections one extra bit.",
+ "state": "mixed",
+ "where": "Published upstream: two Radeon R9700, Qwen Flash-Next",
+ "outcome": "Mean KL improved 0.0789 to 0.0717 but decode cost +4% and prefill -19%, so it is not served.",
+ "evidence": "engines/hip/docs/MOE-W4.md"
+}

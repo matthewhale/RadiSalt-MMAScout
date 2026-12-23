@@ -1,0 +1,10 @@
+{
+ "title": "Keep the model's n-gram table off the GPU",
+ "goal": "smaller",
+ "kind": "engine",
+ "what": "Hold Flash-Next's large n-gram memory table in RAM or on disk.",
+ "state": "works",
+ "where": "Strix Halo, Qwen Flash-Next I4I8",
+ "outcome": "Loads with a 47.68 GiB table on disk; 23.74 tok/s on one slot and 77.89 on four. No in-memory comparison.",
+ "evidence": "benchmarks/results/STRIX_HALO_TESTING_DATA.md"
+}

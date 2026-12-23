@@ -1,0 +1,10 @@
+{
+ "title": "Narrower drafter candidate shortlist",
+ "goal": "faster",
+ "kind": "engine",
+ "what": "Change how many top candidates the block drafter considers (4, 8 or 16).",
+ "state": "mixed",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B, 1M context",
+ "outcome": "All widths scored 4/4; one width run logged 350 tok/s with 90% of drafts kept over 714 tokens. No clear gain; width 8 was kept.",
+ "evidence": "local files on the test machine, not published"
+}

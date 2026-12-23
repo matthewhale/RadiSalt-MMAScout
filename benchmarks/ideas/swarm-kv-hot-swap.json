@@ -1,0 +1,10 @@
+{
+ "title": "Swap swarm KV between VRAM and RAM",
+ "goal": "faster, smaller",
+ "kind": "engine",
+ "what": "Park idle agents' KV in pinned RAM and copy it back on demand.",
+ "state": "built, not measured",
+ "where": "RTX 5060 Ti",
+ "outcome": "Component bench 26.96 GB/s and 4.38 ms to restore 16k; server TTFT 634-1,481 ms with no baseline arm, so no gain is established.",
+ "evidence": "local files on the test machine, not published"
+}

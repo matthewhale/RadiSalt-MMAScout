@@ -1,0 +1,10 @@
+{
+ "title": "Keep only every other token in memory",
+ "goal": "faster, smaller",
+ "kind": "engine",
+ "what": "Original proposal to store every other seen token and fetch the missing ones only for likely candidates.",
+ "state": "idea",
+ "where": "",
+ "outcome": "No recorded measurement; the discussion turned into stride drafting and this form was never built.",
+ "evidence": "discussion notes, no saved result file"
+}

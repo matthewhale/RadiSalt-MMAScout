@@ -1,0 +1,11 @@
+{
+ "title": "Typical, tail-free and top-a sampling",
+ "goal": "smarter",
+ "kind": "sampling",
+ "what": "Alternative rules for trimming the token distribution.",
+ "state": "testing",
+ "where": "RTX 5060 Ti, Qwen4 (queued)",
+ "outcome": "No recorded measurement.",
+ "evidence": "local files on the test machine, not published",
+ "match": "^(Typical|Tail-free|top-a)"
+}

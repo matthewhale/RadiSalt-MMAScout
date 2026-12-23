@@ -1,0 +1,10 @@
+{
+ "title": "Stream KV from host RAM",
+ "goal": "smaller",
+ "kind": "engine",
+ "what": "Keep only a ring of recent KV blocks in VRAM and fetch selected older blocks from RAM.",
+ "state": "works",
+ "where": "Published upstream: Radeon (HIP engine)",
+ "outcome": "At 64k history a 24,576-cell ring ran 37.9 tok/s and an 8,192 ring 37.1 with 75% more misses; below about 24,576 the misses cost more than the VRAM saved.",
+ "evidence": "engines/hip/docs/KV-STREAMING.md"
+}

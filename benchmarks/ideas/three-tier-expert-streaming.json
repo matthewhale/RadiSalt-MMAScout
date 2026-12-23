@@ -1,0 +1,10 @@
+{
+ "title": "Stream experts from RAM and NVMe",
+ "goal": "smaller",
+ "kind": "engine",
+ "what": "Hold hot experts in VRAM and fetch the rest from RAM or disk so oversized models run.",
+ "state": "works",
+ "where": "RTX 5060 Ti + 64 GB, DeepSeek V4.1 Flash 552B; Strix Halo, 422B",
+ "outcome": "Runs but slowly: 475.67 GiB pack 1.5/0.93/0.63 tok/s (3/3 correct), 256.74 GiB pack 2.1 tok/s (GSM 15/16, HE 16/16), Strix 422B 0.073 tok/s.",
+ "evidence": "benchmarks/results/DeepSeek_V41_UD_IQ1M_2L_MXFP4.json; benchmarks/results/deepseek_v41_flash_smoke.log; benchmarks/results/STRIX_HALO_TESTING_DATA.md"
+}

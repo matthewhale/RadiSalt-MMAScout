@@ -1,0 +1,10 @@
+{
+ "title": "Put the shared instructions first",
+ "goal": "faster",
+ "kind": "engine",
+ "what": "Order prompts so every agent starts with byte-identical text and unique text comes last.",
+ "state": "works",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B",
+ "outcome": "9,931 of 9,957 tokens were reused; 1.23 s vs 1.6 s cold.",
+ "evidence": "discussion notes, no saved result file; local files on the test machine, not published"
+}

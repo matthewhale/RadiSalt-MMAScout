@@ -1,0 +1,10 @@
+{
+ "title": "DGX Spark style cluster",
+ "goal": "smaller",
+ "kind": "hardware",
+ "what": "Spread a large model over several unified-memory machines.",
+ "state": "idea",
+ "where": "",
+ "outcome": "No recorded measurement.",
+ "evidence": "discussion notes, no saved result file"
+}

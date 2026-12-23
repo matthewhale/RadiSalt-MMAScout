@@ -1,0 +1,11 @@
+{
+ "title": "k8v5 KV (5-bit values)",
+ "goal": "smaller",
+ "kind": "precision",
+ "what": "Rotated 8-bit keys with 5-bit values.",
+ "state": "works",
+ "where": "Published upstream: RTX 5090, Flash-Next NVFP4; local screen queued",
+ "outcome": "928 vs 1,056 bytes per cell with quality equal to int8 (KLD +0.0007, within noise); structured decode 457 vs 484 tok/s.",
+ "evidence": "engines/cuda/docs/precision/qwen38-flash-next.md",
+ "match": "^KV cache k8v5"
+}

@@ -1,0 +1,10 @@
+{
+ "title": "Higher precision for router and Q/K",
+ "goal": "smarter",
+ "kind": "precision",
+ "what": "Protect routing and query/key weights more than values and expert weights.",
+ "state": "idea",
+ "where": "",
+ "outcome": "No recorded measurement.",
+ "evidence": "discussion notes, no saved result file"
+}

@@ -1,0 +1,10 @@
+{
+ "title": "RTX 30-series package",
+ "goal": "faster",
+ "kind": "hardware",
+ "what": "Standalone kernels and benchmarks for Ampere cards.",
+ "state": "built, not measured",
+ "where": "",
+ "outcome": "No recorded measurement of this package; third-party llama.cpp speeds are not results for it.",
+ "evidence": "README.md"
+}

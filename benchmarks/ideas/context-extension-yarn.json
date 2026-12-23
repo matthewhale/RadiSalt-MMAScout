@@ -1,0 +1,10 @@
+{
+ "title": "Extend context past one million tokens",
+ "goal": "smarter",
+ "kind": "engine",
+ "what": "Use native long context and static YaRN scaling to reach megacontext.",
+ "state": "works",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B",
+ "outcome": "Needle tests passed from 256K to 980K natively and at 1.10M and 1.25M with YaRN (about 14.6 GiB, 28-137 tok/s); 1.5M was rejected. Needle recall only.",
+ "evidence": "benchmarks/results/qwen4_2m_single_slot.json; benchmarks/results; README.md"
+}

@@ -1,0 +1,10 @@
+{
+ "title": "Speculative decoding for sampled requests",
+ "goal": "faster",
+ "kind": "sampling",
+ "what": "Verify drafts under sampling so replies still follow the model's own distribution.",
+ "state": "works",
+ "where": "Published upstream: Qwen3.8-27B",
+ "outcome": "Total-variation distance 0.001 to 0.003 from the true distribution, which is at sampling-noise level.",
+ "evidence": "engines/cuda/docs/precision/qwen38-27b.md"
+}

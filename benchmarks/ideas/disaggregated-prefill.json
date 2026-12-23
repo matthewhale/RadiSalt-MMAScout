@@ -1,0 +1,10 @@
+{
+ "title": "Separate prefill and decode engines",
+ "goal": "faster",
+ "kind": "engine",
+ "what": "Process long prompts on some cards while others keep generating.",
+ "state": "built, not measured",
+ "where": "",
+ "outcome": "No recorded measurement; documented trade-off is that a lone request is slower.",
+ "evidence": "engines/hip/docs/DISAGG.md"
+}

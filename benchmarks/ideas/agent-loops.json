@@ -1,0 +1,10 @@
+{
+ "title": "Retry loops around a small model",
+ "goal": "smarter",
+ "kind": "reasoning",
+ "what": "Let the model iterate with tools and tests instead of answering once.",
+ "state": "mixed",
+ "where": "RTX 5060 Ti, custom coding-agent harness",
+ "outcome": "0 of 113 tasks passed at 40-80 steps, none at 250 steps (best 10/14 tests), 0/90 one-shot. Harness is custom and not comparable to published scores.",
+ "evidence": "local files on the test machine, not published"
+}

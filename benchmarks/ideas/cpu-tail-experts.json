@@ -1,0 +1,10 @@
+{
+ "title": "CPU computes the cold experts",
+ "goal": "faster",
+ "kind": "engine",
+ "what": "Run host-resident experts on the CPU in parallel with the GPU instead of copying them over.",
+ "state": "works",
+ "where": "Published upstream: two Radeon R9700 + Ryzen 9950X, Flash-Next int8",
+ "outcome": "Mean decode 99.9 to 125.1 tok/s over 9 runs; prefill unchanged. Expected to hurt on unified memory (not measured).",
+ "evidence": "engines/hip/docs/CPU-TAIL.md"
+}

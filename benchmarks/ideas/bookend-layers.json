@@ -1,0 +1,10 @@
+{
+ "title": "High-precision first and last layers",
+ "goal": "smarter",
+ "kind": "precision",
+ "what": "Store a few layers at each end of a low-bit model in a higher precision.",
+ "state": "mixed",
+ "where": "RTX 5060 Ti; Qwen4-35B-A3B, Qwen Flash-Next, NemoChonk",
+ "outcome": "Qwen4 IQ1_S with 0 to 4 layers per end: GSM 47-49/50 and HumanEval 46-49/50 with no trend; NemoChonk went 40 to 39/50 GSM and 30 to 33/50 HumanEval. No clear gain, and the pack compared also changed calibration.",
+ "evidence": "benchmarks/results/iq1s_bookend_*.json; benchmarks/results/NemoChonk_*; benchmarks/results/local_gauntlet_5060ti.json"
+}

@@ -1,0 +1,13 @@
+{
+ "title": "Steering vectors for tone and certainty",
+ "goal": "smarter",
+ "kind": "reasoning",
+ "what": "Add difference-of-means vectors (formality, directness, certainty, focus) to middle layers.",
+ "state": "testing",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B",
+ "outcome": "At strength 1 on layers 14-34 the formal vector breaks the model: replies turn into stiff legal phrasing and loop until the token limit (0 right of the first 17). Lower strengths are being tried. Earlier runs with vectors from the generator's default method were discarded: each layer had a random sign.",
+ "evidence": "benchmarks/results/quick_screen/RTX5060TI",
+ "branch": "feat/linguistic-steering",
+ "next": "find the largest strength at which replies still end, then screen all four directions both ways.",
+ "match": "^Steering vector"
+}

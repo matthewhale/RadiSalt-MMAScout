@@ -1,0 +1,11 @@
+{
+ "title": "4-8 bit formats vs BF16 on unified memory",
+ "goal": "faster, smaller",
+ "kind": "precision",
+ "what": "Trade BF16 for quantized packs where memory bandwidth limits decode.",
+ "state": "built, not measured",
+ "where": "",
+ "outcome": "Figures were pasted from the Strix Halo in a discussion with no saved result file, so they are not counted.",
+ "evidence": "discussion notes, no saved result file",
+ "next": "a saved run on the Strix Halo."
+}

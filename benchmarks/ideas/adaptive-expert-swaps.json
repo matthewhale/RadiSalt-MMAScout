@@ -1,0 +1,10 @@
+{
+ "title": "Swap experts by observed use",
+ "goal": "faster",
+ "kind": "engine",
+ "what": "Move frequently routed experts into VRAM while serving.",
+ "state": "works",
+ "where": "Published upstream: RTX 5080 16 GB, EXL3 pack",
+ "outcome": "Hit rate 83.3% gave 161 tok/s; default 96 swaps 92.7% and 200; 256 swaps 93.1% and 208.",
+ "evidence": "engines/cuda/docs/precision/exl3.md"
+}

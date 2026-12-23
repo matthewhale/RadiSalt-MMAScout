@@ -1,0 +1,11 @@
+{
+ "title": "XTC sampling",
+ "goal": "smarter",
+ "kind": "sampling",
+ "what": "Sometimes remove the most likely choices to force variety.",
+ "state": "testing",
+ "where": "RTX 5060 Ti, Qwen4 (queued)",
+ "outcome": "No recorded measurement.",
+ "evidence": "local files on the test machine, not published",
+ "match": "^XTC"
+}

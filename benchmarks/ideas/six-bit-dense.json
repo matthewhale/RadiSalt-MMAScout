@@ -1,0 +1,10 @@
+{
+ "title": "6-bit dense projections",
+ "goal": "faster, smaller",
+ "kind": "precision",
+ "what": "Store attention and shared-expert weights at 6 bits instead of 8.",
+ "state": "works",
+ "where": "Published upstream: RTX 5090 + 5060 Ti, Flash-Next",
+ "outcome": "Decode +5.6% to +10.2% and prefill about +1%, at about 0.0059 higher KLD.",
+ "evidence": "engines/cuda/docs/precision/qwen38-flash-next.md"
+}

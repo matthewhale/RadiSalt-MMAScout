@@ -1,0 +1,10 @@
+{
+ "title": "Prefetch experts at topic shifts",
+ "goal": "faster",
+ "kind": "engine",
+ "what": "Treat words like 'however' and paragraph breaks as signals to fetch new experts.",
+ "state": "idea",
+ "where": "",
+ "outcome": "No recorded measurement.",
+ "evidence": "discussion notes, no saved result file"
+}

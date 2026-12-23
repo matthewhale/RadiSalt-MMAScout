@@ -1,0 +1,11 @@
+{
+ "title": "Separate temperature for thinking",
+ "goal": "smarter",
+ "kind": "sampling",
+ "what": "Use a different temperature (0.3 or 1.0) inside the reasoning block.",
+ "state": "testing",
+ "where": "RTX 5060 Ti, Qwen4 (queued)",
+ "outcome": "No recorded measurement.",
+ "evidence": "local files on the test machine, not published",
+ "match": "thinking temperature"
+}

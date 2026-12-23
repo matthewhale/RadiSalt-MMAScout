@@ -1,0 +1,10 @@
+{
+ "title": "Cheap used datacenter cards",
+ "goal": "faster",
+ "kind": "hardware",
+ "what": "Build around P100 or P40 class cards in workstations with full PCIe slots.",
+ "state": "idea",
+ "where": "",
+ "outcome": "No recorded measurement of this stack; chat speeds are estimates.",
+ "evidence": "discussion notes, no saved result file"
+}

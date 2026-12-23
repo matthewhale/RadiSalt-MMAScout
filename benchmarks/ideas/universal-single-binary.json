@@ -1,0 +1,10 @@
+{
+ "title": "One binary for all GPU generations",
+ "goal": "faster",
+ "kind": "engine",
+ "what": "A single build with runtime kernel dispatch and a native GGUF loader.",
+ "state": "mixed",
+ "where": "RTX 5060 Ti, Mistral-5-Nano IQ2_XS",
+ "outcome": "Built and working, but 72.2/154.0 tok/s vs 95.0/204.0 for the dedicated build.",
+ "evidence": "benchmarks/results/dashboard_data.json"
+}

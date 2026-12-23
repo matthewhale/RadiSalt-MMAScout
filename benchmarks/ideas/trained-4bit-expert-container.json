@@ -1,0 +1,10 @@
+{
+ "title": "GPTQ 4-bit experts with int8 trunk",
+ "goal": "smaller, faster",
+ "kind": "precision",
+ "what": "Build 4-bit non-linear expert weights with GPTQ, int8 trunk and head, and finer activation scales.",
+ "state": "works",
+ "where": "Published upstream: two Radeon R9700, Qwen Flash-Next",
+ "outcome": "Mean KL fell step by step from 0.1357 (round-to-nearest int4) to 0.0789; decode cost +0.3% and prefill -1.5% against the earlier 4-bit build.",
+ "evidence": "engines/hip/docs/MOE-W4.md"
+}
