@@ -246,65 +246,91 @@ def pascal_bench_rows(pascal: dict) -> list[dict]:
     }]
 
 
-def ab_table(headers: list[str], rows: list[list]) -> str:
-    head = "".join(f"<th>{html.escape(h)}</th>" for h in headers)
-    body = "".join("<tr>" + "".join(f"<td>{html.escape(str(c))}</td>" for c in r) + "</tr>" for r in rows)
-    return f'<div class="tbl-wrap"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
-
-
-def sign_test(gained: int, lost: int) -> float:
-    """Chance of a split at least this uneven if the change made no difference (two-sided)."""
-    n = gained + lost
-    if not n:
-        return 1.0
-    return min(1.0, 2 * sum(math.comb(n, k) for k in range(min(gained, lost) + 1)) / 2 ** n)
-
-
-def test_rows(ingests: list[dict]) -> list[list]:
-    """One row per individual test. A difference from baseline is worked out here, never typed in."""
-    tests = [{**x, "hw": d.get("hwLabel", d.get("hw", ""))} for d in ingests for x in d.get("tests", []) if x.get("publish")]
-    by_id = {x["id"]: x for x in tests}
+def explore_rows(records: list[dict]) -> list[dict]:
+    """The dataset reduced to what the model-family table shows."""
     rows = []
-    for x in sorted(tests, key=lambda x: (x["type"], x["suite"], x["model"], x["hw"], x.get("baseline_id") is not None)):
-        base = by_id.get(x.get("baseline_id"))
-        score = f'{x["score_pct"]}%' if x.get("score_pct") is not None else ""
-        if x.get("passed") is not None:
-            score += f' ({x["passed"]}/{x["n"]})'
-        diff = changed = speed = ""
-        result = "Baseline" if base is None else "Not judged: no per-question results"
-        if base:
-            if x.get("score_pct") is not None and base.get("score_pct") is not None:
-                diff = f'{x["score_pct"] - base["score_pct"]:+.1f} pts'
-            a, b = base.get("per_item"), x.get("per_item")
-            if a and b and len(a) == len(b):
-                gained = sum(o == "0" and n == "1" for o, n in zip(a, b))
-                lost = sum(o == "1" and n == "0" for o, n in zip(a, b))
-                changed = f"+{gained} / -{lost}"
-                result = "No clear difference" if sign_test(gained, lost) >= 0.05 else "Better" if gained > lost else "Worse"
-        if x.get("tok_s"):
-            speed = f'{x["tok_s"]}' + (f' (baseline {base["tok_s"]})' if base and base.get("tok_s") else "")
-        if x.get("status", "complete") != "complete":
-            result += f' ({x["status"]})'
-        rows.append([x["type"], x["suite"], x["model"], x["change"] + (f', effort {x["effort"]}' if x.get("effort") and x["type"] != "reasoning effort" else ""),
-                     x["hw"], score, f'{base["score_pct"]}%' if base and base.get("score_pct") is not None else "",
-                     diff, changed, speed, result])
+    for r in records:
+        if not r.get("in_current_source", True):
+            continue
+        score = f'{r["score_pct"]:g}%' if r.get("score_pct") is not None else ""
+        if r.get("passed") is not None:
+            score += f' ({r["passed"]}/{r["n"]})'
+        versus = ""
+        if "diff_pts" in r:
+            versus = f'{r["diff_pts"]:+g} pts vs {r["baseline_score_pct"]:g}%'
+            if "gained" in r:
+                versus += f', +{r["gained"]}/-{r["lost"]}: {r["result"]}'
+        speed = f'{r["tok_s"]:g}' if r.get("tok_s") else ""
+        if r.get("tps1"):
+            speed = f'{r["tps1"]:g}' + (f' / {r["tps4"]:g}' if r.get("tps4") else "")
+        what = r.get("change") or ""
+        if r.get("effort") and r.get("type") != "reasoning effort":
+            what = f'{what}, effort {r["effort"]}'.strip(", ")
+        if r.get("stage"):
+            what = f'{what} [{r["stage"]}]'.strip()
+        kind = r["kind"] if r["kind"] != "test" else r.get("type", "test")
+        rows.append({"f": r["family"], "k": kind, "s": r.get("suite") or ("Speed (tok/s, 1 / 4 requests)" if r["kind"] == "speed" else ""),
+                     "m": r.get("model", ""), "w": what, "e": r.get("engine") or r.get("provider", ""),
+                     "h": r.get("machine", ""), "sc": score, "p": r.get("score_pct"), "v": versus, "t": speed,
+                     "d": r.get("measured", ""), "src": r["source_file"],
+                     "c": 1 if str(r.get("provider", "")) and not str(r.get("provider", "")).startswith("Local") else 0})
     return rows
 
 
-def tests_section(rows: list[list]) -> str:
+EXPLORE_JS = """
+<script>
+(function () {
+  const rows = JSON.parse(document.getElementById('explore-data').textContent);
+  const fam = document.getElementById('x-family'), kind = document.getElementById('x-kind'),
+        cloud = document.getElementById('x-cloud'), body = document.getElementById('x-body'),
+        count = document.getElementById('x-count');
+  const add = (sel, values) => values.forEach(v => sel.add(new Option(v, v)));
+  add(fam, [...new Set(rows.map(r => r.f))].sort());
+  add(kind, [...new Set(rows.map(r => r.k))].sort());
+  const repo = 'https://github.com/matthewhale/RadiSalt-MMAScout/blob/main/';
+  function draw() {
+    const mine = rows.filter(r => (!fam.value || r.f === fam.value) && (!kind.value || r.k === kind.value));
+    const suites = new Set(mine.map(r => r.s));
+    const extra = fam.value && cloud.checked ? rows.filter(r => r.c && r.f !== fam.value && suites.has(r.s)) : [];
+    const shown = mine.concat(extra).sort((a, b) => a.s.localeCompare(b.s) || (b.p ?? -1) - (a.p ?? -1) || b.d.localeCompare(a.d));
+    body.textContent = '';
+    for (const r of shown) {
+      const tr = body.insertRow();
+      if (r.c) tr.style.color = 'var(--info)';
+      for (const v of [r.s, r.m, r.w, r.sc, r.v, r.t, r.e, r.h, r.d]) tr.insertCell().textContent = v;
+      const a = document.createElement('a');
+      a.href = repo + r.src; a.textContent = r.src.split('/').pop();
+      tr.insertCell().appendChild(a);
+    }
+    count.textContent = mine.length + ' results' + (extra.length ? ', plus ' + extra.length + ' frontier rows on the same tests' : '');
+  }
+  [fam, kind, cloud].forEach(el => el.addEventListener('change', draw));
+  draw();
+})();
+</script>
+"""
+
+
+def explore_section(rows: list[dict]) -> str:
     if not rows:
         return ""
-    note = '<div class="sub" style="margin:8px 0 14px;">'
+    head = "".join(f"<th>{h}</th>" for h in ("Test", "Model / pack", "What was run", "Score", "Against baseline",
+                                             "tok/s", "Engine", "Hardware", "Measured", "Source"))
+    data = json.dumps(rows, ensure_ascii=False).replace("</", "<\\/")
+    pick = 'style="background:var(--surf2);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:5px 8px;"'
     return "".join([
-        '<div class="section"><h2 style="margin-bottom:8px;">Individual tests against their baselines</h2>',
-        note, "One row per test. <b>Better</b> or <b>Worse</b> means the questions gained and lost are unlikely to be "
-        "chance (sign test, 5%). Speeds come from single runs and are not judged. MMLU-Pro uses a fixed sample of short "
-        "questions, so it is not comparable with leaderboard scores. Choice-Point was dropped on 2026-12-23: no gain "
-        'beyond noise. <a href="https://github.com/matthewhale/RadiSalt-MMAScout/blob/main/benchmarks/TESTING_GUIDE.md">'
-        "How to submit results</a>.</div>",
-        ab_table(["Type", "Test", "Model", "What was run", "Hardware", "Score", "Baseline", "Difference",
-                  "Gained / lost", "tok/s", "Result"], rows),
-        "</div>",
+        '<div class="section"><h2 style="margin-bottom:8px;">Every run, by model family</h2>',
+        '<div class="sub" style="margin-bottom:10px;">Pick a model to see each way it was run, on every engine and '
+        "machine, with frontier models on the same tests in blue. <b>Better</b> or <b>Worse</b> means the questions gained "
+        "and lost are unlikely to be chance (sign test, 5%). Small tests and single runs prove little, and MMLU-Pro here "
+        "is a fixed sample of short questions. Choice-Point was dropped on 2026-12-23: no gain beyond noise.</div>",
+        f'<div class="row" style="margin-bottom:10px;"><label>Model <select id="x-family" {pick}><option value="">All models'
+        f'</option></select></label><label>Kind <select id="x-kind" {pick}><option value="">All kinds</option></select>'
+        '</label><label><input type="checkbox" id="x-cloud" checked> show frontier models on the same tests</label>'
+        '<span class="sub" id="x-count"></span></div>',
+        f'<div class="tbl-wrap" style="max-height:640px;overflow:auto;"><table><thead><tr>{head}</tr></thead>'
+        '<tbody id="x-body"></tbody></table></div></div>',
+        f'<script type="application/json" id="explore-data">{data}</script>', EXPLORE_JS,
     ])
 
 
@@ -319,7 +345,7 @@ DOWNLOADS = (
 
 def build_html(data: dict) -> str:
     data_json = json.dumps(data, ensure_ascii=False)
-    ab_html = DOWNLOADS + tests_section(data.get("tests") or [])
+    ab_html = DOWNLOADS + explore_section(data.get("explore") or [])
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -656,8 +682,7 @@ def main() -> None:
                            "detail": f"{pascal['engine']}, {pascal['settings']}."})
 
     ingests = load_ingests()
-    tests = test_rows(ingests)
-    print(f"Dataset: {build_dataset.build()} records")
+    explore = explore_rows(build_dataset.build())
     strix = next((d for d in ingests if d.get("hw") == "strix-halo-128g"), {})
     first_cloud = next(i for i, c in enumerate(FRONTIER_CARDS) if not c["provider"].startswith("Local"))
     data = {
@@ -669,7 +694,7 @@ def main() -> None:
         "hw_matrix": HW_MATRIX,
         "hf_hub": HF_HUB,
         "history": history,
-        "tests": tests,
+        "explore": explore,
     }
     DOCS_OUT.parent.mkdir(parents=True, exist_ok=True)
     DOCS_OUT.write_text(build_html(data), encoding="utf-8")
