@@ -14,7 +14,7 @@
   },
   "models": [
     {
-      "model": "E:\\Models\\basalt\\Mistral-5-Nano-Preview-UD-IQ2_XXS-2L-MXFP4-MMAScout.basalt",
+      "model": "Mistral-5-Nano-Preview-UD-IQ2_XXS-2L-MXFP4-MMAScout.basalt",
       "alias": "NemoChonk_Basalt_UD_IQ2XXS_2L",
       "max-context": 65536,
       "max-running": 4,

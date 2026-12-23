@@ -14,7 +14,7 @@
   },
   "models": [
     {
-      "model": "E:\\Models\\basalt\\Mistral-5-Nano-Preview-MXFP4.basalt",
+      "model": "Mistral-5-Nano-Preview-MXFP4.basalt",
       "alias": "NemoChonk_Basalt_MXFP4",
       "max-context": 65536,
       "max-running": 4,

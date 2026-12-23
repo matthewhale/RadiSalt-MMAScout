@@ -217,7 +217,7 @@ models:
 # Launch 16-slot (or 32-slot) shared-KV server on a single 16 GB RTX 5060 Ti + 64 GB RAM
 python -m serve.server `
   --engine-bin .\engines\cuda\bin\basalt.exe `
-  --model E:\Models\basalt\Qwen4-35B-A3B-NVFP4-MMAScout.basalt `
+  --model .\models\Qwen4-35B-A3B-NVFP4-MMAScout.basalt `
   --host 127.0.0.1 --port 8080 --gpu 0 `
   --alias mmascout-qwen4-swarm `
   --max-context 262144 --max-running 16 --kv nvfp4 --fit-max-tokens `
@@ -415,7 +415,7 @@ Run `radisalt`:
 .\build\Release\radisalt.exe catalog --verify-local
 
 # Zero-copy native C++20 binary header inspection (.basalt BASALTMF, .rad RAD1/v2, .scout)
-.\build\Release\radisalt.exe inspect E:\Models\basalt\Qwen4-35B-A3B-NVFP4-MMAScout.basalt
+.\build\Release\radisalt.exe inspect .\models\Qwen4-35B-A3B-NVFP4-MMAScout.basalt
 
 # Unified converter dispatcher (preview with --dry-run)
 .\build\Release\radisalt.exe convert --pack qwen4-35b-a3b-nvfp4-cuda --model <HF_BF16_DIR> --out <OUT.basalt> --dry-run

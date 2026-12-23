@@ -12,7 +12,7 @@
   },
   "models": [
     {
-      "model": "E:\\Models\\basalt\\Mistral-5-Nano-Preview-UD-IQ2_XXS-2L-MXFP4-MMAScout.basalt",
+      "model": "Mistral-5-Nano-Preview-UD-IQ2_XXS-2L-MXFP4-MMAScout.basalt",
       "alias": "m5_speed_opt",
       "max-context": 32768,
       "max-running": 4,

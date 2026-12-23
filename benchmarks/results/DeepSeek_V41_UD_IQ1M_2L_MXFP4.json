@@ -2,7 +2,7 @@
   "tag": "DeepSeek_V41_UD_IQ1M_2L_MXFP4",
   "label": "RadiSalt CUDA \u00b7 DeepSeek-V4.1-Flash-1214 UD-IQ1_M + 2L MXFP4 (256.7 GiB)",
   "engine": "RadiSalt CUDA",
-  "model_path": "E:\\Models\\basalt\\DeepSeek-V4.1-Flash-1214-UD-IQ1_M-2L-MXFP4-MMAScout.basalt",
+  "model_path": "DeepSeek-V4.1-Flash-1214-UD-IQ1_M-2L-MXFP4-MMAScout.basalt",
   "size_gib": 256.74,
   "load_s": 45.1,
   "vram_mib": 14662,
