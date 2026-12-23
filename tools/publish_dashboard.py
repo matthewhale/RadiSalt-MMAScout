@@ -67,6 +67,7 @@ HF_HUB = [
 ]
 
 BASE_HISTORY = [
+    {"ts": "2026-12-23 07:07 local", "tag": "BENCH", "title": "GTX 1080 Ti: llama.cpp 61-66 tok/s on Qwen4-35B and Ornith-9B; MMAScout-Pascal 18 tok/s", "detail": "Hard Gauntlet with thinking on: up to 4/8 (Ornith-1.0-9B). MMAScout-Pascal scored 15/16 on a local 16-task proxy with thinking off. GPU testing on that machine is paused after two display driver timeouts."},
     {"ts": "2026-12-23 06:42 EST", "tag": "BENCH", "title": "Strix Halo: Qwen4-35B-A3B DF2 scores 6/8 on the Hard Gauntlet", "detail": "Radiance HIP at 184 tok/s (1 slot) and 443 tok/s (4 slots), 119 W package power. NemoChonk Nano bookend packs measured for throughput; their gauntlet runs are not finished, so they are unscored."},
     {"ts": "2026-12-23 06:05 EST", "tag": "BENCH", "title": "Mistral-5-Nano Choice-Point A/B: no accuracy change, draft gate slower", "detail": "Hard-14, SimpleQA-25 and a 100-question MMLU-Pro sample at effort low. Accuracy differences within noise; the draft gate added wasted guesses per step."},
     {"ts": "2026-12-23 04:37 EST", "tag": "BENCH", "title": "Inkling-2-Mini effort sweep: low 77%, medium 81%, high 82%, max 82%", "detail": "Same 100 MMLU-Pro questions. Medium takes most of the gain at about 1,700 tokens per question; high and max use about 3,200 and 4,100."},
@@ -144,13 +145,17 @@ def load_ingests() -> list[dict]:
 def ingest_bench_rows(ingests: list[dict]) -> list[dict]:
     rows = []
     for n, d in enumerate(ingests):
-        engine = f"{d.get('engine', '').replace(' (.rad)', '')} {d.get('engine_version', '')}".strip()
+        version = d.get("engine_version", "")
+        engine = f"{d.get('engine', '').replace(' (.rad)', '')} {version}".strip()
         for i, t in enumerate(r for r in d.get("throughput", []) if r.get("publish") and r.get("tps1")):
+            own = t.get("engine")
+            if own and own.startswith("MMAScout"):
+                own = f"{own} {version}".strip()
             rows.append({
                 "order": 20 + 20 * n + i, "latest": True,
                 "short": t["label"].replace("Strix Halo ", "Strix ").replace("-35B-A3B MMAScout", ""),
                 "label": t["label"] + (" (provisional)" if t.get("provisional") else ""), "family": t.get("family", ""),
-                "hw": d["hw"], "hwLabel": d.get("hwLabel", d["hw"]), "engine": engine,
+                "hw": d["hw"], "hwLabel": d.get("hwLabel", d["hw"]), "engine": own or engine,
                 "packGib": t.get("pack_gib") or 0.0,
                 "vramMib": (t.get("unified_mib") or t.get("vram_mib")) if t.get("memory_publish", True) else None,
                 "tps1": t["tps1"], "tps4": t.get("tps4"), "tps4Note": "1-slot" if not t.get("tps4") else None,
@@ -171,12 +176,27 @@ def strix_cards(strix: dict) -> list[dict]:
     } for a in strix.get("aa", []) if a.get("publish") and a["suite"].startswith("LiveCodeBench")]
 
 
+def one_run_per_model(runs) -> list[dict]:
+    """Finished, thinking-on runs, one per model: the run given the most thinking, with the other scores listed."""
+    groups: dict[str, list[dict]] = {}
+    for g in runs:
+        if g.get("publish") and g.get("valid") and g.get("thinking") != "off":
+            groups.setdefault(g["model"].split(", ")[0], []).append(g)
+    chosen = []
+    for found in groups.values():
+        best = max(found, key=lambda g: g.get("completion_tokens") or 0)
+        if len(found) > 1:
+            scores = ", ".join(str(g["passed"]) for g in found)
+            best = {**best, "model": f"{best['model']} (most thinking of {len(found)} runs: {scores})"}
+        chosen.append(best)
+    return chosen
+
+
 def gauntlet_with_local(gauntlet: dict, ingests: list[dict], pascal: dict) -> dict:
     """Frontier rows as published, then every finished local run, best first."""
     local = [r for r in gauntlet["results"] if r["provider"].startswith("Local")]
     others = [r for r in gauntlet["results"] if not r["provider"].startswith("Local")]
-    for g in (g for d in ingests for g in d.get("gauntlet", [])):
-        if g.get("publish") and g.get("valid"):
+    for g in one_run_per_model(g for d in ingests for g in d.get("gauntlet", [])):
             local.append({"model": g["model"], "provider": g["provider"], "passed": g["passed"], "total": g["total"],
                           "pct": g.get("pct") or round(100 * g["passed"] / g["total"], 1),
                           "checks": {k: {"pass": v} for k, v in (g.get("checks") or {}).items()}})
@@ -320,7 +340,7 @@ def build_html(data: dict) -> str:
     <a class="pill" href="https://huggingface.co/FlopSterStudios/RadiSalt-MMAScout" target="_blank">Hugging Face Hub</a>
   </div>
   <div class="sub" style="margin-top:6px;">
-    Local consumer hardware (RTX 5060 Ti 16 GB + 64 GB RAM, and AMD Strix Halo 128 GB unified; $0/M tokens) vs. Mainstream Frontier APIs (Anthropic Claude 5.6, OpenAI GPT-6.3 Astra / o3, xAI Grok 4.7).
+    Local consumer hardware (RTX 5060 Ti 16 GB + 64 GB RAM, and AMD Strix Halo 128 GB unified, and GTX 1080 Ti 11 GB; $0/M tokens) vs. Mainstream Frontier APIs (Anthropic Claude 5.6, OpenAI GPT-6.3 Astra / o3, xAI Grok 4.7).
   </div>
 
   <div class="grid4">
