@@ -205,7 +205,7 @@ def from_quick_screens() -> list[dict]:
                 vram_mib=res.get("vram_peak_mib"), ram_added_gib=res.get("ram_added_gib"),
                 drive_read_gib=res.get("run_drive_read_gib"), load_s=res.get("load_s"),
                 status="partial" if run.get("errors") else "complete",
-                note=d.get("note") or None, measured=run["measured"][:10]))
+                note=d.get("note") or None, measured=run["measured"]))  # local date and time
     return out
 
 

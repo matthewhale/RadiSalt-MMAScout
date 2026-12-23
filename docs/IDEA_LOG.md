@@ -56,7 +56,7 @@ Screens running or queued.
 | **Repetition, presence and frequency penalties** (`repetition-penalties`) | smarter | Penalise tokens already used, which may stop reasoning loops. | GTX 1080 Ti, Ornith-9B on llama.cpp; RTX 5060 Ti, Qwen4 queued | One 8-question run each: 4/8 with presence penalty vs 2/8 without on the 1080 Ti. |
 | **Steering vectors for tone and certainty** (`steering-vectors`), branch `feat/linguistic-steering` | smarter | Add difference-of-means vectors (formality, directness, certainty, focus) to middle layers. | RTX 5060 Ti, Qwen4-35B-A3B | At strength 1 on layers 14-34 the formal vector breaks the model: replies turn into stiff legal phrasing and loop until the token limit (0 right of the first 17). Lower strengths are being tried. Earlier runs with vectors from the generator's default method were discarded: each layer had a random sign. Quick screens: 2, listed below. Next: find the largest strength at which replies still end, then screen all four directions both ways. |
 | **Typical, tail-free and top-a sampling** (`tail-trimming-samplers`) | smarter | Alternative rules for trimming the token distribution. | RTX 5060 Ti, Qwen4 (queued) | No recorded measurement. |
-| **Separate temperature for thinking** (`thinking-only-temperature`) | smarter | Use a different temperature (0.3 or 1.0) inside the reasoning block. | RTX 5060 Ti, Qwen4 (queued) | No recorded measurement. Quick screens: 1, listed below. |
+| **Separate temperature for thinking** (`thinking-only-temperature`) | smarter | Use a different temperature (0.3 or 1.0) inside the reasoning block. | RTX 5060 Ti, Qwen4 (queued) | No recorded measurement. Quick screens: 2, listed below. |
 | **XTC sampling** (`xtc-sampling`) | smarter | Sometimes remove the most likely choices to force variety. | RTX 5060 Ti, Qwen4 (queued) | No recorded measurement. |
 
 ## Mixed
@@ -173,5 +173,6 @@ Why is given in the result column.
 | KV cache int8 instead of nvfp4 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 23/32 | +1 / -3 | no difference seen | -5% |
 | KV cache int8 instead of nvfp4 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 27/32 | +3 / -2 | no difference seen | -4% |
 | Separate thinking temperature 0.3 (answer stays 0.7) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 24/32 | +3 / -5 | no difference seen | -3% |
+| Separate thinking temperature 1.0 (answer stays 0.7) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 22/32 | +2 / -6 | leans worse, test more | -26% |
 | Steering vector toward direct (strength +1, layers 14-34) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 0/14 | +0 / -10 | hurts | -32% |
 | Steering vector toward formal (strength +1, layers 14-34) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 0/17 | +0 / -13 | hurts | -21% |

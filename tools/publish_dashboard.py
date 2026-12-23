@@ -262,7 +262,7 @@ def explore_rows(records: list[dict]) -> list[dict]:
         if r.get("tps1"):
             speed = f'{r["tps1"]:g}' + (f' / {r["tps4"]:g}' if r.get("tps4") else "")
         what = r.get("change") or ""
-        if r.get("effort") and r.get("type") != "reasoning effort":
+        if r.get("effort") and r.get("type") != "reasoning effort" and f'effort {r["effort"]}' not in what:
             what = f'{what}, effort {r["effort"]}'.strip(", ")
         if r.get("stage"):
             what = f'{what} [{r["stage"]}]'.strip()
