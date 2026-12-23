@@ -204,6 +204,40 @@
           "pass": false
         }
       }
+    },
+    {
+      "model": "MMAScout-Nvidia \u00b7 Inkling-2-Mini Unbound v3.1 NVFP4 (5060 Ti, 18.4 GiB; middle of attempts 8, 6, 7)",
+      "provider": "Local (MMAScout)",
+      "elapsed_s": 111.7,
+      "passed": 7,
+      "total": 8,
+      "pct": 87.5,
+      "checks": {
+        "q1": {
+          "pass": true
+        },
+        "q2": {
+          "pass": true
+        },
+        "q3": {
+          "pass": true
+        },
+        "q4": {
+          "pass": true
+        },
+        "q5": {
+          "pass": true
+        },
+        "q6": {
+          "pass": true
+        },
+        "q7": {
+          "pass": false
+        },
+        "q8": {
+          "pass": true
+        }
+      }
     }
   ]
 }
