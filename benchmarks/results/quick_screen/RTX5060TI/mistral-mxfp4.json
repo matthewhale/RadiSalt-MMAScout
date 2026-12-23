@@ -8,6 +8,9 @@
  "pack_gib": 55.1,
  "engine": "MMAScout-Nvidia",
  "method": "",
+ "engine_version": "v0.9.0",
+ "origin": null,
+ "idea": "",
  "flags": {
   "BASALT_REFILL_UNBUFFERED": "1"
  },
@@ -205,14 +208,124 @@
     }
    ],
    "measured": "2026-12-23 10:06"
+  },
+  {
+   "temperature": 0.0,
+   "effort": "low",
+   "seed": 42,
+   "n": 9,
+   "right": 7,
+   "by_kind": {
+    "knowledge": "3/5",
+    "math": "2/2",
+    "language": "2/2"
+   },
+   "tokens": 5468,
+   "seconds": 164.9,
+   "tok_s": 33.2,
+   "cut_off": 0,
+   "errors": 0,
+   "thought_on": 9,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 466,
+     "seconds": 20.94,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": true,
+     "tokens": 452,
+     "seconds": 11.35,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 708,
+     "seconds": 19.93,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": true,
+     "tokens": 362,
+     "seconds": 10.76,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-923",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 350,
+     "seconds": 13.2,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-02",
+     "kind": "math",
+     "ok": true,
+     "tokens": 1205,
+     "seconds": 22.21,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-5896",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 279,
+     "seconds": 11.65,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-02",
+     "kind": "language",
+     "ok": true,
+     "tokens": 176,
+     "seconds": 5.88,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12241",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 1470,
+     "seconds": 48.95,
+     "finish": "stop",
+     "thought": true
+    }
+   ],
+   "measured": "2026-12-23 15:59",
+   "against_first_setting": {
+    "questions": 9,
+    "gained": 2,
+    "lost": 1,
+    "p": 1.0,
+    "verdict": "no difference seen",
+    "tok_s_change_pct": -20.6
+   }
   }
  ],
  "resources": {
   "load_s": 24,
   "load_drive_read_gib": 37.34,
-  "vram_before_mib": 361,
-  "vram_peak_mib": 14824,
-  "ram_added_gib": 37.0,
-  "run_drive_read_gib": 614.82
+  "vram_before_mib": 428,
+  "vram_peak_mib": 14819,
+  "ram_added_gib": 35.57,
+  "run_drive_read_gib": 335.11
  }
 }
