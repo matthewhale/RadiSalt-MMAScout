@@ -67,9 +67,10 @@ HF_HUB = [
 ]
 
 BASE_HISTORY = [
+{"ts": "2026-12-23 09:00 EST", "tag": "BENCH", "title": "Choice-Point dropped: no gain on Inkling, Mistral or Qwen4", "detail": "Qwen4 over three seeds: Hard-14 baseline 94.4%, temperature 91.9%, draft gate 89.5%. Now testing whether higher-precision layers at each end of Qwen4 add accuracy."},
     {"ts": "2026-12-23 07:07 local", "tag": "BENCH", "title": "GTX 1080 Ti: llama.cpp 61-66 tok/s on Qwen4-35B and Ornith-9B; MMAScout-Pascal 18 tok/s", "detail": "Hard Gauntlet with thinking on: up to 4/8 (Ornith-1.0-9B). MMAScout-Pascal scored 15/16 on a local 16-task proxy with thinking off. GPU testing on that machine is paused after two display driver timeouts."},
     {"ts": "2026-12-23 06:42 EST", "tag": "BENCH", "title": "Strix Halo: Qwen4-35B-A3B DF2 scores 6/8 on the Hard Gauntlet", "detail": "Radiance HIP at 184 tok/s (1 slot) and 443 tok/s (4 slots), 119 W package power. NemoChonk Nano bookend packs measured for throughput; their gauntlet runs are not finished, so they are unscored."},
-    {"ts": "2026-12-23 06:05 EST", "tag": "BENCH", "title": "Mistral-5-Nano Choice-Point A/B: no accuracy change, draft gate slower", "detail": "Hard-14, SimpleQA-25 and a 100-question MMLU-Pro sample at effort low. Accuracy differences within noise; the draft gate added wasted guesses per step."},
+    {"ts": "2026-12-23 06:05 EST", "tag": "BENCH", "title": "Mistral-5-Nano Choice-Point A/B: no accuracy change", "detail": "Hard-14, SimpleQA-25 and a 100-question MMLU-Pro sample at effort low. Accuracy differences within noise; speeds varied too much between runs to compare."},
     {"ts": "2026-12-23 04:37 EST", "tag": "BENCH", "title": "Inkling-2-Mini effort sweep: low 77%, medium 81%, high 82%, max 82%", "detail": "Same 100 MMLU-Pro questions. Medium takes most of the gain at about 1,700 tokens per question; high and max use about 3,200 and 4,100."},
     {"ts": "2026-12-23 02:30 EST", "tag": "BENCH", "title": "Inkling-2-Mini Choice-Point A/B: none of six settings beat baseline", "detail": "300 MMLU-Pro questions per setting, thinking on. Baseline 82.7%; temperature, draft-gate, no-wait, glue and pivot/modal settings scored 80.7% to 82.7%."},
     {"ts": "2026-12-22 15:25 EST", "tag": "GAUNTLET", "title": "Head-to-Head Hard Gauntlet (8 Problems) vs Frontier", "detail": "Ran Claude Opus 5.6 (8/8), Claude Sonnet 5.6 (8/8), GPT-6.3 Astra (7/8), Grok 4.7 (7/8), and Local MMAScout Mistral-5-Nano IQ2_XS+2L with identical deterministic Python grading."},
@@ -256,7 +257,9 @@ def ab_section(ab: dict) -> str:
         return ""
     note = '<div class="sub" style="margin:8px 0 14px;">'
     return "".join([
-        '<div class="section"><h2 style="margin-bottom:8px;">MMAScout-Nvidia: Choice-Point &amp; Reasoning-Effort A/B</h2>',
+        '<div class="section"><h2 style="margin-bottom:8px;">MMAScout-Nvidia: Choice-Point (dropped) &amp; Reasoning-Effort A/B</h2>',
+        note, "<b>Choice-Point is dropped.</b> It showed no gain beyond noise on Inkling, Mistral or Qwen4, and "
+        "stays off by default.</div>",
         note, html.escape(ab["measured"]), ". MMLU-Pro figures use a fixed sample of short questions, so they are "
         "not comparable with full-set leaderboard scores.</div>",
         note, "<b>", html.escape(ab["inkling_model"]), "</b>: Choice-Point settings, 300 MMLU-Pro questions, effort "
@@ -269,10 +272,14 @@ def ab_section(ab: dict) -> str:
                  [[r["effort"], r["score"], r["vs_low"], f'{r["tokens_per_question"]:,}']
                   for r in ab["inkling_effort"]]),
         note, "<b>", html.escape(ab["mistral_model"]), "</b>: effort low. Accuracy differences are within noise. The "
-        "draft gate tried more guessed tokens per step and ran slower; speed comes from single runs and the machine's "
-        "load varied, so treat the size of the gap as approximate.</div>",
+        "draft gate was slower on Hard-14 but faster on MMLU-Pro, so these single-run speeds show no reliable "
+        "difference.</div>",
         ab_table(["Setting", "Hard-14", "SimpleQA-25 correct", "MMLU-Pro (100)", "Decode tok/s (Hard-14 run)"],
                  [[r["setting"], r["hard14"], r["simpleqa"], r["mmlu"], r["tps_hard14_run"]] for r in ab["mistral"]]),
+        note, "<b>", html.escape(ab["qwen4_model"]), "</b>: three seeds. Hard-14 and SimpleQA-25 at effort low, "
+        "HLE-Diamond-5 at effort high with 16K answer tokens.</div>",
+        ab_table(["Setting", "Hard-14 mean", "Hard-14 by seed %", "SimpleQA correct", "HLE correct"],
+                 [[r["setting"], r["hard14"], r["hard14_seeds"], r["simpleqa"], r["hle"]] for r in ab["qwen4"]]),
         "</div>",
     ])
 
