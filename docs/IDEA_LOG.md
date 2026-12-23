@@ -191,6 +191,7 @@ Why is given in the result column.
 | Lookup drafting off (drafter only) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 22/32 | +2 / -6 | leans worse, test more | -37% |
 | Lookup drafting off (speed recheck) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 24/32 | +0 / -5 | leans worse, test more | +51% |
 | MTP drafter only (no DFlash 2 block) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/32 | +1 / -4 | leans worse, test more | -34% |
+| MTP drafter only (speed recheck) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/30 | +2 / -6 | leans worse, test more | -21% |
 | Presence penalty 0.5 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 27/32 | +3 / -2 | no difference seen | -9% |
 | Quadratic smoothing 0.25 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 28/32 | +4 / -2 | no difference seen | -11% |
 | Relaxed drafting 0.5 (accepts near-miss draft tokens) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 24/32 | +3 / -5 | no difference seen | -37% |
