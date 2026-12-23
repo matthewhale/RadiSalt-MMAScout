@@ -151,6 +151,8 @@ reads while loading.
 | Linguistic steering vectors | MMAScout engine config, per model: `"control-vector-scaled": "NAME.gguf:1"`, `"control-vector-layer-range": [14, 34]` | Works on models served by the `qwen4exp` code (Qwen4-35B-A3B). Run `:1` and `:-1` |
 | Sampling methods | `quick_screen.py --extra '{...}'`, one per run: `min_p`, `top_k`, `typical`, `tfs`, `top_a`, `xtc_probability` + `xtc_threshold`, `dynatemp_min` + `dynatemp_max`, `smoothing_factor`, `repetition_penalty`, `presence_penalty`, `frequency_penalty` | If the engine refuses `typical`, `tfs` or a similar filter, add `"top_k": 20` and say so in `--method` |
 | Thinking controls | `--extra '{"thinking_temperature": 0.3}'` or `'{"reasoning_budget": 1024}'` | Separate temperature for the thinking block; cap on thinking tokens |
+| Direction removed (ablation) | Engine config: the steering keys plus `"cvec-mode": "project"` | One run per vector |
+| Lossy routing and drafting | Engine config: `"route-prior": 1.5`, `"route-tail-skip": 7`, `"relaxed-drafting": 0.5` | Faster and, by the engine's own warning, less accurate; measure both |
 
 - Vectors come from llama.cpp's `tools/cvector-generator` (used only to make the file; the runs are on our engine),
   fed the sentence pairs of the four axes (formal/casual, direct/indirect, assertive/hedged, main point first/context
@@ -159,6 +161,16 @@ reads while loading.
 - Repeat the baseline once on the same engine, so you know how much the score moves by itself.
 - Methods that cannot change answers, such as which KV pages are evicted or which drafts are checked, are speed tests,
   not intelligence screens.
+
+Not testable as an answer-quality screen, and why:
+
+| Method | Why |
+|---|---|
+| Cohesion KV pinning (`feat/cohesion-kv-pinning`) | Chooses which cached pages to keep; not wired into serving and cannot change an answer |
+| Linguistic steering bank `.bsteer` (`feat/linguistic-steering`) | Library not wired into serving; its directions are tested through the engine's own control-vector option, without the bank's size cap |
+| Shared-KV radix cache and swarm hot-swap | Standalone speed benchmarks; answers do not depend on them |
+| Exact speculative decoding (MTP, DSpark) | Same answer distribution by design; a speed test |
+| Choice-Point | Tested on three models with no gain beyond noise; dropped |
 
 Result files go in `benchmarks/results/quick_screen/<MACHINE>/`; commit them with your testing file. Replies stay in
 your temp folder and are not published.
