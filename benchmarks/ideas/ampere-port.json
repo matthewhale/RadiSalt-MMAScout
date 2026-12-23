@@ -6,5 +6,6 @@
  "state": "built, not measured",
  "where": "",
  "outcome": "No recorded measurement of this package; third-party llama.cpp speeds are not results for it.",
- "evidence": "README.md"
+ "evidence": "README.md",
+ "next": "Not screened: needs an RTX 30-series card; none is in any test machine."
 }

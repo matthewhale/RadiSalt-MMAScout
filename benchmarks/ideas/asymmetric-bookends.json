@@ -6,5 +6,6 @@
  "state": "built, not measured",
  "where": "Strix Halo, NemoChonk Nano IQ1_S",
  "outcome": "Speed only: 10.7 / 31.68 tok/s vs 11.45 / 31.15 for two layers per end; the quality run hit its token cap and is unscored.",
- "evidence": "benchmarks/results/STRIX_HALO_TESTING_DATA.md"
+ "evidence": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
+ "next": "Not screened: needs a Strix Halo quality run that finishes under its token limit."
 }

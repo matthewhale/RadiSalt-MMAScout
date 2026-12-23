@@ -6,5 +6,6 @@
  "state": "built, not measured",
  "where": "",
  "outcome": "Shipped as part of the model; no before/after measurement was recorded here.",
- "evidence": "engines/hip/docs/QSA.md"
+ "evidence": "engines/hip/docs/QSA.md",
+ "next": "Not screened: part of the model's own design with no off switch, so there is nothing to compare against."
 }

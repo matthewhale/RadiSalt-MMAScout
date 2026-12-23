@@ -6,5 +6,6 @@
  "state": "built, not measured",
  "where": "",
  "outcome": "No recorded measurement.",
- "evidence": "local files on the test machine, not published"
+ "evidence": "local files on the test machine, not published",
+ "next": "Not screened: the screen never sends the same request twice; test with a replayed request log."
 }

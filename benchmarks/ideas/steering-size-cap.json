@@ -7,5 +7,6 @@
  "where": "",
  "outcome": "The cap is in the steering library on its branch; the serving path does not apply it.",
  "evidence": "",
- "branch": "feat/linguistic-steering"
+ "branch": "feat/linguistic-steering",
+ "next": "Not screened: serving does not apply the cap yet; add it to the engine's steering step, then screen it against plain strength."
 }
