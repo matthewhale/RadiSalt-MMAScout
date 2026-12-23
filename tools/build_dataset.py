@@ -170,8 +170,12 @@ def from_quick_screens() -> list[dict]:
     for path in sorted((RESULTS / "quick_screen").glob("*/*.json")):
         d = json.loads(path.read_text(encoding="utf-8"))
         res = d.get("resources", {})
+        reference, tries = pick_settings.reference_index(d["runs"]), {}
         for index, run in enumerate(d["runs"]):
             ident = f"{run['effort']}-t{run['temperature']:g}"
+            tries[ident] = tries.get(ident, 0) + 1
+            if tries[ident] > 1:
+                ident = f"{ident}-run{tries[ident]}"
             first = d["runs"][0]
             base = None
             if d.get("baseline"):
@@ -184,7 +188,7 @@ def from_quick_screens() -> list[dict]:
             setting = f"effort {run['effort']}, temperature {run['temperature']:g}"
             out.append(record(
                 "screen", path, ident, suite=f"Quick screen v1 ({run['n']})", type="quick screen",
-                label=d["label"], reference=index == 0 and not d.get("method"), model=f"{d['model']} {d.get('pack', '')}".strip(), pack=d.get("pack"),
+                label=d["label"], reference=index == reference and not d.get("method"), model=f"{d['model']} {d.get('pack', '')}".strip(), pack=d.get("pack"),
                 pack_gib=d.get("pack_gib"), engine=d.get("engine"), machine=d.get("hw") or d.get("machine"),
                 change=f"{d['method']}, {setting}" if d.get("method") else setting, baseline_id=base,
                 effort=run["effort"], temperature=run["temperature"], seeds=[run["seed"]],

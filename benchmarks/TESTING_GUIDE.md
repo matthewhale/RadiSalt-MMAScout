@@ -125,6 +125,9 @@ reads while loading.
 - **Pass:** the reference setting runs at 40 tok/s or more and scores within 12 points of the best model screened.
   Otherwise the setup is marked failed, and the page hides its runs by default. Setups never screened stay visible. The
   mark applies to the machine that ran the screen, since speed depends on hardware.
+- **Check before failing a slow run:** if the time limit cut the run short and the score is below the line, run the
+  reference setting again on all 32 (`--append --settings low:0.7 --time-limit 900`). The fullest run at that setting
+  decides.
 - **Settings to keep:** `pick_settings.py` names the best one or two. Sweep settings use 16 questions, so confirm a
   narrow winner on all 48 with another `--seed`.
 - **Testing a change:** run the change with `--method "<what changed>" --baseline <baseline result file>`, one setting,
@@ -132,6 +135,23 @@ reads while loading.
   `leans` means test it on MMLU-Pro. Check thinking stayed on and replies were not cut off before blaming the method.
 - **Unclear result:** rerun the change and the baseline over several temperatures with `--n 16` to see whether it
   behaves differently anywhere, and record every try.
+
+### Methods that can be screened now
+
+| Method | How to switch it on | Notes |
+|---|---|---|
+| KV cache format | MMAScout engine config, `"kv": "int8"`, `"fp16"`, `"fp8"` or `"nvfp4"` (which ones depends on the model) | Also record context size if VRAM changes what fits |
+| Linguistic steering vectors | `llama-server --control-vector-scaled NAME.gguf:1 --control-vector-layer-range 14 34` | Applied by the Qwen4 (`qwen4exp`) and Muse-Glimmer code; `inkling2` and `nemochonk` load the file and ignore it |
+
+- llama.cpp splits `--control-vector-scaled` at `:`, so on Windows start the server from the vector's folder and pass
+  the bare file name.
+- Vectors come from llama.cpp's `tools/cvector-generator`, fed the sentence pairs of the four axes (formal/casual,
+  direct/indirect, assertive/hedged, main point first/context first), each wrapped in the model's chat template. For
+  Qwen4 the generator needs a change: the residual is `l_last` with several streams per layer, not `l_out`, so average
+  the streams.
+- Run both signs (`:1` and `:-1`) against one baseline on the same engine and GGUF.
+- Methods that cannot change answers, such as which KV pages are evicted or which drafts are checked, are speed tests,
+  not intelligence screens.
 
 Result files go in `benchmarks/results/quick_screen/<MACHINE>/`; commit them with your testing file. Replies stay in
 your temp folder and are not published.

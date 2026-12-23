@@ -12,22 +12,30 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent / "results" / "quick_screen"
 
 
+def reference_index(runs):
+    """The run that decides pass or fail: the first run's setting, on its fullest attempt."""
+    first = (runs[0]["effort"], runs[0]["temperature"])
+    same = [i for i, r in enumerate(runs) if (r["effort"], r["temperature"]) == first and not r["errors"]]
+    return max(same, key=lambda i: runs[i]["n"], default=0)
+
+
 def rows(machine=None):
     for f in sorted(ROOT.glob(f"{machine or '*'}/*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
         if d.get("method"):
             continue
+        reference = reference_index(d["runs"])
         for index, r in enumerate(d["runs"]):
             if r["n"] >= 12 and not r["errors"]:
                 yield {"machine": d["machine"], "label": d["label"], "model": d["model"], "pack": d["pack"],
                        "effort": r["effort"], "temp": r["temperature"], "pct": 100 * r["right"] / r["n"],
-                       "n": r["n"], "tok_s": r["tok_s"] or 0, "reference": index == 0}
+                       "n": r["n"], "tok_s": r["tok_s"] or 0, "reference": index == reference}
 
 
 def judge(found, min_tps=40, within=12):
     """{(machine, label): (passed, reason, the one or two settings to carry on with, its best setting)}
 
-    Pass or fail is decided on the reference setting (the first run), the same for every model."""
+    Pass or fail is decided on the reference setting (the first run's), the same for every model."""
     if not found:
         return {}
     fast_all = [r["pct"] for r in found if r["reference"] and r["tok_s"] >= min_tps]
