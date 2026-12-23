@@ -154,6 +154,7 @@ reads while loading.
 | Direction removed (ablation) | Engine config: the steering keys plus `"cvec-mode": "project"` | One run per vector |
 | Lossy routing and drafting | Engine config: `"route-prior": 1.5`, `"route-tail-skip": 7`, `"relaxed-drafting": 0.5` | Faster and, by the engine's own warning, less accurate; measure both |
 
+- Make vectors with `--method mean`. The default (PCA) gives each layer a random sign, so `:1` and `:-1` mean nothing.
 - Vectors come from llama.cpp's `tools/cvector-generator` (used only to make the file; the runs are on our engine),
   fed the sentence pairs of the four axes (formal/casual, direct/indirect, assertive/hedged, main point first/context
   first), each wrapped in the model's chat template. For Qwen4 the generator needs a change: the residual is `l_last`
