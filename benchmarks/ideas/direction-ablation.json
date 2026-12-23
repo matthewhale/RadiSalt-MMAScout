@@ -3,9 +3,10 @@
  "goal": "smarter",
  "kind": "reasoning",
  "what": "Project a direction out of the hidden state instead of adding it.",
- "state": "testing",
- "where": "RTX 5060 Ti, Qwen4 (queued)",
- "outcome": "No recorded measurement.",
+ "state": "mixed",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, low effort; baseline 26/32)",
+ "outcome": "Projecting each direction out (layers 14-34): formal 26/32 (+3/-3), direct 23/32 (+0/-3), certainty 24/32 (+2/-4), focus 25/32 (+2/-3). No gain.",
  "evidence": "local files on the test machine, not published",
- "match": "^Direction removed"
+ "match": "^Direction removed",
+ "next": "not worth longer tests as it stands; if retried, try single layers to find one that carries the trait."
 }

@@ -3,10 +3,11 @@
  "goal": "faster",
  "kind": "engine",
  "what": "Favour experts already in VRAM or drop low-weight ones that would need copying.",
- "state": "testing",
- "where": "Published upstream: Flash-Next (RTX 5090 + 5060 Ti) and EXL3 (RTX 5080); local screen queued",
- "outcome": "EXL3 conv/struct/prose: 108/172/109 tok/s off, 118/191/118 tail-skip, 136/392/138 route-prior. Flash-Next NVFP4: 281.6 to 289 tok/s with KLD 0.061 to 0.224; on IQ3_S it got slower (341 to 314).",
+ "state": "mixed",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, low effort; baseline 26/32); published upstream: Flash-Next (RTX 5090 + 5060 Ti) and EXL3 (RTX 5080)",
+ "outcome": "Local: route prior 1.5 23/32 (+1/-4), tail skip 7 23/32 (+1/-4). Published upstream: EXL3 conv/struct/prose 108/172/109 tok/s off, 118/191/118 tail-skip, 136/392/138 route-prior; Flash-Next NVFP4 281.6 to 289 tok/s with KLD 0.061 to 0.224; on IQ3_S it got slower (341 to 314).",
  "evidence": "engines/cuda/docs/precision/exl3.md; engines/cuda/docs/precision/qwen38-flash-next.md",
  "match": "^Route (prior|tail)",
- "checked": false
+ "checked": false,
+ "next": "local speed is being rechecked; try it only where experts stream from RAM or disk, with a smaller strength."
 }

@@ -3,8 +3,9 @@
  "goal": "faster",
  "kind": "engine",
  "what": "Set the MTP draft depth per model instead of leaving it on auto.",
- "state": "works",
- "where": "Published upstream: one Radeon R9700, Qwen4-35B-A3B IQ4R-V4",
- "outcome": "Depth 0/2/3/4/5 gave 138/215/204/192/173 tok/s; depth 2 was best.",
- "evidence": "engines/hip/docs/QWEN4-35B.md"
+ "state": "mixed",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, low effort; baseline 26/32); published upstream: one Radeon R9700, IQ4R-V4",
+ "outcome": "Local: windows capped at 3: 23/32, 238 tok/s; at 5: 27/32, 262 tok/s; default (8): 26/32, 278 tok/s. No gain. Published upstream on the R9700, depth 2 was best (138/215/204/192/173 tok/s for 0/2/3/4/5).",
+ "evidence": "engines/hip/docs/QWEN4-35B.md",
+ "next": "keep the default on this card; the best depth depends on the hardware."
 }
