@@ -47,13 +47,14 @@ anything else that affects speed).
 
 ### `gauntlet`: the 8-question Hard Gauntlet
 
-`model`, `provider`, `passed` (middle score of the attempts), `total` (8), `attempts` (every score), `checks`
+`model`, `provider`, `stage`, `passed` (middle score of the attempts), `total` (8), `attempts` (every score), `checks`
 (`q1`..`q8` for the middle attempt), `valid`, `completion_tokens`, `effort`, `temperature`, `max_tokens`.
 
 ### `tests`: one entry per individual test
 
 | Field | Meaning |
 | --- | --- |
+| `stage` | `screen`, `settings` or `full` (see Order of testing) |
 | `type` | `precision`, `engine method`, `reasoning effort`, `quality`, `speed`, `memory` or `agent` |
 | `suite` | Exact test name, for example `MMLU-Pro fixed 100` |
 | `model`, `pack`, `pack_gib` | Model name, pack file name (no folder), size |
@@ -68,6 +69,20 @@ anything else that affects speed).
 
 Do not type in differences from the baseline. The page works them out from `baseline_id` and `per_item`: a change is
 called **Better** or **Worse** only when the questions gained and lost are unlikely to be chance (sign test, 5%).
+
+## Order of testing
+
+Breadth first: more models and features tell us more than more decimals on one.
+
+1. **Screen everything new** (new model, pack, engine or engine feature) before filling any gap: speed and one Hard
+   Gauntlet attempt, or for an engine feature a short run against its baseline. Mark it `"stage": "screen"`.
+2. **A bad screen is not a verdict yet.** At 3 or fewer of 8, or replies that are empty, cut off or looping, first check
+   the settings: effort level, temperature, answer-token limit, chat template, thinking actually on. Try the likely fix
+   once and record each try as `"stage": "settings"`, with what was changed.
+3. **Full tests only for what survives** (`"stage": "full"`): three gauntlet attempts, MMLU-Pro, comparisons.
+4. **Gaps and repeats last.** Do not repeat tests on a model that was ruled out after its settings were checked.
+
+A screen is one small sample. Use it to decide what to test next, not to rank models.
 
 ## Standard tests
 
@@ -102,7 +117,8 @@ there is time. Both go in `tests`, the change pointing at the baseline through `
 
 ```text
 Pull the latest main of github.com/matthewhale/RadiSalt-MMAScout and read benchmarks/TESTING_GUIDE.md.
-Run the standard tests on this machine for the models you have, following the guide exactly.
+Follow the guide's order of testing: screen every new model, pack, engine or feature on this machine first,
+check settings before writing off a bad one, then run the standard tests on the survivors, and fill gaps last.
 Put every result in benchmarks/results/<MACHINE>_TESTING_DATA.md using benchmarks/TEST_TEMPLATE.md.
 If your file is already there, keep its results and add the new fields and tests.
 Only measured numbers. Use null for anything not measured. Keep failed runs, marked as failed.
