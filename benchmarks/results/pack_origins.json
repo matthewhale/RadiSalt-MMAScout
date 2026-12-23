@@ -1,0 +1,55 @@
+{
+ "note": "Whether a result used our own build of a model or a stock one. First match wins, against the pack or model name (engine prefixes removed). Anything not listed shows as 'build not recorded'.",
+ "rules": [
+  {
+   "match": "Strix.*MMAScout DF2|mmascout-df2",
+   "origin": "MMAScout build",
+   "evidence": "pack name"
+  },
+  {
+   "match": "(1F3B|2L) BF16|-BF16-MMAScout",
+   "origin": "MMAScout build (our edge layers)",
+   "evidence": "BF16 bookend layers added by us"
+  },
+  {
+   "match": "NVFP4cal|NVFP4-MX8-MMAScout|NVFP4-MMAScout|Qwen4-35B-A3B NVFP4",
+   "origin": "MMAScout build (requantized from BF16)",
+   "evidence": "pack metadata: repacked from BF16 weights"
+  },
+  {
+   "match": "IQ1_S-MX8|IQ1_S \\+ bookends",
+   "origin": "MMAScout build (Unsloth quant with our MXFP8 edge layers)",
+   "evidence": "pack metadata: edge layers rounded from BF16"
+  },
+  {
+   "match": "IQ2_X?XS(-| ?\\+ ?)2L|MXFP4-MMAScout|MXFP4-2L-MMAScout",
+   "origin": "MMAScout build (our edge layers)",
+   "evidence": "pack name"
+  },
+  {
+   "match": "^MMAScout - |\\+ ?\\dL MXFP8|(IQ4(_XS)?|Q8) bookends",
+   "origin": "MMAScout build (our edge layers)",
+   "evidence": "row name says which layers we replaced"
+  },
+  {
+   "match": "UD-IQ\\w+\\.basalt|^Qwen4-35B-A3B (UD-)?IQ3_XXS|^Qwen4-35B-A3B IQ1_S \\(no|QFN-UD-IQ1_S\\.basalt",
+   "origin": "stock Unsloth quant in our pack format",
+   "evidence": "pack name, and publisher in pack metadata where present"
+  },
+  {
+   "match": "\\.gguf$",
+   "origin": "stock quant (publisher's file)",
+   "evidence": "GGUF file as downloaded"
+  },
+  {
+   "match": "^Original - |Plain UD-IQ|Unmodified UD-IQ|UD-IQ1_S, \\d+K",
+   "origin": "stock Unsloth quant",
+   "evidence": "row name"
+  },
+  {
+   "match": "Ornith-1\\.0-9B Q8_0|Qwen2\\.5-Coder-7B \\(OBLITERATED\\) Q4_K_M",
+   "origin": "stock quant (publisher's file)",
+   "evidence": "published GGUF file"
+  }
+ ]
+}

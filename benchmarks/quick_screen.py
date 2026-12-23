@@ -192,6 +192,10 @@ def main():
     p.add_argument("--pack", default="", help="quantization or pack file name (no folders)")
     p.add_argument("--engine", required=True)
     p.add_argument("--pack-gib", type=float, help="size of the pack on disk")
+    p.add_argument("--engine-version", help="engine version and, for our own engines, build or commit; read from "
+                                            "the --launch program when left out")
+    p.add_argument("--origin", choices=["mmascout", "stock-converted", "stock"],
+                   help="our own build of the model, a stock quant in our pack format, or a stock file")
     p.add_argument("--method", default="", help="the change being tested; empty for a baseline")
     p.add_argument("--hw", default="")
     p.add_argument("--note", default="")
@@ -218,6 +222,18 @@ def main():
     out = Path(args.out) if args.out else ROOT / "results" / "quick_screen" / args.machine / f"{args.label}.json"
     items = json.loads(PROBE.read_text(encoding="utf-8"))["items"][:args.n]
     flags = dict(e.split("=", 1) for e in args.env)
+    if not args.engine_version and args.launch:
+        program = re.match(r'\s*("[^"]+"|\S+)', args.launch)[1].strip('"')
+        try:
+            asked = subprocess.run([program, "--version"], capture_output=True, text=True, timeout=60)
+            args.engine_version = next((x.strip() for x in (asked.stdout + asked.stderr).splitlines()
+                                        if re.search(r"\d+\.\d+|build \d+", x)), None)
+        except Exception:
+            pass
+    if not args.engine_version:
+        p.error("say which engine version served this run: --engine-version")
+    origin = {"mmascout": "MMAScout build", "stock-converted": "stock quant in our pack format",
+              "stock": "stock quant (publisher's file)"}.get(args.origin)
     base = json.loads(Path(args.baseline).read_text(encoding="utf-8"))["runs"][0] if args.baseline else None
 
     meter = Meter()
@@ -225,6 +241,7 @@ def main():
     proc = None
     result = {"test": "quick_probe_v1", "label": args.label, "machine": args.machine, "hw": args.hw,
               "model": args.model, "pack": args.pack, "pack_gib": args.pack_gib, "engine": args.engine, "method": args.method,
+              "engine_version": args.engine_version, "origin": origin,
               "flags": flags, "note": args.note, "baseline": Path(args.baseline).stem if args.baseline else None,
               "runs": []}
     if args.append and out.exists():

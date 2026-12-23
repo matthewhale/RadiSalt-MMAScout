@@ -25,7 +25,8 @@ COLUMNS = ["record_id", "family", "kind", "measured", "first_published", "update
            "passed", "n", "score_pct", "attempts", "tokens", "seconds", "tok_s", "tps1", "tps4", "prefill_tps",
            "load_s", "vram_mib", "ram_mib", "watts", "status", "note", "baseline_score_pct", "diff_pts", "gained", "lost",
            "result", "screen", "screen_score", "ram_added_gib", "drive_read_gib", "benchmark",
-           "publisher", "source_type", "published", "url"]
+           "publisher", "source_type", "published", "url", "engine_version",
+           "engine_build", "origin"]
 FRONTIER_NOTE = ("One attempt, no tools, collected through coding-agent subagents; which model served each run was not "
                  "independently confirmed.")
 
@@ -194,6 +195,7 @@ def from_quick_screens() -> list[dict]:
             out.append(record(
                 "screen", path, ident, suite=f"Quick screen v1 ({run['n']})", type="quick screen",
                 label=d["label"], reference=index == reference and not d.get("method"), model=f"{d['model']} {d.get('pack', '')}".strip(), pack=d.get("pack"),
+                engine_version=d.get("engine_version"), origin=d.get("origin"),
                 pack_gib=d.get("pack_gib"), engine=d.get("engine"), machine=d.get("hw") or d.get("machine"),
                 change=f"{d['method']}, {setting}" if d.get("method") else setting, baseline_id=base,
                 effort=run["effort"], temperature=run["temperature"], seeds=[run["seed"]],
@@ -224,6 +226,39 @@ def from_published() -> list[dict]:
             publisher=r["publisher"], source_type=r["source_type"], published=r.get("published"), url=r["url"],
             note=f"Published figure, not measured here. Read on {data['collected']}."))
     return out
+
+
+def origin_of(name: str) -> str:
+    """Our build, a stock model, or not recorded: from the listed evidence only."""
+    path = RESULTS / "pack_origins.json"
+    rules = json.loads(path.read_text(encoding="utf-8"))["rules"] if path.exists() else []
+    name = re.sub(r"^.*?(MMAScout-Nvidia(-Pascal)?|MMAScout) · ", "", str(name or ""))
+    return next((r["origin"] for r in rules if re.search(r["match"], name, re.I)), "build not recorded")
+
+
+def engine_label(engine, version=None, build=None) -> str:
+    """The engine as it should read on the page: name, version, and our own build where one was recorded."""
+    text = str(engine or "").strip() or "engine not recorded"
+    if version and str(version) not in text:
+        text = f"{text} {version}"
+    if build:
+        text = f"{text}, {build}"
+    elif "Radiance" in text and "MMAScout" not in text:
+        text = f"{text}, MMAScout-Strix build not recorded"
+    elif "MMAScout-Nvidia" in text and not version and not re.search(r"v\d|\d\.\d", text):
+        text = f"{text}, version not recorded"
+    return text
+
+
+def describe(records: list[dict]) -> None:
+    for r in records:
+        if r["kind"] == "published" or (r.get("provider") and not str(r["provider"]).startswith("Local")):
+            continue
+        version = r.get("engine_version")
+        if not version and r["kind"] == "screen" and r.get("engine") == "MMAScout-Nvidia" and str(r.get("measured", "")).startswith("2026-12-23") and "5060" in str(r.get("machine")):
+            version = r["engine_version"] = "v0.9.0"   # the one binary every screen on this machine used that day
+        r["engine"] = engine_label(r.get("engine"), version, r.get("engine_build"))
+        r["origin"] = r.get("origin") or origin_of(r.get("pack") or r.get("model"))
 
 
 def screen_status(records: list[dict]) -> None:
@@ -333,6 +368,7 @@ def build() -> list[dict]:
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     current = (from_testing_files() + from_gauntlet_files() + from_saved_files() + from_quick_screens()
                + from_published())
+    describe(current)
     records = merge(current, before.get("records", []), now)
     for r in records:
         r["family"] = family(r)

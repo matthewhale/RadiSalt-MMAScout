@@ -15,6 +15,9 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_dataset import engine_label, origin_of  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_dataset  # noqa: E402
@@ -201,18 +204,25 @@ def gauntlet_with_local(gauntlet: dict, ingests: list[dict], pascal: dict) -> di
     """Frontier rows as published, then the best local setup of each model on each machine."""
     local = [r for r in gauntlet["results"] if r["provider"].startswith("Local")]
     others = [r for r in gauntlet["results"] if not r["provider"].startswith("Local")]
-    for g in one_run_per_model(renamed(g) for d in ingests for g in d.get("gauntlet", [])):
+    def stamped(d, g):   # every local row says which engine and whose build
+        engine = g.get("engine") or f"{d.get('engine', '')} {d.get('engine_version', '')}".strip()
+        return {**g, "engine": engine, "engine_build": g.get("engine_build") or d.get("engine_build")}
+
+    for g in one_run_per_model(renamed(stamped(d, g)) for d in ingests for g in d.get("gauntlet", [])):
             local.append({"model": g["model"], "provider": g["provider"], "passed": g["passed"], "total": g["total"],
                           "pct": g.get("pct") or round(100 * g["passed"] / g["total"], 1),
+                          "engine": g.get("engine"), "engine_build": g.get("engine_build"),
                           "checks": {k: {"pass": v} for k, v in (g.get("checks") or {}).items()}})
     path = RESULTS_DIR / "local_gauntlet_5060ti.json"
     if path.exists():
         local += json.loads(path.read_text(encoding="utf-8"))["results"]
     scored = [a for a in pascal.get("gauntlet", []) if a.get("passed") is not None]
     if scored:
-        local.append({"model": f"MMAScout-Nvidia-Pascal · {pascal['model']} (GTX 1080 Ti 11 GB)", "provider": "Local (Pascal)",
+        local.append({"model": f"MMAScout-Nvidia-Pascal · {pascal['model']} (GTX 1080 Ti 11 GB)", "provider": "Local (Pascal)", "engine": pascal.get("engine"),
                       "passed": scored[0]["passed"], "total": 8, "pct": scored[0]["pct"], "checks": scored[0]["checks"]})
-    return {**gauntlet, "results": others + best_setup_per_model(local)}
+    best = [dict(r, detail=f"{engine_label(r.get('engine'), None, r.get('engine_build'))} · {origin_of(r['model'])}")
+            for r in best_setup_per_model(local)]
+    return {**gauntlet, "results": others + best}
 
 
 def load_pascal() -> dict:
@@ -262,7 +272,7 @@ def explore_rows(records: list[dict]) -> list[dict]:
         if kind == "published":
             what = f'published by {r["publisher"]} ({r["source_type"]})' + (f', {r["settings"]}' if r.get("settings") else "")
         rows.append({"b": found[0] if found else "", "u": r.get("url", ""), "f": r["family"], "k": kind, "s": r.get("suite") or ("Speed (tok/s, 1 / 4 requests)" if r["kind"] == "speed" else ""),
-                     "m": r.get("model", ""), "w": what, "e": r.get("engine") or r.get("provider", ""),
+                     "m": r.get("model", ""), "w": what, "e": " · ".join(x for x in (r.get("engine") or r.get("provider", ""), r.get("origin")) if x),
                      "h": r.get("machine", ""), "sc": score, "p": r.get("score_pct"), "v": versus, "t": speed,
                      "d": r.get("measured") or r.get("published") or "", "src": r["source_file"],
                      "g": (f'{r["screen_score"]} - {r["screen"]}' if r.get("screen_score") is not None else r.get("screen", "")),
@@ -553,7 +563,7 @@ function renderFrontier() {{
         const look = c ? `q-badge ${{c.pass ? 'q-pass' : 'q-fail'}}"` : 'q-badge" style="opacity:.4"';
         qs += `<span class="${{look}} title="${{esc(c ? c.detail || '' : 'not recorded')}}">Q${{i}}</span>`;
       }}
-      html += `<tr class="${{cls}}"><td>${{esc(r.model)}}</td><td>${{esc(r.provider)}}</td><td class="num"><b>${{r.passed}}/${{r.total}}</b></td><td class="num">${{r.pct.toFixed(1)}}%</td><td>${{qs}}</td></tr>`;
+      html += `<tr class="${{cls}}"><td>${{esc(r.model)}}</td><td>${{esc(r.provider)}}${{r.detail ? `<div class="sub">${{esc(r.detail)}}</div>` : ""}}</td><td class="num"><b>${{r.passed}}/${{r.total}}</b></td><td class="num">${{r.pct.toFixed(1)}}%</td><td>${{qs}}</td></tr>`;
     }}
     html += `</tbody></table></div>`;
     el.innerHTML = html;

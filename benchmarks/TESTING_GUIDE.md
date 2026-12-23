@@ -30,6 +30,10 @@ paying to run long tests on them. Run them ourselves only on our own short tests
    `note`.
 5. **Nothing private.** This repository is public: no model replies, local paths, user names, IP addresses or tokens.
 
+6. **Say what ran.** Every result names the engine, its version, for our own engines the exact build or commit that was
+   serving, and whether the model is our own build or a stock one. Read these off the running server, not from memory.
+   If it was not recorded, leave it `null`; the page says "not recorded".
+
 ## Where results go
 
 One file per machine: `benchmarks/results/<MACHINE>_TESTING_DATA.md`. It may contain any notes you like, plus **one**
@@ -52,6 +56,9 @@ Before pushing, run `python tools/check_results.py` and fix every error it repor
 | `publish` | `true` only if it follows the rules above |
 | `measured` | Date of the run, `YYYY-MM-DD` |
 | `engine` | Only if it differs from the top of the block |
+| `engine_version` | Upstream version, for example `2.10.1` (top of the block or per record) |
+| `engine_build` | Our version and commit that served this run, for example `MMAScout-Strix-Halo v0.10.0 (abc1234)` |
+| `origin` | `MMAScout build`, `stock quant in our pack format`, or `stock quant (publisher's file)`; say what we changed |
 | `thinking` | `on` or `off` |
 | `source` | Name of the result file the numbers came from |
 
@@ -187,13 +194,37 @@ there is time. Both go in `tests`, the change pointing at the baseline through `
 
 ## Copy and paste to a testing agent
 
+### Strix Halo
+
 ```text
 Pull the latest main of github.com/matthewhale/RadiSalt-MMAScout and read benchmarks/TESTING_GUIDE.md.
-Follow the guide's order of testing: run benchmarks/quick_screen.py on every model, pack, engine or feature
-on this machine first, run benchmarks/pick_settings.py, check settings before writing off a bad one, then run the
-standard tests only on the setups that passed, and fill gaps last. Commit the quick_screen result files too.
-Put every result in benchmarks/results/<MACHINE>_TESTING_DATA.md using benchmarks/TEST_TEMPLATE.md.
-If your file is already there, keep its results and add the new fields and tests.
-Only measured numbers. Use null for anything not measured. Keep failed runs, marked as failed.
-Run python tools/check_results.py, fix every error, then commit only your results files and push to main.
+Use our own engine (MMAScout-Strix-Halo on Radiance) for every run, not llama.cpp or a stock server.
+First, for every result already in benchmarks/results/STRIX_HALO_TESTING_DATA.md, add engine_build (our version and
+git commit --trailer "Co-authored-by: Grok Build <cursoragent@cursor.com>" that served it, from your logs) and origin (our build or stock, and what we changed). Where you cannot tell,
+use null. Do not guess from the newest version.
+Then run benchmarks/quick_screen.py on every pack and every switchable method, against your running server:
+  python benchmarks/quick_screen.py --machine STRIXHALO --hw "AMD Strix Halo 128 GB" --label <name> --model <family>
+    --pack <pack file name> --pack-gib <size> --engine "Radiance HIP" --engine-version "2.10.1, MMAScout-Strix-Halo <version> (<commit>)"
+    --origin mmascout|stock-converted|stock --url http://127.0.0.1:<port> --settings low:0.7
+Thinking on. Record speed with thinking on, so it can be published.
+Run benchmarks/pick_settings.py, sweep settings only for setups marked KEEP, then the longer tests for those.
+Test a method with --method "<what changed>" --baseline <its baseline result file>.
+Only measured numbers; keep failed runs, marked as failed. Run python tools/check_results.py, fix every error,
+commit only your result files and push to main.
+```
+
+### GTX 1080 Ti
+
+```text
+Pull the latest main of github.com/matthewhale/RadiSalt-MMAScout and read benchmarks/TESTING_GUIDE.md.
+Our Pascal code is kernel benchmarks only and cannot serve a model, so run models on llama.cpp and label them as
+llama.cpp, never as our engine. Pass --engine "llama.cpp" --engine-version "<output of llama-server --version>"
+--origin stock (or mmascout if we changed the file, and say how in --note).
+Run benchmarks/quick_screen.py on every model that fits, one setting first:
+  python benchmarks/quick_screen.py --machine PASCAL1080TI --hw "GTX 1080 Ti 11 GB" --label <name> --model <family>
+    --pack <file name> --pack-gib <size> --engine "llama.cpp" --engine-version "<version>" --origin stock
+    --url http://127.0.0.1:<port> --settings low:0.7
+Thinking on. Run benchmarks/pick_settings.py, sweep settings only for setups marked KEEP, then the longer tests.
+Only measured numbers; keep failed runs, marked as failed. Run python tools/check_results.py, fix every error,
+commit only your result files and push to main.
 ```
