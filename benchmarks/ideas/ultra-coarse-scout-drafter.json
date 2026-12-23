@@ -6,5 +6,6 @@
  "state": "ruled out",
  "where": "RTX 5060 Ti, SmolLM2-135M",
  "outcome": "Acceptance was 4.5% with magnitude pruning and 3.8% with INT3.",
- "evidence": "local files on the test machine, not published"
+ "evidence": "local files on the test machine, not published",
+ "checked": false
 }

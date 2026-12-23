@@ -6,5 +6,6 @@
  "state": "ruled out",
  "where": "Published upstream: RTX 5090 + 5060 Ti, Flash-Next NVFP4",
  "outcome": "17% to 19% slower (16K: 6,456 vs 7,807 tok/s) with 0.0018 higher KLD. A local Mistral run at 776-845 tok/s has no comparison arm.",
- "evidence": "engines/cuda/docs/precision/qwen38-flash-next.md"
+ "evidence": "engines/cuda/docs/precision/qwen38-flash-next.md",
+ "checked": false
 }

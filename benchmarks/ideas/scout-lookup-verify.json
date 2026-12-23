@@ -6,5 +6,6 @@
  "state": "mixed",
  "where": "RTX 5060 Ti; SmolLM2-135M, Qwen2.5-0.5B, Granite-1B-A400M, OLMoE-1B-7B (few prompts)",
  "outcome": "Draft acceptance with FP4/INT4 was 65.1% to 89.4% (3.4 to 6.4 tokens per pass). Speed figures come from component benchmarks with assumed draft rates; no end-to-end engine exists. Closely overlaps published work (QuantSpec, SubSpec).",
- "evidence": "local files on the test machine, not published"
+ "evidence": "local files on the test machine, not published",
+ "checked": false
 }

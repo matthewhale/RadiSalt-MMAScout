@@ -6,5 +6,6 @@
  "state": "built, not measured",
  "where": "RTX 5060 Ti, standalone benchmark",
  "outcome": "Standalone bench: 288 vs 4,128 pages for 16 agents (14.33x); a '468x' speed figure relied on an assumed prefill rate. Not wired into the server.",
- "evidence": "local files on the test machine, not published"
+ "evidence": "local files on the test machine, not published",
+ "checked": false
 }

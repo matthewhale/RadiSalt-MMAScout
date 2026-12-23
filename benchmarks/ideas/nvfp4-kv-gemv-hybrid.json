@@ -6,5 +6,6 @@
  "state": "mixed",
  "where": "RTX 5060 Ti, Muse-Glimmer-1.5-30B",
  "outcome": "Same quality as BF16 KV (GSM 8/8, HE 8/8); TTFT 521 to 500 ms, decode 15.8 to 14.5 tok/s, same 14.44 GiB peak.",
- "evidence": "local files on the test machine, not published"
+ "evidence": "local files on the test machine, not published",
+ "checked": false
 }

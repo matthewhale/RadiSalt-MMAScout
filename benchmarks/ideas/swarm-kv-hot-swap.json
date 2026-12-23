@@ -6,5 +6,6 @@
  "state": "built, not measured",
  "where": "RTX 5060 Ti",
  "outcome": "Component bench 26.96 GB/s and 4.38 ms to restore 16k; server TTFT 634-1,481 ms with no baseline arm, so no gain is established.",
- "evidence": "local files on the test machine, not published"
+ "evidence": "local files on the test machine, not published",
+ "checked": false
 }

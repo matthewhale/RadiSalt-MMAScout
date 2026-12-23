@@ -3,7 +3,7 @@
  "goal": "faster",
  "kind": "sampling",
  "what": "Under sampling, accept a draft whose target probability is above a threshold even if the model's own draw differs (lossy).",
- "state": "works",
+ "state": "mixed",
  "where": "Published upstream: RTX 5090 + 5060 Ti, Flash-Next; local screen queued",
  "outcome": "IQ3_XXS at temperature 1.0: 332.5 tok/s exact vs 366.9 at P=0.5 (+10.3%). IQ3_S GSM8K was 0.947 exact vs 0.973 relaxed; output distribution changes.",
  "evidence": "engines/cuda/docs/precision/qwen38-flash-next.md",

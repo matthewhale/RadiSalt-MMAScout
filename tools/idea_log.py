@@ -72,6 +72,9 @@ def write() -> Path:
     text = "# Idea log: what has been tried to make models smarter, faster or smaller\n\n"
     text += ("Written by `tools/idea_log.py` from `benchmarks/ideas/` and the saved quick screens; do not edit. "
              "Check here before trying something. A result holds only for the chip, model and engine it names.\n\n")
+    text += ("The screen tables are built from saved runs. The result text of each idea was compiled from project "
+             "notes and published upstream documents and has not all been audited; † marks entries whose figures could "
+             "not be matched to a saved result. Re-measure those before relying on them.\n\n")
     text += " · ".join(f"[{title}](#{title.lower().replace(' ', '-').replace(',', '')}): "
                        f"{sum(d['state'] == state for d in log.values())}"
                        for state, title, _ in SECTIONS if any(d["state"] == state for d in log.values())) + "\n"
@@ -85,7 +88,7 @@ def write() -> Path:
             continue
         body = []
         for key, d in sorted(found, key=lambda kv: (kv[1]["goal"], kv[0])):
-            name = f'**{d["title"]}** (`{key}`)' + (f', branch `{d["branch"]}`' if d.get("branch") else "")
+            name = f'**{d["title"]}** (`{key}`)' + ("" if d.get("checked", True) else " †") + (f', branch `{d["branch"]}`' if d.get("branch") else "")
             result = d.get("outcome", "")
             screens = sum(r["idea"] == key or bool(d.get("match") and re.search(d["match"], r["name"])) for r in rows)
             if screens:

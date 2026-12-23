@@ -6,5 +6,6 @@
  "state": "mixed",
  "where": "Published upstream: Flash-Next",
  "outcome": "The cheap version with a stand-in encoder was worse than imatrix alone (KLD 0.393 vs 0.344); faithful GPTQ was not tested.",
- "evidence": "engines/cuda/docs/precision/qwen38-flash-next.md"
+ "evidence": "engines/cuda/docs/precision/qwen38-flash-next.md",
+ "checked": false
 }

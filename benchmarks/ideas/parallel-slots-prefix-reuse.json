@@ -6,5 +6,6 @@
  "state": "works",
  "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4 KV",
  "outcome": "4/8/16/32 slots: aggregate decode 340/343/433/493 tok/s, per agent 109.5 down to 15.5, prefix hit 99.5-99.6%, TTFT 0.97 to 5.22 s.",
- "evidence": "local files on the test machine, not published"
+ "evidence": "local files on the test machine, not published",
+ "checked": false
 }

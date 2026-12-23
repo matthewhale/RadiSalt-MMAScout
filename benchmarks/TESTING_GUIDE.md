@@ -211,7 +211,7 @@ Every idea for making a model smarter, faster or smaller goes in the log: one fi
 `benchmarks/ideas/<id>.json`, read as [`docs/IDEA_LOG.md`](../docs/IDEA_LOG.md). Its fields are `title`, `goal`
 (`smarter`, `faster`, `smaller`), `kind`, `what`, `state`, `where` (chips and models measured), `outcome` (measured
 numbers only), `evidence`, and when they apply `branch`, `next` and `match` (pattern for its quick-screen `--method`
-names). `state` is `idea`, `built, not measured`, `testing`, `works`, `mixed`, `ruled out`, `not testable` or
+names). Set `checked` to `false` when a figure has no saved result file. `state` is `idea`, `built, not measured`, `testing`, `works`, `mixed`, `ruled out`, `not testable` or
 `mainlined`.
 
 1. **Look before you try.** Do not re-run an idea that is ruled out on the same chip and model unless something material

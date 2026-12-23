@@ -8,5 +8,6 @@
  "outcome": "18.27 tok/s at 128K vs 60-66 for llama.cpp with drafting; 15/16 local tasks but 1/8 on the hard set with thinking off. A kernel-only bench on a 5060 Ti showed 0.588 to 0.404 ms.",
  "evidence": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md; local files on the test machine, not published",
  "branch": "pascal-sm61-serve",
- "next": "quick screen on the 1080 Ti with thinking on."
+ "next": "quick screen on the 1080 Ti with thinking on.",
+ "checked": false
 }
