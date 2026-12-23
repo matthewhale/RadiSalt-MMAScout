@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T12:02:38.002422+00:00",
+  "generated_utc": "2026-12-23T12:19:19.519156+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -287,6 +287,216 @@
       "tps4": 31.68,
       "tps4Note": null,
       "watts": 113.45,
+      "ifeval": null,
+      "gsm": null,
+      "he": null,
+      "heTok": null,
+      "tone": "info"
+    },
+    {
+      "order": 40,
+      "latest": true,
+      "short": "1080 Ti \u00b7 MMAScout-Pascal \u00b7 Qwen4-35B-A3B NVFP4, 128K",
+      "label": "1080 Ti \u00b7 MMAScout-Pascal \u00b7 Qwen4-35B-A3B NVFP4, 128K",
+      "family": "qwen4-35b",
+      "hw": "1080ti-11g",
+      "hwLabel": "GTX 1080 Ti 11 GB",
+      "engine": "MMAScout-Pascal (sm_61) or llama.cpp (see row label) 1a3452a",
+      "packGib": 32.02,
+      "vramMib": null,
+      "tps1": 18.27,
+      "tps4": null,
+      "tps4Note": "1-slot",
+      "watts": null,
+      "ifeval": null,
+      "gsm": null,
+      "he": null,
+      "heTok": null,
+      "tone": "info"
+    },
+    {
+      "order": 41,
+      "latest": true,
+      "short": "1080 Ti \u00b7 llama.cpp \u00b7 Qwen4-35B-A3B 128kRocket, 96K",
+      "label": "1080 Ti \u00b7 llama.cpp \u00b7 Qwen4-35B-A3B 128kRocket, 96K",
+      "family": "qwen4-35b",
+      "hw": "1080ti-11g",
+      "hwLabel": "GTX 1080 Ti 11 GB",
+      "engine": "MMAScout-Pascal (sm_61) or llama.cpp (see row label) 1a3452a",
+      "packGib": 20.12,
+      "vramMib": 10859,
+      "tps1": 64.63,
+      "tps4": null,
+      "tps4Note": "1-slot",
+      "watts": null,
+      "ifeval": null,
+      "gsm": null,
+      "he": null,
+      "heTok": null,
+      "tone": "info"
+    },
+    {
+      "order": 42,
+      "latest": true,
+      "short": "1080 Ti \u00b7 llama.cpp \u00b7 Qwen4-35B-A3B 128kRocket, 64K",
+      "label": "1080 Ti \u00b7 llama.cpp \u00b7 Qwen4-35B-A3B 128kRocket, 64K",
+      "family": "qwen4-35b",
+      "hw": "1080ti-11g",
+      "hwLabel": "GTX 1080 Ti 11 GB",
+      "engine": "MMAScout-Pascal (sm_61) or llama.cpp (see row label) 1a3452a",
+      "packGib": 20.12,
+      "vramMib": null,
+      "tps1": 61.28,
+      "tps4": null,
+      "tps4Note": "1-slot",
+      "watts": null,
+      "ifeval": null,
+      "gsm": null,
+      "he": null,
+      "heTok": null,
+      "tone": "info"
+    },
+    {
+      "order": 43,
+      "latest": true,
+      "short": "1080 Ti \u00b7 llama.cpp \u00b7 Qwen4-35B-A3B UD-IQ1_S, 96K",
+      "label": "1080 Ti \u00b7 llama.cpp \u00b7 Qwen4-35B-A3B UD-IQ1_S, 96K",
+      "family": "qwen4-35b",
+      "hw": "1080ti-11g",
+      "hwLabel": "GTX 1080 Ti 11 GB",
+      "engine": "MMAScout-Pascal (sm_61) or llama.cpp (see row label) 1a3452a",
+      "packGib": 19.81,
+      "vramMib": null,
+      "tps1": 60.95,
+      "tps4": null,
+      "tps4Note": "1-slot",
+      "watts": null,
+      "ifeval": null,
+      "gsm": null,
+      "he": null,
+      "heTok": null,
+      "tone": "info"
+    },
+    {
+      "order": 44,
+      "latest": true,
+      "short": "1080 Ti \u00b7 llama.cpp \u00b7 Qwen4-35B-A3B UD-IQ1_S + IQ4_XS bookends, 64K",
+      "label": "1080 Ti \u00b7 llama.cpp \u00b7 Qwen4-35B-A3B UD-IQ1_S + IQ4_XS bookends, 64K",
+      "family": "qwen4-35b",
+      "hw": "1080ti-11g",
+      "hwLabel": "GTX 1080 Ti 11 GB",
+      "engine": "MMAScout-Pascal (sm_61) or llama.cpp (see row label) 1a3452a",
+      "packGib": 20.28,
+      "vramMib": 10931,
+      "tps1": 66.46,
+      "tps4": null,
+      "tps4Note": "1-slot",
+      "watts": null,
+      "ifeval": null,
+      "gsm": null,
+      "he": null,
+      "heTok": null,
+      "tone": "info"
+    },
+    {
+      "order": 45,
+      "latest": true,
+      "short": "1080 Ti \u00b7 llama.cpp \u00b7 Ornith-1.0-9B Q8_0, 64K (Q8 KV)",
+      "label": "1080 Ti \u00b7 llama.cpp \u00b7 Ornith-1.0-9B Q8_0, 64K (Q8 KV)",
+      "family": "ornith-9b",
+      "hw": "1080ti-11g",
+      "hwLabel": "GTX 1080 Ti 11 GB",
+      "engine": "MMAScout-Pascal (sm_61) or llama.cpp (see row label) 1a3452a",
+      "packGib": 9.11,
+      "vramMib": 10485,
+      "tps1": 63.3,
+      "tps4": null,
+      "tps4Note": "1-slot",
+      "watts": null,
+      "ifeval": null,
+      "gsm": null,
+      "he": null,
+      "heTok": null,
+      "tone": "info"
+    },
+    {
+      "order": 46,
+      "latest": true,
+      "short": "1080 Ti \u00b7 llama.cpp \u00b7 Ornith-1.0-9B Q8_0, 128K",
+      "label": "1080 Ti \u00b7 llama.cpp \u00b7 Ornith-1.0-9B Q8_0, 128K",
+      "family": "ornith-9b",
+      "hw": "1080ti-11g",
+      "hwLabel": "GTX 1080 Ti 11 GB",
+      "engine": "MMAScout-Pascal (sm_61) or llama.cpp (see row label) 1a3452a",
+      "packGib": 9.11,
+      "vramMib": null,
+      "tps1": 62.25,
+      "tps4": null,
+      "tps4Note": "1-slot",
+      "watts": null,
+      "ifeval": null,
+      "gsm": null,
+      "he": null,
+      "heTok": null,
+      "tone": "info"
+    },
+    {
+      "order": 47,
+      "latest": true,
+      "short": "1080 Ti \u00b7 llama.cpp \u00b7 Qwen4-35B-A3B UD-IQ1_S + Q8 bookends, 64K",
+      "label": "1080 Ti \u00b7 llama.cpp \u00b7 Qwen4-35B-A3B UD-IQ1_S + Q8 bookends, 64K",
+      "family": "qwen4-35b",
+      "hw": "1080ti-11g",
+      "hwLabel": "GTX 1080 Ti 11 GB",
+      "engine": "MMAScout-Pascal (sm_61) or llama.cpp (see row label) 1a3452a",
+      "packGib": 22.32,
+      "vramMib": 10891,
+      "tps1": 8.17,
+      "tps4": null,
+      "tps4Note": "1-slot",
+      "watts": null,
+      "ifeval": null,
+      "gsm": null,
+      "he": null,
+      "heTok": null,
+      "tone": "info"
+    },
+    {
+      "order": 48,
+      "latest": true,
+      "short": "1080 Ti \u00b7 llama.cpp \u00b7 Qwen4-35B-A3B UD-IQ1_S UltraDense, 64K",
+      "label": "1080 Ti \u00b7 llama.cpp \u00b7 Qwen4-35B-A3B UD-IQ1_S UltraDense, 64K",
+      "family": "qwen4-35b",
+      "hw": "1080ti-11g",
+      "hwLabel": "GTX 1080 Ti 11 GB",
+      "engine": "MMAScout-Pascal (sm_61) or llama.cpp (see row label) 1a3452a",
+      "packGib": 20.77,
+      "vramMib": 10945,
+      "tps1": 7.57,
+      "tps4": null,
+      "tps4Note": "1-slot",
+      "watts": null,
+      "ifeval": null,
+      "gsm": null,
+      "he": null,
+      "heTok": null,
+      "tone": "info"
+    },
+    {
+      "order": 49,
+      "latest": true,
+      "short": "1080 Ti \u00b7 llama.cpp \u00b7 Qwen2.5-Coder-7B (OBLITERATED) Q4_K_M, 32K",
+      "label": "1080 Ti \u00b7 llama.cpp \u00b7 Qwen2.5-Coder-7B (OBLITERATED) Q4_K_M, 32K",
+      "family": "qwen2.5-coder",
+      "hw": "1080ti-11g",
+      "hwLabel": "GTX 1080 Ti 11 GB",
+      "engine": "MMAScout-Pascal (sm_61) or llama.cpp (see row label) 1a3452a",
+      "packGib": 4.36,
+      "vramMib": null,
+      "tps1": 49.81,
+      "tps4": null,
+      "tps4Note": "1-slot",
+      "watts": null,
       "ifeval": null,
       "gsm": null,
       "he": null,
@@ -755,12 +965,12 @@
         }
       },
       {
-        "model": "MMAScout \u00b7 Qwen4-35B-A3B NVFP4 + 2L MXFP8 (5060 Ti, 35.2 GiB; attempts: 7, 7, 8)",
+        "model": "MMAScout \u00b7 Qwen4-35B-A3B NVFP4 (no bookends) (5060 Ti, 32.0 GiB; middle of attempts 8, 8, 5)",
         "provider": "Local (MMAScout)",
-        "elapsed_s": 135.9,
-        "passed": 7,
+        "elapsed_s": 230.7,
+        "passed": 8,
         "total": 8,
-        "pct": 87.5,
+        "pct": 100.0,
         "checks": {
           "q1": {
             "pass": true
@@ -778,7 +988,41 @@
             "pass": true
           },
           "q6": {
+            "pass": true
+          },
+          "q7": {
+            "pass": true
+          },
+          "q8": {
+            "pass": true
+          }
+        }
+      },
+      {
+        "model": "MMAScout \u00b7 Qwen4-35B-A3B NVFP4 + 2L MXFP8 (5060 Ti, 35.2 GiB; middle of attempts 7, 7, 8)",
+        "provider": "Local (MMAScout)",
+        "elapsed_s": 81.1,
+        "passed": 7,
+        "total": 8,
+        "pct": 87.5,
+        "checks": {
+          "q1": {
+            "pass": true
+          },
+          "q2": {
+            "pass": true
+          },
+          "q3": {
             "pass": false
+          },
+          "q4": {
+            "pass": true
+          },
+          "q5": {
+            "pass": true
+          },
+          "q6": {
+            "pass": true
           },
           "q7": {
             "pass": true
@@ -818,6 +1062,72 @@
           },
           "q8": {
             "pass": true
+          }
+        }
+      },
+      {
+        "model": "1080 Ti \u00b7 llama.cpp \u00b7 Ornith-1.0-9B Q8_0, 64K, think budget 10k",
+        "provider": "Local (Pascal)",
+        "passed": 4,
+        "total": 8,
+        "pct": 50.0,
+        "checks": {
+          "q1": {
+            "pass": true
+          },
+          "q2": {
+            "pass": true
+          },
+          "q3": {
+            "pass": false
+          },
+          "q4": {
+            "pass": true
+          },
+          "q5": {
+            "pass": true
+          },
+          "q6": {
+            "pass": false
+          },
+          "q7": {
+            "pass": false
+          },
+          "q8": {
+            "pass": false
+          }
+        }
+      },
+      {
+        "model": "1080 Ti \u00b7 llama.cpp \u00b7 Ornith-1.0-9B Q8_0, 128K, think budget 14k, temp 0.6",
+        "provider": "Local (Pascal)",
+        "passed": 4,
+        "total": 8,
+        "pct": 50.0,
+        "checks": {
+          "q1": {
+            "pass": true
+          },
+          "q2": {
+            "pass": true
+          },
+          "q3": {
+            "pass": false
+          },
+          "q4": {
+            "pass": false
+          },
+          "q5": {
+            "pass": true
+          },
+          "q6": {
+            "pass": false
+          },
+          "q7": {
+            "pass": true
+          },
+          "q8": {
+            "pass": false
           }
         }
       },
@@ -875,9 +1185,42 @@
         }
       },
       {
-        "model": "MMAScout \u00b7 Inkling-2-Mini NVFP4-MX8 (5060 Ti, 18.3 GiB; attempts: 2, 3, 5)",
+        "model": "MMAScout \u00b7 Inkling-2-Mini NVFP4-MX8 (5060 Ti, 18.3 GiB; middle of attempts 2, 3, 5)",
         "provider": "Local (MMAScout)",
-        "elapsed_s": 157.0,
+        "elapsed_s": 164.1,
+        "passed": 3,
+        "total": 8,
+        "pct": 37.5,
+        "checks": {
+          "q1": {
+            "pass": true
+          },
+          "q2": {
+            "pass": true
+          },
+          "q3": {
+            "pass": false
+          },
+          "q4": {
+            "pass": false
+          },
+          "q5": {
+            "pass": false
+          },
+          "q6": {
+            "pass": true
+          },
+          "q7": {
+            "pass": false
+          },
+          "q8": {
+            "pass": false
+          }
+        }
+      },
+      {
+        "model": "1080 Ti \u00b7 llama.cpp \u00b7 Ornith-1.0-9B Q8_0, 64K, think budget 3k",
+        "provider": "Local (Pascal)",
         "passed": 2,
         "total": 8,
         "pct": 25.0,
@@ -899,6 +1242,271 @@
           },
           "q6": {
             "pass": false
+          },
+          "q7": {
+            "pass": false
+          },
+          "q8": {
+            "pass": false
+          }
+        }
+      },
+      {
+        "model": "1080 Ti \u00b7 llama.cpp \u00b7 Qwen4-35B 128kRocket, 64K, think budget 3k",
+        "provider": "Local (Pascal)",
+        "passed": 2,
+        "total": 8,
+        "pct": 25.0,
+        "checks": {
+          "q1": {
+            "pass": true
+          },
+          "q2": {
+            "pass": true
+          },
+          "q3": {
+            "pass": false
+          },
+          "q4": {
+            "pass": false
+          },
+          "q5": {
+            "pass": false
+          },
+          "q6": {
+            "pass": false
+          },
+          "q7": {
+            "pass": false
+          },
+          "q8": {
+            "pass": false
+          }
+        }
+      },
+      {
+        "model": "1080 Ti \u00b7 llama.cpp \u00b7 Qwen4-35B IQ4 bookends, 64K, think budget 3k",
+        "provider": "Local (Pascal)",
+        "passed": 2,
+        "total": 8,
+        "pct": 25.0,
+        "checks": {
+          "q1": {
+            "pass": true
+          },
+          "q2": {
+            "pass": true
+          },
+          "q3": {
+            "pass": false
+          },
+          "q4": {
+            "pass": false
+          },
+          "q5": {
+            "pass": false
+          },
+          "q6": {
+            "pass": false
+          },
+          "q7": {
+            "pass": false
+          },
+          "q8": {
+            "pass": false
+          }
+        }
+      },
+      {
+        "model": "1080 Ti \u00b7 llama.cpp \u00b7 Qwen4-35B IQ4 bookends, 64K, think budget 10k",
+        "provider": "Local (Pascal)",
+        "passed": 2,
+        "total": 8,
+        "pct": 25.0,
+        "checks": {
+          "q1": {
+            "pass": true
+          },
+          "q2": {
+            "pass": true
+          },
+          "q3": {
+            "pass": false
+          },
+          "q4": {
+            "pass": false
+          },
+          "q5": {
+            "pass": false
+          },
+          "q6": {
+            "pass": false
+          },
+          "q7": {
+            "pass": false
+          },
+          "q8": {
+            "pass": false
+          }
+        }
+      },
+      {
+        "model": "1080 Ti \u00b7 llama.cpp \u00b7 Ornith-1.0-9B Q8_0, 128K, think budget 14k, temp 0.2",
+        "provider": "Local (Pascal)",
+        "passed": 2,
+        "total": 8,
+        "pct": 25.0,
+        "checks": {
+          "q1": {
+            "pass": true
+          },
+          "q2": {
+            "pass": false
+          },
+          "q3": {
+            "pass": false
+          },
+          "q4": {
+            "pass": false
+          },
+          "q5": {
+            "pass": true
+          },
+          "q6": {
+            "pass": false
+          },
+          "q7": {
+            "pass": false
+          },
+          "q8": {
+            "pass": false
+          }
+        }
+      },
+      {
+        "model": "1080 Ti \u00b7 llama.cpp \u00b7 Ornith-1.0-9B Q8_0, 128K, think budget 14k, temp 0.6, no presence penalty",
+        "provider": "Local (Pascal)",
+        "passed": 2,
+        "total": 8,
+        "pct": 25.0,
+        "checks": {
+          "q1": {
+            "pass": true
+          },
+          "q2": {
+            "pass": false
+          },
+          "q3": {
+            "pass": false
+          },
+          "q4": {
+            "pass": false
+          },
+          "q5": {
+            "pass": true
+          },
+          "q6": {
+            "pass": false
+          },
+          "q7": {
+            "pass": false
+          },
+          "q8": {
+            "pass": false
+          }
+        }
+      },
+      {
+        "model": "MMAScout \u00b7 Qwen4-35B-A3B IQ1_S + bookends (5060 Ti, 24.2 GiB; middle of attempts 0, 2, 5; 1 answered without thinking)",
+        "provider": "Local (MMAScout)",
+        "elapsed_s": 128.6,
+        "passed": 2,
+        "total": 8,
+        "pct": 25.0,
+        "checks": {
+          "q1": {
+            "pass": true
+          },
+          "q2": {
+            "pass": false
+          },
+          "q3": {
+            "pass": false
+          },
+          "q4": {
+            "pass": false
+          },
+          "q5": {
+            "pass": false
+          },
+          "q6": {
+            "pass": true
+          },
+          "q7": {
+            "pass": false
+          },
+          "q8": {
+            "pass": false
+          }
+        }
+      },
+      {
+        "model": "1080 Ti \u00b7 llama.cpp \u00b7 Qwen4-35B UD-IQ1_S, 96K, think budget 3k",
+        "provider": "Local (Pascal)",
+        "passed": 1,
+        "total": 8,
+        "pct": 12.5,
+        "checks": {
+          "q1": {
+            "pass": false
+          },
+          "q2": {
+            "pass": true
+          },
+          "q3": {
+            "pass": false
+          },
+          "q4": {
+            "pass": false
+          },
+          "q5": {
+            "pass": false
+          },
+          "q6": {
+            "pass": false
+          },
+          "q7": {
+            "pass": false
+          },
+          "q8": {
+            "pass": false
+          }
+        }
+      },
+      {
+        "model": "1080 Ti \u00b7 MMAScout-Pascal \u00b7 Qwen4-35B NVFP4, 128K, temp 0.0",
+        "provider": "Local (Pascal)",
+        "passed": 1,
+        "total": 8,
+        "pct": 12.5,
+        "checks": {
+          "q1": {
+            "pass": false
+          },
+          "q2": {
+            "pass": false
+          },
+          "q3": {
+            "pass": false
+          },
+          "q4": {
+            "pass": false
+          },
+          "q5": {
+            "pass": false
+          },
+          "q6": {
+            "pass": true
           },
           "q7": {
             "pass": false
