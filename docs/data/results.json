@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T15:46:04Z",
+ "updated": "2026-12-23T15:52:08Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -3131,6 +3131,49 @@
    "family": "Inkling-2-Mini",
    "screen": "failed: scores too low",
    "screen_score": 46
+  },
+  {
+   "record_id": "screen:inkling-unbound-nvfp4-kvfp16.json:low-t0.7",
+   "kind": "screen",
+   "source_file": "benchmarks/results/quick_screen/RTX5060TI/inkling-unbound-nvfp4-kvfp16.json",
+   "suite": "Quick screen v1 (32)",
+   "type": "quick screen",
+   "label": "inkling-unbound-nvfp4-kvfp16",
+   "reference": false,
+   "model": "Inkling-2-Mini Inkling-2-Mini-Unbound-v3.1-NVFP4-q8.basalt",
+   "pack": "Inkling-2-Mini-Unbound-v3.1-NVFP4-q8.basalt",
+   "pack_gib": 18.4,
+   "engine": "MMAScout-Nvidia",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "change": "KV cache fp16 instead of nvfp4, effort low, temperature 0.7",
+   "baseline_id": "screen:inkling-unbound-nvfp4.json:low-t0.7",
+   "effort": "low",
+   "temperature": 0.7,
+   "seeds": [
+    42
+   ],
+   "thinking": "on",
+   "passed": 22,
+   "n": 32,
+   "score_pct": 68.8,
+   "tok_s": 132.8,
+   "tokens": 29996,
+   "seconds": 225.8,
+   "per_item": "01010110011111110111100101011111",
+   "vram_mib": 15211,
+   "ram_added_gib": 10.35,
+   "drive_read_gib": 0.61,
+   "load_s": 26,
+   "status": "complete",
+   "measured": "2026-12-23",
+   "first_published": "2026-12-23T15:52:08Z",
+   "in_current_source": true,
+   "family": "Inkling-2-Mini",
+   "result": "No clear difference",
+   "baseline_score_pct": 78.1,
+   "diff_pts": -9.3,
+   "gained": 0,
+   "lost": 3
   },
   {
    "record_id": "screen:inkling-unbound-nvfp4-kvfp8.json:low-t0.7",
