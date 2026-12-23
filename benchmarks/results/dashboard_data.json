@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T14:28:54.325927+00:00",
+  "generated_utc": "2026-12-23T14:32:20.710343+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -1007,39 +1007,6 @@
         }
       },
       {
-        "model": "Strix Halo Qwen4-35B-A3B W4NL-I8",
-        "provider": "Local (Strix Halo)",
-        "passed": 8,
-        "total": 8,
-        "pct": 100.0,
-        "checks": {
-          "q1": {
-            "pass": true
-          },
-          "q2": {
-            "pass": true
-          },
-          "q3": {
-            "pass": true
-          },
-          "q4": {
-            "pass": true
-          },
-          "q5": {
-            "pass": true
-          },
-          "q6": {
-            "pass": true
-          },
-          "q7": {
-            "pass": true
-          },
-          "q8": {
-            "pass": true
-          }
-        }
-      },
-      {
         "model": "MMAScout-Nvidia \u00b7 Qwen4-35B-A3B NVFP4 (no bookends) (5060 Ti, 32.0 GiB; middle of attempts 8, 8, 5)",
         "provider": "Local (MMAScout)",
         "engine": "MMAScout-Nvidia",
@@ -1082,62 +1049,11 @@
         }
       },
       {
-        "model": "MMAScout-Nvidia \u00b7 Qwen4-35B-A3B NVFP4 + 2L MXFP8 (5060 Ti, 35.2 GiB; middle of attempts 7, 7, 8)",
-        "provider": "Local (MMAScout)",
-        "engine": "MMAScout-Nvidia",
-        "pack_gib": 35.2,
-        "measured": "2026-12-23",
-        "attempts": [
-          7,
-          7,
-          8
-        ],
-        "elapsed_s": 81.1,
-        "passed": 7,
+        "model": "Strix Halo Qwen4-35B-A3B W4NL-I8",
+        "provider": "Local (Strix Halo)",
+        "passed": 8,
         "total": 8,
-        "pct": 87.5,
-        "checks": {
-          "q1": {
-            "pass": true
-          },
-          "q2": {
-            "pass": true
-          },
-          "q3": {
-            "pass": false
-          },
-          "q4": {
-            "pass": true
-          },
-          "q5": {
-            "pass": true
-          },
-          "q6": {
-            "pass": true
-          },
-          "q7": {
-            "pass": true
-          },
-          "q8": {
-            "pass": true
-          }
-        }
-      },
-      {
-        "model": "MMAScout-Nvidia \u00b7 Qwen4-35B-A3B IQ3_XXS (5060 Ti, 28.8 GiB; middle of attempts 7, 8, 6)",
-        "provider": "Local (MMAScout)",
-        "engine": "MMAScout-Nvidia",
-        "pack_gib": 28.8,
-        "measured": "2026-12-23",
-        "attempts": [
-          7,
-          8,
-          6
-        ],
-        "elapsed_s": 177.3,
-        "passed": 7,
-        "total": 8,
-        "pct": 87.5,
+        "pct": 100.0,
         "checks": {
           "q1": {
             "pass": true
@@ -1155,7 +1071,7 @@
             "pass": true
           },
           "q6": {
-            "pass": false
+            "pass": true
           },
           "q7": {
             "pass": true
@@ -1201,39 +1117,6 @@
           },
           "q7": {
             "pass": false
-          },
-          "q8": {
-            "pass": true
-          }
-        }
-      },
-      {
-        "model": "Strix Halo Qwen4-35B-A3B MMAScout DF2",
-        "provider": "Local (Strix Halo)",
-        "passed": 6,
-        "total": 8,
-        "pct": 75.0,
-        "checks": {
-          "q1": {
-            "pass": true
-          },
-          "q2": {
-            "pass": true
-          },
-          "q3": {
-            "pass": false
-          },
-          "q4": {
-            "pass": true
-          },
-          "q5": {
-            "pass": true
-          },
-          "q6": {
-            "pass": false
-          },
-          "q7": {
-            "pass": true
           },
           "q8": {
             "pass": true
@@ -1327,48 +1210,6 @@
         }
       },
       {
-        "model": "MMAScout-Nvidia \u00b7 Inkling-2-Mini NVFP4-MX8 (5060 Ti, 18.3 GiB; middle of attempts 2, 3, 5)",
-        "provider": "Local (MMAScout)",
-        "engine": "MMAScout-Nvidia",
-        "pack_gib": 18.3,
-        "measured": "2026-12-23",
-        "attempts": [
-          2,
-          3,
-          5
-        ],
-        "elapsed_s": 164.1,
-        "passed": 3,
-        "total": 8,
-        "pct": 37.5,
-        "checks": {
-          "q1": {
-            "pass": true
-          },
-          "q2": {
-            "pass": true
-          },
-          "q3": {
-            "pass": false
-          },
-          "q4": {
-            "pass": false
-          },
-          "q5": {
-            "pass": false
-          },
-          "q6": {
-            "pass": true
-          },
-          "q7": {
-            "pass": false
-          },
-          "q8": {
-            "pass": false
-          }
-        }
-      },
-      {
         "model": "1080 Ti \u00b7 llama.cpp \u00b7 Qwen4-35B 128kRocket, 64K, think budget 3k",
         "provider": "Local (Pascal)",
         "passed": 2,
@@ -1377,156 +1218,6 @@
         "checks": {
           "q1": {
             "pass": true
-          },
-          "q2": {
-            "pass": true
-          },
-          "q3": {
-            "pass": false
-          },
-          "q4": {
-            "pass": false
-          },
-          "q5": {
-            "pass": false
-          },
-          "q6": {
-            "pass": false
-          },
-          "q7": {
-            "pass": false
-          },
-          "q8": {
-            "pass": false
-          }
-        }
-      },
-      {
-        "model": "1080 Ti \u00b7 llama.cpp \u00b7 Qwen4-35B IQ4 bookends, 64K, think budget 10k (most thinking of 2 runs: 2, 2)",
-        "provider": "Local (Pascal)",
-        "passed": 2,
-        "total": 8,
-        "pct": 25.0,
-        "checks": {
-          "q1": {
-            "pass": true
-          },
-          "q2": {
-            "pass": true
-          },
-          "q3": {
-            "pass": false
-          },
-          "q4": {
-            "pass": false
-          },
-          "q5": {
-            "pass": false
-          },
-          "q6": {
-            "pass": false
-          },
-          "q7": {
-            "pass": false
-          },
-          "q8": {
-            "pass": false
-          }
-        }
-      },
-      {
-        "model": "MMAScout-Nvidia \u00b7 Qwen4-35B-A3B IQ1_S + bookends (5060 Ti, 24.2 GiB; middle of attempts 0, 2, 5; 1 answered without thinking)",
-        "provider": "Local (MMAScout)",
-        "engine": "MMAScout-Nvidia",
-        "pack_gib": 24.2,
-        "measured": "2026-12-23",
-        "attempts": [
-          0,
-          2,
-          5
-        ],
-        "elapsed_s": 128.6,
-        "passed": 2,
-        "total": 8,
-        "pct": 25.0,
-        "checks": {
-          "q1": {
-            "pass": true
-          },
-          "q2": {
-            "pass": false
-          },
-          "q3": {
-            "pass": false
-          },
-          "q4": {
-            "pass": false
-          },
-          "q5": {
-            "pass": false
-          },
-          "q6": {
-            "pass": true
-          },
-          "q7": {
-            "pass": false
-          },
-          "q8": {
-            "pass": false
-          }
-        }
-      },
-      {
-        "model": "MMAScout-Nvidia \u00b7 Qwen4-35B-A3B IQ1_S (no bookends) (5060 Ti, 21.8 GiB; middle of attempts 0, 2, 2)",
-        "provider": "Local (MMAScout)",
-        "engine": "MMAScout-Nvidia",
-        "pack_gib": 21.8,
-        "measured": "2026-12-23",
-        "attempts": [
-          0,
-          2,
-          2
-        ],
-        "elapsed_s": 106.0,
-        "passed": 2,
-        "total": 8,
-        "pct": 25.0,
-        "checks": {
-          "q1": {
-            "pass": true
-          },
-          "q2": {
-            "pass": false
-          },
-          "q3": {
-            "pass": false
-          },
-          "q4": {
-            "pass": false
-          },
-          "q5": {
-            "pass": false
-          },
-          "q6": {
-            "pass": true
-          },
-          "q7": {
-            "pass": false
-          },
-          "q8": {
-            "pass": false
-          }
-        }
-      },
-      {
-        "model": "1080 Ti \u00b7 llama.cpp \u00b7 Qwen4-35B UD-IQ1_S, 96K, think budget 3k",
-        "provider": "Local (Pascal)",
-        "passed": 1,
-        "total": 8,
-        "pct": 12.5,
-        "checks": {
-          "q1": {
-            "pass": false
           },
           "q2": {
             "pass": true
@@ -2216,7 +1907,7 @@
       "t": "",
       "d": "2026-12-23",
       "src": "benchmarks/results/local_gauntlet_5060ti.json",
-      "g": "",
+      "g": "81 - passed",
       "mem": "",
       "c": 0
     },
@@ -2236,6 +1927,24 @@
       "src": "benchmarks/results/local_gauntlet_5060ti.json",
       "g": "",
       "mem": "",
+      "c": 0
+    },
+    {
+      "f": "Qwen4-35B-A3B",
+      "k": "screen",
+      "s": "Quick screen v1 (32)",
+      "m": "Qwen4-35B-A3B Qwen4-35B-A3B-NVFP4-MMAScout.basalt",
+      "w": "effort low, temperature 0.7, effort low",
+      "e": "MMAScout-Nvidia",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "81.2% (26/32)",
+      "p": 81.2,
+      "v": "",
+      "t": "278.4",
+      "d": "2026-12-23",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4.json",
+      "g": "81 - passed",
+      "mem": "14.8 GB VRAM / +13.39 GB RAM / 0.97 GB read",
       "c": 0
     },
     {
@@ -2720,7 +2429,7 @@
       "t": "122.4 / 301",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Base_NVFP4.json",
-      "g": "",
+      "g": "81 - passed",
       "mem": "14.6 GB VRAM",
       "c": 0
     },
@@ -3620,7 +3329,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Base_NVFP4.json",
-      "g": "",
+      "g": "81 - passed",
       "mem": "",
       "c": 0
     },
@@ -3638,7 +3347,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Base_NVFP4.json",
-      "g": "",
+      "g": "81 - passed",
       "mem": "",
       "c": 0
     },
@@ -3656,7 +3365,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Base_NVFP4.json",
-      "g": "",
+      "g": "81 - passed",
       "mem": "",
       "c": 0
     },
@@ -3674,7 +3383,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Base_NVFP4.json",
-      "g": "",
+      "g": "81 - passed",
       "mem": "",
       "c": 0
     },
@@ -4538,7 +4247,7 @@
       "t": "219.6",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
-      "g": "",
+      "g": "81 - passed",
       "mem": "",
       "c": 0
     },
