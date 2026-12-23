@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-22T22:31:34.756487+00:00",
+  "generated_utc": "2026-12-23T11:36:44.148982+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -813,10 +813,10 @@
       "detail": "Completed 10/10 trials (0 running, 5 errors)."
     },
     {
-      "ts": "2026-12-22 22:30 UTC",
+      "ts": "2026-12-22 22:49 UTC",
       "tag": "HARBOR",
       "title": "Terminal-Bench 2.0 \u00b7 tb20_mmascout_m5_128k_1slot_rerun5",
-      "detail": "Completed 0/5 trials (1 running, 0 errors)."
+      "detail": "Completed 3/5 trials (1 running, 3 errors)."
     },
     {
       "ts": "2026-12-22 19:41 UTC",
@@ -829,6 +829,24 @@
       "tag": "HARBOR",
       "title": "Terminal-Bench 2.0 \u00b7 tb20_mistral5-iq2xs-2l_10t \u00b7 0/10 PASSED (0%)",
       "detail": "Completed 10/10 trials (0 running, 9 errors)."
+    },
+    {
+      "ts": "2026-12-23 06:05 EST",
+      "tag": "BENCH",
+      "title": "Mistral-5-Nano Choice-Point A/B: no accuracy change, draft gate slower",
+      "detail": "Hard-14, SimpleQA-25 and a 100-question MMLU-Pro sample at effort low. Accuracy differences within noise; the draft gate added wasted guesses per step."
+    },
+    {
+      "ts": "2026-12-23 04:37 EST",
+      "tag": "BENCH",
+      "title": "Inkling-2-Mini effort sweep: low 77%, medium 81%, high 82%, max 82%",
+      "detail": "Same 100 MMLU-Pro questions. Medium takes most of the gain at about 1,700 tokens per question; high and max use about 3,200 and 4,100."
+    },
+    {
+      "ts": "2026-12-23 02:30 EST",
+      "tag": "BENCH",
+      "title": "Inkling-2-Mini Choice-Point A/B: none of six settings beat baseline",
+      "detail": "300 MMLU-Pro questions per setting, thinking on. Baseline 82.7%; temperature, draft-gate, no-wait, glue and pivot/modal settings scored 80.7% to 82.7%."
     },
     {
       "ts": "2026-12-22 15:25 EST",
@@ -884,5 +902,103 @@
       "title": "AMD Strix Halo Radiance HIP Port to Windows (MMAScout v0.7\u2013v0.10)",
       "detail": "Ported Radiance 2.10.1 (.rad / RAD2) to Windows on AMD Strix Halo (gfx1151, 128 GB unified memory); built Swarm-KV unified shared cache (16+ concurrent agents @ 262K ctx) and verified 14/14 AIME 2026 on Qwen4-35B hybrid RAD2."
     }
-  ]
+  ],
+  "ab": {
+    "measured": "2026-12-22 to 2026-12-23, RTX 5060 Ti 16 GB, thinking on, one run per setting",
+    "inkling_model": "Inkling-2-Mini NVFP4-MX8",
+    "inkling_settings": [
+      {
+        "setting": "Baseline",
+        "score": 82.7,
+        "vs_baseline": "",
+        "result": ""
+      },
+      {
+        "setting": "Temperature only",
+        "score": 82.0,
+        "vs_baseline": "+6 / -8",
+        "result": "NEUTRAL"
+      },
+      {
+        "setting": "Temperature + draft gate",
+        "score": 81.3,
+        "vs_baseline": "+6 / -10",
+        "result": "NEUTRAL"
+      },
+      {
+        "setting": "Temperature + no-wait",
+        "score": 82.0,
+        "vs_baseline": "+6 / -8",
+        "result": "NEUTRAL"
+      },
+      {
+        "setting": "Temperature + no-wait after 512 tokens",
+        "score": 80.7,
+        "vs_baseline": "+7 / -13",
+        "result": "NEUTRAL"
+      },
+      {
+        "setting": "Temperature, glue scale 0.45",
+        "score": 81.0,
+        "vs_baseline": "+5 / -10",
+        "result": "NEUTRAL"
+      },
+      {
+        "setting": "Temperature, pivot 1.15 / modal 0.70",
+        "score": 82.0,
+        "vs_baseline": "+7 / -9",
+        "result": "NEUTRAL"
+      }
+    ],
+    "inkling_effort": [
+      {
+        "effort": "low",
+        "score": 77.0,
+        "vs_low": "",
+        "tokens_per_question": 711
+      },
+      {
+        "effort": "medium",
+        "score": 81.0,
+        "vs_low": "+5 / -1",
+        "tokens_per_question": 1731
+      },
+      {
+        "effort": "high",
+        "score": 82.0,
+        "vs_low": "+6 / -1",
+        "tokens_per_question": 3241
+      },
+      {
+        "effort": "max",
+        "score": 82.0,
+        "vs_low": "+6 / -1",
+        "tokens_per_question": 4088
+      }
+    ],
+    "mistral_model": "Mistral-5-Nano Preview MXFP4",
+    "mistral": [
+      {
+        "setting": "Baseline",
+        "hard14": "100%",
+        "simpleqa": "4 / 25",
+        "mmlu": "83%",
+        "tps_hard14_run": 36.5
+      },
+      {
+        "setting": "Temperature only",
+        "hard14": "100%",
+        "simpleqa": "3 / 25",
+        "mmlu": "84%",
+        "tps_hard14_run": 40.7
+      },
+      {
+        "setting": "Temperature + draft gate",
+        "hard14": "96.5%",
+        "simpleqa": "4 / 25",
+        "mmlu": "84%",
+        "tps_hard14_run": 26.9
+      }
+    ]
+  }
 }

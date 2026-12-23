@@ -1,0 +1,98 @@
+{
+  "measured": "2026-12-22 to 2026-12-23, RTX 5060 Ti 16 GB, thinking on, one run per setting",
+  "inkling_model": "Inkling-2-Mini NVFP4-MX8",
+  "inkling_settings": [
+    {
+      "setting": "Baseline",
+      "score": 82.7,
+      "vs_baseline": "",
+      "result": ""
+    },
+    {
+      "setting": "Temperature only",
+      "score": 82.0,
+      "vs_baseline": "+6 / -8",
+      "result": "NEUTRAL"
+    },
+    {
+      "setting": "Temperature + draft gate",
+      "score": 81.3,
+      "vs_baseline": "+6 / -10",
+      "result": "NEUTRAL"
+    },
+    {
+      "setting": "Temperature + no-wait",
+      "score": 82.0,
+      "vs_baseline": "+6 / -8",
+      "result": "NEUTRAL"
+    },
+    {
+      "setting": "Temperature + no-wait after 512 tokens",
+      "score": 80.7,
+      "vs_baseline": "+7 / -13",
+      "result": "NEUTRAL"
+    },
+    {
+      "setting": "Temperature, glue scale 0.45",
+      "score": 81.0,
+      "vs_baseline": "+5 / -10",
+      "result": "NEUTRAL"
+    },
+    {
+      "setting": "Temperature, pivot 1.15 / modal 0.70",
+      "score": 82.0,
+      "vs_baseline": "+7 / -9",
+      "result": "NEUTRAL"
+    }
+  ],
+  "inkling_effort": [
+    {
+      "effort": "low",
+      "score": 77.0,
+      "vs_low": "",
+      "tokens_per_question": 711
+    },
+    {
+      "effort": "medium",
+      "score": 81.0,
+      "vs_low": "+5 / -1",
+      "tokens_per_question": 1731
+    },
+    {
+      "effort": "high",
+      "score": 82.0,
+      "vs_low": "+6 / -1",
+      "tokens_per_question": 3241
+    },
+    {
+      "effort": "max",
+      "score": 82.0,
+      "vs_low": "+6 / -1",
+      "tokens_per_question": 4088
+    }
+  ],
+  "mistral_model": "Mistral-5-Nano Preview MXFP4",
+  "mistral": [
+    {
+      "setting": "Baseline",
+      "hard14": "100%",
+      "simpleqa": "4 / 25",
+      "mmlu": "83%",
+      "tps_hard14_run": 36.5
+    },
+    {
+      "setting": "Temperature only",
+      "hard14": "100%",
+      "simpleqa": "3 / 25",
+      "mmlu": "84%",
+      "tps_hard14_run": 40.7
+    },
+    {
+      "setting": "Temperature + draft gate",
+      "hard14": "96.5%",
+      "simpleqa": "4 / 25",
+      "mmlu": "84%",
+      "tps_hard14_run": 26.9
+    }
+  ]
+}

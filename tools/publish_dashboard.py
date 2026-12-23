@@ -7,6 +7,7 @@ Run anytime after a new benchmark:
 """
 from __future__ import annotations
 
+import html
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -65,6 +66,9 @@ HF_HUB = [
 ]
 
 BASE_HISTORY = [
+    {"ts": "2026-12-23 06:05 EST", "tag": "BENCH", "title": "Mistral-5-Nano Choice-Point A/B: no accuracy change, draft gate slower", "detail": "Hard-14, SimpleQA-25 and a 100-question MMLU-Pro sample at effort low. Accuracy differences within noise; the draft gate added wasted guesses per step."},
+    {"ts": "2026-12-23 04:37 EST", "tag": "BENCH", "title": "Inkling-2-Mini effort sweep: low 77%, medium 81%, high 82%, max 82%", "detail": "Same 100 MMLU-Pro questions. Medium takes most of the gain at about 1,700 tokens per question; high and max use about 3,200 and 4,100."},
+    {"ts": "2026-12-23 02:30 EST", "tag": "BENCH", "title": "Inkling-2-Mini Choice-Point A/B: none of six settings beat baseline", "detail": "300 MMLU-Pro questions per setting, thinking on. Baseline 82.7%; temperature, draft-gate, no-wait, glue and pivot/modal settings scored 80.7% to 82.7%."},
     {"ts": "2026-12-22 15:25 EST", "tag": "GAUNTLET", "title": "Head-to-Head Hard Gauntlet (8 Problems) vs Frontier", "detail": "Ran Claude Opus 5.6 (8/8), Claude Sonnet 5.6 (8/8), GPT-6.3 Astra (7/8), Grok 4.7 (7/8), and Local MMAScout Mistral-5-Nano IQ2_XS+2L with identical deterministic Python grading."},
     {"ts": "2026-12-22 15:16 EST", "tag": "ENGINE", "title": "Unified Direct GGUF v3 Bridge + Zero llama.cpp Routing", "detail": "Wired direct GGUF v3 virtual sections into serve/tools/model_file.py and routed both .basalt and .gguf directly into MMAScout-Nvidia.exe inside Studio."},
     {"ts": "2026-12-22 15:13 EST", "tag": "BENCH", "title": "Terminal-Bench 2.0 (10 Tasks, 4-Slot) Launched Live on MMAScout-Nvidia", "detail": "Started live Docker agent benchmark on port 8095; removed artificial max_turns=40 cap, added PYTHONUTF8=1, raised default context to 128K."},
@@ -120,8 +124,46 @@ def load_harbor_summary() -> list[dict]:
     return out
 
 
+def load_ab() -> dict:
+    p = RESULTS_DIR / "choice_point_effort_ab.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def ab_table(headers: list[str], rows: list[list]) -> str:
+    head = "".join(f"<th>{html.escape(h)}</th>" for h in headers)
+    body = "".join("<tr>" + "".join(f"<td>{html.escape(str(c))}</td>" for c in r) + "</tr>" for r in rows)
+    return f'<div class="tbl-wrap"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def ab_section(ab: dict) -> str:
+    if not ab:
+        return ""
+    note = '<div class="sub" style="margin:8px 0 14px;">'
+    return "".join([
+        '<div class="section"><h2 style="margin-bottom:8px;">Choice-Point &amp; Reasoning-Effort A/B</h2>',
+        note, html.escape(ab["measured"]), ". MMLU-Pro figures use a fixed sample of short questions, so they are "
+        "not comparable with full-set leaderboard scores.</div>",
+        note, "<b>", html.escape(ab["inkling_model"]), "</b>: Choice-Point settings, 300 MMLU-Pro questions, effort "
+        "low. No setting beat baseline beyond chance.</div>",
+        ab_table(["Setting", "Score %", "Gained / lost vs baseline", "Result"],
+                 [[r["setting"], r["score"], r["vs_baseline"], r["result"]] for r in ab["inkling_settings"]]),
+        note, "<b>", html.escape(ab["inkling_model"]), "</b>: reasoning effort, same 100 questions. The gain over low "
+        "is not yet statistically certain at this size.</div>",
+        ab_table(["Effort", "Score %", "Gained / lost vs low", "Tokens per question"],
+                 [[r["effort"], r["score"], r["vs_low"], f'{r["tokens_per_question"]:,}']
+                  for r in ab["inkling_effort"]]),
+        note, "<b>", html.escape(ab["mistral_model"]), "</b>: effort low. Accuracy differences are within noise. The "
+        "draft gate tried more guessed tokens per step and ran slower; speed comes from single runs and the machine's "
+        "load varied, so treat the size of the gap as approximate.</div>",
+        ab_table(["Setting", "Hard-14", "SimpleQA-25 correct", "MMLU-Pro (100)", "Decode tok/s (Hard-14 run)"],
+                 [[r["setting"], r["hard14"], r["simpleqa"], r["mmlu"], r["tps_hard14_run"]] for r in ab["mistral"]]),
+        "</div>",
+    ])
+
+
 def build_html(data: dict) -> str:
     data_json = json.dumps(data, ensure_ascii=False)
+    ab_html = ab_section(data.get("ab") or {})
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -229,6 +271,8 @@ def build_html(data: dict) -> str:
       <div class="card"><h2 style="margin-bottom:8px;">Accuracy: GSM8K-50 vs HumanEval-50 (%)</h2><div id="chart-acc"></div></div>
     </div>
   </div>
+
+  {ab_html}
 
   <div class="section">
     <div class="row" style="margin-bottom:10px;">
@@ -456,6 +500,7 @@ def main() -> None:
         "hw_matrix": HW_MATRIX,
         "hf_hub": HF_HUB,
         "history": history,
+        "ab": load_ab(),
     }
     DOCS_OUT.parent.mkdir(parents=True, exist_ok=True)
     DOCS_OUT.write_text(build_html(data), encoding="utf-8")
