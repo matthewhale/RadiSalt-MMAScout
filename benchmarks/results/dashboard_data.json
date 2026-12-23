@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T19:25:53.587461+00:00",
+  "generated_utc": "2026-12-23T19:27:56.785986+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -3850,7 +3850,7 @@
       "t": "",
       "d": "2026-12-23",
       "src": "benchmarks/results/local_gauntlet_5060ti.json",
-      "g": "",
+      "g": "78 - passed",
       "mem": "",
       "c": 0
     },
@@ -7097,6 +7097,26 @@
     {
       "b": "",
       "u": "",
+      "f": "Qwen4-35B-A3B",
+      "k": "screen",
+      "s": "Quick screen v1 (32)",
+      "m": "Qwen4-35B-A3B Qwen4-35B-A3B-NVFP4-MX8-MMAScout.basalt",
+      "w": "effort low, temperature 0.7",
+      "e": "MMAScout-Nvidia v0.9.0 \u00b7 MMAScout build (requantized from BF16)",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "78.1% (25/32)",
+      "p": 78.1,
+      "v": "",
+      "t": "228",
+      "d": "2026-12-23 14:27",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4-mx8.json",
+      "g": "78 - passed",
+      "mem": "14.8 GB VRAM / +20.35 GB RAM / 1.48 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
       "f": "DeepSeek V4.1 Flash",
       "k": "speed",
       "s": "Speed (tok/s, 1 / 4 requests)",
@@ -7650,7 +7670,7 @@
       "t": "136.6 / 250.1",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Ref_NVFP4_MX8.json",
-      "g": "",
+      "g": "78 - passed",
       "mem": "14.5 GB VRAM",
       "c": 0
     },
@@ -9030,7 +9050,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Ref_NVFP4_MX8.json",
-      "g": "",
+      "g": "78 - passed",
       "mem": "",
       "c": 0
     },
@@ -9050,7 +9070,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Ref_NVFP4_MX8.json",
-      "g": "",
+      "g": "78 - passed",
       "mem": "",
       "c": 0
     },
@@ -9070,7 +9090,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Ref_NVFP4_MX8.json",
-      "g": "",
+      "g": "78 - passed",
       "mem": "",
       "c": 0
     },
@@ -9090,7 +9110,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Ref_NVFP4_MX8.json",
-      "g": "",
+      "g": "78 - passed",
       "mem": "",
       "c": 0
     },
@@ -9250,7 +9270,7 @@
       "t": "258.3",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
-      "g": "",
+      "g": "78 - passed",
       "mem": "",
       "c": 0
     },
@@ -9270,7 +9290,7 @@
       "t": "263.7",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
-      "g": "",
+      "g": "78 - passed",
       "mem": "",
       "c": 0
     },
@@ -9290,7 +9310,7 @@
       "t": "",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
-      "g": "",
+      "g": "78 - passed",
       "mem": "",
       "c": 0
     },
@@ -9310,7 +9330,7 @@
       "t": "",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
-      "g": "",
+      "g": "78 - passed",
       "mem": "",
       "c": 0
     },
@@ -9330,7 +9350,7 @@
       "t": "",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
-      "g": "",
+      "g": "78 - passed",
       "mem": "",
       "c": 0
     },
@@ -9650,7 +9670,7 @@
       "t": "154.9",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
-      "g": "",
+      "g": "78 - passed",
       "mem": "",
       "c": 0
     },
@@ -9670,7 +9690,7 @@
       "t": "161.3",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
-      "g": "",
+      "g": "78 - passed",
       "mem": "",
       "c": 0
     },
@@ -9690,7 +9710,7 @@
       "t": "",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
-      "g": "",
+      "g": "78 - passed",
       "mem": "",
       "c": 0
     }

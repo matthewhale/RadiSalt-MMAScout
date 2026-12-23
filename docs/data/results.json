@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T19:25:53Z",
+ "updated": "2026-12-23T19:27:56Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -2334,7 +2334,9 @@
      }
     }
    ],
-   "family": "Qwen4-35B-A3B"
+   "family": "Qwen4-35B-A3B",
+   "screen": "passed",
+   "screen_score": 78
   },
   {
    "record_id": "published:published_scores.json:Claude Opus 5.6|HLE|HLE-Diamond, no tools|Artificial Analysis|max, default fallback",
@@ -8698,6 +8700,47 @@
    "screen_score": 59
   },
   {
+   "record_id": "screen:qwen4-nvfp4-mx8.json:low-t0.7",
+   "kind": "screen",
+   "source_file": "benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4-mx8.json",
+   "suite": "Quick screen v1 (32)",
+   "type": "quick screen",
+   "label": "qwen4-nvfp4-mx8",
+   "reference": true,
+   "model": "Qwen4-35B-A3B Qwen4-35B-A3B-NVFP4-MX8-MMAScout.basalt",
+   "pack": "Qwen4-35B-A3B-NVFP4-MX8-MMAScout.basalt",
+   "engine_version": "v0.9.0",
+   "pack_gib": 35.2,
+   "engine": "MMAScout-Nvidia v0.9.0",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "change": "effort low, temperature 0.7",
+   "effort": "low",
+   "temperature": 0.7,
+   "seeds": [
+    42
+   ],
+   "thinking": "on",
+   "passed": 25,
+   "n": 32,
+   "score_pct": 78.1,
+   "tok_s": 228.0,
+   "tokens": 33143,
+   "seconds": 145.3,
+   "per_item": "11010111011101011111110111110111",
+   "vram_mib": 15200,
+   "ram_added_gib": 20.35,
+   "drive_read_gib": 1.48,
+   "load_s": 54,
+   "status": "complete",
+   "measured": "2026-12-23 14:27",
+   "origin": "MMAScout build (requantized from BF16)",
+   "first_published": "2026-12-23T19:27:56Z",
+   "in_current_source": true,
+   "family": "Qwen4-35B-A3B",
+   "screen": "passed",
+   "screen_score": 78
+  },
+  {
    "record_id": "speed:STRIX_HALO_TESTING_DATA.md:strix-nemochonk-flash-iq1",
    "kind": "speed",
    "source_file": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
@@ -10206,7 +10249,9 @@
      "origin": "build not recorded"
     }
    ],
-   "family": "Qwen4-35B-A3B"
+   "family": "Qwen4-35B-A3B",
+   "screen": "passed",
+   "screen_score": 78
   },
   {
    "record_id": "test:STRIX_HALO_TESTING_DATA.md:strix-qwen4-df2-lcb-none",
@@ -14558,7 +14603,9 @@
    "baseline_score_pct": 100.0,
    "diff_pts": -10.0,
    "gained": 0,
-   "lost": 1
+   "lost": 1,
+   "screen": "passed",
+   "screen_score": 78
   },
   {
    "record_id": "test:iq1s_bookend_Ref_NVFP4_MX8.json:gsm8k50",
@@ -14627,7 +14674,9 @@
    "baseline_score_pct": 98.0,
    "diff_pts": 0.0,
    "gained": 0,
-   "lost": 0
+   "lost": 0,
+   "screen": "passed",
+   "screen_score": 78
   },
   {
    "record_id": "test:iq1s_bookend_Ref_NVFP4_MX8.json:humaneval50",
@@ -14696,7 +14745,9 @@
    "baseline_score_pct": 98.0,
    "diff_pts": 0.0,
    "gained": 0,
-   "lost": 0
+   "lost": 0,
+   "screen": "passed",
+   "screen_score": 78
   },
   {
    "record_id": "test:iq1s_bookend_Ref_NVFP4_MX8.json:ifeval",
@@ -14765,7 +14816,9 @@
    "baseline_score_pct": 75.0,
    "diff_pts": 25.0,
    "gained": 1,
-   "lost": 0
+   "lost": 0,
+   "screen": "passed",
+   "screen_score": 78
   },
   {
    "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-effort-inkling2-baseline-high",
@@ -15476,7 +15529,9 @@
      "engine": "MMAScout-Nvidia (development build)"
     }
    ],
-   "family": "Qwen4-35B-A3B"
+   "family": "Qwen4-35B-A3B",
+   "screen": "passed",
+   "screen_score": 78
   },
   {
    "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-hard14-qwen4-cp_sample-low",
@@ -15581,7 +15636,9 @@
    "family": "Qwen4-35B-A3B",
    "result": "Not judged: no per-question results",
    "baseline_score_pct": 94.4,
-   "diff_pts": -2.5
+   "diff_pts": -2.5,
+   "screen": "passed",
+   "screen_score": 78
   },
   {
    "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-hard14-qwen4-cp_sample_draft-low",
@@ -15677,7 +15734,9 @@
    "family": "Qwen4-35B-A3B",
    "result": "Not judged: no per-question results",
    "baseline_score_pct": 94.4,
-   "diff_pts": -4.9
+   "diff_pts": -4.9,
+   "screen": "passed",
+   "screen_score": 78
   },
   {
    "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-hle5-qwen4-baseline-high",
@@ -15737,7 +15796,9 @@
      "engine": "MMAScout-Nvidia (development build)"
     }
    ],
-   "family": "Qwen4-35B-A3B"
+   "family": "Qwen4-35B-A3B",
+   "screen": "passed",
+   "screen_score": 78
   },
   {
    "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-hle5-qwen4-cp_sample-high",
@@ -15830,7 +15891,9 @@
    "family": "Qwen4-35B-A3B",
    "result": "Not judged: no per-question results",
    "baseline_score_pct": 0.0,
-   "diff_pts": 0.0
+   "diff_pts": 0.0,
+   "screen": "passed",
+   "screen_score": 78
   },
   {
    "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-mmlu100-mistral5-baseline-low",
@@ -17237,7 +17300,9 @@
      "engine": "MMAScout-Nvidia (development build)"
     }
    ],
-   "family": "Qwen4-35B-A3B"
+   "family": "Qwen4-35B-A3B",
+   "screen": "passed",
+   "screen_score": 78
   },
   {
    "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-simpleqa-qwen4-cp_sample-low",
@@ -17330,7 +17395,9 @@
    "family": "Qwen4-35B-A3B",
    "result": "Not judged: no per-question results",
    "baseline_score_pct": 8.0,
-   "diff_pts": 1.3
+   "diff_pts": 1.3,
+   "screen": "passed",
+   "screen_score": 78
   },
   {
    "record_id": "test:RTX5060TI_TESTING_DATA.md:5060ti-simpleqa-qwen4-cp_sample_draft-low",
@@ -17414,7 +17481,9 @@
    "family": "Qwen4-35B-A3B",
    "result": "Not judged: no per-question results",
    "baseline_score_pct": 8.0,
-   "diff_pts": 0.0
+   "diff_pts": 0.0,
+   "screen": "passed",
+   "screen_score": 78
   }
  ]
 }
