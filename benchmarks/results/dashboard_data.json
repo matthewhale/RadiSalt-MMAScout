@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T15:23:35.475910+00:00",
+  "generated_utc": "2026-12-23T15:29:40.137344+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -6114,6 +6114,26 @@
     {
       "b": "",
       "u": "",
+      "f": "Qwen3.8-Flash-Next",
+      "k": "screen",
+      "s": "Quick screen v1 (12)",
+      "m": "Qwen4 Flash-Next QFN-UD-IQ1_S.basalt",
+      "w": "effort low, temperature 0.7, effort low",
+      "e": "MMAScout-Nvidia",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "75% (9/12)",
+      "p": 75.0,
+      "v": "",
+      "t": "66.9",
+      "d": "2026-12-23",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/qfn-iq1s.json",
+      "g": "75 - passed",
+      "mem": "14.7 GB VRAM / +32.18 GB RAM / 1.68 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
       "f": "Qwen4-35B-A3B",
       "k": "screen",
       "s": "Quick screen v1 (32)",
@@ -6787,7 +6807,7 @@
       "t": "56.3 / 114.6",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_0L.json",
-      "g": "",
+      "g": "75 - passed",
       "mem": "14.5 GB VRAM",
       "c": 0
     },
@@ -7967,7 +7987,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_0L.json",
-      "g": "",
+      "g": "75 - passed",
       "mem": "",
       "c": 0
     },
@@ -7987,7 +8007,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_0L.json",
-      "g": "",
+      "g": "75 - passed",
       "mem": "",
       "c": 0
     },
@@ -8007,7 +8027,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_0L.json",
-      "g": "",
+      "g": "75 - passed",
       "mem": "",
       "c": 0
     },
@@ -8027,7 +8047,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_0L.json",
-      "g": "",
+      "g": "75 - passed",
       "mem": "",
       "c": 0
     },
