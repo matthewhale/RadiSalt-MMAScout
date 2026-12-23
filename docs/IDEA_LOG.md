@@ -201,6 +201,7 @@ Why is given in the result column.
 | Relaxed drafting 0.5 (accepts near-miss draft tokens) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 24/32 | +3 / -5 | no difference seen | -37% |
 | Relaxed drafting 0.5 (speed recheck) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 25/32 | +0 / -4 | leans worse, test more | +44% |
 | Repetition penalty 1.05 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 21/32 | +2 / -7 | leans worse, test more | -14% |
+| Reproducible mode (fixed decision costs) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/32 | +1 / -4 | leans worse, test more | -8% |
 | Route prior 1.5 (favours experts already on the GPU) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/32 | +1 / -4 | leans worse, test more | -9% |
 | Route tail skip 7 (drops low-ranked experts not on the GPU) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/32 | +1 / -4 | leans worse, test more | -43% |
 | Route tail skip 7 (speed recheck) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 26/32 | +0 / -3 | leans worse, test more | +50% |
