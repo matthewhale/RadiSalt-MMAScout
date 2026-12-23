@@ -318,14 +318,97 @@
     "verdict": "no difference seen",
     "tok_s_change_pct": -20.6
    }
+  },
+  {
+   "temperature": 0.3,
+   "effort": "low",
+   "seed": 42,
+   "n": 6,
+   "right": 5,
+   "by_kind": {
+    "knowledge": "2/3",
+    "math": "2/2",
+    "language": "1/1"
+   },
+   "tokens": 7395,
+   "seconds": 174.0,
+   "tok_s": 42.5,
+   "cut_off": 0,
+   "errors": 0,
+   "thought_on": 6,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 1619,
+     "seconds": 40.0,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": true,
+     "tokens": 392,
+     "seconds": 10.84,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 3360,
+     "seconds": 71.07,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": true,
+     "tokens": 416,
+     "seconds": 12.06,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-923",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 402,
+     "seconds": 15.7,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-02",
+     "kind": "math",
+     "ok": true,
+     "tokens": 1206,
+     "seconds": 24.34,
+     "finish": "stop",
+     "thought": true
+    }
+   ],
+   "measured": "2026-12-23 16:02",
+   "against_first_setting": {
+    "questions": 6,
+    "gained": 0,
+    "lost": 0,
+    "p": 1.0,
+    "verdict": "no difference seen",
+    "tok_s_change_pct": 1.7
+   }
   }
  ],
  "resources": {
   "load_s": 24,
   "load_drive_read_gib": 37.34,
   "vram_before_mib": 428,
-  "vram_peak_mib": 14819,
+  "vram_peak_mib": 14893,
   "ram_added_gib": 35.57,
-  "run_drive_read_gib": 335.11
+  "run_drive_read_gib": 683.06
  }
 }
