@@ -8,7 +8,7 @@ Written by `tools/feature_status.py` from the saved quick screens; do not edit. 
 |---|---|---|---|---|
 | choice-point-decoding | `feat/choice-point-decoding (MMAScout repo)` | rejected | Re-picks tokens at branching points; no gain beyond noise on Inkling, Mistral and Qwen4 | no quick screen |
 | cohesion-kv-pinning | `feat/cohesion-kv-pinning (MMAScout repo)` | speed only, not wired into serving | Chooses which KV pages stay cached | no quick screen |
-| linguistic-steering | `feat/linguistic-steering (MMAScout repo)` | testing | Contrastive steering directions; screened through the engine's control-vector option | no quick screen |
+| linguistic-steering | `feat/linguistic-steering (MMAScout repo)` | testing | Contrastive steering directions; screened through the engine's control-vector option | RTX 5060 Ti 16G + 64G RAM + Qwen4-35B-A3B |
 | pascal-sm61-serve | `pascal-sm61-serve` | testing | MMAScout serving engine for the GTX 1080 Ti (Qwen4 NVFP4) | no quick screen |
 
 ## Candidates for mainline
@@ -29,3 +29,4 @@ Clearly better answers, or 10% faster without losing more than one question. Eac
 | KV cache int8 instead of fp8 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 16/19 | +2 / -1 | no difference seen | +12% |
 | KV cache int8 instead of nvfp4 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 23/32 | +1 / -3 | no difference seen | -5% |
 | KV cache int8 instead of nvfp4 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 27/32 | +3 / -2 | no difference seen | -4% |
+| Steering vector toward formal (strength +1, layers 14-34) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 0/17 | +0 / -13 | hurts | -21% |
