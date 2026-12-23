@@ -50,7 +50,7 @@ Screens running or queued.
 |---|---|---|---|---|
 | **Int8 KV instead of fp8 for Mistral** (`int8-kv-over-fp8`) | faster | Use int8 KV in place of the model's fp8 KV. | RTX 5060 Ti, Mistral-5-Nano (32-question screen) | One partial screen: 16/19 (+2/-1) and about 12% faster, which is close to run-to-run noise; not confirmed. Quick screens: 1, listed below. Next: repeat both arms before believing the speed gain. |
 | **Bias or skip routing to cold experts** (`lossy-expert-routing`) † | faster | Favour experts already in VRAM or drop low-weight ones that would need copying. | Published upstream: Flash-Next (RTX 5090 + 5060 Ti) and EXL3 (RTX 5080); local screen queued | EXL3 conv/struct/prose: 108/172/109 tok/s off, 118/191/118 tail-skip, 136/392/138 route-prior. Flash-Next NVFP4: 281.6 to 289 tok/s with KLD 0.061 to 0.224; on IQ3_S it got slower (341 to 314). |
-| **Remove a steering direction** (`direction-ablation`) | smarter | Project a direction out of the hidden state instead of adding it. | RTX 5060 Ti, Qwen4 (queued) | No recorded measurement. Quick screens: 1, listed below. |
+| **Remove a steering direction** (`direction-ablation`) | smarter | Project a direction out of the hidden state instead of adding it. | RTX 5060 Ti, Qwen4 (queued) | No recorded measurement. Quick screens: 2, listed below. |
 | **Dynamic temperature and quadratic smoothing** (`dynamic-temperature-smoothing`) | smarter | Vary temperature with model uncertainty or reshape the probability curve. | RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, low effort; baseline 26/32, its repeat 27/32) | Dynamic temperature 0.3-1.1: 25/32 (+2/-3, 13% slower). Quadratic smoothing 0.25: 28/32 (+4/-2, 11% slower). Neither is beyond noise. Quick screens: 2, listed below. Next: confirm smoothing on 48 questions with a new seed. |
 | **Repetition, presence and frequency penalties** (`repetition-penalties`) | smarter | Penalise tokens already used, which may stop reasoning loops. | RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, low effort; baseline 26/32, its repeat 27/32); GTX 1080 Ti, Ornith-9B on llama.cpp | Frequency 0.3: 30/32 (+5/-1, 37% slower). Presence 0.5: 27/32 (+3/-2). Repetition 1.05: 21/32 (+2/-7, leans worse). On the 1080 Ti, one 8-question run: 4/8 with presence penalty vs 2/8 without. Quick screens: 3, listed below. Next: confirm frequency 0.3 on 48 questions with a new seed, find why it decodes slower, and keep repetition (multiplicative) penalties off or narrow: they hit digits and repeated answer words. |
 
@@ -166,6 +166,7 @@ Why is given in the result column.
 
 | Change | Chip | Model | Engine | Right | Gained / lost | Answers | Speed |
 |---|---|---|---|---|---|---|---|
+| Direction removed: pragmatic_directness (ablation, layers 14-34) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/32 | +0 / -3 | leans worse, test more | -7% |
 | Direction removed: register_formality (ablation, layers 14-34) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 26/32 | +3 / -3 | no difference seen | -9% |
 | Dynamic temperature 0.3 to 1.1 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 25/32 | +2 / -3 | no difference seen | -13% |
 | Frequency penalty 0.3 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 30/32 | +5 / -1 | leans better, test more | -37% |
