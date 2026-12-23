@@ -1,0 +1,118 @@
+{
+  "timestamp_utc": "2026-12-23T13:34:20.355135+00:00",
+  "hw": "strix-halo-128g",
+  "hwLabel": "AMD Strix Halo 128G Unified",
+  "engine": "Radiance HIP (.rad)",
+  "tag": "qwen4_w4nl_i8",
+  "model": "qwen4-35b-a3b-w4nl-i8",
+  "pack": "D:\\LocalLLM\\models\\qwen4-35b-a3b\\qwen4-35b-a3b-w4nl-i8.rad",
+  "pack_bytes": 40934691136,
+  "pack_gib": 38.12,
+  "max_model_len": 131072,
+  "fingerprint": "radiance-2.10.1",
+  "memory": {
+    "radiance_working_set_mib": 5134.1,
+    "gpu_dedicated_mib": 45583.3,
+    "gpu_shared_mib": 4983.6,
+    "unified_mib": 50566.9,
+    "vram_bytes_mib": 44008.2,
+    "kv_bytes_total_mib": 4607.0,
+    "kv_tokens_total": 524376,
+    "max_num_seqs": 4,
+    "engine_version": "2.10.1"
+  },
+  "throughput_1slot": {
+    "slots": 1,
+    "wall_s": 6.408,
+    "completion_tokens": 256,
+    "aggregate_tok_s": 39.95,
+    "per_request_tok_s": [
+      39.95
+    ]
+  },
+  "throughput_4slot": {
+    "slots": 4,
+    "wall_s": 7.795,
+    "completion_tokens": 1024,
+    "aggregate_tok_s": 131.36,
+    "per_request_tok_s": [
+      32.84,
+      32.85,
+      32.84,
+      32.85
+    ]
+  },
+  "gauntlet": {
+    "elapsed_s": 521.18,
+    "usage": {
+      "prompt_tokens": 710,
+      "completion_tokens": 21469,
+      "total_tokens": 22179,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 20255
+      }
+    },
+    "fingerprint": "radiance-2.10.1",
+    "parse_error": null,
+    "answer_source": "content",
+    "finish_reason": "stop",
+    "max_tokens": 49152,
+    "content_chars": 3917,
+    "reasoning_chars": 55102,
+    "valid": true,
+    "invalid_reason": null,
+    "passed": 8,
+    "total": 8,
+    "pct": 100.0,
+    "checks": {
+      "q1": {
+        "pass": true,
+        "detail": "got=13333 exp=13333"
+      },
+      "q2": {
+        "pass": true,
+        "detail": "n=9 acro=MMASCOUTS has_e=False bad_len=[]"
+      },
+      "q3": {
+        "pass": true,
+        "detail": "all 5 interval edge-cases passed"
+      },
+      "q4": {
+        "pass": true,
+        "detail": "got=402646198 exp=402646198"
+      },
+      "q5": {
+        "pass": true,
+        "detail": "got={'A': 'Knight', 'B': 'Knave', 'C': 'Spy'}"
+      },
+      "q6": {
+        "pass": true,
+        "detail": "passed nested/string/escape/comment tests"
+      },
+      "q7": {
+        "pass": true,
+        "detail": "got=17 exp=17"
+      },
+      "q8": {
+        "pass": true,
+        "detail": "items=[3, 5, 11, 41] prod=6765 pbits=0101 hint=210"
+      }
+    }
+  },
+  "avg_watts": 95.74,
+  "watt_samples": 151,
+  "memory_after": {
+    "radiance_working_set_mib": 5214.0,
+    "gpu_dedicated_mib": 45571.8,
+    "gpu_shared_mib": 4990.5,
+    "unified_mib": 50562.3,
+    "vram_bytes_mib": 44008.2,
+    "kv_bytes_total_mib": 4607.0,
+    "kv_tokens_total": 524376,
+    "max_num_seqs": 4,
+    "engine_version": "2.10.1"
+  }
+}
