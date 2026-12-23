@@ -9,11 +9,14 @@ import datetime
 import json
 import math
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "benchmarks" / "results"
 OUT = ROOT / "docs" / "data"
+sys.path.insert(0, str(ROOT / "benchmarks"))
+import pick_settings  # noqa: E402  the pass rule for the quick screen lives there
 
 # one column per field of the CSV; the JSON also has per_item, checks and history
 COLUMNS = ["record_id", "family", "kind", "measured", "first_published", "updated", "in_current_source", "source_file",
@@ -21,7 +24,7 @@ COLUMNS = ["record_id", "family", "kind", "measured", "first_published", "update
            "change", "baseline_id", "effort", "thinking", "temperature", "max_tokens", "context", "settings",
            "passed", "n", "score_pct", "attempts", "tokens", "seconds", "tok_s", "tps1", "tps4", "prefill_tps",
            "load_s", "vram_mib", "ram_mib", "watts", "status", "note", "baseline_score_pct", "diff_pts", "gained", "lost",
-           "result"]
+           "result", "screen", "screen_score", "ram_added_gib", "drive_read_gib"]
 FRONTIER_NOTE = ("One attempt, no tools, collected through coding-agent subagents; which model served each run was not "
                  "independently confirmed.")
 
@@ -160,6 +163,73 @@ def from_saved_files() -> list[dict]:
     return out
 
 
+def from_quick_screens() -> list[dict]:
+    out = []
+    for path in sorted((RESULTS / "quick_screen").glob("*/*.json")):
+        d = json.loads(path.read_text(encoding="utf-8"))
+        res = d.get("resources", {})
+        for index, run in enumerate(d["runs"]):
+            ident = f"{run['effort']}-t{run['temperature']:g}"
+            first = d["runs"][0]
+            base = None
+            if d.get("baseline"):
+                other = path.with_name(d["baseline"] + ".json")
+                if other.exists():
+                    b = json.loads(other.read_text(encoding="utf-8"))["runs"][0]
+                    base = f"screen:{other.name}:{b['effort']}-t{b['temperature']:g}"
+            elif index:
+                base = f"screen:{path.name}:{first['effort']}-t{first['temperature']:g}"
+            setting = f"effort {run['effort']}, temperature {run['temperature']:g}"
+            out.append(record(
+                "screen", path, ident, suite=f"Quick screen v1 ({run['n']})", type="quick screen",
+                label=d["label"], reference=index == 0 and not d.get("method"), model=f"{d['model']} {d.get('pack', '')}".strip(), pack=d.get("pack"),
+                pack_gib=d.get("pack_gib"), engine=d.get("engine"), machine=d.get("hw") or d.get("machine"),
+                change=f"{d['method']}, {setting}" if d.get("method") else setting, baseline_id=base,
+                effort=run["effort"], temperature=run["temperature"], seeds=[run["seed"]],
+                thinking="on" if run.get("thought_on") else "off", passed=run["right"], n=run["n"],
+                score_pct=round(100 * run["right"] / run["n"], 1), tok_s=run.get("tok_s"), tokens=run.get("tokens"),
+                seconds=run.get("seconds"), per_item="".join("1" if i["ok"] else "0" for i in run["items"]),
+                vram_mib=res.get("vram_peak_mib"), ram_added_gib=res.get("ram_added_gib"),
+                drive_read_gib=res.get("run_drive_read_gib"), load_s=res.get("load_s"),
+                status="partial" if run.get("errors") else "complete",
+                note=d.get("note") or None, measured=run["measured"][:10]))
+    return out
+
+
+def screen_status(records: list[dict]) -> None:
+    """Mark every record of a model setup that has been quick-screened on that machine as passed or failed."""
+    verdicts = pick_settings.judge(list(pick_settings.rows()))
+    keys = {}
+    engine_kind = lambda e: "llama" if "llama" in str(e or "").lower() else "other"
+    norm = lambda s: re.sub(r"[^a-z0-9]", "", str(s or "").lower().replace(".basalt", "").replace(".gguf", ""))
+    scores = {r["label"]: round(100 * r["passed"] / r["n"]) for r in records
+              if r["kind"] == "screen" and r.get("reference")}
+    for r in records:
+        if r["kind"] != "screen":
+            continue
+        for (machine, label), (passed, reason, _, _) in verdicts.items():
+            if label == r.get("label"):
+                r["screen"] = "passed" if passed else f"failed: {reason}"
+                r["screen_score"] = scores.get(label)  # the reference setting, the same conditions for every model
+                setup = (r.get("machine"), r["family"], engine_kind(r.get("engine")))
+                if r.get("pack"):
+                    keys[setup + (norm(r["pack"]),)] = (r["screen"], r["screen_score"])
+                if r.get("pack_gib"):
+                    keys[setup + (round(r["pack_gib"], 1),)] = (r["screen"], r["screen_score"])
+    for r in records:
+        if r["kind"] == "screen":
+            continue
+        setup = (r.get("machine"), r["family"], engine_kind(r.get("engine")))
+        found = keys.get(setup + (norm(r.get("pack")),)) if r.get("pack") else None
+        if not found and r.get("pack_gib"):
+            found = keys.get(setup + (round(float(r["pack_gib"]), 1),))
+        if found:
+            r["screen"], r["screen_score"] = found
+        else:
+            r.pop("screen", None)
+            r.pop("screen_score", None)
+
+
 def sign_test(gained: int, lost: int) -> float:
     """Chance of a split at least this uneven if the change made no difference (two-sided)."""
     n = gained + lost
@@ -173,6 +243,13 @@ def compare(records: list[dict]) -> None:
         for key in ("baseline_score_pct", "diff_pts", "gained", "lost", "result"):
             r.pop(key, None)
         base = by_id.get(r.get("baseline_id"))
+        if base and r["kind"] == "screen" and base.get("n") != r.get("n"):
+            # every screen asks the same questions in the same order: compare the ones both have
+            n = min(base["n"], r["n"])
+            shared = base["per_item"][:n]
+            base = {**base, "n": r["n"], "per_item": shared, "score_pct": round(100 * shared.count("1") / n, 1)}
+            if r["n"] != n:
+                continue
         if not base or base.get("n") != r.get("n"):
             continue
         r["result"] = "Not judged: no per-question results"
@@ -191,7 +268,7 @@ def merge(current: list[dict], previous: list[dict], now: str) -> list[dict]:
     old = {r["record_id"]: r for r in previous}
     out = []
     bookkeeping = ("first_published", "updated", "history", "in_current_source", "family",
-                   "baseline_score_pct", "diff_pts", "gained", "lost", "result")
+                   "baseline_score_pct", "diff_pts", "gained", "lost", "result", "screen", "screen_score")
     strip = lambda r: {k: v for k, v in r.items() if k not in bookkeeping}
     for r in current:
         before = old.pop(r["record_id"], None)
@@ -224,10 +301,12 @@ def build() -> list[dict]:
     path = OUT / "results.json"
     before = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    records = merge(from_testing_files() + from_gauntlet_files() + from_saved_files(), before.get("records", []), now)
+    current = from_testing_files() + from_gauntlet_files() + from_saved_files() + from_quick_screens()
+    records = merge(current, before.get("records", []), now)
     for r in records:
         r["family"] = family(r)
     compare(records)
+    screen_status(records)
     ids = [r["record_id"] for r in records]
     assert len(ids) == len(set(ids)), "two records share an id"
     updated = before.get("updated") if records == before.get("records") else now

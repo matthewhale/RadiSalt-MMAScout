@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T14:11:58.037552+00:00",
+  "generated_utc": "2026-12-23T14:22:23.125261+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -1777,6 +1777,8 @@
       "t": "",
       "d": "",
       "src": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -1793,6 +1795,8 @@
       "t": "",
       "d": "",
       "src": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -1809,6 +1813,8 @@
       "t": "",
       "d": "",
       "src": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -1825,6 +1831,8 @@
       "t": "",
       "d": "",
       "src": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -1841,6 +1849,8 @@
       "t": "",
       "d": "",
       "src": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -1857,6 +1867,8 @@
       "t": "",
       "d": "",
       "src": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -1873,6 +1885,8 @@
       "t": "",
       "d": "",
       "src": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -1889,6 +1903,8 @@
       "t": "",
       "d": "",
       "src": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -1905,6 +1921,8 @@
       "t": "",
       "d": "",
       "src": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -1921,6 +1939,8 @@
       "t": "",
       "d": "",
       "src": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -1937,6 +1957,8 @@
       "t": "",
       "d": "",
       "src": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -1953,6 +1975,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/frontier_hard_gauntlet.json",
+      "g": "",
+      "mem": "",
       "c": 1
     },
     {
@@ -1969,6 +1993,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/frontier_hard_gauntlet.json",
+      "g": "",
+      "mem": "",
       "c": 1
     },
     {
@@ -1985,6 +2011,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/frontier_hard_gauntlet.json",
+      "g": "",
+      "mem": "",
       "c": 1
     },
     {
@@ -2001,6 +2029,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/frontier_hard_gauntlet.json",
+      "g": "",
+      "mem": "",
       "c": 1
     },
     {
@@ -2017,6 +2047,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/frontier_hard_gauntlet.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2033,6 +2065,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/frontier_hard_gauntlet.json",
+      "g": "",
+      "mem": "",
       "c": 1
     },
     {
@@ -2049,6 +2083,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/frontier_hard_gauntlet.json",
+      "g": "",
+      "mem": "",
       "c": 1
     },
     {
@@ -2065,6 +2101,8 @@
       "t": "",
       "d": "2026-12-23",
       "src": "benchmarks/results/local_gauntlet_5060ti.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2081,6 +2119,8 @@
       "t": "",
       "d": "2026-12-23",
       "src": "benchmarks/results/local_gauntlet_5060ti.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2097,6 +2137,8 @@
       "t": "",
       "d": "2026-12-23",
       "src": "benchmarks/results/local_gauntlet_5060ti.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2113,6 +2155,8 @@
       "t": "",
       "d": "2026-12-23",
       "src": "benchmarks/results/local_gauntlet_5060ti.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2129,6 +2173,8 @@
       "t": "",
       "d": "2026-12-23",
       "src": "benchmarks/results/local_gauntlet_5060ti.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2145,6 +2191,8 @@
       "t": "",
       "d": "2026-12-23",
       "src": "benchmarks/results/local_gauntlet_5060ti.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2161,6 +2209,8 @@
       "t": "",
       "d": "2026-12-23",
       "src": "benchmarks/results/local_gauntlet_5060ti.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2177,6 +2227,8 @@
       "t": "0.073",
       "d": "",
       "src": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2193,6 +2245,8 @@
       "t": "10.7 / 31.68",
       "d": "",
       "src": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2209,6 +2263,8 @@
       "t": "11.45 / 31.15",
       "d": "",
       "src": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2225,6 +2281,8 @@
       "t": "184.33 / 443.4",
       "d": "",
       "src": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2241,6 +2299,8 @@
       "t": "39.95 / 131.36",
       "d": "",
       "src": "benchmarks/results/STRIX_HALO_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2257,6 +2317,8 @@
       "t": "2.1",
       "d": "2026-12-22",
       "src": "benchmarks/results/DeepSeek_V41_UD_IQ1M_2L_MXFP4.json",
+      "g": "",
+      "mem": "14.3 GB VRAM",
       "c": 0
     },
     {
@@ -2273,6 +2335,8 @@
       "t": "29.3 / 100.9",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_Basalt_MXFP4.json",
+      "g": "",
+      "mem": "13.3 GB VRAM",
       "c": 0
     },
     {
@@ -2289,6 +2353,8 @@
       "t": "86.9 / 206.3",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_Basalt_UD_IQ2XXS_2L.json",
+      "g": "",
+      "mem": "13.9 GB VRAM",
       "c": 0
     },
     {
@@ -2305,6 +2371,8 @@
       "t": "59.3 / 160.9",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_IQ1S_0L.json",
+      "g": "",
+      "mem": "13.9 GB VRAM",
       "c": 0
     },
     {
@@ -2321,6 +2389,8 @@
       "t": "54.6 / 151.6",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_IQ1S_2L.json",
+      "g": "",
+      "mem": "14.0 GB VRAM",
       "c": 0
     },
     {
@@ -2337,6 +2407,8 @@
       "t": "43.9 / 123.5",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_UD_IQ2XXS_2L.json",
+      "g": "",
+      "mem": "13.9 GB VRAM",
       "c": 0
     },
     {
@@ -2353,6 +2425,8 @@
       "t": "41.5 / 116.9",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_UD_IQ2XXS_3L_Dense.json",
+      "g": "",
+      "mem": "13.9 GB VRAM",
       "c": 0
     },
     {
@@ -2369,6 +2443,8 @@
       "t": "49.81",
       "d": "2026-12-22",
       "src": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2385,6 +2461,8 @@
       "t": "66.46",
       "d": "2026-12-22",
       "src": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "10.7 GB VRAM",
       "c": 0
     },
     {
@@ -2401,6 +2479,8 @@
       "t": "62.25",
       "d": "2026-12-22",
       "src": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2417,6 +2497,8 @@
       "t": "63.3",
       "d": "2026-12-22",
       "src": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "10.2 GB VRAM",
       "c": 0
     },
     {
@@ -2433,6 +2515,8 @@
       "t": "8.17",
       "d": "2026-12-22",
       "src": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "10.6 GB VRAM",
       "c": 0
     },
     {
@@ -2449,6 +2533,8 @@
       "t": "61.28",
       "d": "2026-12-22",
       "src": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2465,6 +2551,8 @@
       "t": "64.63",
       "d": "2026-12-22",
       "src": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "10.6 GB VRAM",
       "c": 0
     },
     {
@@ -2481,6 +2569,8 @@
       "t": "60.95",
       "d": "2026-12-22",
       "src": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2497,6 +2587,8 @@
       "t": "7.57",
       "d": "2026-12-22",
       "src": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "10.7 GB VRAM",
       "c": 0
     },
     {
@@ -2513,6 +2605,8 @@
       "t": "18.27",
       "d": "2026-12-22",
       "src": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2529,6 +2623,8 @@
       "t": "124.3 / 230.2",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_A1_1L.json",
+      "g": "",
+      "mem": "11.0 GB VRAM",
       "c": 0
     },
     {
@@ -2545,6 +2641,8 @@
       "t": "125.6 / 235.6",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_A_0L.json",
+      "g": "",
+      "mem": "9.7 GB VRAM",
       "c": 0
     },
     {
@@ -2561,6 +2659,8 @@
       "t": "127.5 / 230.6",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_B_2L.json",
+      "g": "",
+      "mem": "12.2 GB VRAM",
       "c": 0
     },
     {
@@ -2577,6 +2677,8 @@
       "t": "108.5 / 190.1",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Base_IQ3.json",
+      "g": "",
+      "mem": "14.6 GB VRAM",
       "c": 0
     },
     {
@@ -2593,6 +2695,8 @@
       "t": "122.4 / 301",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Base_NVFP4.json",
+      "g": "",
+      "mem": "14.6 GB VRAM",
       "c": 0
     },
     {
@@ -2609,6 +2713,8 @@
       "t": "124 / 228.1",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_C_3L.json",
+      "g": "",
+      "mem": "13.4 GB VRAM",
       "c": 0
     },
     {
@@ -2625,6 +2731,8 @@
       "t": "114.1 / 191.7",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_D_4L.json",
+      "g": "",
+      "mem": "14.5 GB VRAM",
       "c": 0
     },
     {
@@ -2641,6 +2749,8 @@
       "t": "56.3 / 114.6",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_0L.json",
+      "g": "",
+      "mem": "14.5 GB VRAM",
       "c": 0
     },
     {
@@ -2657,6 +2767,8 @@
       "t": "55.6 / 114.6",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_1L.json",
+      "g": "",
+      "mem": "14.5 GB VRAM",
       "c": 0
     },
     {
@@ -2673,6 +2785,8 @@
       "t": "56.7 / 88",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_2L.json",
+      "g": "",
+      "mem": "14.5 GB VRAM",
       "c": 0
     },
     {
@@ -2689,6 +2803,8 @@
       "t": "136.6 / 250.1",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Ref_NVFP4_MX8.json",
+      "g": "",
+      "mem": "14.5 GB VRAM",
       "c": 0
     },
     {
@@ -2705,6 +2821,8 @@
       "t": "",
       "d": "2026-12-20",
       "src": "benchmarks/results/qwen4_mx8_aime2026_full.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2721,6 +2839,8 @@
       "t": "",
       "d": "2026-12-20",
       "src": "benchmarks/results/qwen4_mx8_core_eval.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2737,6 +2857,8 @@
       "t": "",
       "d": "2026-12-20",
       "src": "benchmarks/results/qwen4_mx8_core_eval.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2753,6 +2875,8 @@
       "t": "",
       "d": "2026-12-20",
       "src": "benchmarks/results/qwen4_mx8_core_eval.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2769,6 +2893,8 @@
       "t": "",
       "d": "2026-12-20",
       "src": "benchmarks/results/qwen4_mx8_gsm8k100.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2785,6 +2911,8 @@
       "t": "",
       "d": "2026-12-20",
       "src": "benchmarks/results/qwen4_mx8_humaneval164.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2801,6 +2929,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/DeepSeek_V41_UD_IQ1M_2L_MXFP4.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2817,6 +2947,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/DeepSeek_V41_UD_IQ1M_2L_MXFP4.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2833,6 +2965,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/DeepSeek_V41_UD_IQ1M_2L_MXFP4.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2849,6 +2983,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_Basalt_MXFP4.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2865,6 +3001,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_Basalt_MXFP4.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2881,6 +3019,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_Basalt_MXFP4.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2897,6 +3037,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_Basalt_UD_IQ2XXS_2L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2913,6 +3055,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_Basalt_UD_IQ2XXS_2L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2929,6 +3073,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_Basalt_UD_IQ2XXS_2L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2945,6 +3091,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_IQ1S_0L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2961,6 +3109,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_IQ1S_0L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2977,6 +3127,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_IQ1S_0L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -2993,6 +3145,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_IQ1S_2L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3009,6 +3163,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_IQ1S_2L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3025,6 +3181,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_IQ1S_2L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3041,6 +3199,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_UD_IQ2XXS_2L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3057,6 +3217,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_UD_IQ2XXS_2L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3073,6 +3235,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_UD_IQ2XXS_2L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3089,6 +3253,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_UD_IQ2XXS_3L_Dense.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3105,6 +3271,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_UD_IQ2XXS_3L_Dense.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3121,6 +3289,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/NemoChonk_UD_IQ2XXS_3L_Dense.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3137,6 +3307,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_A1_1L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3153,6 +3325,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_A1_1L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3169,6 +3343,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_A1_1L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3185,6 +3361,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_A1_1L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3201,6 +3379,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_A_0L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3217,6 +3397,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_A_0L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3233,6 +3415,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_A_0L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3249,6 +3433,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_A_0L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3265,6 +3451,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_B_2L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3281,6 +3469,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_B_2L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3297,6 +3487,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_B_2L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3313,6 +3505,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_B_2L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3329,6 +3523,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Base_IQ3.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3345,6 +3541,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Base_IQ3.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3361,6 +3559,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Base_IQ3.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3377,6 +3577,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Base_IQ3.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3393,6 +3595,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Base_NVFP4.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3409,6 +3613,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Base_NVFP4.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3425,6 +3631,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Base_NVFP4.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3441,6 +3649,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Base_NVFP4.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3457,6 +3667,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_C_3L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3473,6 +3685,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_C_3L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3489,6 +3703,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_C_3L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3505,6 +3721,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_C_3L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3521,6 +3739,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_D_4L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3537,6 +3757,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_D_4L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3553,6 +3775,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_D_4L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3569,6 +3793,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_D_4L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3585,6 +3811,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_0L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3601,6 +3829,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_0L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3617,6 +3847,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_0L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3633,6 +3865,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_0L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3649,6 +3883,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_1L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3665,6 +3901,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_1L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3681,6 +3919,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_1L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3697,6 +3937,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_1L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3713,6 +3955,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_2L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3729,6 +3973,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_2L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3745,6 +3991,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_2L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3761,6 +4009,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_2L.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3777,6 +4027,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Ref_NVFP4_MX8.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3793,6 +4045,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Ref_NVFP4_MX8.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3809,6 +4063,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Ref_NVFP4_MX8.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3825,6 +4081,8 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_Ref_NVFP4_MX8.json",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3841,6 +4099,8 @@
       "t": "126.3",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3857,6 +4117,8 @@
       "t": "121.1",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3873,6 +4135,8 @@
       "t": "125.6",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3889,6 +4153,8 @@
       "t": "131.9",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3905,6 +4171,8 @@
       "t": "21",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3921,6 +4189,8 @@
       "t": "24",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3937,6 +4207,8 @@
       "t": "14.7",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3953,6 +4225,8 @@
       "t": "258.3",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3969,6 +4243,8 @@
       "t": "263.7",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -3985,6 +4261,8 @@
       "t": "",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -4001,6 +4279,8 @@
       "t": "",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -4017,6 +4297,8 @@
       "t": "",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -4033,6 +4315,8 @@
       "t": "34",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -4049,6 +4333,8 @@
       "t": "57.7",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -4065,6 +4351,8 @@
       "t": "51.8",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -4081,6 +4369,8 @@
       "t": "118.4",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -4097,6 +4387,8 @@
       "t": "118.9",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -4113,6 +4405,8 @@
       "t": "121.3",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -4129,6 +4423,8 @@
       "t": "115.6",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -4145,6 +4441,8 @@
       "t": "116.8",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -4161,6 +4459,8 @@
       "t": "116.6",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -4177,6 +4477,8 @@
       "t": "117.4",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -4193,6 +4495,8 @@
       "t": "24.7",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -4209,6 +4513,8 @@
       "t": "22.7",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -4225,6 +4531,8 @@
       "t": "26",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -4241,6 +4549,8 @@
       "t": "154.9",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -4257,6 +4567,8 @@
       "t": "161.3",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     },
     {
@@ -4273,6 +4585,8 @@
       "t": "",
       "d": "2026-12-23",
       "src": "benchmarks/results/RTX5060TI_TESTING_DATA.md",
+      "g": "",
+      "mem": "",
       "c": 0
     }
   ]

@@ -1,0 +1,293 @@
+{
+ "id": "quick_probe_v1",
+ "items": [
+  {
+   "id": "mmlu-11297",
+   "kind": "knowledge",
+   "prompt": "Heats of formation are usually estimated by using bond dissociationenergies. Determine the heat of formation for propane@ STP using the following bond energy data. DATA @ 298\u00b0K and 1atm Bond Bond energy (kcal/mole) C-C 80 C-H 99 H-H 103\n\nA) - 35 kcal/mole\nB) - 18.3 kcal/mole\nC) - 22.7 kcal/mole\nD) - 15 kcal/mole\nE) - 20 kcal/mole\nF) - 27.4 kcal/mole\nG) - 30 kcal/mole\nH) - 32.1 kcal/mole\nI) - 25.5 kcal/mole\nJ) - 24.9 kcal/mole\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "J"
+  },
+  {
+   "id": "math-01",
+   "kind": "math",
+   "prompt": "How many integers from 1 to 6652 are divisible by 3 or by 5 but not by 7?\n\nThink it through, then end with one line: ANSWER: <number>",
+   "answer": "2661"
+  },
+  {
+   "id": "mmlu-12229",
+   "kind": "knowledge",
+   "prompt": "Air is flowing perpendicularly to a pipe, transferring heat by forced convection. The pipe has a diameter 4 in. and a surface temperature of 90\u00b0F. The cooling air with flow velocity of 15 ft/sec, has a bulk temperature of 75\u00b0F. Calculate the rate of heat transfer per unit length of pipe.\n\nA) 78 Btu/hr-ft\nB) 80 Btu/hr-ft\nC) 71 Btu/hr-ft\nD) 65 Btu/hr-ft\nE) 60 Btu/hr-ft\nF) 92 Btu/hr-ft\nG) 85 Btu/hr-ft\nH) 95 Btu/hr-ft\nI) 75 Btu/hr-ft\nJ) 68 Btu/hr-ft\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "C"
+  },
+  {
+   "id": "lang-01",
+   "kind": "language",
+   "prompt": "How many times does the letter \"e\" appear in this sentence (either case)? \"The restless librarian rearranged seventeen weathered encyclopedias beneath the eastern stairwell\"\n\nThink it through, then end with one line: ANSWER: <answer>",
+   "answer": "20"
+  },
+  {
+   "id": "mmlu-923",
+   "kind": "knowledge",
+   "prompt": "Alice owned Greyacre, a one-acre piece of property, in fee simple. Alice sold the property to Barbara who moved into the only residence on the land. Barbara neglected to record the deed, and three years later, Alice conveyed the same property to Charlene who immediately filed the deed she received from Alice. Greyacre's jurisdiction has a race-notice statute and a tract index system. If an action is filed for title to the property, the likely outcome would be for\n\nA) Alice, since her ownership was first in time and she was of record.\nB) Barbara, because she was the first to record her deed.\nC) Alice, since she made two valid sales of the same property.\nD) Charlene, because she was the first to record her deed.\nE) Barbara, due to her physical possession of the property.\nF) Barbara, because Charlene had notice of the prior conveyance between Alice and Barbara.\nG) Charlene, because she relied on Alice's representation of ownership.\nH) Alice, as she never actually transferred the property rights.\nI) Charlene, as Barbara did not officially record her deed.\nJ) Charlene, because she was the last to receive the deed from Alice.\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "F"
+  },
+  {
+   "id": "math-02",
+   "kind": "math",
+   "prompt": "What is the remainder when 13^72 + 17^79 is divided by 1000?\n\nThink it through, then end with one line: ANSWER: <number>",
+   "answer": "434"
+  },
+  {
+   "id": "mmlu-5896",
+   "kind": "knowledge",
+   "prompt": "Which of the following is the most reasonable action to take for an artist whose work requires the use of a specific hazardous product?\n\nA) Making sure no children are present when using the product\nB) Reading the product's label and proceeding according to the label directions\nC) Only using the product sparingly and infrequently\nD) Diluting the product with water to reduce its hazard\nE) Checking with a qualified toxicologist before using the material\nF) Ignoring the hazard and using the product as usual\nG) Wearing a mask and gloves while using the product\nH) Getting a friend to use the product instead\nI) Using the product only in large, well-ventilated spaces\nJ) Finding a nontoxic product to use and adapting the art-making process as necessary\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "B"
+  },
+  {
+   "id": "lang-02",
+   "kind": "language",
+   "prompt": "Take the third letter of each of these words, in order, and join them into one string: quiet, harbor, lantern, orbit, meadow, copper, violin, thistle.\n\nThink it through, then end with one line: ANSWER: <answer>",
+   "answer": "irnbapoi"
+  },
+  {
+   "id": "mmlu-12241",
+   "kind": "knowledge",
+   "prompt": "Determine the drag force acting on a 10 ft \u00d7 100 ft smooth flatplate when it is pulled lengthwise on a still water surface witha velocity of 20 ft/s. Also calculate the drag force on the first10 ft length of the plate. For water \\rho = 62.4 lb/ft^3 ;\u0475 = 1.08 \u00d7 10^-5 ft^2/s.\n\nA) 880lb_f for the whole plate and 124lb_f for the first 10 ft\nB) 680lb_f for the whole plate and 96lb_f for the first 10 ft\nC) 720lb_f for the whole plate and 102lb_f for the first 10 ft\nD) 800lb_f for the whole plate and 112lb_f for the first 10 ft\nE) 780lb_f for the whole plate and 110lb_f for the first 10 ft\nF) 640lb_f for the whole plate and 90lb_f for the first 10 ft\nG) 700lb_f for the whole plate and 100lb_f for the first 10 ft\nH) 820lb_f for the whole plate and 116lb_f for the first 10 ft\nI) 850lb_f for the whole plate and 120lb_f for the first 10 ft\nJ) 760lb_f for the whole plate and 106lb_f for the first 10 ft\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "J"
+  },
+  {
+   "id": "math-03",
+   "kind": "math",
+   "prompt": "Moving only right or up one unit at a time, how many paths go from (0,0) to (8,7) without passing through the point (3,4)?\n\nThink it through, then end with one line: ANSWER: <number>",
+   "answer": "4475"
+  },
+  {
+   "id": "mmlu-10053",
+   "kind": "knowledge",
+   "prompt": "A block is dragged along a table and experiences a frictional force, f, that opposes its movement. The force exerted on the block by the table is\n\nA) parallel to the table\nB) equal to the frictional force\nC) in the opposite direction of movement\nD) perpendicular to the table\nE) in the direction of movement\nF) zero\nG) equal to the gravitational force\nH) neither parallel nor perpendicular to the table\nI) always greater than the frictional force\nJ) always less than the frictional force\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "H"
+  },
+  {
+   "id": "lang-03",
+   "kind": "language",
+   "prompt": "Sort these words alphabetically by their spelling read backwards, then give the fourth word (written forwards): marble, falcon, pigment, jacket, cellar, tunnel, orchid, bishop.\n\nThink it through, then end with one line: ANSWER: <answer>",
+   "answer": "falcon"
+  },
+  {
+   "id": "mmlu-4614",
+   "kind": "knowledge",
+   "prompt": "What is the value of the angular-momentum quantum number $l$ for a $t$ orbital?\n\nA) 5\nB) 12\nC) 10\nD) 7\nE) 6\nF) 3\nG) 2\nH) 16\nI) 14\nJ) 9\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "I"
+  },
+  {
+   "id": "math-04",
+   "kind": "math",
+   "prompt": "A sequence has a(1) = 2, a(2) = 5, and for n >= 3, a(n) = a(n-1) + 2*a(n-2) - (n-1). What is a(18)?\n\nThink it through, then end with one line: ANSWER: <number>",
+   "answer": "174773"
+  },
+  {
+   "id": "mmlu-4960",
+   "kind": "knowledge",
+   "prompt": "This question refers to the following information.\n\"The question as to who, and what, is responsible for African underdevelopment can be answered at two levels. Firstly, the answer is that the operation of the imperialist system bears major responsibility for African economic retardation by draining African wealth and by making it impossible to develop more rapidly the resources of the continent. Secondly, one has to deal with those who manipulate the system and those who are either agents or unwitting accomplices of the said system. The capitalists of Western Europe were the ones who actively extended their exploitation from inside Europe to cover the whole of Africa.\"\nWalter Rodney, historian, How Europe Underdeveloped Africa, 1974\nBased on your knowledge of world history, which of the following contributed LEAST to Europe's ability to penetrate Africa in the period 1750 to 1900 C.E.?\n\nA) The invention of the machine gun\nB) The invention of vaccines for tropical diseases\nC) The development of the joint-stock company\nD) The invention of steam-powered ships\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "C"
+  },
+  {
+   "id": "lang-04",
+   "kind": "language",
+   "prompt": "Start with \"PHOTOSYNTHESIS\". Reverse it. Then delete every vowel (A, E, I, O, U). Then move the first two letters to the end. What string results?\n\nThink it through, then end with one line: ANSWER: <answer>",
+   "answer": "HTNYSTHPSS"
+  },
+  {
+   "id": "mmlu-5900",
+   "kind": "knowledge",
+   "prompt": "In what year did the United States last win an Olympic gold medal in men's ice hockey?\n\nA) 2000\nB) 2004\nC) 2008\nD) 1992\nE) 2012\nF) 1996\nG) 1976\nH) 1984\nI) 1988\nJ) 1980\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "J"
+  },
+  {
+   "id": "math-05",
+   "kind": "math",
+   "prompt": "Find the smallest positive integer that leaves remainder 3 when divided by 7, remainder 8 when divided by 11 and remainder 5 when divided by 13.\n\nThink it through, then end with one line: ANSWER: <number>",
+   "answer": "668"
+  },
+  {
+   "id": "mmlu-4647",
+   "kind": "knowledge",
+   "prompt": "Knowing that the K_sp for AgCl is 1.8 \u00d7 10-^10 , calculate E, the electrode potential, for a silver-silver chloride electrode im-mersed in 1M KCI. The standard oxidation potential for the (Ag, Ag^+) half reaction is -0.799 volts.\n\nA) 0.576 volts\nB) 0.344 volts\nC) -0.799 volts\nD) -0.344 volts\nE) 0.799 volts\nF) -1.223 volts\nG) 1.022 volts\nH) -0.576 volts\nI) -0.223 volts\nJ) 0.223 volts\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "J"
+  },
+  {
+   "id": "lang-05",
+   "kind": "language",
+   "prompt": "How many words in this sentence contain exactly two vowel letters (a, e, i, o, u)? \"Every autumn the quiet orchard fills with ripe apples and our neighbours gather to share warm cider\"\n\nThink it through, then end with one line: ANSWER: <answer>",
+   "answer": "8"
+  },
+  {
+   "id": "mmlu-11402",
+   "kind": "knowledge",
+   "prompt": "Forced convective heat transfer occurs when water is flowing at a rate of 1.27 ft^3/hr through a pipe, 0.0492 ft dia and 3.28 ft long, at 140\u00b0F. The temperature of water at the inlet and outlet are 68\u00b0F and 86\u00b0F, respectively. Assuming laminar flow, calculate the heat transfer coefficient by a) Sieder and Tate's formula, and b) Hausen's formula.\n\nA) Sieder and Tate's formula: 70.50 Btu/hr-ft^2-\u00b0F, Hausen's formula: 45.66 Btu/hr-ft^2-\u00b0F\nB) Sieder and Tate's formula: 65.73 Btu/hr-ft^2-\u00b0F, Hausen's formula: 40.66 Btu/hr-ft^2-\u00b0F\nC) Sieder and Tate's formula: 64.73 Btu/hr-ft^2-\u00b0F, Hausen's formula: 49.66 Btu/hr-ft^2-\u00b0F\nD) Sieder and Tate's formula: 60.73 Btu/hr-ft^2-\u00b0F, Hausen's formula: 52.66 Btu/hr-ft^2-\u00b0F\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "C"
+  },
+  {
+   "id": "math-06",
+   "kind": "math",
+   "prompt": "What is the sum of the decimal digits of 23! (23 factorial)?\n\nThink it through, then end with one line: ANSWER: <number>",
+   "answer": "99"
+  },
+  {
+   "id": "mmlu-8847",
+   "kind": "knowledge",
+   "prompt": "Let $I(R)=\\iint_{x^2+y^2 \\leq R^2}(\\frac{1+2 x^2}{1+x^4+6x^2y^2+y^4}-\\frac{1+y^2}{2+x^4+y^4}) dx dy$. What is the limit of $I(R)$ as $R$ goes to infinity?\n\nA) 5.123456\nB) 2.453232\nC) 0.999999\nD) 4.669201\nE) 2.718281\nF) 3.141593\nG) 1.53978589\nH) 3.567839\nI) 0\nJ) -1.234567\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "G"
+  },
+  {
+   "id": "lang-06",
+   "kind": "language",
+   "prompt": "Six people stand in a single line, positions 1 (front) to 6. Ana and Ben are exactly three positions apart. Cleo stands immediately behind Dev. Eli is somewhere in front of Ana. Fay is at neither end and is somewhere in front of Eli. Dev is somewhere behind Ben. Who is in position 3?\n\nThink it through, then end with one line: ANSWER: <answer>",
+   "answer": "Eli"
+  },
+  {
+   "id": "mmlu-10787",
+   "kind": "knowledge",
+   "prompt": " Collins suggests that the moral value of caring actions comes from\n\nA) the cost-effectiveness of caring actions in terms of resources expended.\nB) the non-instrumental value of caring actions as manifestations of intrinsic goods for person like love and forgiveness.\nC) the value assigned to the action by the person performing the caring act.\nD) how well any caring actions fulfills the recipient's interests and the strength of one's intention to fulfill the recipient's interest.\nE) the balance between the intention and the actual outcome of the caring actions.\nF) the intrinsic value of caring attitudes which motivate caring actions.\nG) the impact of the actions on the overall well-being of the society.\nH) the degree to which those actions align with societal norms and expectations.\nI) the extent to which the actions are recognized and appreciated by others.\nJ) the degree to which those actions produces the greatest amount of happiness in the recipient of care.\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "D"
+  },
+  {
+   "id": "math-07",
+   "kind": "math",
+   "prompt": "In how many ways can 90 cents be made from 1, 5, 10 and 25 cent coins (order does not matter)?\n\nThink it through, then end with one line: ANSWER: <number>",
+   "answer": "187"
+  },
+  {
+   "id": "mmlu-556",
+   "kind": "knowledge",
+   "prompt": "A factory can produce 699 units of type I automobile suspension struts in an hour (using a new machine) at an average cost of $1.20 per unit. It also can produce type Y struts from the machine (30 per hr.) at a cost of $1.30 per unit. Each 24 hour production day has a budget of $4,005. The factory wants to produce as many type Y struts as possible, but has a quota of 2,700 type I struts per day. (i) How many type Y struts are produced daily? (ii) Is the factory's budget sufficient?\n\nA) (i) 600, (ii) Yes\nB) (i) 585, (ii) No\nC) (i) 600, (ii) No\nD) (i) 720, (ii) Yes\nE) (i) 450, (ii) Yes\nF) (i) 720, (ii) No\nG) (i) 585, (ii) Yes\nH) (i) 570, (ii) No\nI) (i) 570, (ii) Yes\nJ) (i) 450, (ii) No\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "G"
+  },
+  {
+   "id": "lang-07",
+   "kind": "language",
+   "prompt": "Four cups hold one item each: red has a coin, blue has a key, green has a ring, white has a bead. Then these swaps of contents happen in order: red with blue; red with green; red with green; red with blue; blue with white; red with white; white with red. What item is in the blue cup now?\n\nThink it through, then end with one line: ANSWER: <answer>",
+   "answer": "bead"
+  },
+  {
+   "id": "mmlu-5138",
+   "kind": "knowledge",
+   "prompt": "In which era did muckraking journalism led to the widespread introduction of public relations in business?\n\nA) The Cold War Era, 1947 - 1991\nB) Postwar Era, 1945 - 1965\nC) The New Deal Era, 1933 - 1939\nD) The Great Depression Era, 1929 - 1939\nE) Seedbed Era, 1900 ' 1917\nF) Roosevelt Era, 1930 - 1945\nG) Industrial Revolution Era, 1760 - 1840\nH) Booming Twenties Era, 1919 - 1929\nI) The Gilded Age, 1870 - 1900\nJ) The Progressive Era, 1890 - 1920\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "E"
+  },
+  {
+   "id": "math-08",
+   "kind": "math",
+   "prompt": "How many prime numbers are there between 400 and 520 inclusive?\n\nThink it through, then end with one line: ANSWER: <number>",
+   "answer": "19"
+  },
+  {
+   "id": "mmlu-5577",
+   "kind": "knowledge",
+   "prompt": "Which of the following is NOT an example of syncretism?\n\nA) Foreign cuisine changed to suit American tastes\nB) Catholicism in Louisiana\nC) Hasidic Judaism\nD) The blending of African and Catholic beliefs in Voodoo\nE) Halloween\nF) The incorporation of Buddhist elements into Shinto in Japan\nG) The combination of yoga and pilates into yogilates\nH) The incorporation of indigenous rituals into Christianity in Mexico\nI) The fusion of Western pop music with traditional Korean music in K-pop\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "C"
+  },
+  {
+   "id": "lang-08",
+   "kind": "language",
+   "prompt": "Read carefully: 'The painter whom the critic that the mayor admired had insulted sued the gallery.' Who did the insulting? Answer with one word.\n\nThink it through, then end with one line: ANSWER: <answer>",
+   "answer": "critic"
+  },
+  {
+   "id": "mmlu-8931",
+   "kind": "knowledge",
+   "prompt": "For matrix A = [[5, 4], [1, 2]], what are its eigen values?\n\nA) [2, 6]\nB) [6, 1]\nC) [4, 1]\nD) [2, 5]\nE) [3, 5]\nF) [0, 7]\nG) [1, 6]\nH) [5, 2]\nI) [-1, 8]\nJ) [3, 4]\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "G"
+  },
+  {
+   "id": "math-09",
+   "kind": "math",
+   "prompt": "A shop has 480 shirts. It sells three eighths of them at $35 each, then 40% of the remainder at a 20% discount, then everything left at half the original price. What is the total revenue in dollars?\n\nThink it through, then end with one line: ANSWER: <number>",
+   "answer": "12810"
+  },
+  {
+   "id": "mmlu-3008",
+   "kind": "knowledge",
+   "prompt": "A cross of Drosophila yielded two heterozygous females with verydifferent phenotypes: [(w +) / (+apr)] hadpale, apricot eyes and [(++) / (wapr)] hadthe wild-type red eyes. Explain these phenotypes.\n\nA) Mutations in the cistron\nB) The phenotypes are due to gene linkage\nC) Epistasis between different genes is responsible\nD) Genes are on the same chromosome\nE) There is a translocation between chromosomes\nF) The phenotypes result from multiple gene interactions\nG) Phenotypes are random\nH) Environmental factors determine the phenotypes\nI) Incomplete dominance is the cause of the phenotypes\nJ) Pseudoalleles are involved\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "J"
+  },
+  {
+   "id": "lang-09",
+   "kind": "language",
+   "prompt": "A word was encrypted by shifting every letter forward 7 places in the alphabet (wrapping Z to A). The encrypted word is \"OVYPGVU\". What was the original word?\n\nThink it through, then end with one line: ANSWER: <answer>",
+   "answer": "HORIZON"
+  },
+  {
+   "id": "mmlu-10338",
+   "kind": "knowledge",
+   "prompt": "The earth and sun are 8.3 light-minutes apart. Ignore their relative motion for this problem and assume they live in a single inertial frame, the Earth-Sun frame. Events A and B occur at t = 0 on the earth and at 2 minutes on the sun respectively. Find the time difference in minutes between the events according to an observer moving at u = 0.8c from Earth to Sun. Repeat if observer is moving in the opposite direction at u = 0.8c.\n\nA) 18\nB) 22\nC) 16\nD) 8\nE) 24\nF) 12\nG) 10\nH) 20\nI) 14\nJ) 6\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "I"
+  },
+  {
+   "id": "math-10",
+   "kind": "math",
+   "prompt": "What is the determinant of the 3x3 matrix with rows [4, -2, 7], [3, 9, -5], [-6, 1, 8]?\n\nThink it through, then end with one line: ANSWER: <number>",
+   "answer": "695"
+  },
+  {
+   "id": "mmlu-9321",
+   "kind": "knowledge",
+   "prompt": "When a cannonball is fired from a cannon, both the cannonball and the cannon experience equal\n\nA) displacements\nB) Both\nC) Neither\nD) accelerations\nE) amounts of momentum\nF) amounts of potential energy\nG) amounts of kinetic energy\nH) velocities\nI) amounts of force\nJ) amounts of heat energy\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "I"
+  },
+  {
+   "id": "lang-10",
+   "kind": "language",
+   "prompt": "Take the list: stone river cloud ember frost maple ocean pearl. Make a new list of the words in odd positions (1st, 3rd, ...) followed by the words in even positions in reverse order. Then, in that new list, give the word at position 6.\n\nThink it through, then end with one line: ANSWER: <answer>",
+   "answer": "maple"
+  },
+  {
+   "id": "mmlu-10982",
+   "kind": "knowledge",
+   "prompt": "Logical behaviorism is at odds with our commonsense intuition that mental states _____.\n\nA) cause behavior\nB) are the same as behavioral states\nC) exist\nD) can be directly observed\nE) are always visible\nF) never interact with each other\nG) are physical states\nH) can be measured quantitatively\nI) never cause behavior\nJ) do not exist\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "A"
+  },
+  {
+   "id": "math-11",
+   "kind": "math",
+   "prompt": "Three fair six-sided dice are rolled. The probability that their sum is divisible by 4 is p/q in lowest terms. What is p + q?\n\nThink it through, then end with one line: ANSWER: <number>",
+   "answer": "271"
+  },
+  {
+   "id": "mmlu-4486",
+   "kind": "knowledge",
+   "prompt": "What will be the final concentration of a solution of 50 ml of .5M H_2SO_4 added to 75 ml of .25M H_2SO_4 (the final volume is 125 ml)?\n\nA) 0.375 M H_2SO_4\nB) 0.25 M H_2SO_4\nC) 35 M H_2SO_4\nD) 0.45 M H_2SO_4\nE) 50 M H_2SO_4\nF) 0.325 M H_2SO_4\nG) 40 M H_2SO_4\nH) 0.55 M H_2SO_4\nI) 30 M H_2SO_4\nJ) 0.6 M H_2SO_4\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "C"
+  },
+  {
+   "id": "lang-11",
+   "kind": "language",
+   "prompt": "Every glim is a tork. No tork is a vash. Some vash are plins. All plins are glims or vash. Zed is a plin and is not a vash. Is Zed a tork? Answer yes or no.\n\nThink it through, then end with one line: ANSWER: <answer>",
+   "answer": "yes"
+  },
+  {
+   "id": "mmlu-7569",
+   "kind": "knowledge",
+   "prompt": "If firms are entering an industry that is monopolistically competitive, we would expect\n\nA) the number of firms in the industry to decrease.\nB) the market supply to become inelastic.\nC) the market demand to become more elastic.\nD) the market price of the product to decrease.\nE) the demand for existing firms to become more elastic.\nF) the demand for existing firms to become more inelastic.\nG) the market supply to shift rightward.\nH) the demand for existing firms to shift rightward.\nI) the market price of the product to increase.\nJ) the demand for existing firms to shift leftward.\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "J"
+  },
+  {
+   "id": "math-12",
+   "kind": "math",
+   "prompt": "What is the sum of all three-digit palindromes that are divisible by 9?\n\nThink it through, then end with one line: ANSWER: <number>",
+   "answer": "5904"
+  },
+  {
+   "id": "mmlu-11270",
+   "kind": "knowledge",
+   "prompt": " Huemer worries that the employment of a \"war\" metaphor when describing government policies about drug use\n\nA) does not really describe the situation well at all, since it is more like a game than a war.\nB) diminishes the seriousness of actual wars.\nC) masks a bad argument by analogy.\nD) is perfectly apt.\nE) makes it hard to think and discuss the rights of drug users.\nF) indicates that the issue can only be solved through violent measures.\nG) implies that the government is the enemy.\nH) suggests that drug users are combatants.\n\nThink it through, then end with one line: ANSWER: <letter>",
+   "answer": "E"
+  },
+  {
+   "id": "lang-12",
+   "kind": "language",
+   "prompt": "Which of these words has the most places where a letter is immediately repeated (double letters): banana, committee, bookkeeper, mississippi, balloon, success?\n\nThink it through, then end with one line: ANSWER: <answer>",
+   "answer": "committee"
+  }
+ ]
+}

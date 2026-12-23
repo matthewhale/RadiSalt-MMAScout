@@ -54,7 +54,7 @@ Before pushing, run `python tools/check_results.py` and fix every error it repor
 ### `throughput`: speed and memory
 
 `label`, `family`, `pack_gib`, `context`, `tps1` and `tps4` (decode tokens per second with 1 and 4 requests),
-`prefill_tps`, `load_s`, `vram_mib` (peak), `ram_mib` (peak), `watts`, `settings` (KV format, speculation, temperature,
+`prefill_tps`, `load_s`, `vram_mib` (peak), `ram_mib` (peak), `watts`, `drive_read_gib`, `settings` (KV format, speculation, temperature,
 anything else that affects speed).
 
 ### `gauntlet`: the 8-question Hard Gauntlet
@@ -86,15 +86,48 @@ called **Better** or **Worse** only when the questions gained and lost are unlik
 
 Breadth first: more models and features tell us more than more decimals on one.
 
-1. **Screen everything new** (new model, pack, engine or engine feature) before filling any gap: speed and one Hard
-   Gauntlet attempt, or for an engine feature a short run against its baseline. Mark it `"stage": "screen"`.
-2. **A bad screen is not a verdict yet.** At 3 or fewer of 8, or replies that are empty, cut off or looping, first check
-   the settings: effort level, temperature, answer-token limit, chat template, thinking actually on. Try the likely fix
-   once and record each try as `"stage": "settings"`, with what was changed.
-3. **Full tests only for what survives** (`"stage": "full"`): three gauntlet attempts, MMLU-Pro, comparisons.
-4. **Gaps and repeats last.** Do not repeat tests on a model that was ruled out after its settings were checked.
+1. **Quick screen everything new** (new model, pack, engine or engine feature): under 5 minutes, see below.
+2. **Sweep settings** for models that are fast and good enough: temperature and effort, then keep one or two.
+3. **Test changes** (precision, engine features, linguistic and math methods) at those settings against the baseline.
+4. **Full tests only for what survives:** Hard Gauntlet with three attempts, MMLU-Pro.
+5. **Gaps and repeats last.** Do not repeat tests on a setup that was ruled out after its settings were checked.
 
-A screen is one small sample. Use it to decide what to test next, not to rank models.
+A screen is one small sample. Use it to decide what to test next, not to rank close models.
+
+## Quick screen (under 5 minutes)
+
+[`quick_screen.py`](quick_screen.py) asks the same 48 questions every time
+([`question_sets/quick_probe_v1.json`](question_sets/quick_probe_v1.json): 24 MMLU-Pro questions that earlier runs
+disagreed on, 12 math and 12 language puzzles with computed answers). It works against any OpenAI-compatible server and
+records score, tok/s, peak VRAM, added RAM and drive reads. Install `psutil` for the memory and drive figures.
+
+```bash
+# triage one model, then sweep settings only if the first setting is fast and good enough
+python benchmarks/quick_screen.py --machine MYPC --hw "GPU and RAM" --label qwen4-iq3 \
+  --model Qwen4-35B-A3B --pack Qwen4-35B-A3B-UD-IQ3_XXS.gguf --pack-gib 26.7 --engine "llama.cpp b13468" \
+  --url http://127.0.0.1:8080 --settings low:0.7,low:0,low:0.3,low:1.0,medium:0.6,medium:0,high:0.6 \
+  --sweep-n 24 --sweep-time 150 --max-tokens 6144 --stop-below-tps 40 --stop-below-right 20
+python benchmarks/pick_settings.py
+```
+
+Add `--launch "<server command>"` to have the script start and stop the server, which also measures load time and drive
+reads while loading.
+
+- **Screen score (0-100):** percent right at the reference setting, effort low and temperature 0.7, on all 48 questions.
+  This is the number shown and sorted on the page.
+- **Pass:** some setting runs at 40 tok/s or more and scores within 12 points of the best model screened. Otherwise the
+  setup is marked failed, and the page hides its runs by default. Setups never screened stay visible. The mark applies to
+  the machine that ran the screen, since speed depends on hardware.
+- **Settings to keep:** `pick_settings.py` names the best one or two. Sweep settings use 24 questions, so confirm a
+  narrow winner on all 48 with another `--seed`.
+- **Testing a change:** run the change with `--method "<what changed>" --baseline <baseline result file>`, one setting,
+  same machine. 48 questions only show large effects: `helps` or `hurts` needs a split such as 6 gained and 0 lost.
+  `leans` means test it on MMLU-Pro. Check thinking stayed on and replies were not cut off before blaming the method.
+- **Unclear result:** rerun the change and the baseline over several temperatures with `--n 24` to see whether it
+  behaves differently anywhere, and record every try.
+
+Result files go in `benchmarks/results/quick_screen/<MACHINE>/`; commit them with your testing file. Replies stay in
+your temp folder and are not published.
 
 ## Standard tests
 
@@ -129,10 +162,11 @@ there is time. Both go in `tests`, the change pointing at the baseline through `
 
 ```text
 Pull the latest main of github.com/matthewhale/RadiSalt-MMAScout and read benchmarks/TESTING_GUIDE.md.
-Follow the guide's order of testing: screen every new model, pack, engine or feature on this machine first,
-check settings before writing off a bad one, then run the standard tests on the survivors, and fill gaps last.
+Follow the guide's order of testing: run benchmarks/quick_screen.py on every model, pack, engine or feature
+on this machine first, run benchmarks/pick_settings.py, check settings before writing off a bad one, then run the
+standard tests only on the setups that passed, and fill gaps last. Commit the quick_screen result files too.
 Put every result in benchmarks/results/<MACHINE>_TESTING_DATA.md using benchmarks/TEST_TEMPLATE.md.
 If your file is already there, keep its results and add the new fields and tests.
 Only measured numbers. Use null for anything not measured. Keep failed runs, marked as failed.
-Run python tools/check_results.py, fix every error, then commit only your results file and push to main.
+Run python tools/check_results.py, fix every error, then commit only your results files and push to main.
 ```

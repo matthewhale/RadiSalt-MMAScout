@@ -273,6 +273,11 @@ def explore_rows(records: list[dict]) -> list[dict]:
                      "m": r.get("model", ""), "w": what, "e": r.get("engine") or r.get("provider", ""),
                      "h": r.get("machine", ""), "sc": score, "p": r.get("score_pct"), "v": versus, "t": speed,
                      "d": r.get("measured", ""), "src": r["source_file"],
+                     "g": (f'{r["screen_score"]} - {r["screen"]}' if r.get("screen_score") is not None else r.get("screen", "")),
+                     "mem": " / ".join(x for x in (
+                         f'{r["vram_mib"] / 1024:.1f} GB VRAM' if r.get("vram_mib") else "",
+                         f'+{r["ram_added_gib"]:g} GB RAM' if r.get("ram_added_gib") is not None else "",
+                         f'{r["drive_read_gib"]:g} GB read' if r.get("drive_read_gib") is not None else "") if x),
                      "c": 1 if str(r.get("provider", "")) and not str(r.get("provider", "")).startswith("Local") else 0})
     return rows
 
@@ -283,28 +288,43 @@ EXPLORE_JS = """
   const rows = JSON.parse(document.getElementById('explore-data').textContent);
   const fam = document.getElementById('x-family'), kind = document.getElementById('x-kind'),
         cloud = document.getElementById('x-cloud'), body = document.getElementById('x-body'),
+        screen = document.getElementById('x-screen'),
         count = document.getElementById('x-count');
   const add = (sel, values) => values.forEach(v => sel.add(new Option(v, v)));
   add(fam, [...new Set(rows.map(r => r.f))].sort());
   add(kind, [...new Set(rows.map(r => r.k))].sort());
   const repo = 'https://github.com/matthewhale/RadiSalt-MMAScout/blob/main/';
+  const keys = ['s', 'm', 'w', 'sc', 'v', 't', 'mem', 'g', 'e', 'h', 'd'], order = {col: null, dir: 1};
+  [...body.closest('table').tHead.rows[0].cells].slice(0, keys.length).forEach((th, i) => {
+    th.style.cursor = 'pointer'; th.title = 'Click to sort';
+    th.addEventListener('click', () => {
+      order.dir = order.col === i ? -order.dir : (['sc', 't', 'g', 'd'].includes(keys[i]) ? -1 : 1);
+      order.col = i; draw();
+    });
+  });
   function draw() {
-    const mine = rows.filter(r => (!fam.value || r.f === fam.value) && (!kind.value || r.k === kind.value));
+    const mine = rows.filter(r => (!fam.value || r.f === fam.value) && (!kind.value || r.k === kind.value) &&
+      (screen.value !== 'hide' || !r.g.includes('failed')) && (screen.value !== 'only' || r.g.includes('passed')));
     const suites = new Set(mine.map(r => r.s));
     const extra = fam.value && cloud.checked ? rows.filter(r => r.c && r.f !== fam.value && suites.has(r.s)) : [];
     const shown = mine.concat(extra).sort((a, b) => a.s.localeCompare(b.s) || (b.p ?? -1) - (a.p ?? -1) || b.d.localeCompare(a.d));
+    if (order.col !== null) {
+      const key = keys[order.col], num = v => { const n = parseFloat(v); return Number.isNaN(n) ? -Infinity : n; };
+      shown.sort((a, b) => order.dir * (['sc', 't', 'g'].includes(key) ? num(a[key]) - num(b[key])
+        : String(a[key]).localeCompare(String(b[key]))));
+    }
     body.textContent = '';
     for (const r of shown) {
       const tr = body.insertRow();
       if (r.c) tr.style.color = 'var(--info)';
-      for (const v of [r.s, r.m, r.w, r.sc, r.v, r.t, r.e, r.h, r.d]) tr.insertCell().textContent = v;
+      for (const key of keys) tr.insertCell().textContent = r[key];
       const a = document.createElement('a');
       a.href = repo + r.src; a.textContent = r.src.split('/').pop();
       tr.insertCell().appendChild(a);
     }
     count.textContent = mine.length + ' results' + (extra.length ? ', plus ' + extra.length + ' frontier rows on the same tests' : '');
   }
-  [fam, kind, cloud].forEach(el => el.addEventListener('change', draw));
+  [fam, kind, cloud, screen].forEach(el => el.addEventListener('change', draw));
   draw();
 })();
 </script>
@@ -315,7 +335,8 @@ def explore_section(rows: list[dict]) -> str:
     if not rows:
         return ""
     head = "".join(f"<th>{h}</th>" for h in ("Test", "Model / pack", "What was run", "Score", "Against baseline",
-                                             "tok/s", "Engine", "Hardware", "Measured", "Source"))
+                                             "tok/s", "Memory / drive", "5-min screen", "Engine", "Hardware",
+                                             "Measured", "Source"))
     data = json.dumps(rows, ensure_ascii=False).replace("</", "<\\/")
     pick = 'style="background:var(--surf2);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:5px 8px;"'
     return "".join([
@@ -326,7 +347,10 @@ def explore_section(rows: list[dict]) -> str:
         "is a fixed sample of short questions. Choice-Point was dropped on 2026-12-23: no gain beyond noise.</div>",
         f'<div class="row" style="margin-bottom:10px;"><label>Model <select id="x-family" {pick}><option value="">All models'
         f'</option></select></label><label>Kind <select id="x-kind" {pick}><option value="">All kinds</option></select>'
-        '</label><label><input type="checkbox" id="x-cloud" checked> show frontier models on the same tests</label>'
+        f'</label><label>5-min screen <select id="x-screen" {pick}><option value="hide">hide failed (not yet '
+        'screened stays)</option><option value="all">include failed</option><option value="only">passed only</option>'
+        '</select></label>'
+        '<label><input type="checkbox" id="x-cloud" checked> show frontier models on the same tests</label>'
         '<span class="sub" id="x-count"></span></div>',
         f'<div class="tbl-wrap" style="max-height:640px;overflow:auto;"><table><thead><tr>{head}</tr></thead>'
         '<tbody id="x-body"></tbody></table></div></div>',
