@@ -1,0 +1,226 @@
+{
+ "test": "quick_probe_v1",
+ "label": "mistral-mxfp4-kvint8",
+ "machine": "RTX5060TI",
+ "hw": "RTX 5060 Ti 16G + 64G RAM",
+ "model": "Mistral-5-Nano",
+ "pack": "Mistral-5-Nano-Preview-MXFP4.basalt",
+ "pack_gib": 55.1,
+ "engine": "MMAScout-Nvidia",
+ "method": "KV cache int8 instead of fp8",
+ "flags": {
+  "BASALT_REFILL_UNBUFFERED": "1"
+ },
+ "note": "",
+ "baseline": "mistral-mxfp4",
+ "runs": [
+  {
+   "temperature": 0.7,
+   "effort": "low",
+   "seed": 42,
+   "n": 19,
+   "right": 16,
+   "by_kind": {
+    "knowledge": "7/10",
+    "math": "5/5",
+    "language": "4/4"
+   },
+   "tokens": 14532,
+   "seconds": 309.3,
+   "tok_s": 47.0,
+   "cut_off": 0,
+   "errors": 0,
+   "thought_on": 19,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 2042,
+     "seconds": 42.55,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": true,
+     "tokens": 516,
+     "seconds": 10.77,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 1588,
+     "seconds": 31.52,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": true,
+     "tokens": 513,
+     "seconds": 11.08,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-923",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 495,
+     "seconds": 13.0,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-02",
+     "kind": "math",
+     "ok": true,
+     "tokens": 1131,
+     "seconds": 17.18,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-5896",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 233,
+     "seconds": 8.85,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-02",
+     "kind": "language",
+     "ok": true,
+     "tokens": 209,
+     "seconds": 5.04,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12241",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 3311,
+     "seconds": 71.14,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-03",
+     "kind": "math",
+     "ok": true,
+     "tokens": 224,
+     "seconds": 5.82,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-10053",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 422,
+     "seconds": 10.05,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-03",
+     "kind": "language",
+     "ok": true,
+     "tokens": 393,
+     "seconds": 8.61,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-4614",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 338,
+     "seconds": 7.79,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-04",
+     "kind": "math",
+     "ok": true,
+     "tokens": 997,
+     "seconds": 15.16,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-4960",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 376,
+     "seconds": 13.06,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-04",
+     "kind": "language",
+     "ok": true,
+     "tokens": 407,
+     "seconds": 8.46,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-5900",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 105,
+     "seconds": 3.87,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-05",
+     "kind": "math",
+     "ok": true,
+     "tokens": 389,
+     "seconds": 7.42,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-4647",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 843,
+     "seconds": 17.9,
+     "finish": "stop",
+     "thought": true
+    }
+   ],
+   "measured": "2026-12-23 10:56",
+   "against_baseline": {
+    "questions": 19,
+    "gained": 2,
+    "lost": 1,
+    "p": 1.0,
+    "verdict": "no difference seen",
+    "tok_s_change_pct": 12.4
+   }
+  }
+ ],
+ "resources": {
+  "load_s": 24,
+  "load_drive_read_gib": 38.55,
+  "vram_before_mib": 403,
+  "vram_peak_mib": 14898,
+  "ram_added_gib": 38.93,
+  "run_drive_read_gib": 520.35
+ }
+}
