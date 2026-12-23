@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:02:18Z",
+ "updated": "2026-12-23T16:08:23Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -3779,6 +3779,49 @@
    "family": "Qwen4-35B-A3B",
    "screen": "passed",
    "screen_score": 75
+  },
+  {
+   "record_id": "screen:qwen4-steer-register_formality-plus.json:low-t0.7",
+   "kind": "screen",
+   "source_file": "benchmarks/results/quick_screen/RTX5060TI/qwen4-steer-register_formality-plus.json",
+   "suite": "Quick screen v1 (13)",
+   "type": "quick screen",
+   "label": "qwen4-steer-register_formality-plus",
+   "reference": false,
+   "model": "Qwen4-35B-A3B Qwen4-35B-A3B-UD-IQ3_XXS.gguf",
+   "pack": "Qwen4-35B-A3B-UD-IQ3_XXS.gguf",
+   "pack_gib": 26.8,
+   "engine": "llama.cpp b13468",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "change": "Steering vector toward formal (strength +1, layers 14-34), effort low, temperature 0.7",
+   "baseline_id": "screen:qwen4-iq3xxs-llama.json:low-t0.7",
+   "effort": "low",
+   "temperature": 0.7,
+   "seeds": [
+    42
+   ],
+   "thinking": "on",
+   "passed": 7,
+   "n": 13,
+   "score_pct": 53.8,
+   "tok_s": 70.3,
+   "tokens": 22032,
+   "seconds": 313.3,
+   "per_item": "1101000101110",
+   "vram_mib": 14758,
+   "ram_added_gib": 20.61,
+   "drive_read_gib": 0.91,
+   "load_s": 10,
+   "status": "complete",
+   "measured": "2026-12-23",
+   "first_published": "2026-12-23T16:08:23Z",
+   "in_current_source": true,
+   "family": "Qwen4-35B-A3B",
+   "result": "No clear difference",
+   "baseline_score_pct": 53.8,
+   "diff_pts": 0.0,
+   "gained": 2,
+   "lost": 2
   },
   {
    "record_id": "speed:STRIX_HALO_TESTING_DATA.md:strix-nemochonk-flash-iq1",
