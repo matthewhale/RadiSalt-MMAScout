@@ -37,23 +37,6 @@ BENCH_ROWS = [
     {"order": 11, "latest": False, "short": "M5 IQ1_S 0L", "label": "Mistral-5-Nano Plain IQ1_S (0L Overthinking Tax)", "family": "nemochonk", "hw": "5060ti-16g-64g", "hwLabel": "RTX 5060 Ti 16G + 64G RAM", "engine": "llama.cpp (CUDA GGUF)", "packGib": 20.05, "vramMib": 14208, "tps1": 59.3, "tps4": 160.9, "ifeval": 100, "gsm": 80.0, "he": 60.0, "heTok": 2822, "tone": "bad"},
 ]
 
-FRONTIER_CARDS = [
-    {"model": "RadiSalt · Mistral-5-Nano IQ2_XS + 2L MXFP4 (38 GiB)", "short": "RadiSalt M5", "provider": "Local (RadiSalt)", "runtime": "1x RTX 5060 Ti 16 GB (95 / 204 t/s)", "ctx": "128K (int8 KV)", "aime25": 85.7, "lcb": 56.2, "he": 96.0, "notes": "86.0% SimpleQA Non-Halluc (measured)", "cost": "$0 / M", "tone": "ok"},
-    {"model": "RadiSalt · Qwen4-35B NVFP4 + 2L MXFP8 (35.2 GiB)", "short": "RadiSalt Q4-35B", "provider": "Local (RadiSalt)", "runtime": "1x RTX 5060 Ti 16 GB (136.6 / 250 t/s)", "ctx": "256K (NVFP4 KV)", "aime25": None, "lcb": None, "he": 98.0, "notes": "98.0% GSM8K · 100% IFEval", "cost": "$0 / M", "tone": "ok"},
-    {"model": "Anthropic · Claude Opus 5.6 (High)", "short": "Claude Opus 5.6", "provider": "Anthropic", "runtime": "Cloud API (Latest Flagship)", "ctx": "200K / 1M", "aime25": 93.0, "lcb": 80.0, "he": 97.5, "notes": "8/8 (100%) on Live Hard Gauntlet", "cost": "API", "tone": "info"},
-    {"model": "Anthropic · Claude Sonnet 5.6 (High)", "short": "Claude Sonnet 5.6", "provider": "Anthropic", "runtime": "Cloud API (Latest Coding)", "ctx": "200K / 1M", "aime25": 88.0, "lcb": 76.0, "he": 96.5, "notes": "8/8 (100%) on Live Hard Gauntlet", "cost": "API", "tone": "info"},
-    {"model": "OpenAI · GPT-6.3 Astra (High)", "short": "GPT-6.3 Astra", "provider": "OpenAI", "runtime": "Cloud API (Frontier Flagship)", "ctx": "400K", "aime25": 94.6, "lcb": 82.0, "he": 97.5, "notes": "7/8 (87.5%) on Live Hard Gauntlet (q2 lipogram)", "cost": "API", "tone": "info"},
-    {"model": "OpenAI · o3 (High Reasoning)", "short": "OpenAI o3", "provider": "OpenAI", "runtime": "Cloud API (Reasoning)", "ctx": "200K", "aime25": 88.9, "lcb": 75.8, "he": 96.0, "notes": "49.4% SimpleQA Acc (card)", "cost": "$2 / $8", "tone": ""},
-    {"model": "OpenAI · GPT-4o (Non-Reasoning)", "short": "GPT-4o", "provider": "OpenAI", "runtime": "Cloud API (Mainstream)", "ctx": "128K", "aime25": 13.4, "lcb": 33.4, "he": 90.2, "notes": "38.2% SimpleQA Acc", "cost": "$2.50 / $10", "tone": ""},
-    {"model": "xAI · Grok 4.7 (High)", "short": "xAI Grok 4.7", "provider": "xAI", "runtime": "Cloud API (Latest Frontier)", "ctx": "256K", "aime25": 91.7, "lcb": 79.4, "he": 96.5, "notes": "7/8 (87.5%) on Live Hard Gauntlet (q2 lipogram)", "cost": "API", "tone": "info"},
-    {"model": "xAI · Grok 3 (Think)", "short": "xAI Grok 3", "provider": "xAI", "runtime": "Cloud API (Mainstream)", "ctx": "131K", "aime25": 83.9, "lcb": 70.6, "he": 94.0, "notes": "43.6% SimpleQA Acc", "cost": "$3 / $15", "tone": ""},
-    {"model": "Moonshot · Kimi K2 / K2-Thinking (1T MoE, Open-Weight)", "short": "Kimi K2 (Card)", "provider": "Open-Weight (Card)", "runtime": "8x H200 / API (32B active)", "ctx": "128K–256K", "aime25": 94.5, "lcb": 83.1, "he": 96.0, "notes": "Published K2-Thinking card · Top open agentic", "cost": "$0.60 / $2.50", "tone": "info"},
-    {"model": "DeepSeek · DeepSeek-R1 / V3.2 (671B MoE, Open-Weight)", "short": "DeepSeek-R1 (Card)", "provider": "Open-Weight (Card)", "runtime": "8x H200 / API (37B active)", "ctx": "128K", "aime25": 87.5, "lcb": 73.3, "he": 96.3, "notes": "Published DeepSeek-R1-0528 / V3.2 card", "cost": "$0.55 / $2.19", "tone": "info"},
-    {"model": "Alibaba · Qwen3-235B-A22B (Thinking, Open-Weight)", "short": "Qwen3-235B (Card)", "provider": "Open-Weight (Card)", "runtime": "4x H200 / API (22B active)", "ctx": "128K–256K", "aime25": 92.3, "lcb": 74.1, "he": 95.5, "notes": "Published Qwen3-235B-A22B-2507 card", "cost": "$0.22 / $0.88", "tone": "info"},
-    {"model": "Mistral · Mistral-5-Nano (Official BF16/FP8 Card)", "short": "M5 BF16 (Card)", "provider": "Open-Weight (Card)", "runtime": "4x H100 / API (Full Precision)", "ctx": "128K", "aime25": 88.0, "lcb": 60.0, "he": 97.0, "notes": "82.4% AA-Omniscience card (compare vs 38 GiB local!)", "cost": "Self-Host / API", "tone": "info"},
-    {"model": "Zhipu · GLM-4.5 / GLM-5 (355B MoE, Open-Weight)", "short": "GLM-4.5 (Card)", "provider": "Open-Weight (Card)", "runtime": "4x H200 / API (32B active)", "ctx": "128K", "aime25": 91.0, "lcb": 72.9, "he": 95.0, "notes": "Published GLM-4.5 open-weight card", "cost": "$0.60 / $2.20", "tone": ""},
-    {"model": "Google · Gemini 2.5 Pro / 4 Neon", "short": "Gemini Pro/4", "provider": "Google", "runtime": "Cloud API (Frontier)", "ctx": "1M–2M", "aime25": 86.7, "lcb": 75.6, "he": 96.0, "notes": "Published Gemini Pro card · 1M+ native ctx", "cost": "$1.25 / $10", "tone": "info"},
-]
 
 HW_MATRIX = [
     ["RTX 5060 Ti 16 GB (Blackwell sm_120)", "MMAScout-Nvidia.exe (.basalt & .gguf)", "Mistral-5 IQ2_XS+2L / Qwen4 NVFP4+2L", "128K–256K (int8 / NVFP4)", "95–136.6 / 204–301 t/s", "Active: Terminal-Bench 2.0 + 1F3B / attn-only tests"],
@@ -182,17 +165,6 @@ def ingest_bench_rows(ingests: list[dict]) -> list[dict]:
     return rows
 
 
-def strix_cards(strix: dict) -> list[dict]:
-    speed = {t.get("id"): t for t in strix.get("throughput", []) if t.get("publish")}.get("strix-qwen4-df2", {})
-    return [{
-        "model": "MMAScout · Qwen4-35B-A3B DF2 (Strix Halo)", "short": "Strix DF2", "provider": "Local (MMAScout)",
-        "runtime": f"AMD Strix Halo 128 GB ({speed.get('tps1', 0):.0f} / {speed.get('tps4', 0):.0f} t/s)",
-        "ctx": "128K", "aime25": None, "lcb": a["pct"], "he": None,
-        "notes": f"LiveCodeBench v5 {a['passed']}/{a['n']}, reasoning effort {a['effort']}", "cost": "$0 / M",
-        "tone": "ok",
-    } for a in strix.get("aa", []) if a.get("publish") and a["suite"].startswith("LiveCodeBench")]
-
-
 def one_run_per_model(runs) -> list[dict]:
     """Finished, thinking-on runs, one per model: the run given the most thinking, with the other scores listed."""
     groups: dict[str, list[dict]] = {}
@@ -209,8 +181,24 @@ def one_run_per_model(runs) -> list[dict]:
     return chosen
 
 
+def best_setup_per_model(runs: list[dict]) -> list[dict]:
+    """One local row per model and machine: highest score, then repeat attempts, worst attempt, newest, fastest."""
+    def rank(r):
+        attempts = r.get("attempts") or []
+        return (r["passed"], len(attempts), min(attempts, default=0), r.get("measured") or "",
+                -(r.get("elapsed_s") or 0))
+
+    best: dict[tuple, dict] = {}
+    for r in runs:
+        name = build_dataset.family({"model": r["model"]})
+        key = (r["provider"], r["model"] if name == "Other" else name)
+        if key not in best or rank(r) > rank(best[key]):
+            best[key] = r
+    return sorted(best.values(), key=rank, reverse=True)
+
+
 def gauntlet_with_local(gauntlet: dict, ingests: list[dict], pascal: dict) -> dict:
-    """Frontier rows as published, then every finished local run, best first."""
+    """Frontier rows as published, then the best local setup of each model on each machine."""
     local = [r for r in gauntlet["results"] if r["provider"].startswith("Local")]
     others = [r for r in gauntlet["results"] if not r["provider"].startswith("Local")]
     for g in one_run_per_model(renamed(g) for d in ingests for g in d.get("gauntlet", [])):
@@ -224,8 +212,7 @@ def gauntlet_with_local(gauntlet: dict, ingests: list[dict], pascal: dict) -> di
     if scored:
         local.append({"model": f"MMAScout-Nvidia-Pascal · {pascal['model']} (GTX 1080 Ti 11 GB)", "provider": "Local (Pascal)",
                       "passed": scored[0]["passed"], "total": 8, "pct": scored[0]["pct"], "checks": scored[0]["checks"]})
-    local.sort(key=lambda r: -r["passed"])
-    return {**gauntlet, "results": others + local}
+    return {**gauntlet, "results": others + best_setup_per_model(local)}
 
 
 def load_pascal() -> dict:
@@ -269,16 +256,22 @@ def explore_rows(records: list[dict]) -> list[dict]:
         if r.get("stage"):
             what = f'{what} [{r["stage"]}]'.strip()
         kind = r["kind"] if r["kind"] != "test" else r.get("type", "test")
-        rows.append({"f": r["family"], "k": kind, "s": r.get("suite") or ("Speed (tok/s, 1 / 4 requests)" if r["kind"] == "speed" else ""),
+        found = re.search(r"MMLU-Pro|SimpleQA|HLE|AIME|GSM8K|HumanEval|IFEval|LiveCodeBench|Terminal-Bench|GPQA",
+                          r.get("suite") or "")
+        frontier = r["family"] in ("Claude Opus", "Claude Sonnet", "GPT", "Grok", "Gemini", "DeepSeek V4.1 Flash")
+        if kind == "published":
+            what = f'published by {r["publisher"]} ({r["source_type"]})' + (f', {r["settings"]}' if r.get("settings") else "")
+        rows.append({"b": found[0] if found else "", "u": r.get("url", ""), "f": r["family"], "k": kind, "s": r.get("suite") or ("Speed (tok/s, 1 / 4 requests)" if r["kind"] == "speed" else ""),
                      "m": r.get("model", ""), "w": what, "e": r.get("engine") or r.get("provider", ""),
                      "h": r.get("machine", ""), "sc": score, "p": r.get("score_pct"), "v": versus, "t": speed,
-                     "d": r.get("measured", ""), "src": r["source_file"],
+                     "d": r.get("measured") or r.get("published") or "", "src": r["source_file"],
                      "g": (f'{r["screen_score"]} - {r["screen"]}' if r.get("screen_score") is not None else r.get("screen", "")),
                      "mem": " / ".join(x for x in (
                          f'{r["vram_mib"] / 1024:.1f} GB VRAM' if r.get("vram_mib") else "",
                          f'+{r["ram_added_gib"]:g} GB RAM' if r.get("ram_added_gib") is not None else "",
                          f'{r["drive_read_gib"]:g} GB read' if r.get("drive_read_gib") is not None else "") if x),
-                     "c": 1 if str(r.get("provider", "")) and not str(r.get("provider", "")).startswith("Local") else 0})
+                     "c": int(frontier) if kind == "published" else
+                          1 if str(r.get("provider", "")) and not str(r.get("provider", "")).startswith("Local") else 0})
     return rows
 
 
@@ -306,7 +299,9 @@ EXPLORE_JS = """
     const mine = rows.filter(r => (!fam.value || r.f === fam.value) && (!kind.value || r.k === kind.value) &&
       (screen.value !== 'hide' || !r.g.includes('failed')) && (screen.value !== 'only' || r.g.includes('passed')));
     const suites = new Set(mine.map(r => r.s));
-    const extra = fam.value && cloud.checked ? rows.filter(r => r.c && r.f !== fam.value && suites.has(r.s)) : [];
+    const benches = new Set(mine.map(r => r.b).filter(Boolean));
+    const extra = fam.value && cloud.checked ? rows.filter(r => r.c && r.f !== fam.value &&
+      (suites.has(r.s) || (r.k === 'published' && benches.has(r.b)))) : [];
     const shown = mine.concat(extra).sort((a, b) => a.s.localeCompare(b.s) || (b.p ?? -1) - (a.p ?? -1) || b.d.localeCompare(a.d));
     if (order.col !== null) {
       const key = keys[order.col], num = v => { const n = parseFloat(v); return Number.isNaN(n) ? -Infinity : n; };
@@ -319,7 +314,7 @@ EXPLORE_JS = """
       if (r.c) tr.style.color = 'var(--info)';
       for (const key of keys) tr.insertCell().textContent = r[key];
       const a = document.createElement('a');
-      a.href = repo + r.src; a.textContent = r.src.split('/').pop();
+      a.href = r.u || repo + r.src; a.textContent = r.u ? new URL(r.u).hostname : r.src.split('/').pop();
       tr.insertCell().appendChild(a);
     }
     count.textContent = mine.length + ' results' + (extra.length ? ', plus ' + extra.length + ' frontier rows on the same tests' : '');
@@ -446,7 +441,7 @@ def build_html(data: dict) -> str:
 
   <div class="grid4">
     <div class="card"><div class="stat-lbl">Latest: Mistral-5 IQ2_XS+2L</div><div class="stat-val">95 / 204 t/s</div><div class="stat-delta">1-slot / 4-slot · 845 t/s MMQ prefill</div></div>
-    <div class="card"><div class="stat-lbl">SimpleQA Non-Hallucination</div><div class="stat-val">86.0%</div><div class="stat-delta">vs 82.4% official card (0 GiB spill)</div></div>
+    <div class="card"><div class="stat-lbl">SimpleQA Non-Hallucination</div><div class="stat-val">86.0%</div><div class="stat-delta">SimpleQA-100: 1 right, 14 wrong, 85 declined</div></div>
     <div class="card"><div class="stat-lbl">Peak 1-Slot / 4-Slot Decode</div><div class="stat-val">136.6 / 250.1 t/s</div><div class="stat-delta info">Qwen4-35B NVFP4 + 2L MXFP8 (98% GSM/HE)</div></div>
     <div class="card"><div class="stat-lbl">Live Hard Gauntlet (8 Hard Qs)</div><div class="stat-val" id="gauntlet-kpi">—</div><div class="stat-delta info" id="gauntlet-sub">Head-to-head deterministic Python grader</div></div>
   </div>
@@ -456,7 +451,7 @@ def build_html(data: dict) -> str:
       <h2>Mainstream Frontier vs. Local MMAScout</h2>
       <div class="spacer"></div>
       <button class="btn active" id="btn-gauntlet" onclick="setFrontierMode('gauntlet')">Live Hard Gauntlet (Head-to-Head)</button>
-      <button class="btn" id="btn-cards" onclick="setFrontierMode('cards')">Published Frontier Cards</button>
+      <button class="btn" id="btn-cards" onclick="setFrontierMode('cards')">Published Scores (with sources)</button>
     </div>
     <div id="frontier-container"></div>
   </div>
@@ -547,7 +542,7 @@ function renderFrontier() {{
 
   if (frontierMode === "gauntlet") {{
     const rows = g.results || [];
-    let html = `<div class="sub" style="margin-bottom:8px;">${{esc(g.benchmark)}} · Timestamp: ${{esc(g.timestamp_utc)}} · Identical 1-shot prompt, zero tools, deterministic Python grader. Local rows are graded on the first complete answer object; a run cut off before giving one is unscored. Cloud rows are one attempt each; local rows marked "middle of attempts" had three. With eight questions, a one-point gap does not show that one model is better.</div>`;
+    let html = `<div class="sub" style="margin-bottom:8px;">${{esc(g.benchmark)}} · Timestamp: ${{esc(g.timestamp_utc)}} · Identical 1-shot prompt, zero tools, deterministic Python grader. Local rows are graded on the first complete answer object; a run cut off before giving one is unscored. Cloud rows are one attempt each; local rows marked "middle of attempts" had three. Local rows show one setup per model and machine: the highest score, then the one backed by repeat attempts, then the newest run. Every other run is listed under Every run, by model family. With eight questions, a one-point gap does not show that one model is better.</div>`;
     html += `<div class="tbl-wrap"><table><thead><tr><th>Model</th><th>Provider</th><th class="num">Score</th><th class="num">Pass %</th><th>Per-Question Breakdown (Q1–Q8)</th></tr></thead><tbody>`;
     for (const r of rows) {{
       const cls = r.provider.includes("Local") ? "tone-ok" : (r.passed === 8 ? "tone-info" : "");
@@ -563,9 +558,10 @@ function renderFrontier() {{
     html += `</tbody></table></div>`;
     el.innerHTML = html;
   }} else {{
-    let html = `<div class="tbl-wrap"><table><thead><tr><th>Model</th><th>Provider</th><th>Runtime / Hardware</th><th class="num">Context</th><th class="num">AIME 2025</th><th class="num">LiveCodeBench</th><th class="num">HumanEval</th><th>Notes</th><th class="num">Cost / 1M</th></tr></thead><tbody>`;
-    for (const r of DATA.frontier_cards) {{
-      html += `<tr class="${{r.tone ? 'tone-' + r.tone : ''}}"><td>${{esc(r.model)}}</td><td>${{esc(r.provider)}}</td><td>${{esc(r.runtime)}}</td><td class="num">${{esc(r.ctx)}}</td><td class="num">${{r.aime25 != null ? r.aime25.toFixed(1)+'%' : '—'}}</td><td class="num">${{r.lcb != null ? r.lcb.toFixed(1)+'%' : '—'}}</td><td class="num">${{r.he != null ? r.he.toFixed(1)+'%' : '—'}}</td><td>${{esc(r.notes)}}</td><td class="num">${{esc(r.cost)}}</td></tr>`;
+    let html = `<div class="sub" style="margin-bottom:8px;">Scores published by others, each linked to the page it was read from. They were not measured here. A test or question set with a different name is a different test, so do not set them against our small samples.</div>`;
+    html += `<div class="tbl-wrap" style="max-height:640px;overflow:auto;"><table><thead><tr><th>Model</th><th>Test</th><th class="num">Score</th><th>Published by</th><th>Source</th></tr></thead><tbody>`;
+    for (const r of [...DATA.published].sort((a, b) => a.s.localeCompare(b.s) || b.p - a.p)) {{
+      html += `<tr><td>${{esc(r.m)}}</td><td>${{esc(r.s)}}</td><td class="num">${{esc(r.sc)}}</td><td>${{esc(r.w)}}</td><td><a href="${{esc(r.u)}}">${{esc(new URL(r.u).hostname)}}</a></td></tr>`;
     }}
     html += `</tbody></table></div>`;
     el.innerHTML = html;
@@ -709,11 +705,10 @@ def main() -> None:
     ingests = load_ingests()
     explore = explore_rows(build_dataset.build())
     strix = next((d for d in ingests if d.get("hw") == "strix-halo-128g"), {})
-    first_cloud = next(i for i, c in enumerate(FRONTIER_CARDS) if not c["provider"].startswith("Local"))
     data = {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "bench_rows": BENCH_ROWS + ingest_bench_rows(ingests) + pascal_bench_rows(pascal),
-        "frontier_cards": FRONTIER_CARDS[:first_cloud] + strix_cards(strix) + FRONTIER_CARDS[first_cloud:],
+        "published": [r for r in explore if r["k"] == "published"],
         "gauntlet": gauntlet_with_local(gauntlet, ingests, pascal),
         "harbor": harbor,
         "hw_matrix": HW_MATRIX,

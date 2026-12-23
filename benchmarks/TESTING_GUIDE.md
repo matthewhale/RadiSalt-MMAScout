@@ -12,13 +12,17 @@ Everything published goes into one running dataset, rebuilt each time the page i
 names its source file, when it was measured and when it was first published. Records are not deleted: a changed one
 keeps its earlier values in `history`.
 
-Frontier and other cloud models belong in it too. Run them on the same questions and settings where the provider allows,
-and say in `note` how the answers were collected.
+Frontier and other cloud models belong in it too. Use their published scores for the standard benchmarks rather than
+paying to run long tests on them. Run them ourselves only on our own short tests (such as the Hard Gauntlet), and say in
+`note` how the answers were collected.
 
 ## Rules
 
-1. **Measured only.** No mock, simulated, estimated, copied or hard-coded numbers. If something was not measured, use
-   `null`, never `0`.
+1. **Measured only.** No mock, simulated, estimated or typed-from-memory numbers. If something was not measured, use
+   `null`, never `0`. The one exception is scores published by others: they go only in
+   [`results/published_scores.json`](results/published_scores.json), each with the link it was read from, who published
+   it and the exact test name. They show as `published`, never as our measurements, and no Better or Worse is worked out
+   against them.
 2. **Thinking on.** Runs with thinking off or effort `none` are not published.
 3. **One change per comparison.** A test and its baseline use the same machine, pack, engine build, questions, seeds and
    settings, except for the one thing being tested. If the pack changes, say exactly which layers differ.

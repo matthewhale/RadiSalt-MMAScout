@@ -24,7 +24,8 @@ COLUMNS = ["record_id", "family", "kind", "measured", "first_published", "update
            "change", "baseline_id", "effort", "thinking", "temperature", "max_tokens", "context", "settings",
            "passed", "n", "score_pct", "attempts", "tokens", "seconds", "tok_s", "tps1", "tps4", "prefill_tps",
            "load_s", "vram_mib", "ram_mib", "watts", "status", "note", "baseline_score_pct", "diff_pts", "gained", "lost",
-           "result", "screen", "screen_score", "ram_added_gib", "drive_read_gib"]
+           "result", "screen", "screen_score", "ram_added_gib", "drive_read_gib", "benchmark",
+           "publisher", "source_type", "published", "url"]
 FRONTIER_NOTE = ("One attempt, no tools, collected through coding-agent subagents; which model served each run was not "
                  "independently confirmed.")
 
@@ -87,8 +88,9 @@ def from_gauntlet_files() -> list[dict]:
     return out
 
 
-FAMILIES = [("flash-next", "Qwen4 Flash-Next"), ("flash next", "Qwen4 Flash-Next"), ("qfn", "Qwen4 Flash-Next"),
+FAMILIES = [("flash-next", "Qwen3.8-Flash-Next"), ("flash next", "Qwen3.8-Flash-Next"), ("qfn", "Qwen3.8-Flash-Next"),
             ("qwen4", "Qwen4-35B-A3B"), ("inkling", "Inkling-2-Mini"), ("mistral-5", "Mistral-5-Nano"),
+            ("mistral 5", "Mistral-5-Nano"),
             ("nemochonk", "Mistral-5-Nano"), ("deepseek", "DeepSeek V4.1 Flash"), ("ornith", "Ornith-1.0-9B"),
             ("coder", "Qwen2.5-Coder"), ("muse", "Muse-Glimmer"), ("rocket", "Qwen4-35B-A3B"), ("iq4", "Qwen4-35B-A3B"),
             ("udiq1s", "Qwen4-35B-A3B"), ("ud-iq1_s", "Qwen4-35B-A3B"), ("claude opus", "Claude Opus"),
@@ -134,7 +136,7 @@ def from_saved_files() -> list[dict]:
         engine = d.get("engine") or ("llama.cpp CUDA" if re.match(r"NemoChonk_(IQ|UD)", name) else "MMAScout-Nvidia (CUDA)")
         model = label
         if name.startswith("iq1s_bookend_"):
-            model = ("Qwen4 Flash-Next " if "_QFN_" in name else "Qwen4-35B-A3B ") + label
+            model = ("Qwen3.8-Flash-Next " if "_QFN_" in name else "Qwen4-35B-A3B ") + label
         common = dict(model=model, engine=engine, machine=LOCAL, measured=measured,
                       pack_gib=d.get("pack_gib") or d.get("size_gib"))
         speed = d.get("throughput") if isinstance(d.get("throughput"), dict) else {}
@@ -193,6 +195,25 @@ def from_quick_screens() -> list[dict]:
                 drive_read_gib=res.get("run_drive_read_gib"), load_s=res.get("load_s"),
                 status="partial" if run.get("errors") else "complete",
                 note=d.get("note") or None, measured=run["measured"][:10]))
+    return out
+
+
+def from_published() -> list[dict]:
+    """Scores other people published, each with the page it was read from. Kept apart from measured results."""
+    path = RESULTS / "published_scores.json"
+    if not path.exists():
+        return []
+    data = json.loads(path.read_text(encoding="utf-8"))
+    out, seen = [], {}
+    for r in data["results"]:
+        ident = "|".join(str(r.get(k) or "") for k in ("model", "benchmark", "variant", "publisher", "settings"))
+        seen[ident] = seen.get(ident, 0) + 1
+        suite = f"{r['benchmark']} ({r['variant']})" if r.get("variant") else r["benchmark"]
+        out.append(record(
+            "published", path, ident if seen[ident] == 1 else f"{ident}|{seen[ident]}", benchmark=r["benchmark"],
+            suite=suite, model=r["model"], score_pct=r["score"], settings=r.get("settings"), provider=r["publisher"],
+            publisher=r["publisher"], source_type=r["source_type"], published=r.get("published"), url=r["url"],
+            note=f"Published figure, not measured here. Read on {data['collected']}."))
     return out
 
 
@@ -301,7 +322,8 @@ def build() -> list[dict]:
     path = OUT / "results.json"
     before = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    current = from_testing_files() + from_gauntlet_files() + from_saved_files() + from_quick_screens()
+    current = (from_testing_files() + from_gauntlet_files() + from_saved_files() + from_quick_screens()
+               + from_published())
     records = merge(current, before.get("records", []), now)
     for r in records:
         r["family"] = family(r)
