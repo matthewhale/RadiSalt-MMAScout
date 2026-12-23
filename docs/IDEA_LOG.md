@@ -169,6 +169,7 @@ Why is given in the result column.
 | Adaptive expert swaps 256 per round | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 28/32 | +2 / -0 | no difference seen | -40% |
 | Adaptive expert swaps 256 per round (speed recheck) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 27/32 | +1 / -3 | no difference seen | +52% |
 | Adaptive expert swaps off | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 26/32 | +2 / -2 | no difference seen | -19% |
+| Baseline for confirmations (48 questions, seed 43) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 32/48 | +3 / -5 | no difference seen | -9% |
 | Baseline for speed rechecks | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 29/32 | +4 / -1 | leans better, test more | -36% |
 | Cold experts held in RAM and computed by the CPU (against memory-mapped) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/30 | +5 / -3 | no difference seen | -6% |
 | Direction removed: epistemic_modality (ablation, layers 14-34) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 24/32 | +2 / -4 | no difference seen | -6% |
