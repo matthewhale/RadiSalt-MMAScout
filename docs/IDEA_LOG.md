@@ -189,6 +189,7 @@ Why is given in the result column.
 | KV cache k8v4 instead of nvfp4 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 26/32 | +3 / -3 | no difference seen | -12% |
 | KV cache k8v5 instead of nvfp4 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 25/32 | +2 / -3 | no difference seen | -11% |
 | Lookup drafting off (drafter only) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 22/32 | +2 / -6 | leans worse, test more | -37% |
+| Lookup drafting off (speed recheck) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 24/32 | +0 / -5 | leans worse, test more | +51% |
 | MTP drafter only (no DFlash 2 block) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/32 | +1 / -4 | leans worse, test more | -34% |
 | Presence penalty 0.5 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 27/32 | +3 / -2 | no difference seen | -9% |
 | Quadratic smoothing 0.25 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 28/32 | +4 / -2 | no difference seen | -11% |
