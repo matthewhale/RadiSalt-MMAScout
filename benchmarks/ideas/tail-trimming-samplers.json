@@ -3,9 +3,10 @@
  "goal": "smarter",
  "kind": "sampling",
  "what": "Alternative rules for trimming the token distribution.",
- "state": "testing",
- "where": "RTX 5060 Ti, Qwen4 (queued)",
- "outcome": "No recorded measurement.",
+ "state": "mixed",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, low effort; baseline 26/32, its repeat 27/32)",
+ "outcome": "Typical 0.9: 24/32 (+2/-4, 40% slower). Tail-free 0.95: 25/32 (+2/-3). top-a 0.2: 24/32 (+3/-5, 35% slower). No gain.",
  "evidence": "local files on the test machine, not published",
- "match": "^(Typical|Tail-free|top-a)"
+ "match": "^(Typical|Tail-free|top-a)",
+ "next": "find out why typical and top-a slow decoding before any retry."
 }

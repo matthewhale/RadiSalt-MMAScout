@@ -3,9 +3,10 @@
  "goal": "smarter",
  "kind": "sampling",
  "what": "Sometimes remove the most likely choices to force variety.",
- "state": "testing",
- "where": "RTX 5060 Ti, Qwen4 (queued)",
- "outcome": "No recorded measurement.",
+ "state": "mixed",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, low effort; baseline 26/32, its repeat 27/32)",
+ "outcome": "23/32 (+4/-7, 14% slower), leaning worse. It removes the most likely token on purpose.",
  "evidence": "local files on the test machine, not published",
- "match": "^XTC"
+ "match": "^XTC",
+ "next": "if wanted for prose variety, apply it to answers only, never to thinking or code."
 }

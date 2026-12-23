@@ -3,9 +3,10 @@
  "goal": "smarter",
  "kind": "sampling",
  "what": "Cut unlikely tokens with min-p 0.05 or top-k 8.",
- "state": "testing",
- "where": "RTX 5060 Ti, Qwen4 (queued)",
- "outcome": "No recorded measurement.",
+ "state": "mixed",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, low effort; baseline 26/32, its repeat 27/32)",
+ "outcome": "min-p 0.05: 26/32 (+3/-3). top-k 8: 26/32 (+3/-3, 13% slower). No gain.",
  "evidence": "local files on the test machine, not published",
- "match": "^(min-p|top-k)"
+ "match": "^(min-p|top-k)",
+ "next": "only worth retrying where sampling noise causes errors, for example at high temperature."
 }

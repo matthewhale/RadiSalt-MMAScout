@@ -4,8 +4,9 @@
  "kind": "sampling",
  "what": "Penalise tokens already used, which may stop reasoning loops.",
  "state": "testing",
- "where": "GTX 1080 Ti, Ornith-9B on llama.cpp; RTX 5060 Ti, Qwen4 queued",
- "outcome": "One 8-question run each: 4/8 with presence penalty vs 2/8 without on the 1080 Ti.",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, low effort; baseline 26/32, its repeat 27/32); GTX 1080 Ti, Ornith-9B on llama.cpp",
+ "outcome": "Frequency 0.3: 30/32 (+5/-1, 37% slower). Presence 0.5: 27/32 (+3/-2). Repetition 1.05: 21/32 (+2/-7, leans worse). On the 1080 Ti, one 8-question run: 4/8 with presence penalty vs 2/8 without.",
  "evidence": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md; local files on the test machine, not published",
- "match": "penalty"
+ "match": "penalty",
+ "next": "confirm frequency 0.3 on 48 questions with a new seed, find why it decodes slower, and keep repetition (multiplicative) penalties off or narrow: they hit digits and repeated answer words."
 }
