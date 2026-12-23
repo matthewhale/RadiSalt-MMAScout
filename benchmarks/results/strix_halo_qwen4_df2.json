@@ -1,0 +1,123 @@
+{
+  "timestamp_utc": "2026-12-22T22:33:45.101160+00:00",
+  "hw": "strix-halo-128g",
+  "hwLabel": "AMD Strix Halo 128G Unified",
+  "engine": "Radiance HIP (.rad)",
+  "tag": "qwen4_df2",
+  "model": "qwen4-35b-a3b-mmascout-df2",
+  "pack": "qwen4-35b-a3b-mmascout-df2.rad",
+  "pack_bytes": 42503307264,
+  "pack_gib": 39.58,
+  "max_model_len": 131072,
+  "fingerprint": "radiance-2.10.1",
+  "memory": {
+    "radiance_working_set_mib": 5323.7,
+    "gpu_dedicated_mib": 46692.8,
+    "gpu_shared_mib": 5116.5,
+    "unified_mib": 51809.3,
+    "vram_bytes_mib": 45053.3,
+    "card_hold_gib": 44.0,
+    "max_num_seqs": 4,
+    "max_model_len": 131072,
+    "engine_version": "2.10.1",
+    "note": "Remeasured after a finished short chat. unified_mib is dedicated plus shared."
+  },
+  "gauntlet": {
+    "elapsed_s": 194.42,
+    "usage": {
+      "prompt_tokens": 710,
+      "completion_tokens": 21083,
+      "total_tokens": 21793,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 19937
+      }
+    },
+    "fingerprint": "radiance-2.10.1",
+    "parse_error": null,
+    "answer_source": "content",
+    "max_tokens": 49152,
+    "content_chars": 3944,
+    "reasoning_chars": 53497,
+    "passed": 6,
+    "total": 8,
+    "pct": 75.0,
+    "checks": {
+      "q1": {
+        "pass": true,
+        "detail": "got=13333 exp=13333"
+      },
+      "q2": {
+        "pass": true,
+        "detail": "n=9 acro=MMASCOUTS has_e=False bad_len=[]"
+      },
+      "q3": {
+        "pass": false,
+        "detail": "AssertionError: "
+      },
+      "q4": {
+        "pass": true,
+        "detail": "got=402646198 exp=402646198"
+      },
+      "q5": {
+        "pass": true,
+        "detail": "got={'A': 'Knight', 'B': 'Knave', 'C': 'Spy'}"
+      },
+      "q6": {
+        "pass": false,
+        "detail": "AssertionError: got ['foo', 'bar', 'alpha', 'fake', 'beta', 'gamma']"
+      },
+      "q7": {
+        "pass": true,
+        "detail": "got=17 exp=17"
+      },
+      "q8": {
+        "pass": true,
+        "detail": "items=[3, 5, 11, 41] prod=6765 pbits=0101 hint=210"
+      }
+    }
+  },
+  "avg_watts": 119.35,
+  "watt_samples": 55,
+  "memory_after": {
+    "radiance_working_set_mib": 5358.4,
+    "gpu_shared_mib": 5094.8,
+    "kv_bytes_total_mib": 4921.0,
+    "kv_tokens_total": 524332,
+    "max_num_seqs": 4,
+    "engine_version": "2.10.1"
+  },
+  "throughput_1slot": {
+    "slots": 1,
+    "wall_s": 1.389,
+    "completion_tokens": 256,
+    "aggregate_tok_s": 184.33,
+    "per_request_tok_s": [
+      184.46
+    ]
+  },
+  "throughput_4slot": {
+    "slots": 4,
+    "wall_s": 2.309,
+    "completion_tokens": 1024,
+    "aggregate_tok_s": 443.4,
+    "per_request_tok_s": [
+      115.77,
+      115.78,
+      112.77,
+      110.92
+    ]
+  },
+  "speculation": "DFlash2 auto depth 7",
+  "kv": "k8v4",
+  "gauntlet_note": "Published script cap of 16384 tokens was spent entirely in reasoning_content (0/8). This score uses max_tokens=49152 and grades JSON found in reasoning when content is empty.",
+  "gauntlet_cap16384": {
+    "passed": 0,
+    "completion_tokens": 16384,
+    "reasoning_tokens": 16384,
+    "content_chars": 0
+  },
+  "memory_remeasure_utc": "2026-12-23T13:46:00Z"
+}

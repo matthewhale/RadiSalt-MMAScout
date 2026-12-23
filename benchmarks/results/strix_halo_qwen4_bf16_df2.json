@@ -1,0 +1,133 @@
+{
+  "timestamp_utc": "2026-12-23T13:49:54.952981+00:00",
+  "hw": "strix-halo-128g",
+  "hwLabel": "AMD Strix Halo 128G Unified",
+  "engine": "Radiance HIP (.rad)",
+  "tag": "qwen4_bf16_df2",
+  "model": "qwen4-35b-a3b-bf16-df2",
+  "pack": "qwen4-35b-a3b-bf16-df2.rad",
+  "pack_bytes": 112619335680,
+  "pack_gib": 104.88,
+  "max_model_len": 131072,
+  "fingerprint": "radiance-2.10.1",
+  "memory": {
+    "radiance_working_set_mib": 13975.8,
+    "gpu_dedicated_mib": 65057.6,
+    "gpu_shared_mib": 13731.6,
+    "unified_mib": 78789.2,
+    "vram_bytes_mib": 72192.8,
+    "kv_bytes_total_mib": 4911.0,
+    "kv_tokens_total": 524332,
+    "max_num_seqs": 4,
+    "engine_version": "2.10.1"
+  },
+  "throughput_1slot": {
+    "slots": 1,
+    "wall_s": 5.461,
+    "completion_tokens": 256,
+    "aggregate_tok_s": 46.88,
+    "per_request_tok_s": [
+      46.89
+    ]
+  },
+  "throughput_4slot": {
+    "slots": 4,
+    "wall_s": 9.7,
+    "completion_tokens": 1024,
+    "aggregate_tok_s": 105.57,
+    "per_request_tok_s": [
+      26.4,
+      26.4,
+      27.21,
+      27.88
+    ],
+    "note": "Warm remeasure. The first 4-slot run returned 854 tokens at 71.69 tok/s."
+  },
+  "gauntlet": {
+    "elapsed_s": 888.39,
+    "usage": {
+      "prompt_tokens": 710,
+      "completion_tokens": 21951,
+      "total_tokens": 22661,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 20797
+      }
+    },
+    "fingerprint": "radiance-2.10.1",
+    "parse_error": null,
+    "answer_source": "content",
+    "finish_reason": "stop",
+    "max_tokens": 49152,
+    "content_chars": 3879,
+    "reasoning_chars": 55764,
+    "valid": true,
+    "invalid_reason": null,
+    "passed": 8,
+    "total": 8,
+    "pct": 100.0,
+    "checks": {
+      "q1": {
+        "pass": true,
+        "detail": "got=13333 exp=13333"
+      },
+      "q2": {
+        "pass": true,
+        "detail": "n=9 acro=MMASCOUTS has_e=False bad_len=[]"
+      },
+      "q3": {
+        "pass": true,
+        "detail": "all 5 interval edge-cases passed"
+      },
+      "q4": {
+        "pass": true,
+        "detail": "got=402646198 exp=402646198"
+      },
+      "q5": {
+        "pass": true,
+        "detail": "got={'A': 'Knight', 'B': 'Knave', 'C': 'Spy'}"
+      },
+      "q6": {
+        "pass": true,
+        "detail": "passed nested/string/escape/comment tests"
+      },
+      "q7": {
+        "pass": true,
+        "detail": "got=17 exp=17"
+      },
+      "q8": {
+        "pass": true,
+        "detail": "items=[11, 13, 17, 19] prod=46189 pbits=0110 hint=164"
+      }
+    }
+  },
+  "avg_watts": 94.98,
+  "watt_samples": 256,
+  "memory_after": {
+    "radiance_working_set_mib": 14400.0,
+    "gpu_dedicated_mib": 65038.4,
+    "gpu_shared_mib": 13824.3,
+    "unified_mib": 78862.7,
+    "vram_bytes_mib": 72192.8,
+    "kv_bytes_total_mib": 4911.0,
+    "kv_tokens_total": 524332,
+    "max_num_seqs": 4,
+    "engine_version": "2.10.1"
+  },
+  "throughput_4slot_first": {
+    "slots": 4,
+    "wall_s": 11.913,
+    "completion_tokens": 854,
+    "aggregate_tok_s": 71.69,
+    "per_request_tok_s": [
+      22.1,
+      7.22,
+      22.59,
+      21.75
+    ]
+  },
+  "ngram_placement": "disk",
+  "serve_note": "Resident n-gram pin of 38.15 GiB failed a later 320 KiB allocation. This serve reads the n-gram table from disk."
+}

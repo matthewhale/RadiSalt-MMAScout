@@ -1,0 +1,135 @@
+{
+  "timestamp_utc": "2026-12-23T14:41:19.588035+00:00",
+  "hw": "strix-halo-128g",
+  "hwLabel": "AMD Strix Halo 128G Unified",
+  "engine": "Radiance HIP (.rad)",
+  "tag": "qwen38_flash_next_i4i8",
+  "model": "qwen38-flash-next-i4i8",
+  "pack": "qwen38-flash-next-i4i8.rad",
+  "pack_bytes": 119377273856,
+  "pack_gib": 111.18,
+  "max_model_len": 131072,
+  "fingerprint": "radiance-2.10.1",
+  "memory": {
+    "radiance_working_set_mib": 15974.2,
+    "gpu_dedicated_mib": 65105.7,
+    "gpu_shared_mib": 15347.7,
+    "unified_mib": 80453.4,
+    "vram_bytes_mib": 71807.2,
+    "kv_bytes_total_mib": 7017.9,
+    "kv_tokens_total": 524348,
+    "max_num_seqs": 4,
+    "engine_version": "2.10.1"
+  },
+  "gauntlet": {
+    "elapsed_s": 2001.33,
+    "usage": {
+      "prompt_tokens": 740,
+      "completion_tokens": 49290,
+      "total_tokens": 50030,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 48085
+      }
+    },
+    "fingerprint": "radiance-2.10.1",
+    "parse_error": null,
+    "answer_source": "content",
+    "finish_reason": "stop",
+    "max_tokens": 120000,
+    "content_chars": 4130,
+    "reasoning_chars": 166033,
+    "valid": true,
+    "invalid_reason": null,
+    "passed": 8,
+    "total": 8,
+    "pct": 100.0,
+    "checks": {
+      "q1": {
+        "pass": true,
+        "detail": "got=13333 exp=13333"
+      },
+      "q2": {
+        "pass": true,
+        "detail": "n=9 acro=MMASCOUTS has_e=False bad_len=[]"
+      },
+      "q3": {
+        "pass": true,
+        "detail": "all 5 interval edge-cases passed"
+      },
+      "q4": {
+        "pass": true,
+        "detail": "got=402646198 exp=402646198"
+      },
+      "q5": {
+        "pass": true,
+        "detail": "got={'A': 'Knight', 'B': 'Knave', 'C': 'Spy'}"
+      },
+      "q6": {
+        "pass": true,
+        "detail": "passed nested/string/escape/comment tests"
+      },
+      "q7": {
+        "pass": true,
+        "detail": "got=17 exp=17"
+      },
+      "q8": {
+        "pass": true,
+        "detail": "items=[3, 5, 11, 41] prod=6765 pbits=0101 hint=210"
+      }
+    }
+  },
+  "avg_watts": 105.84,
+  "watt_samples": 564,
+  "memory_after": {
+    "radiance_working_set_mib": 15981.5,
+    "gpu_dedicated_mib": 65076.6,
+    "gpu_shared_mib": 15290.8,
+    "unified_mib": 80367.4,
+    "vram_bytes_mib": 71807.2,
+    "kv_bytes_total_mib": 7017.9,
+    "kv_tokens_total": 524348,
+    "max_num_seqs": 4,
+    "engine_version": "2.10.1"
+  },
+  "throughput_1slot": {
+    "slots": 1,
+    "wall_s": 10.781,
+    "completion_tokens": 256,
+    "aggregate_tok_s": 23.74,
+    "per_request_tok_s": [
+      23.75
+    ]
+  },
+  "throughput_4slot_first": {
+    "slots": 4,
+    "wall_s": 10.862,
+    "completion_tokens": 556,
+    "aggregate_tok_s": 51.19,
+    "per_request_tok_s": [
+      23.57,
+      16.68,
+      23.57,
+      15.84
+    ]
+  },
+  "throughput_4slot": {
+    "slots": 4,
+    "wall_s": 11.671,
+    "completion_tokens": 909,
+    "aggregate_tok_s": 77.89,
+    "per_request_tok_s": [
+      21.94,
+      21.94,
+      21.43,
+      21.94
+    ],
+    "note": "Warm remeasure. Requests stopped before 256 tokens."
+  },
+  "kv": "i8",
+  "ngram_placement": "disk",
+  "throughput_source": "benchmarks/results/strix_halo_qwen38_flash_next_i4i8_cap49152.json first bench, plus warm 4-slot remeasure",
+  "gauntlet_cap_note": "49152-token run hit the cap with empty content. 120000-token rerun finished and scored 8/8."
+}

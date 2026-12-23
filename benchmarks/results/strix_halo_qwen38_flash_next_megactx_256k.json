@@ -1,0 +1,15 @@
+{
+  "model": "qwen38-flash-next-i4i8",
+  "target": "256K",
+  "max_model_len": 262144,
+  "prompt_tokens_local": 247981,
+  "prompt_tokens": 247992,
+  "completion_tokens": 13,
+  "wall_s": 202.02,
+  "finish_reason": "stop",
+  "content": "RADISALT-256K-842",
+  "reasoning_chars": 0,
+  "needle": "RADISALT-256K-842",
+  "ok": true,
+  "wall_prompt_tok_s": 1227.56
+}

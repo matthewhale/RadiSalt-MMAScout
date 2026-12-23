@@ -1,0 +1,22 @@
+{
+  "model": "qwen38-flash-next-i4i8",
+  "target": "128K",
+  "prompt_tokens_local": 119993,
+  "prompt_tokens": 120004,
+  "completion_tokens": 13,
+  "wall_s": 82.13,
+  "finish_reason": "stop",
+  "content": "RADISALT-128K-731",
+  "reasoning_chars": 0,
+  "needle": "RADISALT-128K-731",
+  "ok": true,
+  "error": null,
+  "max_model_len": 131072,
+  "context_256k": {
+    "attempted": true,
+    "served": true,
+    "source": "benchmarks/results/strix_halo_qwen38_flash_next_megactx_256k.json"
+  },
+  "wall_prompt_tok_s": 1461.15,
+  "wall_note": "wall_prompt_tok_s is prompt tokens divided by the whole request, including the 13-token answer."
+}

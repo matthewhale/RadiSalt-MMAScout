@@ -1,0 +1,118 @@
+{
+  "timestamp_utc": "2026-12-23T14:06:55.053242+00:00",
+  "hw": "strix-halo-128g",
+  "hwLabel": "AMD Strix Halo 128G Unified",
+  "engine": "Radiance HIP (.rad)",
+  "tag": "qwen38_flash_next_i4i8",
+  "model": "qwen38-flash-next-i4i8",
+  "pack": "qwen38-flash-next-i4i8.rad",
+  "pack_bytes": 119377273856,
+  "pack_gib": 111.18,
+  "max_model_len": 131072,
+  "fingerprint": "radiance-2.10.1",
+  "memory": {
+    "radiance_working_set_mib": 15625.5,
+    "gpu_dedicated_mib": 65100.0,
+    "gpu_shared_mib": 15194.3,
+    "unified_mib": 80294.3,
+    "vram_bytes_mib": 71807.2,
+    "kv_bytes_total_mib": 7017.9,
+    "kv_tokens_total": 524348,
+    "max_num_seqs": 4,
+    "engine_version": "2.10.1"
+  },
+  "throughput_1slot": {
+    "slots": 1,
+    "wall_s": 10.781,
+    "completion_tokens": 256,
+    "aggregate_tok_s": 23.74,
+    "per_request_tok_s": [
+      23.75
+    ]
+  },
+  "throughput_4slot": {
+    "slots": 4,
+    "wall_s": 10.862,
+    "completion_tokens": 556,
+    "aggregate_tok_s": 51.19,
+    "per_request_tok_s": [
+      23.57,
+      16.68,
+      23.57,
+      15.84
+    ]
+  },
+  "gauntlet": {
+    "elapsed_s": 2009.12,
+    "usage": {
+      "prompt_tokens": 740,
+      "completion_tokens": 49152,
+      "total_tokens": 49892,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 49152
+      }
+    },
+    "fingerprint": "radiance-2.10.1",
+    "parse_error": "no json object in content",
+    "answer_source": "content",
+    "finish_reason": "length",
+    "max_tokens": 49152,
+    "content_chars": 0,
+    "reasoning_chars": 170788,
+    "valid": false,
+    "invalid_reason": "reasoning hit max_tokens before an answer",
+    "passed": null,
+    "total": 8,
+    "pct": null,
+    "checks": {
+      "q1": {
+        "pass": false,
+        "detail": "got=None exp=13333"
+      },
+      "q2": {
+        "pass": false,
+        "detail": "n=0 acro= has_e=False bad_len=[]"
+      },
+      "q3": {
+        "pass": false,
+        "detail": "KeyError: 'solve_intervals'"
+      },
+      "q4": {
+        "pass": false,
+        "detail": "got=None exp=402646198"
+      },
+      "q5": {
+        "pass": false,
+        "detail": "got=None"
+      },
+      "q6": {
+        "pass": false,
+        "detail": "KeyError: 'extract_top_level_calls'"
+      },
+      "q7": {
+        "pass": false,
+        "detail": "got=None exp=17"
+      },
+      "q8": {
+        "pass": false,
+        "detail": "AssertionError: "
+      }
+    }
+  },
+  "avg_watts": 105.78,
+  "watt_samples": 573,
+  "memory_after": {
+    "radiance_working_set_mib": 15973.3,
+    "gpu_dedicated_mib": 65092.8,
+    "gpu_shared_mib": 15283.7,
+    "unified_mib": 80376.5,
+    "vram_bytes_mib": 71807.2,
+    "kv_bytes_total_mib": 7017.9,
+    "kv_tokens_total": 524348,
+    "max_num_seqs": 4,
+    "engine_version": "2.10.1"
+  }
+}
