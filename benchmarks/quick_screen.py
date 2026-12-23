@@ -275,6 +275,7 @@ def main():
             sys.exit(f"server not ready at {args.url}")
         resources = result["resources"] = (json.loads(out.read_text(encoding="utf-8")).get("resources", {})
                                           if args.append and out.exists() else {})
+        reference_resources = args.append and bool(resources)   # a sweep must not replace the screen's own figures
         if args.launch and not args.append:
             resources["load_s"] = round(time.time() - start)
             resources["load_drive_read_gib"] = meter.disk_gib(meter.base_disk)
@@ -282,7 +283,6 @@ def main():
             ask(args, "Reply OK.", 0.0, (args.settings or args.efforts).split(",")[0].split(":")[0])  # warm up, not scored
         except Exception as exc:
             print(f"    warm-up failed: {exc}", flush=True)
-        run_disk = meter.disk()
         with raw_path.open("a" if args.append else "w", encoding="utf-8") as raw:
             if args.settings:
                 grid = [(s.split(":")[0], float(s.split(":")[1])) for s in args.settings.split(",")]
@@ -299,20 +299,25 @@ def main():
                             break
                     part = items[:args.sweep_n] if index and args.sweep_n else items
                     limit = args.sweep_time if index and args.sweep_time else args.time_limit
+                    setting_disk = meter.disk()
                     run = run_setting(args, part, temp, effort, raw, limit)
+                    run["drive_read_gib"] = meter.disk_gib(setting_disk)   # this setting only
                     if base:
                         run["against_baseline"] = compare(base, run)
                     elif result["runs"]:
                         run["against_first_setting"] = compare(result["runs"][0], run)
                     result["runs"].append(run)
-                    resources.update(meter.report())
-                    resources["run_drive_read_gib"] = meter.disk_gib(run_disk)
+                    if reference_resources:
+                        result["sweep_resources"] = meter.report()
+                    else:
+                        resources.update(meter.report())
+                        resources.setdefault("run_drive_read_gib", run["drive_read_gib"])
                     out.parent.mkdir(parents=True, exist_ok=True)
                     out.write_text(json.dumps(result, indent=1), encoding="utf-8", newline="\n")
                     c = run.get("against_baseline") or run.get("against_first_setting")
                     print(f">>> {args.label} t={temp} {effort}: {run['right']}/{run['n']} {run['by_kind']} "
                           f"{run['tok_s']} tok/s | VRAM {resources.get('vram_peak_mib')} MiB, RAM +"
-                          f"{resources.get('ram_added_gib')} GiB, drive {resources.get('run_drive_read_gib')} GiB"
+                          f"{resources.get('ram_added_gib')} GiB, drive {run['drive_read_gib']} GiB"
                           + (f" | +{c['gained']}/-{c['lost']} {c['verdict']}" if c else ""), flush=True)
     finally:
         meter.done.set()

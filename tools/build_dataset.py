@@ -203,7 +203,7 @@ def from_quick_screens() -> list[dict]:
                 score_pct=round(100 * run["right"] / run["n"], 1), tok_s=run.get("tok_s"), tokens=run.get("tokens"),
                 seconds=run.get("seconds"), per_item="".join("1" if i["ok"] else "0" for i in run["items"]),
                 vram_mib=res.get("vram_peak_mib"), ram_added_gib=res.get("ram_added_gib"),
-                drive_read_gib=res.get("run_drive_read_gib"), load_s=res.get("load_s"),
+                drive_read_gib=run.get("drive_read_gib", None if index else res.get("run_drive_read_gib")), load_s=res.get("load_s"),
                 status="partial" if run.get("errors") else "complete",
                 note=d.get("note") or None, measured=run["measured"]))  # local date and time
     return out

@@ -322,7 +322,8 @@
      "thought": true
     }
    ],
-   "measured": "2026-12-23 09:44"
+   "measured": "2026-12-23 09:44",
+   "drive_read_gib": 1.19
   },
   {
    "temperature": 0.0,
@@ -495,7 +496,8 @@
     "p": 1.0,
     "verdict": "no difference seen",
     "tok_s_change_pct": 8.8
-   }
+   },
+   "drive_read_gib": 0.52
   },
   {
    "temperature": 0.3,
@@ -668,7 +670,8 @@
     "p": 0.625,
     "verdict": "no difference seen",
     "tok_s_change_pct": 0.4
-   }
+   },
+   "drive_read_gib": 0.41
   },
   {
    "temperature": 1.0,
@@ -841,7 +844,8 @@
     "p": 1.0,
     "verdict": "no difference seen",
     "tok_s_change_pct": 0.0
-   }
+   },
+   "drive_read_gib": 0.2
   },
   {
    "temperature": 0.6,
@@ -1014,7 +1018,8 @@
     "p": 0.625,
     "verdict": "no difference seen",
     "tok_s_change_pct": 3.6
-   }
+   },
+   "drive_read_gib": 0.54
   },
   {
    "temperature": 0.0,
@@ -1187,7 +1192,8 @@
     "p": 1.0,
     "verdict": "no difference seen",
     "tok_s_change_pct": 4.4
-   }
+   },
+   "drive_read_gib": 0.36
   },
   {
    "temperature": 0.6,
@@ -1360,15 +1366,21 @@
     "p": 1.0,
     "verdict": "no difference seen",
     "tok_s_change_pct": 1.6
-   }
+   },
+   "drive_read_gib": 0.32
   }
  ],
  "resources": {
   "load_s": 56,
   "load_drive_read_gib": 29.11,
+  "vram_before_mib": 276,
+  "vram_peak_mib": 15196,
+  "ram_added_gib": 17.79,
+  "run_drive_read_gib": 1.19
+ },
+ "sweep_resources": {
   "vram_before_mib": 428,
   "vram_peak_mib": 15233,
-  "ram_added_gib": 17.91,
-  "run_drive_read_gib": 2.35
+  "ram_added_gib": 17.91
  }
 }
