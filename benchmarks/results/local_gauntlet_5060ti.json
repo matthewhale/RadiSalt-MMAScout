@@ -1,0 +1,73 @@
+{
+  "settings": "effort high, temperature 0.6, 48K token limit, RTX 5060 Ti 16 GB",
+  "results": [
+    {
+      "model": "MMAScout \u00b7 Inkling-2-Mini NVFP4-MX8 (5060 Ti, 18.3 GiB; attempts: 2, 3, 5)",
+      "provider": "Local (MMAScout)",
+      "elapsed_s": 157.0,
+      "passed": 2,
+      "total": 8,
+      "pct": 25.0,
+      "checks": {
+        "q1": {
+          "pass": true
+        },
+        "q2": {
+          "pass": true
+        },
+        "q3": {
+          "pass": false
+        },
+        "q4": {
+          "pass": false
+        },
+        "q5": {
+          "pass": false
+        },
+        "q6": {
+          "pass": false
+        },
+        "q7": {
+          "pass": false
+        },
+        "q8": {
+          "pass": false
+        }
+      }
+    },
+    {
+      "model": "MMAScout \u00b7 Qwen4-35B-A3B NVFP4 + 2L MXFP8 (5060 Ti, 35.2 GiB; attempts: 7, 7, 8)",
+      "provider": "Local (MMAScout)",
+      "elapsed_s": 135.9,
+      "passed": 7,
+      "total": 8,
+      "pct": 87.5,
+      "checks": {
+        "q1": {
+          "pass": true
+        },
+        "q2": {
+          "pass": true
+        },
+        "q3": {
+          "pass": true
+        },
+        "q4": {
+          "pass": true
+        },
+        "q5": {
+          "pass": true
+        },
+        "q6": {
+          "pass": false
+        },
+        "q7": {
+          "pass": true
+        },
+        "q8": {
+          "pass": true
+        }
+      }
+    }
+  ]
+}
