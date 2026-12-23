@@ -125,7 +125,7 @@ Code exists; there is no result to judge it by.
 |---|---|---|---|---|
 | **RTX 30-series package** (`ampere-port`) | faster | Standalone kernels and benchmarks for Ampere cards. |  | No recorded measurement of this package; third-party llama.cpp speeds are not results for it. Next: Not screened: needs an RTX 30-series card; none is in any test machine. |
 | **Separate prefill and decode engines** (`disaggregated-prefill`) | faster | Process long prompts on some cards while others keep generating. |  | No recorded measurement; documented trade-off is that a lone request is slower. Next: Not screened: needs two or more GPUs; the test machine has one. |
-| **Restrict the drafter vocabulary** (`draft-vocabulary-limit`) | faster | Let the drafter predict only a subset of the vocabulary. |  | No recorded measurement was gathered. |
+| **Restrict the drafter vocabulary** (`draft-vocabulary-limit`) | faster | Let the drafter predict only a subset of the vocabulary. |  | No recorded measurement was gathered. Quick screens: 1, listed below. |
 | **Exact-match request cache** (`exact-query-cache`) | faster | Return a stored answer when an identical request arrives again. |  | No recorded measurement. Next: Not screened: the screen never sends the same request twice; test with a replayed request log. |
 | **Suffix / n-gram lookup drafts** (`lookup-drafting`) | faster | Draft by copying continuations already seen in the context, also as a fallback for a low-bit drafter. |  | Present upstream; no recorded speed measurement. The fallback for the Scout drafter is only an idea. Quick screens: 1, listed below. |
 | **2:4 and 4:8 sparse tensor-core kernels** (`sparse-24-48-kernels`) † | faster | Use hardware structured sparsity to double matrix math throughput. | RTX 5060 Ti, synthetic kernel microbenchmark | Microbenchmark only: FP16 50.69 to 101.37 TFLOPS, INT8 193.08 to 390.64 TOPS, NVFP4 4:8 369.67 to 739.55 TFLOPS. Not used by the serving engine. Next: Not screened: not used by the serving engine, and there are no weights calibrated for it; a screen would need both. |
@@ -174,6 +174,7 @@ Why is given in the result column.
 | Direction removed: register_formality (ablation, layers 14-34) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 26/32 | +3 / -3 | no difference seen | -9% |
 | Draft windows capped at 3 tokens | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/32 | +2 / -5 | leans worse, test more | -14% |
 | Draft windows capped at 5 tokens | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 27/32 | +2 / -1 | no difference seen | -6% |
+| Drafter scores a shortened vocabulary (24000 tokens) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/32 | +2 / -5 | leans worse, test more | -2% |
 | Dynamic temperature 0.3 to 1.1 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 25/32 | +2 / -3 | no difference seen | -13% |
 | Frequency penalty 0.3 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 30/32 | +5 / -1 | leans better, test more | -37% |
 | KV cache fp16 instead of nvfp4 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 22/32 | +0 / -3 | leans worse, test more | -3% |
