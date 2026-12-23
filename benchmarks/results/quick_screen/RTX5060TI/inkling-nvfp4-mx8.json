@@ -1121,6 +1121,108 @@
     "verdict": "no difference seen",
     "tok_s_change_pct": 6.3
    }
+  },
+  {
+   "temperature": 0.6,
+   "effort": "high",
+   "seed": 42,
+   "n": 8,
+   "right": 8,
+   "by_kind": {
+    "knowledge": "4/4",
+    "math": "2/2",
+    "language": "2/2"
+   },
+   "tokens": 20552,
+   "seconds": 153.5,
+   "tok_s": 133.9,
+   "cut_off": 0,
+   "errors": 0,
+   "thought_on": 8,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 3353,
+     "seconds": 27.15,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": true,
+     "tokens": 929,
+     "seconds": 6.23,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 3495,
+     "seconds": 25.42,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": true,
+     "tokens": 3079,
+     "seconds": 18.28,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-923",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 3181,
+     "seconds": 28.28,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-02",
+     "kind": "math",
+     "ok": true,
+     "tokens": 3243,
+     "seconds": 21.44,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-5896",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 2438,
+     "seconds": 22.01,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-02",
+     "kind": "language",
+     "ok": true,
+     "tokens": 834,
+     "seconds": 4.71,
+     "finish": "stop",
+     "thought": true
+    }
+   ],
+   "measured": "2026-12-23 17:32",
+   "drive_read_gib": 0.12,
+   "against_first_setting": {
+    "questions": 8,
+    "gained": 4,
+    "lost": 0,
+    "p": 0.125,
+    "verdict": "leans better, test more",
+    "tok_s_change_pct": 3.6
+   }
   }
  ],
  "resources": {
