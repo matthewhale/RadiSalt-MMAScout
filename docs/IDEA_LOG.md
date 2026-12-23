@@ -48,7 +48,7 @@ Screens running or queued.
 | Idea | Goal | What it is | Where measured | Result |
 |---|---|---|---|---|
 | **Int8 KV instead of fp8 for Mistral** (`int8-kv-over-fp8`) | faster | Use int8 KV in place of the model's fp8 KV. | RTX 5060 Ti, Mistral-5-Nano (32-question screen) | One partial screen: 16/19 (+2/-1) and about 12% faster, which is close to run-to-run noise; not confirmed. Quick screens: 1, listed below. Next: repeat both arms before believing the speed gain. |
-| **Dynamic temperature and quadratic smoothing** (`dynamic-temperature-smoothing`) | smarter | Vary temperature with model uncertainty or reshape the probability curve. | RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, low effort; baseline 26/32, its repeat 27/32) | Dynamic temperature 0.3-1.1: 25/32 (+2/-3, 13% slower). Quadratic smoothing 0.25: 28/32 (+4/-2, 11% slower). Neither is beyond noise. Quick screens: 2, listed below. Next: confirm smoothing on 48 questions with a new seed. |
+| **Dynamic temperature and quadratic smoothing** (`dynamic-temperature-smoothing`) | smarter | Vary temperature with model uncertainty or reshape the probability curve. | RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, low effort; baseline 26/32, its repeat 27/32) | Dynamic temperature 0.3-1.1: 25/32 (+2/-3, 13% slower). Quadratic smoothing 0.25: 28/32 (+4/-2, 11% slower). Neither is beyond noise. Quick screens: 3, listed below. Next: confirm smoothing on 48 questions with a new seed. |
 | **Repetition, presence and frequency penalties** (`repetition-penalties`) | smarter | Penalise tokens already used, which may stop reasoning loops. | RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, low effort; baseline 26/32, its repeat 27/32); GTX 1080 Ti, Ornith-9B on llama.cpp | Frequency 0.3: 30/32 (+5/-1, 37% slower). Presence 0.5: 27/32 (+3/-2). Repetition 1.05: 21/32 (+2/-7, leans worse). On the 1080 Ti, one 8-question run: 4/8 with presence penalty vs 2/8 without. Quick screens: 4, listed below. Next: confirm frequency 0.3 on 48 questions with a new seed, find why it decodes slower, and keep repetition (multiplicative) penalties off or narrow: they hit digits and repeated answer words. |
 
 ## Mixed
@@ -197,6 +197,7 @@ Why is given in the result column.
 | MTP drafter only (speed recheck) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/30 | +2 / -6 | leans worse, test more | -21% |
 | Presence penalty 0.5 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 27/32 | +3 / -2 | no difference seen | -9% |
 | Quadratic smoothing 0.25 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 28/32 | +4 / -2 | no difference seen | -11% |
+| Quadratic smoothing 0.25 (confirmation: 48 questions, seed 43) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 36/48 | +8 / -4 | leans better, test more | +0% |
 | Relaxed drafting 0.5 (accepts near-miss draft tokens) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 24/32 | +3 / -5 | no difference seen | -37% |
 | Relaxed drafting 0.5 (speed recheck) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 25/32 | +0 / -4 | leans worse, test more | +44% |
 | Repetition penalty 1.05 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 21/32 | +2 / -7 | leans worse, test more | -14% |
