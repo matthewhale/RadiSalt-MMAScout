@@ -5,7 +5,7 @@
   "engine": "Radiance HIP (.rad)",
   "tag": "qwen4_w4nl_i8",
   "model": "qwen4-35b-a3b-w4nl-i8",
-  "pack": "D:\\LocalLLM\\models\\qwen4-35b-a3b\\qwen4-35b-a3b-w4nl-i8.rad",
+  "pack": "qwen4-35b-a3b-w4nl-i8.rad",
   "pack_bytes": 40934691136,
   "pack_gib": 38.12,
   "max_model_len": 131072,

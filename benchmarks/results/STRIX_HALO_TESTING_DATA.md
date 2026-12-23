@@ -271,6 +271,7 @@ CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA n
       "valid": true,
       "completion_tokens": 21469,
       "failed": [],
+      "checks": {"q1": true, "q2": true, "q3": true, "q4": true, "q5": true, "q6": true, "q7": true, "q8": true},
       "source": "benchmarks/results/strix_halo_qwen4_w4nl_i8.json",
       "measured": null,
       "thinking": null,

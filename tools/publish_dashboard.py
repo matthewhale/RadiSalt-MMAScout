@@ -554,8 +554,9 @@ function renderFrontier() {{
       let qs = "";
       for (let i = 1; i <= 8; i++) {{
         const c = (r.checks || {{}})[`q${{i}}`];
-        const ok = c && c.pass;
-        qs += `<span class="q-badge ${{ok ? 'q-pass' : 'q-fail'}}" title="${{esc(c?.detail || '')}}">Q${{i}}</span>`;
+        // a question with no recorded result is grey, never shown as failed
+        const look = c ? `q-badge ${{c.pass ? 'q-pass' : 'q-fail'}}"` : 'q-badge" style="opacity:.4"';
+        qs += `<span class="${{look}} title="${{esc(c ? c.detail || '' : 'not recorded')}}">Q${{i}}</span>`;
       }}
       html += `<tr class="${{cls}}"><td>${{esc(r.model)}}</td><td>${{esc(r.provider)}}</td><td class="num"><b>${{r.passed}}/${{r.total}}</b></td><td class="num">${{r.pct.toFixed(1)}}%</td><td>${{qs}}</td></tr>`;
     }}
