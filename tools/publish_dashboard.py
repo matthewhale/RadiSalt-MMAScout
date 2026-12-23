@@ -129,27 +129,34 @@ def load_harbor_summary() -> list[dict]:
     return out
 
 
-def load_strix() -> dict:
-    """The JSON block of the Strix Halo ingest file; only its records marked publish are used."""
-    p = RESULTS_DIR / "STRIX_HALO_TESTING_DATA.md"
-    if not p.exists():
-        return {}
-    block = re.search(r"```json\s*(\{.*?\})\s*```", p.read_text(encoding="utf-8"), re.S)
-    return json.loads(block.group(1)) if block else {}
+def load_ingests() -> list[dict]:
+    """The JSON block of every *_TESTING_DATA.md file a test machine pushed; only records marked publish are used."""
+    found = []
+    for p in sorted(RESULTS_DIR.glob("*_TESTING_DATA.md"), key=lambda p: (not p.name.startswith("STRIX"), p.name)):
+        block = re.search(r"```json\s*(\{.*?\})\s*```", p.read_text(encoding="utf-8"), re.S)
+        try:
+            found.append(json.loads(block.group(1)))
+        except (AttributeError, json.JSONDecodeError) as exc:
+            print(f"WARNING: skipped {p.name}: no readable JSON block ({exc})")
+    return found
 
 
-def strix_bench_rows(strix: dict) -> list[dict]:
+def ingest_bench_rows(ingests: list[dict]) -> list[dict]:
     rows = []
-    for i, t in enumerate(r for r in strix.get("throughput", []) if r.get("publish")):
-        rows.append({
-            "order": 20 + i, "latest": True,
-            "short": t["label"].replace("Strix Halo ", "Strix ").replace("-35B-A3B MMAScout", ""),
-            "label": t["label"] + (" (provisional)" if t.get("provisional") else ""), "family": t["family"],
-            "hw": strix["hw"], "hwLabel": strix["hwLabel"], "engine": f"Radiance HIP {strix['engine_version']}",
-            "packGib": t["pack_gib"], "vramMib": t.get("unified_mib") if t.get("memory_publish", True) else None,
-            "tps1": t["tps1"], "tps4": t["tps4"], "watts": t.get("watts"), "ifeval": None, "gsm": None, "he": None,
-            "heTok": None, "tone": "info",
-        })
+    for n, d in enumerate(ingests):
+        engine = f"{d.get('engine', '').replace(' (.rad)', '')} {d.get('engine_version', '')}".strip()
+        for i, t in enumerate(r for r in d.get("throughput", []) if r.get("publish") and r.get("tps1")):
+            rows.append({
+                "order": 20 + 20 * n + i, "latest": True,
+                "short": t["label"].replace("Strix Halo ", "Strix ").replace("-35B-A3B MMAScout", ""),
+                "label": t["label"] + (" (provisional)" if t.get("provisional") else ""), "family": t.get("family", ""),
+                "hw": d["hw"], "hwLabel": d.get("hwLabel", d["hw"]), "engine": engine,
+                "packGib": t.get("pack_gib") or 0.0,
+                "vramMib": (t.get("unified_mib") or t.get("vram_mib")) if t.get("memory_publish", True) else None,
+                "tps1": t["tps1"], "tps4": t.get("tps4"), "tps4Note": "1-slot" if not t.get("tps4") else None,
+                "watts": t.get("watts"), "ifeval": None, "gsm": t.get("gsm8k_50"), "he": t.get("humaneval_50"),
+                "heTok": None, "tone": "info",
+            })
     return rows
 
 
@@ -164,14 +171,15 @@ def strix_cards(strix: dict) -> list[dict]:
     } for a in strix.get("aa", []) if a.get("publish") and a["suite"].startswith("LiveCodeBench")]
 
 
-def gauntlet_with_local(gauntlet: dict, strix: dict, pascal: dict) -> dict:
+def gauntlet_with_local(gauntlet: dict, ingests: list[dict], pascal: dict) -> dict:
     """Frontier rows as published, then every finished local run, best first."""
     local = [r for r in gauntlet["results"] if r["provider"].startswith("Local")]
     others = [r for r in gauntlet["results"] if not r["provider"].startswith("Local")]
-    for g in strix.get("gauntlet", []):
+    for g in (g for d in ingests for g in d.get("gauntlet", [])):
         if g.get("publish") and g.get("valid"):
             local.append({"model": g["model"], "provider": g["provider"], "passed": g["passed"], "total": g["total"],
-                          "pct": g["pct"], "checks": {k: {"pass": v} for k, v in g["checks"].items()}})
+                          "pct": g.get("pct") or round(100 * g["passed"] / g["total"], 1),
+                          "checks": {k: {"pass": v} for k, v in (g.get("checks") or {}).items()}})
     path = RESULTS_DIR / "local_gauntlet_5060ti.json"
     if path.exists():
         local += json.loads(path.read_text(encoding="utf-8"))["results"]
@@ -576,13 +584,14 @@ def main() -> None:
                            "title": f"GTX 1080 Ti: {pascal['model']} at {pascal['tps1']:.1f} tok/s{score}",
                            "detail": f"{pascal['engine']}, {pascal['settings']}."})
 
-    strix = load_strix()
+    ingests = load_ingests()
+    strix = next((d for d in ingests if d.get("hw") == "strix-halo-128g"), {})
     first_cloud = next(i for i, c in enumerate(FRONTIER_CARDS) if not c["provider"].startswith("Local"))
     data = {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
-        "bench_rows": BENCH_ROWS + strix_bench_rows(strix) + pascal_bench_rows(pascal),
+        "bench_rows": BENCH_ROWS + ingest_bench_rows(ingests) + pascal_bench_rows(pascal),
         "frontier_cards": FRONTIER_CARDS[:first_cloud] + strix_cards(strix) + FRONTIER_CARDS[first_cloud:],
-        "gauntlet": gauntlet_with_local(gauntlet, strix, pascal),
+        "gauntlet": gauntlet_with_local(gauntlet, ingests, pascal),
         "harbor": harbor,
         "hw_matrix": HW_MATRIX,
         "hf_hub": HF_HUB,
