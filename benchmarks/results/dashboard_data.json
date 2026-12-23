@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T19:34:01.775669+00:00",
+  "generated_utc": "2026-12-23T19:41:16.452906+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -7137,6 +7137,26 @@
     {
       "b": "",
       "u": "",
+      "f": "Qwen3.8-Flash-Next",
+      "k": "screen",
+      "s": "Quick screen v1 (14)",
+      "m": "Qwen4 Flash-Next QFN-UD-IQ1_S-MX8-2L.basalt",
+      "w": "effort low, temperature 0.7",
+      "e": "MMAScout-Nvidia v0.9.0 \u00b7 MMAScout build (Unsloth quant with our MXFP8 edge layers)",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "71.4% (10/14)",
+      "p": 71.4,
+      "v": "",
+      "t": "59.5",
+      "d": "2026-12-23 14:40",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/qfn-iq1s-2l.json",
+      "g": "71 - passed",
+      "mem": "14.8 GB VRAM / +36.66 GB RAM / 10.13 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
       "f": "DeepSeek V4.1 Flash",
       "k": "speed",
       "s": "Speed (tok/s, 1 / 4 requests)",
@@ -7670,7 +7690,7 @@
       "t": "56.7 / 88",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_2L.json",
-      "g": "",
+      "g": "71 - passed",
       "mem": "14.5 GB VRAM",
       "c": 0
     },
@@ -8990,7 +9010,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_2L.json",
-      "g": "",
+      "g": "71 - passed",
       "mem": "",
       "c": 0
     },
@@ -9010,7 +9030,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_2L.json",
-      "g": "",
+      "g": "71 - passed",
       "mem": "",
       "c": 0
     },
@@ -9030,7 +9050,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_2L.json",
-      "g": "",
+      "g": "71 - passed",
       "mem": "",
       "c": 0
     },
@@ -9050,7 +9070,7 @@
       "t": "",
       "d": "2026-12-22",
       "src": "benchmarks/results/iq1s_bookend_QFN_2L.json",
-      "g": "",
+      "g": "71 - passed",
       "mem": "",
       "c": 0
     },
