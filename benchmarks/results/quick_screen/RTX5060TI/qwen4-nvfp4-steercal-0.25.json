@@ -1,0 +1,128 @@
+{
+ "test": "quick_probe_v1",
+ "label": "qwen4-nvfp4-steercal-0.25",
+ "machine": "RTX5060TI",
+ "hw": "RTX 5060 Ti 16G + 64G RAM",
+ "model": "Qwen4-35B-A3B",
+ "pack": "Qwen4-35B-A3B-NVFP4-MMAScout.basalt",
+ "pack_gib": 32.0,
+ "engine": "MMAScout-Nvidia",
+ "method": "Steering vector calibration: toward formal, strength +0.25, layers 14-34",
+ "engine_version": "v0.9.0",
+ "origin": null,
+ "idea": "steering-vectors",
+ "flags": {},
+ "note": "Vector: difference of means, made with llama.cpp's generator from the IQ3_XXS GGUF of the same model.",
+ "baseline": "qwen4-nvfp4",
+ "runs": [
+  {
+   "temperature": 0.7,
+   "effort": "low",
+   "seed": 42,
+   "n": 8,
+   "right": 4,
+   "by_kind": {
+    "knowledge": "1/4",
+    "math": "1/2",
+    "language": "2/2"
+   },
+   "tokens": 6408,
+   "seconds": 35.0,
+   "tok_s": 182.8,
+   "cut_off": 0,
+   "errors": 0,
+   "thought_on": 8,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 271,
+     "seconds": 1.81,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": true,
+     "tokens": 1042,
+     "seconds": 3.12,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 134,
+     "seconds": 1.01,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": true,
+     "tokens": 588,
+     "seconds": 1.97,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-923",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 325,
+     "seconds": 2.14,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-02",
+     "kind": "math",
+     "ok": false,
+     "tokens": 3623,
+     "seconds": 17.5,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-5896",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 82,
+     "seconds": 1.44,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-02",
+     "kind": "language",
+     "ok": true,
+     "tokens": 343,
+     "seconds": 6.06,
+     "finish": "stop",
+     "thought": true
+    }
+   ],
+   "measured": "2026-12-23 13:09",
+   "against_baseline": {
+    "questions": 8,
+    "gained": 1,
+    "lost": 3,
+    "p": 0.625,
+    "verdict": "no difference seen",
+    "tok_s_change_pct": -34.3
+   }
+  }
+ ],
+ "resources": {
+  "load_s": 51,
+  "load_drive_read_gib": 25.13,
+  "vram_before_mib": 510,
+  "vram_peak_mib": 15235,
+  "ram_added_gib": 13.82,
+  "run_drive_read_gib": 0.24
+ }
+}
