@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:15:35Z",
+ "updated": "2026-12-23T16:16:14Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -3962,7 +3962,7 @@
    "status": "complete",
    "measured": "2026-12-23",
    "first_published": "2026-12-23T16:14:26Z",
-   "in_current_source": true,
+   "in_current_source": false,
    "family": "Qwen4-35B-A3B",
    "result": "No clear difference",
    "baseline_score_pct": 66.7,
