@@ -11,6 +11,11 @@ mkdir -p "$STUDIO_DIR/tools" "$STUDIO_DIR/models"
 echo "=== MMAScout Unified Studio v0.1.3 (Linux / DGX Spark) ==="
 echo "Studio Dir : $STUDIO_DIR"
 echo "Studio UI  : http://127.0.0.1:$PORT/studio"
+echo
+echo "WARNING: USE AT YOUR OWN RISK. This software is hard on hardware and can reduce its lifespan,"
+echo "similar to cryptocurrency mining. The authors are not liable for damage to equipment."
+echo "Full disclaimer: https://github.com/matthewhale/RadiSalt-MMAScout/blob/main/DISCLAIMER.md"
+echo
 
 curl -fsSL "$BASE_RAW/tools/mmascout_pack.py"      -o "$STUDIO_DIR/tools/mmascout_pack.py"
 curl -fsSL "$BASE_RAW/tools/mmascout_studio.py"    -o "$STUDIO_DIR/tools/mmascout_studio.py"

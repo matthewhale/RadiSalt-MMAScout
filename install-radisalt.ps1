@@ -16,6 +16,9 @@ Write-Host "Install Dir : $InstallDir"
 Write-Host "Models Dir  : $ModelsDir"
 Write-Host "Server Port : $Port`n"
 
+Write-Warning "USE AT YOUR OWN RISK. This software is hard on hardware and can reduce its lifespan, similar to cryptocurrency mining. The authors are not liable for damage to equipment."
+Write-Host "Full disclaimer: https://github.com/matthewhale/RadiSalt-MMAScout/blob/main/DISCLAIMER.md`n"
+
 # 0. Early GPU architecture check (basalt.exe serving requires Blackwell sm_120 / compute_cap >= 12.0)
 if (Get-Command "nvidia-smi" -ErrorAction SilentlyContinue) {
     $gpuLines = & nvidia-smi --query-gpu=name,compute_cap --format=csv,noheader 2>$null

@@ -13,6 +13,9 @@ Write-Host "Desktop UI : http://127.0.0.1:$Port/desktop"
 Write-Host "Studio UI  : http://127.0.0.1:$Port/studio"
 Write-Host "Engine UI  : http://127.0.0.1:$Port/engine/`n"
 
+Write-Warning "USE AT YOUR OWN RISK. This software is hard on hardware and can reduce its lifespan, similar to cryptocurrency mining. The authors are not liable for damage to equipment."
+Write-Host "Full disclaimer: https://github.com/matthewhale/RadiSalt-MMAScout/blob/main/DISCLAIMER.md`n"
+
 New-Item -ItemType Directory -Force -Path (Join-Path $StudioDir "tools") | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $StudioDir "models") | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $StudioDir "web\fonts") | Out-Null

@@ -8,6 +8,9 @@ Its core mission is simple: **run higher-precision, higher-intelligence frontier
 
 > **Support the Benchmarks & Hardware Lab:** Want to see MMAScout tested on more GPUs (Ampere, Ada, Blackwell, Pascal, Strix Halo, multi-GPU)? [**Help Me Buy Hardware (PayPal)**](https://paypal.me/flopster) · [**Live Benchmark Dashboard**](https://matthewhale.github.io/RadiSalt-MMAScout/)
 
+> [!WARNING]
+> **Use at your own risk.** This software is hard on computing equipment. You should assume it will reduce the longevity of your hardware, similar to cryptocurrency mining. To the maximum extent permitted by law, FlopSter Studios, the authors and contributors are **not liable** for damage to equipment from using this software. See [`DISCLAIMER.md`](DISCLAIMER.md).
+
 ### Quick Install (Windows 11 — Zero Git Required)
 
 Two separate native Windows `.exe` launchers are published on [**GitHub Releases**](https://github.com/matthewhale/RadiSalt-MMAScout/releases/latest) (no Git required):
@@ -443,6 +446,7 @@ Run `radisalt`:
 
 ## Licensing
 
+- **Hardware wear and liability:** see [`DISCLAIMER.md`](DISCLAIMER.md). The authors are not liable for damage to equipment.
 - All original **RadiSalt-MMAScout** code (`src/`, `include/`, `tests/`, `ui/`, `models/`, `benchmarks/`, `packages/`) and FlopSter Studios MMAScout extensions are licensed under the **MIT License** ([`LICENSE`](LICENSE)).
 - `engines/cuda/` preserves the upstream **MIT License** of Basalt and its third-party attributions ([`engines/cuda/LICENSE`](engines/cuda/LICENSE), [`engines/cuda/THIRD_PARTY_LICENSES`](engines/cuda/THIRD_PARTY_LICENSES)).
 - `engines/hip/` is cleanly isolated and preserves the upstream **Apache License 2.0** and attributions of Radiance and the Hanover Research Windows 11 / Strix Halo port ([`engines/hip/LICENSE`](engines/hip/LICENSE), [`engines/hip/NOTICE`](engines/hip/NOTICE), root [`NOTICE`](NOTICE)).

@@ -38,6 +38,8 @@ tags:
 > **Engine, Studio & Source Code:** [**github.com/matthewhale/RadiSalt-MMAScout**](https://github.com/matthewhale/RadiSalt-MMAScout)  
 > **Hosted / Node Ecosystem:** [borrowllm.com](https://borrowllm.com) · [BorrowGPU.com](https://borrowgpu.com) (*FlopSter Studios*)
 
+> **Warning — use at your own risk:** Running these packs and the RadiSalt-MMAScout software is hard on computing equipment. You should assume it will reduce the longevity of your hardware, similar to cryptocurrency mining. To the maximum extent permitted by law, FlopSter Studios, the authors and contributors are **not liable** for damage to equipment. See the [full disclaimer](https://github.com/matthewhale/RadiSalt-MMAScout/blob/main/DISCLAIMER.md).
+
 > **Note on the Hugging Face sidebar widget (`95B params · nemochonk · 4-bit MXFP4 · 29.7 GB`):**  
 > Hugging Face automatically inspects only `.gguf` files for its right-hand model-size / hardware widget, so the sidebar reflects just the GGUF pack (`NemoChonk-Nano-95B-A7B-Preview-UD-IQ2_XXS-MXFP4-2L-MMAScout.gguf`). **This repository is a unified multi-model, multi-format hub** hosting **10 ready-to-run packs (11 files, `901.00 GiB` total)** across **5 model families**, **3 container formats (`.basalt`, `.rad`, `.gguf`)**, and **4 GPU architectures (NVIDIA Blackwell, Ampere, Pascal & AMD Strix Halo)**.
 
