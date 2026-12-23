@@ -18,7 +18,7 @@ Measured gain, on the chip and model named. Test it first on a new architecture.
 
 | Idea | Goal | What it is | Where measured | Result |
 |---|---|---|---|---|
-| **Swap experts by observed use** (`adaptive-expert-swaps`) | faster | Move frequently routed experts into VRAM while serving. | Published upstream: RTX 5080 16 GB, EXL3 pack | Hit rate 83.3% gave 161 tok/s; default 96 swaps 92.7% and 200; 256 swaps 93.1% and 208. |
+| **Swap experts by observed use** (`adaptive-expert-swaps`) | faster | Move frequently routed experts into VRAM while serving. | Published upstream: RTX 5080 16 GB, EXL3 pack | Hit rate 83.3% gave 161 tok/s; default 96 swaps 92.7% and 200; 256 swaps 93.1% and 208. Quick screens: 1, listed below. |
 | **CPU computes the cold experts** (`cpu-tail-experts`) | faster | Run host-resident experts on the CPU in parallel with the GPU instead of copying them over. | Published upstream: two Radeon R9700 + Ryzen 9950X, Flash-Next int8 | Mean decode 99.9 to 125.1 tok/s over 9 runs; prefill unchanged. Expected to hurt on unified memory (not measured). |
 | **Block drafter with verify (DFlash2 / MTP)** (`draft-and-verify`) | faster | A small drafter proposes a block of tokens and the full model checks them in one pass. | Published upstream: RTX 5090, Qwen4-35B-A3B; RTX 5090 + 5060 Ti, Qwen Flash-Next | Qwen4: 313 tok/s without drafter; 369 prose, 445 conversation, 1,080 structured with it. Flash-Next IQ3_XXS: 183.9 to 319.8 tok/s with bit-identical greedy output. Quick screens: 2, listed below. |
 | **Speculative decoding for sampled requests** (`exact-sampled-speculation`) | faster | Verify drafts under sampling so replies still follow the model's own distribution. | Published upstream: Qwen3.8-27B | Total-variation distance 0.001 to 0.003 from the true distribution, which is at sampling-noise level. |
@@ -166,6 +166,7 @@ Why is given in the result column.
 
 | Change | Chip | Model | Engine | Right | Gained / lost | Answers | Speed |
 |---|---|---|---|---|---|---|---|
+| Adaptive expert swaps off | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 26/32 | +2 / -2 | no difference seen | -19% |
 | Direction removed: epistemic_modality (ablation, layers 14-34) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 24/32 | +2 / -4 | no difference seen | -6% |
 | Direction removed: information_focus (ablation, layers 14-34) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 25/32 | +2 / -3 | no difference seen | -11% |
 | Direction removed: pragmatic_directness (ablation, layers 14-34) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/32 | +0 / -3 | leans worse, test more | -7% |
