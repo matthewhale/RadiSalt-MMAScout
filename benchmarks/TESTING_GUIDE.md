@@ -204,6 +204,34 @@ The first 100 ids in [`question_sets/mmlu_pro_fixed_300.json`](question_sets/mml
 For a new engine method or a precision change, run a baseline and the change with standard test 3, and add test 2 if
 there is time. Both go in `tests`, the change pointing at the baseline through `baseline_id`.
 
+## Trying new features
+
+A new feature or enhancement to the engine or to a model's structure (layers, precision mix, routing) is tried on its
+own branch, so that everything tried stays on record.
+
+1. **One branch per feature:** `feat/<short-name>` from the latest `main` of this repository. If another machine already
+   pushed that branch, pull it and build on it. Never force-push.
+2. **Off by default.** Put the change behind a flag or request setting, so one build measures with and without it.
+3. **Register it:** `benchmarks/features/<short-name>.json` on `main` with `branch`, `state` (`testing`) and `what`.
+4. **Measure it** against the same build with it off:
+   `quick_screen.py ... --feature <short-name> --method "<what changed>" --baseline <result with it off>`.
+5. **Push the branch.** Push result files and the feature file to `main`. Never merge engine code into `main`.
+6. **Keep failed branches** and their results. They say what not to try again, and on which chip.
+
+**A result holds only for the chip, model and engine it was measured on.** NVIDIA and AMD chips, and different
+generations of each, differ in which math is fast and exact, and models react differently. Screen a feature on each chip
+and model separately; never copy a verdict across.
+
+[`docs/FEATURE_STATUS.md`](../docs/FEATURE_STATUS.md) is written from these results: what has been tried, where it
+worked, and which changes are candidates for mainline.
+
+### Mainlining (RTX 5060 Ti machine only)
+
+Only the 5060 Ti machine merges features into `main`, and only after the owner says yes. For each candidate it shows
+the chips and models where it helped and where it did not, then: run the longer tests there, merge
+`feat/<short-name>`, keep it off by default, turn it on only for the chips and models where it was measured to help,
+and set its `state` to `mainlined` (or `rejected`, with the reason in `what`).
+
 ## Copy and paste to a testing agent
 
 ### Strix Halo
@@ -212,7 +240,7 @@ there is time. Both go in `tests`, the change pointing at the baseline through `
 Pull the latest main of github.com/matthewhale/RadiSalt-MMAScout and read benchmarks/TESTING_GUIDE.md.
 Use our own engine (MMAScout-Strix-Halo on Radiance) for every run, not llama.cpp or a stock server.
 First, for every result already in benchmarks/results/STRIX_HALO_TESTING_DATA.md, add engine_build (our version and
-git commit --trailer "Co-authored-by: Grok Build <cursoragent@cursor.com>" that served it, from your logs) and origin (our build or stock, and what we changed). Where you cannot tell,
+commit hash that served it, from your logs) and origin (our build or stock, and what we changed). Where you cannot tell,
 use null. Do not guess from the newest version.
 Then run benchmarks/quick_screen.py on every pack and every switchable method, against your running server:
   python benchmarks/quick_screen.py --machine STRIXHALO --hw "AMD Strix Halo 128 GB" --label <name> --model <family>
@@ -239,7 +267,7 @@ Build it:
 It reads Qwen4-35B-A3B NVFP4 packs without MXFP8 layers. Screen it (one command, use full paths in --launch):
   python benchmarks/quick_screen.py --machine PASCAL1080TI --hw "GTX 1080 Ti 11 GB" --label qwen4-nvfp4
     --model Qwen4-35B-A3B --pack Qwen4-35B-A3B-NVFP4-MMAScout.basalt --pack-gib 32.0
-    --engine "MMAScout-Nvidia-Pascal" --engine-version "pascal-sm61-serve <git commit --trailer "Co-authored-by: Grok Build <cursoragent@cursor.com>" you built>" --origin mmascout
+    --engine "MMAScout-Nvidia-Pascal" --engine-version "pascal-sm61-serve <commit hash you built>" --origin mmascout
     --launch "<exe> --model <pack> --port 8097 --kv-pages 1024 --vram-reserve 512" --url http://127.0.0.1:8097
     --settings default:0.7 --time-limit 3600
 This takes far longer than 5 minutes on this card (about 18 tok/s). The server has no effort setting and no seed,
@@ -249,5 +277,7 @@ so effort is "default". Then, with the same command:
      --no-mtp inside --launch
   3. python benchmarks/pick_settings.py --machine PASCAL1080TI --min-tps 10
 Longer tests only for setups marked KEEP. Only measured numbers; keep failed runs, marked as failed.
+New engine or model-structure work goes on its own feat/<name> branch ("Trying new features"): push the branch,
+register it, pass --feature <name>, and never merge it into main.
 Run python tools/check_results.py, fix every error, commit only your result files and push to main.
 ```

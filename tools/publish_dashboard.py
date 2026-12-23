@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_dataset import engine_label, origin_of  # noqa: E402
+import feature_status  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -729,6 +730,7 @@ def main() -> None:
     DOCS_OUT.parent.mkdir(parents=True, exist_ok=True)
     DOCS_OUT.write_text(build_html(data), encoding="utf-8")
     (RESULTS_DIR / "dashboard_data.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
+    feature_status.write()
     print(f"Published dashboard -> {DOCS_OUT} ({DOCS_OUT.stat().st_size:,} bytes)")
 
 

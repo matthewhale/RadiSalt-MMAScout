@@ -215,6 +215,7 @@ def main():
                    help="our own build of the model, a stock quant in our pack format, or a stock file")
     p.add_argument("--method", default="", help="the change being tested; empty for a baseline")
     p.add_argument("--hw", default="")
+    p.add_argument("--feature", default="", help="name of the feature branch under test, without feat/")
     p.add_argument("--note", default="")
     p.add_argument("--temps", default="0.7")
     p.add_argument("--efforts", default="low")
@@ -258,7 +259,7 @@ def main():
     proc = None
     result = {"test": "quick_probe_v1", "label": args.label, "machine": args.machine, "hw": args.hw,
               "model": args.model, "pack": args.pack, "pack_gib": args.pack_gib, "engine": args.engine, "method": args.method,
-              "engine_version": args.engine_version, "origin": origin,
+              "engine_version": args.engine_version, "origin": origin, "feature": args.feature,
               "flags": flags, "note": args.note, "baseline": Path(args.baseline).stem if args.baseline else None,
               "runs": []}
     if args.append and out.exists():
