@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T21:58:47.944854+00:00",
+  "generated_utc": "2026-12-23T22:00:50.730168+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -6191,7 +6191,7 @@
       "d": "2026-12-23 10:29",
       "src": "benchmarks/results/quick_screen/RTX5060TI/qfn-iq1s.json",
       "g": "75 - passed",
-      "mem": "14.8 GB VRAM / +34.87 GB RAM / 2.26 GB read",
+      "mem": "14.8 GB VRAM / +34.87 GB RAM / 2.65 GB read",
       "c": 0
     },
     {
@@ -8129,6 +8129,26 @@
       "v": "+0 pts vs 83.3%, +1/-1: No clear difference",
       "t": "67.6",
       "d": "2026-12-23 16:57",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/qfn-iq1s.json",
+      "g": "75 - passed",
+      "mem": "14.8 GB VRAM / +34.87 GB RAM",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Qwen3.8-Flash-Next",
+      "k": "screen",
+      "s": "Quick screen v1 (6)",
+      "m": "Qwen4 Flash-Next QFN-UD-IQ1_S.basalt",
+      "w": "effort medium, temperature 0.6",
+      "e": "MMAScout-Nvidia v0.9.0 \u00b7 stock Unsloth quant in our pack format",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "66.7% (4/6)",
+      "p": 66.7,
+      "v": "-16.6 pts vs 83.3%, +0/-1: No clear difference",
+      "t": "67.4",
+      "d": "2026-12-23 17:00",
       "src": "benchmarks/results/quick_screen/RTX5060TI/qfn-iq1s.json",
       "g": "75 - passed",
       "mem": "14.8 GB VRAM / +34.87 GB RAM",
