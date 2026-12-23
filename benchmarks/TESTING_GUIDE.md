@@ -148,15 +148,15 @@ reads while loading.
 | Method | How to switch it on | Notes |
 |---|---|---|
 | KV cache format | MMAScout engine config, `"kv": "int8"`, `"fp16"`, `"fp8"` or `"nvfp4"` (which ones depends on the model) | Also record context size if VRAM changes what fits |
-| Linguistic steering vectors | `llama-server --control-vector-scaled NAME.gguf:1 --control-vector-layer-range 14 34` | Applied by the Qwen4 (`qwen4exp`) and Muse-Glimmer code; `inkling2` and `nemochonk` load the file and ignore it |
+| Linguistic steering vectors | MMAScout engine config, per model: `"control-vector-scaled": "NAME.gguf:1"`, `"control-vector-layer-range": [14, 34]` | Works on models served by the `qwen4exp` code (Qwen4-35B-A3B). Run `:1` and `:-1` |
+| Sampling methods | `quick_screen.py --extra '{...}'`, one per run: `min_p`, `top_k`, `typical`, `tfs`, `top_a`, `xtc_probability` + `xtc_threshold`, `dynatemp_min` + `dynatemp_max`, `smoothing_factor`, `repetition_penalty`, `presence_penalty`, `frequency_penalty` | If the engine refuses `typical`, `tfs` or a similar filter, add `"top_k": 20` and say so in `--method` |
+| Thinking controls | `--extra '{"thinking_temperature": 0.3}'` or `'{"reasoning_budget": 1024}'` | Separate temperature for the thinking block; cap on thinking tokens |
 
-- llama.cpp splits `--control-vector-scaled` at `:`, so on Windows start the server from the vector's folder and pass
-  the bare file name.
-- Vectors come from llama.cpp's `tools/cvector-generator`, fed the sentence pairs of the four axes (formal/casual,
-  direct/indirect, assertive/hedged, main point first/context first), each wrapped in the model's chat template. For
-  Qwen4 the generator needs a change: the residual is `l_last` with several streams per layer, not `l_out`, so average
-  the streams.
-- Run both signs (`:1` and `:-1`) against one baseline on the same engine and GGUF.
+- Vectors come from llama.cpp's `tools/cvector-generator` (used only to make the file; the runs are on our engine),
+  fed the sentence pairs of the four axes (formal/casual, direct/indirect, assertive/hedged, main point first/context
+  first), each wrapped in the model's chat template. For Qwen4 the generator needs a change: the residual is `l_last`
+  with several streams per layer, not `l_out`, so average the streams. Drop layers that come out as NaN.
+- Repeat the baseline once on the same engine, so you know how much the score moves by itself.
 - Methods that cannot change answers, such as which KV pages are evicted or which drafts are checked, are speed tests,
   not intelligence screens.
 
