@@ -12,7 +12,7 @@
  "origin": null,
  "idea": "min-p-top-k",
  "flags": {},
- "note": "",
+ "note": "Temperature sweep of an unclear screen. Each setting is compared with the same pack at the same effort and temperature, seed 42, on the questions both runs reached.",
  "baseline": "qwen4-nvfp4",
  "runs": [
   {
@@ -187,7 +187,8 @@
     "p": 1.0,
     "verdict": "no difference seen",
     "tok_s_change_pct": -10.7
-   }
+   },
+   "baseline_setting": "low:0.7"
   },
   {
    "temperature": 0.0,
@@ -356,12 +357,13 @@
    "drive_read_gib": 0.29,
    "against_baseline": {
     "questions": 16,
-    "gained": 0,
-    "lost": 0,
+    "gained": 1,
+    "lost": 2,
     "p": 1.0,
     "verdict": "no difference seen",
-    "tok_s_change_pct": -44.5
-   }
+    "tok_s_change_pct": -42.7
+   },
+   "baseline_setting": "low:0.0"
   },
   {
    "temperature": 0.3,
@@ -531,11 +533,187 @@
    "against_baseline": {
     "questions": 16,
     "gained": 2,
-    "lost": 2,
+    "lost": 3,
     "p": 1.0,
     "verdict": "no difference seen",
-    "tok_s_change_pct": -4.6
-   }
+    "tok_s_change_pct": -1.5
+   },
+   "baseline_setting": "low:0.3"
+  },
+  {
+   "temperature": 1.0,
+   "effort": "low",
+   "seed": 42,
+   "n": 16,
+   "right": 13,
+   "by_kind": {
+    "knowledge": "5/8",
+    "math": "4/4",
+    "language": "4/4"
+   },
+   "tokens": 17520,
+   "seconds": 65.0,
+   "tok_s": 269.5,
+   "cut_off": 0,
+   "errors": 0,
+   "thought_on": 16,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 962,
+     "seconds": 4.46,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": true,
+     "tokens": 751,
+     "seconds": 2.09,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 1201,
+     "seconds": 4.05,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": true,
+     "tokens": 612,
+     "seconds": 1.91,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-923",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 377,
+     "seconds": 2.29,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-02",
+     "kind": "math",
+     "ok": true,
+     "tokens": 3102,
+     "seconds": 7.93,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-5896",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 1568,
+     "seconds": 8.76,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-02",
+     "kind": "language",
+     "ok": true,
+     "tokens": 232,
+     "seconds": 1.16,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12241",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 3631,
+     "seconds": 13.74,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-03",
+     "kind": "math",
+     "ok": true,
+     "tokens": 369,
+     "seconds": 1.13,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-10053",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 612,
+     "seconds": 2.99,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-03",
+     "kind": "language",
+     "ok": true,
+     "tokens": 307,
+     "seconds": 1.08,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-4614",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 943,
+     "seconds": 4.49,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-04",
+     "kind": "math",
+     "ok": true,
+     "tokens": 2062,
+     "seconds": 5.24,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-4960",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 371,
+     "seconds": 1.97,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-04",
+     "kind": "language",
+     "ok": true,
+     "tokens": 420,
+     "seconds": 1.71,
+     "finish": "stop",
+     "thought": true
+    }
+   ],
+   "measured": "2026-12-24 15:02",
+   "drive_read_gib": 0.31,
+   "against_baseline": {
+    "questions": 16,
+    "gained": 3,
+    "lost": 1,
+    "p": 0.625,
+    "verdict": "no difference seen",
+    "tok_s_change_pct": 5.9
+   },
+   "baseline_setting": "low:1.0"
   }
  ],
  "resources": {
