@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-24T08:03:07.108973+00:00",
+  "generated_utc": "2026-12-24T08:09:12.773739+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -12044,6 +12044,26 @@
       "src": "benchmarks/results/quick_screen/RTX5060TI/qwen4-iq3xxs-topk8.json",
       "g": "",
       "mem": "14.9 GB VRAM / +12.56 GB RAM / 1.09 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Qwen4-35B-A3B",
+      "k": "screen",
+      "s": "Quick screen v1 (29)",
+      "m": "Qwen4-35B-A3B Qwen4-35B-A3B-UD-IQ3_XXS.basalt",
+      "w": "Tail-free sampling 0.95, effort low, temperature 0.7",
+      "e": "MMAScout-Nvidia v0.9.0 \u00b7 stock Unsloth quant in our pack format",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "82.8% (24/29)",
+      "p": 82.8,
+      "v": "+13.8 pts vs 69%, +5/-1: No clear difference",
+      "t": "118.7",
+      "d": "2026-12-24 03:07",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/qwen4-iq3xxs-tfs095.json",
+      "g": "",
+      "mem": "14.9 GB VRAM / +14.96 GB RAM / 1.02 GB read",
       "c": 0
     },
     {
