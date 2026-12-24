@@ -10,7 +10,9 @@ The screen tables are built from saved runs. The result text of each idea was co
 
 From quick screens: clearly better answers, or 15% faster without losing more than one question. The same settings run twice on Qwen4 differed by 9% in speed and 7 of 32 answers. Each still needs the longer tests and the owner's go-ahead.
 
-None yet.
+| Change | Chip | Model | Engine | Right | Gained / lost | Answers | Speed |
+|---|---|---|---|---|---|---|---|
+| Repeat of the Mistral baseline (run-to-run noise) | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 18/22 | +1 / -1 | no difference seen | +19% |
 
 ## Works
 
@@ -225,6 +227,7 @@ Why is given in the result column.
 | Relaxed drafting 0.5 (accepts near-miss draft tokens) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 24/32 | +3 / -5 | no difference seen | -37% |
 | Relaxed drafting 0.5 (clean speed rerun) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 26/32 | +3 / -2 | no difference seen | +1% |
 | Relaxed drafting 0.5 (speed recheck) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 25/32 | +0 / -4 | leans worse, test more | +44% |
+| Repeat of the Mistral baseline (run-to-run noise) | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 18/22 | +1 / -1 | no difference seen | +19% |
 | Repetition penalty 1.05 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 24/32 | +1 / -2 | no difference seen | -2% |
 | Repetition penalty 1.05 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 16/19 | +1 / -0 | no difference seen | +12% |
 | Repetition penalty 1.05 | RTX 5060 Ti 16G + 64G RAM | Qwen4 Flash-Next | MMAScout-Nvidia | 6/11 | +0 / -2 | no difference seen | -0% |
