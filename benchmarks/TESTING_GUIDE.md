@@ -174,6 +174,9 @@ Not testable as an answer-quality screen, and why:
 | Choice-Point | Tested on three models with no gain beyond noise; dropped |
 | Flash-Next IQ1_S speculation | This pack has no draft layer. The server starts with verify window 0, and a window of 4 fails to load |
 | Flash-Next steering vectors | The saved vectors are for Qwen4-35B. The Flash-Next GGUF is about 62 GiB on this 64 GB machine, so vectors were not generated |
+| Flash-Next lookup drafting | The server accepts `suffix-draft` 0, but this IQ1_S pack starts with verify window 0, so no drafts are checked |
+| Flash-Next CPU-resident experts | The engine refuses the load: the resident complement plus its 8 GiB headroom does not fit in free RAM |
+| Mistral MXFP4 engine flags | `route-prior`, `route-tail-skip`, `relaxed-drafting`, `mmap-experts`, `adapt-swaps`, `suffix-draft`, and `kv` bf16 are refused at startup |
 
 Result files go in `benchmarks/results/quick_screen/<MACHINE>/`; commit them with your testing file. Replies stay in
 your temp folder and are not published.
