@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T09:02:19Z",
+ "updated": "2026-12-24T09:08:25Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -26181,6 +26181,45 @@
    "diff_pts": 12.5,
    "gained": 5,
    "lost": 1
+  },
+  {
+   "record_id": "screen:qwen4-iq3xxs-s42n48.json:low-t0.7",
+   "kind": "screen",
+   "source_file": "benchmarks/results/quick_screen/RTX5060TI/qwen4-iq3xxs-s42n48.json",
+   "suite": "Quick screen v1 (48)",
+   "type": "quick screen",
+   "label": "qwen4-iq3xxs-s42n48",
+   "reference": false,
+   "model": "Qwen4-35B-A3B Qwen4-35B-A3B-UD-IQ3_XXS.basalt",
+   "pack": "Qwen4-35B-A3B-UD-IQ3_XXS.basalt",
+   "engine_version": "v0.9.0",
+   "pack_gib": 28.8,
+   "engine": "MMAScout-Nvidia v0.9.0",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "change": "Baseline for confirmations (48 questions, seed 42), effort low, temperature 0.7",
+   "effort": "low",
+   "temperature": 0.7,
+   "seeds": [
+    42
+   ],
+   "thinking": "on",
+   "passed": 37,
+   "n": 48,
+   "score_pct": 77.1,
+   "tok_s": 173.7,
+   "tokens": 42792,
+   "seconds": 246.3,
+   "per_item": "111111011101011111110101010101110111110111110111",
+   "vram_mib": 15243,
+   "ram_added_gib": 13.71,
+   "drive_read_gib": 1.31,
+   "load_s": 57,
+   "status": "complete",
+   "measured": "2026-12-24 04:06",
+   "origin": "stock Unsloth quant in our pack format",
+   "first_published": "2026-12-24T09:08:25Z",
+   "in_current_source": true,
+   "family": "Qwen4-35B-A3B"
   },
   {
    "record_id": "speed:STRIX_HALO_TESTING_DATA.md:strix-nemochonk-flash-iq1",
