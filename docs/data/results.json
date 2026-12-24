@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T02:20:57Z",
+ "updated": "2026-12-24T02:29:28Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -1784,51 +1784,107 @@
    "source_file": "benchmarks/results/local_gauntlet_5060ti.json",
    "suite": "Hard Gauntlet (8 questions)",
    "machine": "RTX 5060 Ti 16G + 64G RAM",
-   "model": "MMAScout-Nvidia · Mistral-5-Nano MXFP4 (full reference) (5060 Ti, 55.1 GiB; screen, one attempt)",
+   "model": "MMAScout-Nvidia · Mistral-5-Nano MXFP4 (full reference) (5060 Ti, 55.1 GiB; middle of attempts 8, 3, 3)",
    "provider": "Local (MMAScout)",
    "engine": "MMAScout-Nvidia, version not recorded",
    "measured": "2026-12-23",
    "pack_gib": 55.1,
    "attempts": [
-    8
+    8,
+    3,
+    3
    ],
    "effort": "high",
    "thinking": "on",
    "temperature": 0.6,
    "max_tokens": 48000,
-   "passed": 8,
+   "passed": 3,
    "n": 8,
-   "score_pct": 100.0,
-   "seconds": 675.8,
+   "score_pct": 37.5,
+   "seconds": 224.1,
    "checks": {
     "q1": {
      "pass": true
     },
     "q2": {
-     "pass": true
+     "pass": false
     },
     "q3": {
      "pass": true
     },
     "q4": {
-     "pass": true
+     "pass": false
     },
     "q5": {
-     "pass": true
+     "pass": false
     },
     "q6": {
      "pass": true
     },
     "q7": {
-     "pass": true
+     "pass": false
     },
     "q8": {
-     "pass": true
+     "pass": false
     }
    },
    "origin": "build not recorded",
    "first_published": "2026-12-24T00:12:50Z",
    "in_current_source": true,
+   "updated": "2026-12-24T02:29:28Z",
+   "history": [
+    {
+     "replaced": "2026-12-24T02:29:28Z",
+     "record_id": "gauntlet:local_gauntlet_5060ti.json:MMAScout-Nvidia · Mistral-5-Nano MXFP4 (full reference)",
+     "kind": "gauntlet",
+     "source_file": "benchmarks/results/local_gauntlet_5060ti.json",
+     "suite": "Hard Gauntlet (8 questions)",
+     "machine": "RTX 5060 Ti 16G + 64G RAM",
+     "model": "MMAScout-Nvidia · Mistral-5-Nano MXFP4 (full reference) (5060 Ti, 55.1 GiB; screen, one attempt)",
+     "provider": "Local (MMAScout)",
+     "engine": "MMAScout-Nvidia, version not recorded",
+     "measured": "2026-12-23",
+     "pack_gib": 55.1,
+     "attempts": [
+      8
+     ],
+     "effort": "high",
+     "thinking": "on",
+     "temperature": 0.6,
+     "max_tokens": 48000,
+     "passed": 8,
+     "n": 8,
+     "score_pct": 100.0,
+     "seconds": 675.8,
+     "checks": {
+      "q1": {
+       "pass": true
+      },
+      "q2": {
+       "pass": true
+      },
+      "q3": {
+       "pass": true
+      },
+      "q4": {
+       "pass": true
+      },
+      "q5": {
+       "pass": true
+      },
+      "q6": {
+       "pass": true
+      },
+      "q7": {
+       "pass": true
+      },
+      "q8": {
+       "pass": true
+      }
+     },
+     "origin": "build not recorded"
+    }
+   ],
    "family": "Mistral-5-Nano",
    "screen": "passed",
    "screen_score": 79

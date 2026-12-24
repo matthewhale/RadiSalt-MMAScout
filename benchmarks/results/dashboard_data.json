@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-24T02:20:57.819405+00:00",
+  "generated_utc": "2026-12-24T02:29:28.767954+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -2880,47 +2880,6 @@
         "detail": "MMAScout-Nvidia, version not recorded \u00b7 MMAScout build (requantized from BF16)"
       },
       {
-        "model": "MMAScout-Nvidia \u00b7 Mistral-5-Nano MXFP4 (full reference) (5060 Ti, 55.1 GiB; screen, one attempt)",
-        "provider": "Local (MMAScout)",
-        "engine": "MMAScout-Nvidia",
-        "pack_gib": 55.1,
-        "measured": "2026-12-23",
-        "attempts": [
-          8
-        ],
-        "elapsed_s": 675.8,
-        "passed": 8,
-        "total": 8,
-        "pct": 100.0,
-        "checks": {
-          "q1": {
-            "pass": true
-          },
-          "q2": {
-            "pass": true
-          },
-          "q3": {
-            "pass": true
-          },
-          "q4": {
-            "pass": true
-          },
-          "q5": {
-            "pass": true
-          },
-          "q6": {
-            "pass": true
-          },
-          "q7": {
-            "pass": true
-          },
-          "q8": {
-            "pass": true
-          }
-        },
-        "detail": "MMAScout-Nvidia, version not recorded \u00b7 build not recorded"
-      },
-      {
         "model": "Strix Halo Qwen4-35B-A3B W4NL-I8",
         "provider": "Local (Strix Halo)",
         "passed": 8,
@@ -3070,6 +3029,49 @@
           }
         },
         "detail": "MMAScout-Pascal (sm_61) or llama.cpp (see row label) 1a3452a \u00b7 stock quant (publisher's file)"
+      },
+      {
+        "model": "MMAScout-Nvidia \u00b7 Mistral-5-Nano MXFP4 (full reference) (5060 Ti, 55.1 GiB; middle of attempts 8, 3, 3)",
+        "provider": "Local (MMAScout)",
+        "engine": "MMAScout-Nvidia",
+        "pack_gib": 55.1,
+        "measured": "2026-12-23",
+        "attempts": [
+          8,
+          3,
+          3
+        ],
+        "elapsed_s": 224.1,
+        "passed": 3,
+        "total": 8,
+        "pct": 37.5,
+        "checks": {
+          "q1": {
+            "pass": true
+          },
+          "q2": {
+            "pass": false
+          },
+          "q3": {
+            "pass": true
+          },
+          "q4": {
+            "pass": false
+          },
+          "q5": {
+            "pass": false
+          },
+          "q6": {
+            "pass": true
+          },
+          "q7": {
+            "pass": false
+          },
+          "q8": {
+            "pass": false
+          }
+        },
+        "detail": "MMAScout-Nvidia, version not recorded \u00b7 build not recorded"
       },
       {
         "model": "1080 Ti \u00b7 llama.cpp \u00b7 Qwen4-35B 128kRocket, 64K, think budget 3k",
@@ -3790,12 +3792,12 @@
       "f": "Mistral-5-Nano",
       "k": "gauntlet",
       "s": "Hard Gauntlet (8 questions)",
-      "m": "MMAScout-Nvidia \u00b7 Mistral-5-Nano MXFP4 (full reference) (5060 Ti, 55.1 GiB; screen, one attempt)",
+      "m": "MMAScout-Nvidia \u00b7 Mistral-5-Nano MXFP4 (full reference) (5060 Ti, 55.1 GiB; middle of attempts 8, 3, 3)",
       "w": "effort high",
       "e": "MMAScout-Nvidia, version not recorded \u00b7 build not recorded",
       "h": "RTX 5060 Ti 16G + 64G RAM",
-      "sc": "100% (8/8)",
-      "p": 100.0,
+      "sc": "37.5% (3/8)",
+      "p": 37.5,
       "v": "",
       "t": "",
       "d": "2026-12-23",

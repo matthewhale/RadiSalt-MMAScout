@@ -296,42 +296,44 @@
       }
     },
     {
-      "model": "MMAScout-Nvidia \u00b7 Mistral-5-Nano MXFP4 (full reference) (5060 Ti, 55.1 GiB; screen, one attempt)",
+      "model": "MMAScout-Nvidia \u00b7 Mistral-5-Nano MXFP4 (full reference) (5060 Ti, 55.1 GiB; middle of attempts 8, 3, 3)",
       "provider": "Local (MMAScout)",
       "engine": "MMAScout-Nvidia",
       "pack_gib": 55.1,
       "measured": "2026-12-23",
       "attempts": [
-        8
+        8,
+        3,
+        3
       ],
-      "elapsed_s": 675.8,
-      "passed": 8,
+      "elapsed_s": 224.1,
+      "passed": 3,
       "total": 8,
-      "pct": 100.0,
+      "pct": 37.5,
       "checks": {
         "q1": {
           "pass": true
         },
         "q2": {
-          "pass": true
+          "pass": false
         },
         "q3": {
           "pass": true
         },
         "q4": {
-          "pass": true
+          "pass": false
         },
         "q5": {
-          "pass": true
+          "pass": false
         },
         "q6": {
           "pass": true
         },
         "q7": {
-          "pass": true
+          "pass": false
         },
         "q8": {
-          "pass": true
+          "pass": false
         }
       }
     },
