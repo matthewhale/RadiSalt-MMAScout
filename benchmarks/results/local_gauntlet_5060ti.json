@@ -336,15 +336,17 @@
       }
     },
     {
-      "model": "MMAScout-Nvidia \u00b7 Qwen4-Flash-Next IQ1_S + 2L MXFP8 (5060 Ti, 71.0 GiB; screen, one attempt)",
+      "model": "MMAScout-Nvidia \u00b7 Qwen4-Flash-Next IQ1_S + 2L MXFP8 (5060 Ti, 71.0 GiB; middle of attempts 8, 8, 8)",
       "provider": "Local (MMAScout)",
       "engine": "MMAScout-Nvidia",
       "pack_gib": 71.0,
       "measured": "2026-12-23",
       "attempts": [
+        8,
+        8,
         8
       ],
-      "elapsed_s": 607.8,
+      "elapsed_s": 562.6,
       "passed": 8,
       "total": 8,
       "pct": 100.0,

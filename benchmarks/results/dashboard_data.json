@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-24T01:38:52.339317+00:00",
+  "generated_utc": "2026-12-24T01:59:38.319092+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -2794,6 +2794,49 @@
         }
       },
       {
+        "model": "MMAScout-Nvidia \u00b7 Qwen4-Flash-Next IQ1_S + 2L MXFP8 (5060 Ti, 71.0 GiB; middle of attempts 8, 8, 8)",
+        "provider": "Local (MMAScout)",
+        "engine": "MMAScout-Nvidia",
+        "pack_gib": 71.0,
+        "measured": "2026-12-23",
+        "attempts": [
+          8,
+          8,
+          8
+        ],
+        "elapsed_s": 562.6,
+        "passed": 8,
+        "total": 8,
+        "pct": 100.0,
+        "checks": {
+          "q1": {
+            "pass": true
+          },
+          "q2": {
+            "pass": true
+          },
+          "q3": {
+            "pass": true
+          },
+          "q4": {
+            "pass": true
+          },
+          "q5": {
+            "pass": true
+          },
+          "q6": {
+            "pass": true
+          },
+          "q7": {
+            "pass": true
+          },
+          "q8": {
+            "pass": true
+          }
+        },
+        "detail": "MMAScout-Nvidia, version not recorded \u00b7 MMAScout build (our edge layers)"
+      },
+      {
         "model": "MMAScout-Nvidia \u00b7 Qwen4-35B-A3B NVFP4 (no bookends) (5060 Ti, 32.0 GiB; middle of attempts 8, 8, 5)",
         "provider": "Local (MMAScout)",
         "engine": "MMAScout-Nvidia",
@@ -2835,47 +2878,6 @@
           }
         },
         "detail": "MMAScout-Nvidia, version not recorded \u00b7 MMAScout build (requantized from BF16)"
-      },
-      {
-        "model": "MMAScout-Nvidia \u00b7 Qwen4-Flash-Next IQ1_S + 2L MXFP8 (5060 Ti, 71.0 GiB; screen, one attempt)",
-        "provider": "Local (MMAScout)",
-        "engine": "MMAScout-Nvidia",
-        "pack_gib": 71.0,
-        "measured": "2026-12-23",
-        "attempts": [
-          8
-        ],
-        "elapsed_s": 607.8,
-        "passed": 8,
-        "total": 8,
-        "pct": 100.0,
-        "checks": {
-          "q1": {
-            "pass": true
-          },
-          "q2": {
-            "pass": true
-          },
-          "q3": {
-            "pass": true
-          },
-          "q4": {
-            "pass": true
-          },
-          "q5": {
-            "pass": true
-          },
-          "q6": {
-            "pass": true
-          },
-          "q7": {
-            "pass": true
-          },
-          "q8": {
-            "pass": true
-          }
-        },
-        "detail": "MMAScout-Nvidia, version not recorded \u00b7 MMAScout build (our edge layers)"
       },
       {
         "model": "MMAScout-Nvidia \u00b7 Mistral-5-Nano MXFP4 (full reference) (5060 Ti, 55.1 GiB; screen, one attempt)",
@@ -3948,7 +3950,7 @@
       "f": "Qwen3.8-Flash-Next",
       "k": "gauntlet",
       "s": "Hard Gauntlet (8 questions)",
-      "m": "MMAScout-Nvidia \u00b7 Qwen4-Flash-Next IQ1_S + 2L MXFP8 (5060 Ti, 71.0 GiB; screen, one attempt)",
+      "m": "MMAScout-Nvidia \u00b7 Qwen4-Flash-Next IQ1_S + 2L MXFP8 (5060 Ti, 71.0 GiB; middle of attempts 8, 8, 8)",
       "w": "effort high",
       "e": "MMAScout-Nvidia, version not recorded \u00b7 MMAScout build (our edge layers)",
       "h": "RTX 5060 Ti 16G + 64G RAM",

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T01:38:52Z",
+ "updated": "2026-12-24T01:59:38Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -2565,12 +2565,14 @@
    "source_file": "benchmarks/results/local_gauntlet_5060ti.json",
    "suite": "Hard Gauntlet (8 questions)",
    "machine": "RTX 5060 Ti 16G + 64G RAM",
-   "model": "MMAScout-Nvidia · Qwen4-Flash-Next IQ1_S + 2L MXFP8 (5060 Ti, 71.0 GiB; screen, one attempt)",
+   "model": "MMAScout-Nvidia · Qwen4-Flash-Next IQ1_S + 2L MXFP8 (5060 Ti, 71.0 GiB; middle of attempts 8, 8, 8)",
    "provider": "Local (MMAScout)",
    "engine": "MMAScout-Nvidia, version not recorded",
    "measured": "2026-12-23",
    "pack_gib": 71.0,
    "attempts": [
+    8,
+    8,
     8
    ],
    "effort": "high",
@@ -2580,7 +2582,7 @@
    "passed": 8,
    "n": 8,
    "score_pct": 100.0,
-   "seconds": 607.8,
+   "seconds": 562.6,
    "checks": {
     "q1": {
      "pass": true
@@ -2610,6 +2612,60 @@
    "origin": "MMAScout build (our edge layers)",
    "first_published": "2026-12-24T00:24:29Z",
    "in_current_source": true,
+   "updated": "2026-12-24T01:59:38Z",
+   "history": [
+    {
+     "replaced": "2026-12-24T01:59:38Z",
+     "record_id": "gauntlet:local_gauntlet_5060ti.json:MMAScout-Nvidia · Qwen4-Flash-Next IQ1_S + 2L MXFP8",
+     "kind": "gauntlet",
+     "source_file": "benchmarks/results/local_gauntlet_5060ti.json",
+     "suite": "Hard Gauntlet (8 questions)",
+     "machine": "RTX 5060 Ti 16G + 64G RAM",
+     "model": "MMAScout-Nvidia · Qwen4-Flash-Next IQ1_S + 2L MXFP8 (5060 Ti, 71.0 GiB; screen, one attempt)",
+     "provider": "Local (MMAScout)",
+     "engine": "MMAScout-Nvidia, version not recorded",
+     "measured": "2026-12-23",
+     "pack_gib": 71.0,
+     "attempts": [
+      8
+     ],
+     "effort": "high",
+     "thinking": "on",
+     "temperature": 0.6,
+     "max_tokens": 48000,
+     "passed": 8,
+     "n": 8,
+     "score_pct": 100.0,
+     "seconds": 607.8,
+     "checks": {
+      "q1": {
+       "pass": true
+      },
+      "q2": {
+       "pass": true
+      },
+      "q3": {
+       "pass": true
+      },
+      "q4": {
+       "pass": true
+      },
+      "q5": {
+       "pass": true
+      },
+      "q6": {
+       "pass": true
+      },
+      "q7": {
+       "pass": true
+      },
+      "q8": {
+       "pass": true
+      }
+     },
+     "origin": "MMAScout build (our edge layers)"
+    }
+   ],
    "family": "Qwen3.8-Flash-Next",
    "screen": "passed",
    "screen_score": 71
