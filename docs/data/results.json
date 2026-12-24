@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T00:35:27Z",
+ "updated": "2026-12-24T00:38:13Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -2392,6 +2392,61 @@
    "family": "Qwen4-35B-A3B",
    "screen": "passed",
    "screen_score": 78
+  },
+  {
+   "record_id": "gauntlet:local_gauntlet_5060ti.json:MMAScout-Nvidia · Qwen4-35B-A3B calibrated NVFP4 + MXFP8",
+   "kind": "gauntlet",
+   "source_file": "benchmarks/results/local_gauntlet_5060ti.json",
+   "suite": "Hard Gauntlet (8 questions)",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "model": "MMAScout-Nvidia · Qwen4-35B-A3B calibrated NVFP4 + MXFP8 (5060 Ti, 33.4 GiB; screen, one attempt)",
+   "provider": "Local (MMAScout)",
+   "engine": "MMAScout-Nvidia, version not recorded",
+   "measured": "2026-12-23",
+   "pack_gib": 33.4,
+   "attempts": [
+    3
+   ],
+   "effort": "high",
+   "thinking": "on",
+   "temperature": 0.6,
+   "max_tokens": 48000,
+   "passed": 3,
+   "n": 8,
+   "score_pct": 37.5,
+   "seconds": 96.3,
+   "checks": {
+    "q1": {
+     "pass": true
+    },
+    "q2": {
+     "pass": true
+    },
+    "q3": {
+     "pass": false
+    },
+    "q4": {
+     "pass": false
+    },
+    "q5": {
+     "pass": false
+    },
+    "q6": {
+     "pass": true
+    },
+    "q7": {
+     "pass": false
+    },
+    "q8": {
+     "pass": false
+    }
+   },
+   "origin": "build not recorded",
+   "first_published": "2026-12-24T00:38:13Z",
+   "in_current_source": true,
+   "family": "Qwen4-35B-A3B",
+   "screen": "passed",
+   "screen_score": 75
   },
   {
    "record_id": "gauntlet:local_gauntlet_5060ti.json:MMAScout-Nvidia · Qwen4-Flash-Next IQ1_S (no bookends)",
