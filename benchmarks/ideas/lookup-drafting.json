@@ -3,10 +3,10 @@
  "goal": "faster",
  "kind": "engine",
  "what": "Draft by copying continuations already seen in the context, also as a fallback for a low-bit drafter.",
- "state": "testing",
- "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4, MMAScout engine (32-question screen, run twice)",
- "outcome": "Lookup off: first run 22/32 (+2/-6) at 175 tok/s; second run 24/32 (+0/-5) at 268 tok/s. Both speed figures are unsettled: the first run had 8 requests under 150 tok/s, and the baseline beside the second run was slowed the same way (178 tok/s). Draft acceptance was about 69% in both lookup-off runs.",
- "evidence": "benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4-nolookup.json; qwen4-nvfp4-speed2-nolookup.json",
+ "state": "mixed",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4, MMAScout engine (32-question screen)",
+ "outcome": "Clean rerun, no request under 150 tok/s: lookup off scored 26/32 (+4/-3) at 268.9 tok/s, against a fresh baseline of 25/32 at 262.9 tok/s. No speed or score gain on this screen. Earlier runs that showed lookup off much slower had several requests under 150 tok/s.",
+ "evidence": "benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4-speed3-nolookup.json; qwen4-nvfp4-speed3-baseline.json",
  "match": "Lookup drafting off",
- "next": "rerun lookup off next to a baseline that stays above 150 tok/s on every request, then judge the speed."
+ "next": "leave lookup drafting as it is; this screen did not show a gain from turning it off or a loss."
 }
