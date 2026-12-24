@@ -7,7 +7,7 @@
  "pack": "Mistral-5-Nano-Preview-MXFP4.basalt",
  "pack_gib": 55.1,
  "engine": "MMAScout-Nvidia",
- "method": "Quadratic smoothing 0.25",
+ "method": "Quadratic smoothing 0.25, top_k 20",
  "engine_version": "v0.9.0",
  "origin": null,
  "idea": "dynamic-temperature-smoothing",

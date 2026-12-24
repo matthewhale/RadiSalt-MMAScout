@@ -12,15 +12,15 @@ From quick screens: clearly better answers, or 15% faster without losing more th
 
 | Change | Chip | Model | Engine | Right | Gained / lost | Answers | Speed |
 |---|---|---|---|---|---|---|---|
-| Dynamic temperature 0.3 to 1.1 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 19/21 | +2 / -0 | no difference seen | +25% |
+| Dynamic temperature 0.3 to 1.1, top_k 20 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 19/21 | +2 / -0 | no difference seen | +25% |
 | KV cache int8 instead of fp8 (repeat) | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 20/23 | +2 / -1 | no difference seen | +24% |
 | Repeat of the Mistral baseline (run-to-run noise) | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 18/22 | +1 / -1 | no difference seen | +19% |
-| Tail-free sampling 0.95 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 17/23 | +1 / -1 | no difference seen | +32% |
+| Tail-free sampling 0.95, top_k 20 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 17/23 | +1 / -1 | no difference seen | +32% |
 | Separate thinking temperature 0.3 (answer stays 0.7) | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 18/23 | +2 / -1 | no difference seen | +31% |
 | Separate thinking temperature 0.5 (answer stays 0.7) | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 19/23 | +3 / -1 | no difference seen | +22% |
-| top-a 0.2 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 18/21 | +2 / -0 | no difference seen | +46% |
+| top-a 0.2, top_k 20 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 18/21 | +2 / -0 | no difference seen | +46% |
 | top-k 8 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 18/21 | +1 / -0 | no difference seen | +25% |
-| Typical sampling 0.9 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 19/22 | +2 / -0 | no difference seen | +18% |
+| Typical sampling 0.9, top_k 20 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 19/22 | +2 / -0 | no difference seen | +18% |
 
 ## Works
 
@@ -188,13 +188,13 @@ Why is given in the result column.
 | Draft windows capped at 3 tokens | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/32 | +2 / -5 | leans worse, test more | -14% |
 | Draft windows capped at 5 tokens | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 27/32 | +2 / -1 | no difference seen | -6% |
 | Drafter scores a shortened vocabulary (24000 tokens) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/32 | +2 / -5 | leans worse, test more | -2% |
-| Dynamic temperature 0.3 to 1.1 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 19/21 | +2 / -0 | no difference seen | +25% |
 | Dynamic temperature 0.3 to 1.1 | RTX 5060 Ti 16G + 64G RAM | Qwen4 Flash-Next | MMAScout-Nvidia | 6/12 | +0 / -3 | leans worse, test more | +0% |
 | Dynamic temperature 0.3 to 1.1 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 22/32 | +3 / -4 | no difference seen | -7% |
 | Dynamic temperature 0.3 to 1.1 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 25/32 | +2 / -3 | no difference seen | -13% |
 | Dynamic temperature 0.3 to 1.1 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 27/32 | +3 / -1 | no difference seen | -3% |
 | Dynamic temperature 0.3 to 1.1, top_k 20 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 21/32 | +3 / -5 | no difference seen | +2% |
 | Dynamic temperature 0.3 to 1.1, top_k 20 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 23/32 | +2 / -4 | no difference seen | +0% |
+| Dynamic temperature 0.3 to 1.1, top_k 20 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 19/21 | +2 / -0 | no difference seen | +25% |
 | Dynamic temperature 0.3 to 1.1, top_k 20, temperature sweep | RTX 5060 Ti 16G + 64G RAM | Qwen4 Flash-Next | MMAScout-Nvidia | 6/11 | +0 / -2 | no difference seen | +1% |
 | Experts memory-mapped from the file (clean speed rerun) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 25/32 | +1 / -1 | no difference seen | -22% |
 | Experts memory-mapped from the file (second clean speed rerun) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 25/32 | +1 / -1 | no difference seen | -15% |
@@ -236,7 +236,6 @@ Why is given in the result column.
 | Presence penalty 0.5, temperature sweep | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 11/16 | +2 / -3 | no difference seen | -3% |
 | Presence penalty 0.5, temperature sweep | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 10/16 | +1 / -2 | no difference seen | -50% |
 | Quadratic smoothing 0.25 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 21/32 | +0 / -4 | leans worse, test more | +1% |
-| Quadratic smoothing 0.25 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 9/13 | +1 / -2 | no difference seen | +2% |
 | Quadratic smoothing 0.25 | RTX 5060 Ti 16G + 64G RAM | Qwen4 Flash-Next | MMAScout-Nvidia | 7/10 | +1 / -1 | no difference seen | +1% |
 | Quadratic smoothing 0.25 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 22/32 | +4 / -5 | no difference seen | -7% |
 | Quadratic smoothing 0.25 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 22/32 | +1 / -4 | leans worse, test more | -3% |
@@ -244,6 +243,7 @@ Why is given in the result column.
 | Quadratic smoothing 0.25 (confirmation: 48 questions, seed 43) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 36/48 | +8 / -4 | leans better, test more | +0% |
 | Quadratic smoothing 0.25 (confirmation: 48 questions, seed 44) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 35/48 | +4 / -4 | no difference seen | -4% |
 | Quadratic smoothing 0.25, top_k 20 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 23/32 | +3 / -3 | no difference seen | +1% |
+| Quadratic smoothing 0.25, top_k 20 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 9/13 | +1 / -2 | no difference seen | +2% |
 | Relaxed drafting 0.5 (accepts near-miss draft tokens) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 24/32 | +3 / -5 | no difference seen | -37% |
 | Relaxed drafting 0.5 (clean speed rerun) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 26/32 | +3 / -2 | no difference seen | +1% |
 | Relaxed drafting 0.5 (speed recheck) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 25/32 | +0 / -4 | leans worse, test more | +44% |
@@ -310,7 +310,6 @@ Why is given in the result column.
 | Steering vector toward indirect (strength -0.12, layers 14-34) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/32 | +1 / -4 | leans worse, test more | -8% |
 | Steering vector toward main point first (strength +0.06, layers 14-34) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 25/32 | +3 / -4 | no difference seen | -9% |
 | Steering vector toward main point first (strength +0.12, layers 14-34) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 21/32 | +1 / -6 | leans worse, test more | -13% |
-| Tail-free sampling 0.95 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 17/23 | +1 / -1 | no difference seen | +32% |
 | Tail-free sampling 0.95 | RTX 5060 Ti 16G + 64G RAM | Qwen4 Flash-Next | MMAScout-Nvidia | 6/10 | +0 / -1 | no difference seen | +2% |
 | Tail-free sampling 0.95 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 24/29 | +5 / -1 | leans better, test more | -36% |
 | Tail-free sampling 0.95 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 24/32 | +1 / -2 | no difference seen | -3% |
@@ -319,6 +318,7 @@ Why is given in the result column.
 | Tail-free sampling 0.95, seed 43 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 35/48 | +5 / -5 | no difference seen | -2% |
 | Tail-free sampling 0.95, top_k 20 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 24/32 | +5 / -4 | no difference seen | +6% |
 | Tail-free sampling 0.95, top_k 20 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 21/32 | +1 / -5 | leans worse, test more | +1% |
+| Tail-free sampling 0.95, top_k 20 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 17/23 | +1 / -1 | no difference seen | +32% |
 | Thinking budget 1024 tokens | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 20/32 | +2 / -5 | leans worse, test more | +1% |
 | Thinking budget 1024 tokens | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 20/32 | +0 / -5 | leans worse, test more | -4% |
 | Thinking budget 1024 tokens | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 20/24 | +2 / -1 | no difference seen | +4% |
@@ -328,20 +328,20 @@ Why is given in the result column.
 | Thinking budget 1024 tokens | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 26/32 | +2 / -2 | no difference seen | -4% |
 | Thinking budget 1024 tokens, seed 43 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 37/48 | +5 / -3 | no difference seen | -0% |
 | Thinking budget 1024 tokens, temperature sweep | RTX 5060 Ti 16G + 64G RAM | Qwen4 Flash-Next | MMAScout-Nvidia | 11/16 | +0 / -0 | no difference seen | -1% |
-| Typical sampling 0.9 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 19/22 | +2 / -0 | no difference seen | +18% |
 | Typical sampling 0.9 | RTX 5060 Ti 16G + 64G RAM | Qwen4 Flash-Next | MMAScout-Nvidia | 7/12 | +0 / -2 | no difference seen | -0% |
 | Typical sampling 0.9 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 26/32 | +2 / -1 | no difference seen | -3% |
 | Typical sampling 0.9 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 24/32 | +2 / -4 | no difference seen | -40% |
 | Typical sampling 0.9, top_k 20 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 21/32 | +3 / -5 | no difference seen | +6% |
 | Typical sampling 0.9, top_k 20 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 25/32 | +3 / -3 | no difference seen | +1% |
+| Typical sampling 0.9, top_k 20 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 19/22 | +2 / -0 | no difference seen | +18% |
 | Typical sampling 0.9, top_k 20 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 22/32 | +2 / -3 | no difference seen | +4% |
-| XTC (probability 0.5, threshold 0.1) | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 15/19 | +2 / -2 | no difference seen | +10% |
 | XTC (probability 0.5, threshold 0.1) | RTX 5060 Ti 16G + 64G RAM | Qwen4 Flash-Next | MMAScout-Nvidia | 7/11 | +0 / -1 | no difference seen | +0% |
 | XTC (probability 0.5, threshold 0.1) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 25/32 | +3 / -3 | no difference seen | -12% |
 | XTC (probability 0.5, threshold 0.1) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/32 | +4 / -7 | leans worse, test more | -14% |
 | XTC (probability 0.5, threshold 0.1), temperature sweep | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 11/16 | +1 / -2 | no difference seen | -8% |
 | XTC (probability 0.5, threshold 0.1), top_k 20 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 22/32 | +2 / -3 | no difference seen | -2% |
 | XTC (probability 0.5, threshold 0.1), top_k 20 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 26/32 | +4 / -3 | no difference seen | -1% |
+| XTC (probability 0.5, threshold 0.1), top_k 20 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 15/19 | +2 / -2 | no difference seen | +10% |
 | XTC (probability 0.5, threshold 0.1), top_k 20 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/32 | +3 / -3 | no difference seen | -9% |
 | frequency_penalty 0.5 | AMD Strix Halo 128 GB | Qwen4-35B-A3B | Radiance HIP | 9/19 | +1 / -8 | hurts | -13% |
 | min-p 0.05 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 21/32 | +2 / -4 | no difference seen | +3% |
@@ -356,7 +356,6 @@ Why is given in the result column.
 | reasoning_budget_tokens 1024 | AMD Strix Halo 128 GB | Qwen4-35B-A3B | Radiance HIP | 26/32 | +1 / -2 | no difference seen | -1% |
 | repeat baseline | AMD Strix Halo 128 GB | Qwen4-35B-A3B | Radiance HIP | 22/27 | +0 / -0 | no difference seen | +0% |
 | repetition_penalty 1.1 | AMD Strix Halo 128 GB | Qwen4-35B-A3B | Radiance HIP | 17/23 | +3 / -5 | no difference seen | -12% |
-| top-a 0.2 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 18/21 | +2 / -0 | no difference seen | +46% |
 | top-a 0.2 | RTX 5060 Ti 16G + 64G RAM | Qwen4 Flash-Next | MMAScout-Nvidia | 7/11 | +0 / -1 | no difference seen | +1% |
 | top-a 0.2 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 27/32 | +5 / -1 | leans better, test more | -4% |
 | top-a 0.2 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 25/32 | +2 / -2 | no difference seen | +2% |
@@ -364,6 +363,7 @@ Why is given in the result column.
 | top-a 0.2, seed 43 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 36/48 | +6 / -5 | no difference seen | +2% |
 | top-a 0.2, top_k 20 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 23/32 | +2 / -2 | no difference seen | +6% |
 | top-a 0.2, top_k 20 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 22/32 | +1 / -4 | leans worse, test more | +1% |
+| top-a 0.2, top_k 20 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 18/21 | +2 / -0 | no difference seen | +46% |
 | top-k 8 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 24/32 | +5 / -4 | no difference seen | +4% |
 | top-k 8 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 25/32 | +2 / -2 | no difference seen | +2% |
 | top-k 8 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 18/21 | +1 / -0 | no difference seen | +25% |
