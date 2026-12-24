@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T04:47:43Z",
+ "updated": "2026-12-24T04:53:49Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -23237,6 +23237,51 @@
    "diff_pts": -7.7,
    "gained": 1,
    "lost": 2
+  },
+  {
+   "record_id": "screen:mistral-mxfp4-frequency03.json:low-t0.7",
+   "kind": "screen",
+   "source_file": "benchmarks/results/quick_screen/RTX5060TI/mistral-mxfp4-frequency03.json",
+   "suite": "Quick screen v1 (18)",
+   "type": "quick screen",
+   "label": "mistral-mxfp4-frequency03",
+   "reference": false,
+   "model": "Mistral-5-Nano Mistral-5-Nano-Preview-MXFP4.basalt",
+   "pack": "Mistral-5-Nano-Preview-MXFP4.basalt",
+   "engine_version": "v0.9.0",
+   "pack_gib": 55.1,
+   "engine": "MMAScout-Nvidia v0.9.0",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "change": "Frequency penalty 0.3, effort low, temperature 0.7",
+   "baseline_id": "screen:mistral-mxfp4.json:low-t0.7",
+   "effort": "low",
+   "temperature": 0.7,
+   "seeds": [
+    42
+   ],
+   "thinking": "on",
+   "passed": 15,
+   "n": 18,
+   "score_pct": 83.3,
+   "tok_s": 46.2,
+   "tokens": 14163,
+   "seconds": 306.6,
+   "per_item": "111111011110110111",
+   "vram_mib": 14916,
+   "ram_added_gib": 39.04,
+   "drive_read_gib": 492.54,
+   "load_s": 24,
+   "status": "complete",
+   "measured": "2026-12-23 23:52",
+   "origin": "build not recorded",
+   "first_published": "2026-12-24T04:53:49Z",
+   "in_current_source": true,
+   "family": "Mistral-5-Nano",
+   "result": "No clear difference",
+   "baseline_score_pct": 77.8,
+   "diff_pts": 5.5,
+   "gained": 2,
+   "lost": 1
   },
   {
    "record_id": "speed:STRIX_HALO_TESTING_DATA.md:strix-nemochonk-flash-iq1",
