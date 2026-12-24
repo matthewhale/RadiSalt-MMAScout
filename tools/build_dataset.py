@@ -178,6 +178,8 @@ def from_quick_screens() -> list[dict]:
         res = d.get("resources", {})
         reference, tries = pick_settings.reference_index(d["runs"]), {}
         for index, run in enumerate(d["runs"]):
+            if run.get("right") is None or not run.get("n"):
+                continue  # a failed start is not a score
             ident = f"{run['effort']}-t{run['temperature']:g}"
             tries[ident] = tries.get(ident, 0) + 1
             if tries[ident] > 1:
