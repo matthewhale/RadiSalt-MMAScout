@@ -1,0 +1,35 @@
+{
+ "test": "quick_probe_v1",
+ "label": "qwen4-iq8r-df2-typicalname",
+ "machine": "STRIXHALO",
+ "hw": "AMD Strix Halo 128 GB",
+ "model": "Qwen4-35B-A3B",
+ "pack": "qwen4-35b-a3b-iq8r-df2.rad",
+ "pack_gib": 54.2,
+ "engine": "Radiance HIP",
+ "method": "typical 0.9",
+ "engine_version": "2.10.1",
+ "origin": "MMAScout build",
+ "flags": {},
+ "note": "Server /version reported radiance 2.10.1. No MMAScout-Strix-Halo commit was reported. Not screened: the server ignored typical. The accepted name is typical_p, which was screened separately.",
+ "baseline": "qwen4-iq8r-df2",
+ "status": "failed",
+ "runs": [
+  {
+   "temperature": 0.7,
+   "effort": "low",
+   "seed": 42,
+   "n": null,
+   "right": null,
+   "by_kind": {},
+   "tokens": 0,
+   "seconds": 0,
+   "tok_s": null,
+   "cut_off": 0,
+   "errors": 1,
+   "thought_on": 0,
+   "items": [],
+   "measured": "2026-12-23"
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "test": "quick_probe_v1",
+ "label": "nemochonk-nano-1f3b-bf16",
+ "machine": "STRIXHALO",
+ "hw": "AMD Strix Halo 128 GB",
+ "model": "NemoChonk-Nano-95B-A7B",
+ "pack": "NemoChonk-Nano-95B-A7B-Preview-IQ1_S-1F3B-BF16-MMAScout.rad",
+ "pack_gib": 46.58,
+ "engine": "Radiance HIP",
+ "method": "",
+ "engine_version": "2.10.1",
+ "origin": "MMAScout build",
+ "flags": {},
+ "note": "Server /version reported radiance 2.10.1. No MMAScout-Strix-Halo commit was reported. BF16 edge layers.",
+ "baseline": null,
+ "runs": [
+  {
+   "temperature": 0.7,
+   "effort": "low",
+   "seed": 42,
+   "n": 2,
+   "right": 0,
+   "by_kind": {
+    "knowledge": "0/1",
+    "math": "0/1",
+    "language": "0/0"
+   },
+   "tokens": 4351,
+   "seconds": 394.8,
+   "tok_s": 11.0,
+   "cut_off": 0,
+   "errors": 0,
+   "thought_on": 2,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 2047,
+     "seconds": 186.23,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": false,
+     "tokens": 2304,
+     "seconds": 208.53,
+     "finish": "stop",
+     "thought": true
+    }
+   ],
+   "measured": "2026-12-23 13:34"
+  },
+  {
+   "temperature": 0.7,
+   "effort": "low",
+   "seed": 42,
+   "n": 4,
+   "right": 0,
+   "by_kind": {
+    "knowledge": "0/2",
+    "math": "0/1",
+    "language": "0/1"
+   },
+   "tokens": 10297,
+   "seconds": 939.2,
+   "tok_s": 11.0,
+   "cut_off": 1,
+   "errors": 0,
+   "thought_on": 4,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 2047,
+     "seconds": 186.29,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": false,
+     "tokens": 2304,
+     "seconds": 208.28,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 1850,
+     "seconds": 167.76,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 376.84,
+     "finish": "length",
+     "thought": true
+    }
+   ],
+   "measured": "2026-12-23 13:50",
+   "against_first_setting": {
+    "questions": 2,
+    "gained": 0,
+    "lost": 0,
+    "p": 1.0,
+    "verdict": "no difference seen",
+    "tok_s_change_pct": 0.0
+   }
+  }
+ ],
+ "resources": {
+  "vram_before_mib": null,
+  "vram_peak_mib": null,
+  "ram_added_gib": 1.11,
+  "run_drive_read_gib": 0.8
+ }
+}

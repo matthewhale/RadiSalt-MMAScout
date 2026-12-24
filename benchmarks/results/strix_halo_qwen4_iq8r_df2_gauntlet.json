@@ -1,0 +1,96 @@
+{
+ "suite": "Hard Gauntlet",
+ "label": "qwen4-iq8r-df2",
+ "effort": "high",
+ "temperature": 0.6,
+ "max_tokens": 48000,
+ "attempts": [
+  {
+   "seed": 42,
+   "finish": "stop",
+   "completion_tokens": 29504,
+   "seconds": 321.11,
+   "thought": true,
+   "content_chars": 4756,
+   "valid": true,
+   "passed": 8,
+   "checks": {
+    "q1": true,
+    "q2": true,
+    "q3": true,
+    "q4": true,
+    "q5": true,
+    "q6": true,
+    "q7": true,
+    "q8": true
+   },
+   "fingerprint": "radiance-2.10.1",
+   "error": null,
+   "unfinished": false
+  },
+  {
+   "seed": 43,
+   "finish": "stop",
+   "completion_tokens": 36336,
+   "seconds": 423.52,
+   "thought": true,
+   "content_chars": 4615,
+   "valid": true,
+   "passed": 8,
+   "checks": {
+    "q1": true,
+    "q2": true,
+    "q3": true,
+    "q4": true,
+    "q5": true,
+    "q6": true,
+    "q7": true,
+    "q8": true
+   },
+   "fingerprint": "radiance-2.10.1",
+   "error": null,
+   "unfinished": false
+  },
+  {
+   "seed": 44,
+   "finish": "stop",
+   "completion_tokens": 29782,
+   "seconds": 445.28,
+   "thought": true,
+   "content_chars": 2790,
+   "valid": true,
+   "passed": 7,
+   "checks": {
+    "q1": true,
+    "q2": true,
+    "q3": true,
+    "q4": true,
+    "q5": true,
+    "q6": false,
+    "q7": true,
+    "q8": true
+   },
+   "fingerprint": "radiance-2.10.1",
+   "error": null,
+   "unfinished": false
+  }
+ ],
+ "scores": [
+  8,
+  8,
+  7
+ ],
+ "passed": 8,
+ "checks": {
+  "q1": true,
+  "q2": true,
+  "q3": true,
+  "q4": true,
+  "q5": true,
+  "q6": true,
+  "q7": true,
+  "q8": true
+ },
+ "valid": true,
+ "measured": "2026-12-23"
+}

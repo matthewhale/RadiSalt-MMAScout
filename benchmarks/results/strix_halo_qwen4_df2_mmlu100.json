@@ -1,0 +1,1021 @@
+{
+ "suite": "MMLU-Pro fixed 100",
+ "label": "qwen4-df2",
+ "effort": "low",
+ "temperature": 0.7,
+ "max_tokens": 8192,
+ "seeds": "900+index",
+ "n": 100,
+ "passed": 79,
+ "score_pct": 79.0,
+ "per_item": "1111111110100011101111011110011111011110010111111011110110011111111110111111110111111110101111101111",
+ "thought_on": 100,
+ "cut_off": 5,
+ "tokens": 76112,
+ "seconds": 899.7,
+ "tok_s": 84.6,
+ "fingerprint": "radiance-2.10.1",
+ "items": [
+  {
+   "id": 9832,
+   "ok": true,
+   "got": "I",
+   "finish": "stop",
+   "tokens": 287,
+   "seconds": 2.66,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 106,
+   "ok": true,
+   "got": "H",
+   "finish": "stop",
+   "tokens": 335,
+   "seconds": 3.28,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 9803,
+   "ok": true,
+   "got": "I",
+   "finish": "stop",
+   "tokens": 94,
+   "seconds": 1.05,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 3998,
+   "ok": true,
+   "got": "B",
+   "finish": "stop",
+   "tokens": 243,
+   "seconds": 1.7,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 8227,
+   "ok": true,
+   "got": "I",
+   "finish": "stop",
+   "tokens": 207,
+   "seconds": 2.58,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 8355,
+   "ok": true,
+   "got": "B",
+   "finish": "stop",
+   "tokens": 49,
+   "seconds": 0.72,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 4311,
+   "ok": true,
+   "got": "C",
+   "finish": "stop",
+   "tokens": 187,
+   "seconds": 1.67,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 10160,
+   "ok": true,
+   "got": "G",
+   "finish": "stop",
+   "tokens": 147,
+   "seconds": 1.63,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 7503,
+   "ok": true,
+   "got": "F",
+   "finish": "stop",
+   "tokens": 152,
+   "seconds": 1.74,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 4609,
+   "ok": false,
+   "got": "E",
+   "finish": "stop",
+   "tokens": 375,
+   "seconds": 4.43,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 7448,
+   "ok": true,
+   "got": "J",
+   "finish": "stop",
+   "tokens": 275,
+   "seconds": 3.6,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 12229,
+   "ok": false,
+   "got": null,
+   "finish": "length",
+   "tokens": 8192,
+   "seconds": 90.41,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 4324,
+   "ok": false,
+   "got": "D",
+   "finish": "stop",
+   "tokens": 693,
+   "seconds": 6.74,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 10338,
+   "ok": false,
+   "got": "D",
+   "finish": "stop",
+   "tokens": 634,
+   "seconds": 6.32,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 10053,
+   "ok": true,
+   "got": "H",
+   "finish": "stop",
+   "tokens": 359,
+   "seconds": 4.17,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 10994,
+   "ok": true,
+   "got": "E",
+   "finish": "stop",
+   "tokens": 1588,
+   "seconds": 24.35,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 2740,
+   "ok": true,
+   "got": "H",
+   "finish": "stop",
+   "tokens": 350,
+   "seconds": 5.09,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 8847,
+   "ok": false,
+   "got": null,
+   "finish": "length",
+   "tokens": 8192,
+   "seconds": 74.92,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 3553,
+   "ok": true,
+   "got": "G",
+   "finish": "stop",
+   "tokens": 106,
+   "seconds": 0.84,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 7708,
+   "ok": true,
+   "got": "B",
+   "finish": "stop",
+   "tokens": 57,
+   "seconds": 0.66,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 91,
+   "ok": true,
+   "got": "I",
+   "finish": "stop",
+   "tokens": 130,
+   "seconds": 0.95,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 11914,
+   "ok": true,
+   "got": "I",
+   "finish": "stop",
+   "tokens": 1121,
+   "seconds": 9.64,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 8937,
+   "ok": false,
+   "got": "I",
+   "finish": "stop",
+   "tokens": 390,
+   "seconds": 4.5,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 310,
+   "ok": true,
+   "got": "C",
+   "finish": "stop",
+   "tokens": 114,
+   "seconds": 1.74,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 5408,
+   "ok": true,
+   "got": "B",
+   "finish": "stop",
+   "tokens": 289,
+   "seconds": 4.21,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 6834,
+   "ok": true,
+   "got": "I",
+   "finish": "stop",
+   "tokens": 236,
+   "seconds": 3.33,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 9002,
+   "ok": true,
+   "got": "G",
+   "finish": "stop",
+   "tokens": 88,
+   "seconds": 0.86,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 5290,
+   "ok": false,
+   "got": "D",
+   "finish": "stop",
+   "tokens": 285,
+   "seconds": 4.73,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 1184,
+   "ok": false,
+   "got": "A",
+   "finish": "stop",
+   "tokens": 1008,
+   "seconds": 14.95,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 1027,
+   "ok": true,
+   "got": "A",
+   "finish": "stop",
+   "tokens": 406,
+   "seconds": 6.16,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 10350,
+   "ok": true,
+   "got": "B",
+   "finish": "stop",
+   "tokens": 91,
+   "seconds": 0.77,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 3660,
+   "ok": true,
+   "got": "B",
+   "finish": "stop",
+   "tokens": 588,
+   "seconds": 7.59,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 9283,
+   "ok": true,
+   "got": "G",
+   "finish": "stop",
+   "tokens": 93,
+   "seconds": 0.73,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 6738,
+   "ok": true,
+   "got": "E",
+   "finish": "stop",
+   "tokens": 194,
+   "seconds": 2.7,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 11997,
+   "ok": false,
+   "got": null,
+   "finish": "length",
+   "tokens": 8192,
+   "seconds": 113.81,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 6360,
+   "ok": true,
+   "got": "G",
+   "finish": "stop",
+   "tokens": 162,
+   "seconds": 2.93,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 4598,
+   "ok": true,
+   "got": "F",
+   "finish": "stop",
+   "tokens": 364,
+   "seconds": 3.88,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 9293,
+   "ok": true,
+   "got": "H",
+   "finish": "stop",
+   "tokens": 157,
+   "seconds": 1.28,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 8370,
+   "ok": true,
+   "got": "G",
+   "finish": "stop",
+   "tokens": 503,
+   "seconds": 5.92,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 5373,
+   "ok": false,
+   "got": "A",
+   "finish": "stop",
+   "tokens": 1120,
+   "seconds": 15.26,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 12241,
+   "ok": false,
+   "got": "F",
+   "finish": "stop",
+   "tokens": 2874,
+   "seconds": 27.77,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 3079,
+   "ok": true,
+   "got": "H",
+   "finish": "stop",
+   "tokens": 129,
+   "seconds": 2.17,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 3924,
+   "ok": false,
+   "got": "A",
+   "finish": "stop",
+   "tokens": 1100,
+   "seconds": 11.05,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 5900,
+   "ok": true,
+   "got": "J",
+   "finish": "stop",
+   "tokens": 151,
+   "seconds": 2.25,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 12149,
+   "ok": true,
+   "got": "E",
+   "finish": "stop",
+   "tokens": 392,
+   "seconds": 2.76,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 9383,
+   "ok": true,
+   "got": "I",
+   "finish": "stop",
+   "tokens": 176,
+   "seconds": 1.69,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 11891,
+   "ok": true,
+   "got": "B",
+   "finish": "stop",
+   "tokens": 907,
+   "seconds": 11.65,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 7737,
+   "ok": true,
+   "got": "F",
+   "finish": "stop",
+   "tokens": 1145,
+   "seconds": 10.35,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 720,
+   "ok": true,
+   "got": "E",
+   "finish": "stop",
+   "tokens": 203,
+   "seconds": 1.74,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 10365,
+   "ok": false,
+   "got": "F",
+   "finish": "stop",
+   "tokens": 125,
+   "seconds": 1.59,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 10097,
+   "ok": true,
+   "got": "A",
+   "finish": "stop",
+   "tokens": 391,
+   "seconds": 6.2,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 11879,
+   "ok": true,
+   "got": "G",
+   "finish": "stop",
+   "tokens": 1094,
+   "seconds": 11.26,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 4489,
+   "ok": true,
+   "got": "B",
+   "finish": "stop",
+   "tokens": 677,
+   "seconds": 5.49,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 3230,
+   "ok": true,
+   "got": "D",
+   "finish": "stop",
+   "tokens": 82,
+   "seconds": 1.57,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 11881,
+   "ok": false,
+   "got": null,
+   "finish": "length",
+   "tokens": 8192,
+   "seconds": 94.47,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 7260,
+   "ok": true,
+   "got": "G",
+   "finish": "stop",
+   "tokens": 233,
+   "seconds": 3.25,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 115,
+   "ok": true,
+   "got": "J",
+   "finish": "stop",
+   "tokens": 103,
+   "seconds": 1.74,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 10458,
+   "ok": false,
+   "got": "A",
+   "finish": "stop",
+   "tokens": 210,
+   "seconds": 2.71,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 1166,
+   "ok": false,
+   "got": "E",
+   "finish": "stop",
+   "tokens": 598,
+   "seconds": 9.91,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 7395,
+   "ok": true,
+   "got": "A",
+   "finish": "stop",
+   "tokens": 166,
+   "seconds": 3.1,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 7070,
+   "ok": true,
+   "got": "D",
+   "finish": "stop",
+   "tokens": 143,
+   "seconds": 2.23,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 6801,
+   "ok": true,
+   "got": "J",
+   "finish": "stop",
+   "tokens": 126,
+   "seconds": 1.74,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 9358,
+   "ok": true,
+   "got": "B",
+   "finish": "stop",
+   "tokens": 289,
+   "seconds": 4.44,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 11270,
+   "ok": true,
+   "got": "E",
+   "finish": "stop",
+   "tokens": 130,
+   "seconds": 2.58,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 7829,
+   "ok": true,
+   "got": "A",
+   "finish": "stop",
+   "tokens": 326,
+   "seconds": 3.25,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 2594,
+   "ok": true,
+   "got": "B",
+   "finish": "stop",
+   "tokens": 61,
+   "seconds": 0.54,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 7396,
+   "ok": true,
+   "got": "G",
+   "finish": "stop",
+   "tokens": 154,
+   "seconds": 2.86,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 6366,
+   "ok": true,
+   "got": "B",
+   "finish": "stop",
+   "tokens": 98,
+   "seconds": 1.67,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 4818,
+   "ok": true,
+   "got": "C",
+   "finish": "stop",
+   "tokens": 379,
+   "seconds": 4.9,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 5200,
+   "ok": false,
+   "got": "G",
+   "finish": "stop",
+   "tokens": 697,
+   "seconds": 10.04,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 759,
+   "ok": true,
+   "got": "C",
+   "finish": "stop",
+   "tokens": 155,
+   "seconds": 2.69,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 2112,
+   "ok": true,
+   "got": "E",
+   "finish": "stop",
+   "tokens": 219,
+   "seconds": 3.33,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 9805,
+   "ok": true,
+   "got": "J",
+   "finish": "stop",
+   "tokens": 409,
+   "seconds": 4.73,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 8712,
+   "ok": true,
+   "got": "H",
+   "finish": "stop",
+   "tokens": 132,
+   "seconds": 1.21,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 3336,
+   "ok": true,
+   "got": "D",
+   "finish": "stop",
+   "tokens": 240,
+   "seconds": 3.57,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 2713,
+   "ok": true,
+   "got": "C",
+   "finish": "stop",
+   "tokens": 63,
+   "seconds": 0.83,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 5878,
+   "ok": true,
+   "got": "B",
+   "finish": "stop",
+   "tokens": 171,
+   "seconds": 2.56,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 4647,
+   "ok": true,
+   "got": "J",
+   "finish": "stop",
+   "tokens": 388,
+   "seconds": 3.12,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 1854,
+   "ok": false,
+   "got": "B",
+   "finish": "stop",
+   "tokens": 954,
+   "seconds": 15.69,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 10049,
+   "ok": true,
+   "got": "I",
+   "finish": "stop",
+   "tokens": 142,
+   "seconds": 2.19,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 8725,
+   "ok": true,
+   "got": "B",
+   "finish": "stop",
+   "tokens": 257,
+   "seconds": 2.69,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 10158,
+   "ok": true,
+   "got": "C",
+   "finish": "stop",
+   "tokens": 48,
+   "seconds": 0.67,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 7857,
+   "ok": true,
+   "got": "H",
+   "finish": "stop",
+   "tokens": 549,
+   "seconds": 4.13,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 7354,
+   "ok": true,
+   "got": "B",
+   "finish": "stop",
+   "tokens": 332,
+   "seconds": 4.84,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 7917,
+   "ok": true,
+   "got": "C",
+   "finish": "stop",
+   "tokens": 58,
+   "seconds": 0.56,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 10866,
+   "ok": true,
+   "got": "I",
+   "finish": "stop",
+   "tokens": 63,
+   "seconds": 0.98,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 3003,
+   "ok": true,
+   "got": "J",
+   "finish": "stop",
+   "tokens": 357,
+   "seconds": 3.58,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 4659,
+   "ok": false,
+   "got": "J",
+   "finish": "stop",
+   "tokens": 465,
+   "seconds": 3.52,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 5241,
+   "ok": true,
+   "got": "I",
+   "finish": "stop",
+   "tokens": 157,
+   "seconds": 2.66,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 8738,
+   "ok": false,
+   "got": "F",
+   "finish": "stop",
+   "tokens": 455,
+   "seconds": 3.75,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 11836,
+   "ok": true,
+   "got": "C",
+   "finish": "stop",
+   "tokens": 187,
+   "seconds": 1.99,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 3365,
+   "ok": true,
+   "got": "I",
+   "finish": "stop",
+   "tokens": 259,
+   "seconds": 3.08,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 8897,
+   "ok": true,
+   "got": "A",
+   "finish": "stop",
+   "tokens": 163,
+   "seconds": 1.13,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 4486,
+   "ok": true,
+   "got": "C",
+   "finish": "stop",
+   "tokens": 676,
+   "seconds": 6.95,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 3488,
+   "ok": true,
+   "got": "G",
+   "finish": "stop",
+   "tokens": 364,
+   "seconds": 5.89,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 9025,
+   "ok": false,
+   "got": null,
+   "finish": "length",
+   "tokens": 8192,
+   "seconds": 103.36,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 757,
+   "ok": true,
+   "got": "F",
+   "finish": "stop",
+   "tokens": 66,
+   "seconds": 0.87,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 3008,
+   "ok": true,
+   "got": "J",
+   "finish": "stop",
+   "tokens": 570,
+   "seconds": 8.27,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 8459,
+   "ok": true,
+   "got": "G",
+   "finish": "stop",
+   "tokens": 42,
+   "seconds": 0.41,
+   "thought": true,
+   "error": null
+  },
+  {
+   "id": 7569,
+   "ok": true,
+   "got": "J",
+   "finish": "stop",
+   "tokens": 575,
+   "seconds": 8.92,
+   "thought": true,
+   "error": null
+  }
+ ],
+ "measured": "2026-12-23"
+}

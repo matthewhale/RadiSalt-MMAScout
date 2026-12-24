@@ -1,0 +1,97 @@
+{
+ "suite": "Hard Gauntlet",
+ "label": "qwen4-df2",
+ "effort": "high",
+ "temperature": 0.6,
+ "max_tokens": 48000,
+ "attempts": [
+  {
+   "seed": 42,
+   "finish": "stop",
+   "completion_tokens": 20965,
+   "seconds": 212.21,
+   "thought": true,
+   "content_chars": 4154,
+   "valid": true,
+   "passed": 7,
+   "checks": {
+    "q1": true,
+    "q2": false,
+    "q3": true,
+    "q4": true,
+    "q5": true,
+    "q6": true,
+    "q7": true,
+    "q8": true
+   },
+   "fingerprint": "radiance-2.10.1",
+   "error": null,
+   "unfinished": false,
+   "note": "Reply parsed as one JSON object. The first grader missed it because a brace inside a string ended the scan."
+  },
+  {
+   "seed": 43,
+   "finish": "stop",
+   "completion_tokens": 17481,
+   "seconds": 164.81,
+   "thought": true,
+   "content_chars": 3671,
+   "valid": true,
+   "passed": 7,
+   "checks": {
+    "q1": true,
+    "q2": false,
+    "q3": true,
+    "q4": true,
+    "q5": true,
+    "q6": true,
+    "q7": true,
+    "q8": true
+   },
+   "fingerprint": "radiance-2.10.1",
+   "error": null,
+   "unfinished": false
+  },
+  {
+   "seed": 44,
+   "finish": "stop",
+   "completion_tokens": 15553,
+   "seconds": 151.5,
+   "thought": true,
+   "content_chars": 3311,
+   "valid": true,
+   "passed": 7,
+   "checks": {
+    "q1": true,
+    "q2": true,
+    "q3": true,
+    "q4": true,
+    "q5": true,
+    "q6": false,
+    "q7": true,
+    "q8": true
+   },
+   "fingerprint": "radiance-2.10.1",
+   "error": null,
+   "unfinished": false
+  }
+ ],
+ "scores": [
+  7,
+  7,
+  7
+ ],
+ "passed": 7,
+ "checks": {
+  "q1": true,
+  "q2": false,
+  "q3": true,
+  "q4": true,
+  "q5": true,
+  "q6": true,
+  "q7": true,
+  "q8": true
+ },
+ "valid": true,
+ "measured": "2026-12-23"
+}
