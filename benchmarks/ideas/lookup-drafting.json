@@ -8,5 +8,5 @@
  "outcome": "Clean rerun, no request under 150 tok/s: lookup off scored 26/32 (+4/-3) at 268.9 tok/s, against a fresh baseline of 25/32 at 262.9 tok/s. No speed or score gain on this screen. Earlier runs that showed lookup off much slower had several requests under 150 tok/s.",
  "evidence": "benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4-speed3-nolookup.json; qwen4-nvfp4-speed3-baseline.json",
  "match": "Lookup drafting off",
- "next": "leave lookup drafting as it is; this screen did not show a gain from turning it off or a loss. On Flash-Next IQ1_S with 2 bookend layers the server accepts suffix-draft 0, but the verify window stays 0, so no drafts are checked. Mistral MXFP4 refuses suffix-draft at startup."
+ "next": "leave lookup drafting as it is; this screen did not show a gain from turning it off or a loss. On Flash-Next IQ1_S with 2 bookend layers the server accepts suffix-draft 0, but the verify window stays 0, so no drafts are checked. Mistral MXFP4 refuses suffix-draft at startup. On Inkling MX8 the server accepted suffix-draft 0 and printed verify-window=8. Lookup off scored 23/32 (+0/-0) at 130.1 tok/s against 23/32 at 129.3. Every answer matched. The run finished all 32, thinking stayed on, none were cut off, and errors were 0."
 }

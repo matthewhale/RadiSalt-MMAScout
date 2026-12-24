@@ -5,6 +5,6 @@
  "what": "Move frequently routed experts into VRAM while serving.",
  "state": "works",
  "where": "Published upstream: RTX 5080 16 GB, EXL3 pack",
- "outcome": "Upstream hit rate 83.3% gave 161 tok/s; default 96 swaps 92.7% and 200; 256 swaps 93.1% and 208. Local clean rerun on Qwen4 NVFP4: 256 swaps scored 26/32 (+4/-3) at 254.7 tok/s against 25/32 at 262.9. No gain over the default. On Flash-Next IQ1_S with 2 bookend layers, 256 swaps scored 5/9 (+0/-1) at 59.8 tok/s against 10/14 at 59.5, on the 9 questions both runs reached. The server line showed adapt-swaps=256. Errors 0, thinking on, none cut off. Mistral MXFP4 refuses adapt-swaps at startup.",
+ "outcome": "Upstream hit rate 83.3% gave 161 tok/s; default 96 swaps 92.7% and 200; 256 swaps 93.1% and 208. Local clean rerun on Qwen4 NVFP4: 256 swaps scored 26/32 (+4/-3) at 254.7 tok/s against 25/32 at 262.9. No gain over the default. On Flash-Next IQ1_S with 2 bookend layers, 256 swaps scored 5/9 (+0/-1) at 59.8 tok/s against 10/14 at 59.5, on the 9 questions both runs reached. The server line showed adapt-swaps=256. Errors 0, thinking on, none cut off. Mistral MXFP4 and Inkling MX8 refuse adapt-swaps at startup.",
  "evidence": "engines/cuda/docs/precision/exl3.md; benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4-speed4-swaps256.json"
 }

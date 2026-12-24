@@ -147,13 +147,14 @@ reads while loading.
 
 | Method | How to switch it on | Notes |
 |---|---|---|
-| KV cache format | MMAScout engine config, `"kv": "int8"`, `"fp16"`, `"fp8"` or `"nvfp4"` (which ones depends on the model) | Also record context size if VRAM changes what fits. Flash-Next accepts nvfp4, int8, fp16, k8v4 and k8v5. Mistral MXFP4 accepts fp8 and int8; bf16 is refused at startup. |
+| KV cache format | MMAScout engine config, `"kv": "int8"`, `"fp16"`, `"fp8"` or `"nvfp4"` (which ones depends on the model) | Also record context size if VRAM changes what fits. Flash-Next accepts nvfp4, int8, fp16, k8v4 and k8v5. Inkling MX8 accepts nvfp4, fp16, fp8 and int8. Mistral MXFP4 accepts fp8 and int8; bf16 is refused at startup. |
 | Linguistic steering vectors | MMAScout engine config, per model: `"control-vector-scaled": "NAME.gguf:1"`, `"control-vector-layer-range": [14, 34]` | Works on models served by the `qwen4exp` code (Qwen4-35B-A3B). Run `:1` and `:-1` |
 | Sampling methods | `quick_screen.py --extra '{...}'`, one per run: `min_p`, `top_k`, `typical`, `tfs`, `top_a`, `xtc_probability` + `xtc_threshold`, `dynatemp_min` + `dynatemp_max`, `smoothing_factor`, `repetition_penalty`, `presence_penalty`, `frequency_penalty` | `typical`, `tfs`, `top_a`, `xtc`, dynamic temperature and smoothing need `"more-samplers": "on"` and `top_k` 1..64. Add `"top_k": 20` when the pack does not already sample inside that range, and say so in `--method`. Qwen4 and Flash-Next already sample at top_k 20. Inkling and Mistral MXFP4 do not. A refused request is not a score. |
 | Thinking controls | `--extra '{"thinking_temperature": 0.3}'` or `'{"reasoning_budget": 1024}'` | Separate temperature for the thinking block; cap on thinking tokens |
-| Script filter | `--extra '{"script_filter": "auto"}'` or `'{"script_filter": "ban-cjk"}'` | Linguistic filter. The pack must contain `tokenizer/vocab.json`, or the filter stays off even if the request is accepted. |
+| Script filter | `--extra '{"script_filter": "auto"}'`, `'{"script_filter": "ban-cjk"}'`, or `'{"script_filter": "ban-latin"}'` | Linguistic filter. The pack must contain `tokenizer/vocab.json`, or the filter stays off even if the request is accepted. |
+| Other sampling settings | `--extra '{"top_p": 0.8}'` or `'{"frequency_penalty": 0.3, "penalty_last_n": 4096}'` | Screens send `top_p` 0.95 unless `--extra` changes it. A penalty window applies only when a penalty is on. The serve default window is 64. |
 | Direction removed (ablation) | Engine config: the steering keys plus `"cvec-mode": "project"` | One run per vector |
-| Lossy routing and drafting | Engine config: `"route-prior": 1.5`, `"route-tail-skip": 7`, `"relaxed-drafting": 0.5` | Faster and, by the engine's own warning, less accurate; measure both. Read the server line: the flag name must appear. Flash-Next IQ1_S accepts the routing flags. Relaxed drafting does nothing there while the verify window is 0. Mistral MXFP4 refuses all three flags, and mmap-experts, at startup. |
+| Lossy routing and drafting | Engine config: `"route-prior": 1.5`, `"route-tail-skip": 7`, `"relaxed-drafting": 0.5` | Faster and, by the engine's own warning, less accurate; measure both. Read the server line: the flag name must appear. Flash-Next IQ1_S accepts the routing flags. Relaxed drafting does nothing there while the verify window is 0. Mistral MXFP4 and Inkling MX8 refuse all three flags, mmap-experts, and adapt-swaps at startup. |
 
 - Make vectors with `--method mean`. The default (PCA) gives each layer a random sign, so `:1` and `:-1` mean nothing.
 - Vectors come from llama.cpp's `tools/cvector-generator` (used only to make the file; the runs are on our engine),
@@ -178,6 +179,7 @@ Not testable as an answer-quality screen, and why:
 | Flash-Next lookup drafting | The server accepts `suffix-draft` 0, but this IQ1_S pack starts with verify window 0, so no drafts are checked |
 | Flash-Next CPU-resident experts | The engine refuses the load: the resident complement plus its 8 GiB headroom does not fit in free RAM |
 | Mistral MXFP4 engine flags | `route-prior`, `route-tail-skip`, `relaxed-drafting`, `mmap-experts`, `adapt-swaps`, `suffix-draft`, and `kv` bf16 are refused at startup |
+| Inkling MX8 engine flags | `route-prior`, `route-tail-skip`, `relaxed-drafting`, `mmap-experts`, and `adapt-swaps` are refused at startup. `spec` 0 and `suffix-draft` 0 are accepted |
 
 Result files go in `benchmarks/results/quick_screen/<MACHINE>/`; commit them with your testing file. Replies stay in
 your temp folder and are not published.
