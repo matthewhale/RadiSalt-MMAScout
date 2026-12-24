@@ -263,6 +263,7 @@ Why is given in the result column.
 | Route tail skip 7 (speed recheck) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 26/32 | +0 / -3 | leans worse, test more | +50% |
 | Script filter auto | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 23/32 | +0 / -0 | no difference seen | +1% |
 | Script filter auto | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 25/32 | +0 / -0 | no difference seen | +1% |
+| Script filter auto | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 20/22 | +2 / -0 | no difference seen | +21% |
 | Script filter auto | RTX 5060 Ti 16G + 64G RAM | Qwen4 Flash-Next | MMAScout-Nvidia | 3/9 | +0 / -3 | leans worse, test more | +2% |
 | Script filter auto | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/32 | +2 / -2 | no difference seen | -0% |
 | Script filter auto | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 25/32 | +3 / -3 | no difference seen | +2% |
