@@ -3,10 +3,10 @@
  "goal": "faster",
  "kind": "precision",
  "what": "Use int8 KV in place of the model's fp8 KV.",
- "state": "testing",
- "where": "RTX 5060 Ti, Mistral-5-Nano (32-question screen)",
- "outcome": "One partial screen: 16/19 (+2/-1) and about 12% faster, which is close to run-to-run noise; not confirmed.",
- "evidence": "benchmarks/results/quick_screen/RTX5060TI",
+ "state": "mixed",
+ "where": "RTX 5060 Ti, Mistral-5-Nano. The 300-second screen finishes about 19-23 questions.",
+ "outcome": "First partial screen: int8 16/19 (+2/-1) at 47.0 tok/s against fp8 15/19 at 41.8. Repeat, both arms back to back: fp8 18/22 at 49.9 tok/s, int8 20/23 (+2/-1) at 62.0 tok/s, about 24% faster, and drive reads 347 GiB against 437. The score difference stayed within noise. The speed gain repeated.",
+ "evidence": "benchmarks/results/quick_screen/RTX5060TI/mistral-mxfp4-kvint8.json; mistral-mxfp4-repeat2.json; mistral-mxfp4-kvint8-repeat2.json",
  "match": "^KV cache int8 instead of fp8",
- "next": "repeat both arms before believing the speed gain."
+ "next": "int8 KV is the faster Mistral setting on this card if a longer quality check agrees; the quick screen did not show a score gain."
 }

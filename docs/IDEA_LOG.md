@@ -4,7 +4,7 @@ Written by `tools/idea_log.py` from `benchmarks/ideas/` and the saved quick scre
 
 The screen tables are built from saved runs. The result text of each idea was compiled from project notes and published upstream documents and has not all been audited; † marks entries whose figures could not be matched to a saved result. Re-measure those before relying on them.
 
-[Works](#works): 22 · [Being tested](#being-tested): 1 · [Mixed](#mixed): 37 · [Not tried yet](#not-tried-yet): 21 · [Built but not measured](#built-but-not-measured): 11 · [Ruled out](#ruled-out): 9 · [Cannot be tested](#cannot-be-tested): 1
+[Works](#works): 22 · [Mixed](#mixed): 38 · [Not tried yet](#not-tried-yet): 21 · [Built but not measured](#built-but-not-measured): 11 · [Ruled out](#ruled-out): 9 · [Cannot be tested](#cannot-be-tested): 1
 
 ## Candidates for mainline
 
@@ -12,6 +12,7 @@ From quick screens: clearly better answers, or 15% faster without losing more th
 
 | Change | Chip | Model | Engine | Right | Gained / lost | Answers | Speed |
 |---|---|---|---|---|---|---|---|
+| KV cache int8 instead of fp8 (repeat) | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 20/23 | +2 / -1 | no difference seen | +24% |
 | Repeat of the Mistral baseline (run-to-run noise) | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 18/22 | +1 / -1 | no difference seen | +19% |
 
 ## Works
@@ -43,14 +44,6 @@ Measured gain, on the chip and model named. Test it first on a new architecture.
 | **Per-tensor bit allocation (GSQ-RCO)** (`per-tensor-bit-allocation`) † | smarter, smaller | Give each tensor its own low-bit type under one size budget. | Published upstream: Flash-Next; local RTX 5060 Ti, Inkling-2-Mini (speed only) | At 39.97 GiB of experts, KLD 0.2405 for GSQ-RCO vs 0.4560 for a matched-allocation imatrix encode. Locally GSQ IQ3_XXS ran 93.4 tok/s vs 79.3 for the other IQ3_XXS pack, and fit fully in VRAM. |
 | **Rotated grid quantization (IQR)** (`rotated-grid-quantization`) | smarter, smaller | Quantize rotated weights onto grids calibrated with GPTQ. | Published upstream: Radeon R9700, Qwen3.8-27B | Lower KL than same-size GGUF packs (e.g. 0.00092 vs 0.00129 near 7 bits); IQ8R KL 0.00039 vs block fp8 0.00363 at 47.9 vs 48.7 ms per step. |
 
-## Being tested
-
-Screens running or queued.
-
-| Idea | Goal | What it is | Where measured | Result |
-|---|---|---|---|---|
-| **Int8 KV instead of fp8 for Mistral** (`int8-kv-over-fp8`) | faster | Use int8 KV in place of the model's fp8 KV. | RTX 5060 Ti, Mistral-5-Nano (32-question screen) | One partial screen: 16/19 (+2/-1) and about 12% faster, which is close to run-to-run noise; not confirmed. Quick screens: 1, listed below. Next: repeat both arms before believing the speed gain. |
-
 ## Mixed
 
 Helps in one way and costs in another, or the gain is within noise.
@@ -60,6 +53,7 @@ Helps in one way and costs in another, or the gain is within noise.
 | **CPU computes the cold experts** (`cpu-tail-experts`) | faster | Run host-resident experts on the CPU in parallel with the GPU instead of copying them over. | Published upstream: two Radeon R9700 + Ryzen 9950X, Flash-Next int8. Local: RTX 5060 Ti, Qwen4-35B-A3B NVFP4 | Upstream: mean decode 99.9 to 125.1 tok/s over 9 runs. Clean local reruns: memory-mapped experts scored 25/32 at a median 228 and 236 tok/s and read 9.5 GiB from the drive, against a baseline median of 265 tok/s and 1.2 GiB. CPU-resident experts scored 24/32 at 224.6 tok/s (median 229). On this card neither setting was faster, and memory mapping read far more from the drive. Quick screens: 4, listed below. Next: keep experts copied into RAM on this 16 GB card; rerun the speed comparison if the drive-read cost matters for a larger pack. |
 | **Narrower drafter candidate shortlist** (`draft-shortlist-width`) | faster | Change how many top candidates the block drafter considers (4, 8 or 16). | RTX 5060 Ti, Qwen4-35B-A3B, 1M context | All widths scored 4/4; one width run logged 350 tok/s with 90% of drafts kept over 714 tokens. No clear gain; width 8 was kept. |
 | **Restrict the drafter vocabulary** (`draft-vocabulary-limit`) | faster | Let the drafter predict only a subset of the vocabulary. | RTX 5060 Ti, Qwen4-35B-A3B NVFP4, MMAScout engine (32-question screen) | Drafter limited to 24,000 tokens: 23/32 (+2/-5) against 26/32, at 273 tok/s vs 278. No speed gain, and the score leans worse, within the run-to-run noise of this screen. Quick screens: 1, listed below. Next: leave the full vocabulary on; a smaller list did not pay for itself on this model. |
+| **Int8 KV instead of fp8 for Mistral** (`int8-kv-over-fp8`) | faster | Use int8 KV in place of the model's fp8 KV. | RTX 5060 Ti, Mistral-5-Nano. The 300-second screen finishes about 19-23 questions. | First partial screen: int8 16/19 (+2/-1) at 47.0 tok/s against fp8 15/19 at 41.8. Repeat, both arms back to back: fp8 18/22 at 49.9 tok/s, int8 20/23 (+2/-1) at 62.0 tok/s, about 24% faster, and drive reads 347 GiB against 437. The score difference stayed within noise. The speed gain repeated. Quick screens: 2, listed below. Next: int8 KV is the faster Mistral setting on this card if a longer quality check agrees; the quick screen did not show a score gain. |
 | **Suffix / n-gram lookup drafts** (`lookup-drafting`) | faster | Draft by copying continuations already seen in the context, also as a fallback for a low-bit drafter. | RTX 5060 Ti, Qwen4-35B-A3B NVFP4, MMAScout engine (32-question screen) | Clean rerun, no request under 150 tok/s: lookup off scored 26/32 (+4/-3) at 268.9 tok/s, against a fresh baseline of 25/32 at 262.9 tok/s. No speed or score gain on this screen. Earlier runs that showed lookup off much slower had several requests under 150 tok/s. Quick screens: 3, listed below. Next: leave lookup drafting as it is; this screen did not show a gain from turning it off or a loss. |
 | **Bias or skip routing to cold experts** (`lossy-expert-routing`) | faster | Favour experts already in VRAM or drop low-weight ones that would need copying. | RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, low effort; baseline 26/32); published upstream: Flash-Next (RTX 5090 + 5060 Ti) and EXL3 (RTX 5080) | Local: route prior 1.5 scored 23/32 (+1/-4). Tail skip 7 scored 23/32 (+1/-4); a clean rerun scored 24/32 (+3/-4) at 248.8 tok/s against 25/32 at 262.9. Published upstream: EXL3 conv/struct/prose 108/172/109 tok/s off, 118/191/118 tail-skip, 136/392/138 route-prior; Flash-Next NVFP4 281.6 to 289 tok/s with KLD 0.061 to 0.224; on IQ3_S it got slower (341 to 314). Quick screens: 4, listed below. Next: leave both off for this resident Qwen4 pack. On Strix Halo, Radiance HIP 2.10.1 refused startup because route-prior and route-tail-skip are not keys. |
 | **Run 4-bit MoE on GTX 10-series** (`pascal-port`) †, branch `pascal-sm61-serve` | faster | Port the engine to Pascal GPUs with kernels that need no tensor cores. | GTX 1080 Ti, Qwen4-35B-A3B NVFP4 | 18.27 tok/s at 128K vs 60-66 for llama.cpp with drafting; 15/16 local tasks but 1/8 on the hard set with thinking off. A kernel-only bench on a 5060 Ti showed 0.588 to 0.404 ms. Next: quick screen on the 1080 Ti with thinking on. |
@@ -206,6 +200,7 @@ Why is given in the result column.
 | KV cache fp8 instead of nvfp4 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 24/32 | +3 / -4 | no difference seen | -1% |
 | KV cache i8 | AMD Strix Halo 128 GB | Qwen4-35B-A3B | Radiance HIP | 23/32 | +1 / -4 | leans worse, test more | -5% |
 | KV cache int8 instead of fp8 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 16/19 | +2 / -1 | no difference seen | +12% |
+| KV cache int8 instead of fp8 (repeat) | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 20/23 | +2 / -1 | no difference seen | +24% |
 | KV cache int8 instead of nvfp4 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 23/32 | +1 / -3 | no difference seen | -5% |
 | KV cache int8 instead of nvfp4 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 27/32 | +3 / -2 | no difference seen | -4% |
 | KV cache k8v4 instead of nvfp4 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 26/32 | +3 / -3 | no difference seen | -12% |

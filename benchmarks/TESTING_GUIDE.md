@@ -149,7 +149,7 @@ reads while loading.
 |---|---|---|
 | KV cache format | MMAScout engine config, `"kv": "int8"`, `"fp16"`, `"fp8"` or `"nvfp4"` (which ones depends on the model) | Also record context size if VRAM changes what fits |
 | Linguistic steering vectors | MMAScout engine config, per model: `"control-vector-scaled": "NAME.gguf:1"`, `"control-vector-layer-range": [14, 34]` | Works on models served by the `qwen4exp` code (Qwen4-35B-A3B). Run `:1` and `:-1` |
-| Sampling methods | `quick_screen.py --extra '{...}'`, one per run: `min_p`, `top_k`, `typical`, `tfs`, `top_a`, `xtc_probability` + `xtc_threshold`, `dynatemp_min` + `dynatemp_max`, `smoothing_factor`, `repetition_penalty`, `presence_penalty`, `frequency_penalty` | If the engine refuses `typical`, `tfs` or a similar filter, add `"top_k": 20` and say so in `--method` |
+| Sampling methods | `quick_screen.py --extra '{...}'`, one per run: `min_p`, `top_k`, `typical`, `tfs`, `top_a`, `xtc_probability` + `xtc_threshold`, `dynatemp_min` + `dynatemp_max`, `smoothing_factor`, `repetition_penalty`, `presence_penalty`, `frequency_penalty` | If the engine refuses `typical`, `tfs` or `smoothing_factor`, add `"top_k": 20` and say so in `--method`. Inkling refused smoothing until top_k was 20. A refused request is not a score. |
 | Thinking controls | `--extra '{"thinking_temperature": 0.3}'` or `'{"reasoning_budget": 1024}'` | Separate temperature for the thinking block; cap on thinking tokens |
 | Direction removed (ablation) | Engine config: the steering keys plus `"cvec-mode": "project"` | One run per vector |
 | Lossy routing and drafting | Engine config: `"route-prior": 1.5`, `"route-tail-skip": 7`, `"relaxed-drafting": 0.5` | Faster and, by the engine's own warning, less accurate; measure both |
