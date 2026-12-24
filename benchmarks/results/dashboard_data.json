@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-24T15:34:36.724654+00:00",
+  "generated_utc": "2026-12-24T15:38:41.381452+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -13604,6 +13604,26 @@
       "src": "benchmarks/results/quick_screen/RTX5060TI/qwen4-iq3xxs-scriptauto.json",
       "g": "",
       "mem": "14.9 GB VRAM / +12 GB RAM / 1.2 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Inkling-2-Mini",
+      "k": "screen",
+      "s": "Quick screen v1 (32)",
+      "m": "Inkling-2-Mini Inkling-2-Mini-Unbound-v3.1-NVFP4-q8.basalt",
+      "w": "Script filter auto, effort low, temperature 0.7",
+      "e": "MMAScout-Nvidia v0.9.0 \u00b7 build not recorded",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "78.1% (25/32)",
+      "p": 78.1,
+      "v": "+0 pts vs 78.1%, +0/-0: No clear difference",
+      "t": "137.3",
+      "d": "2026-12-24 10:36",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/inkling-unbound-nvfp4-scriptauto.json",
+      "g": "",
+      "mem": "14.8 GB VRAM / +10.67 GB RAM / 0.04 GB read",
       "c": 0
     },
     {
