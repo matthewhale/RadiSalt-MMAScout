@@ -254,6 +254,135 @@
     "verdict": "no difference seen",
     "tok_s_change_pct": 2.7
    }
+  },
+  {
+   "temperature": 0.3,
+   "effort": "low",
+   "seed": 42,
+   "n": 11,
+   "right": 7,
+   "by_kind": {
+    "knowledge": "2/6",
+    "math": "3/3",
+    "language": "2/2"
+   },
+   "tokens": 18296,
+   "seconds": 301.2,
+   "tok_s": 60.7,
+   "cut_off": 0,
+   "errors": 0,
+   "thought_on": 11,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 3402,
+     "seconds": 55.48,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": true,
+     "tokens": 984,
+     "seconds": 16.61,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 3609,
+     "seconds": 57.3,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": true,
+     "tokens": 833,
+     "seconds": 14.21,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-923",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 900,
+     "seconds": 15.74,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-02",
+     "kind": "math",
+     "ok": true,
+     "tokens": 2338,
+     "seconds": 36.94,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-5896",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 695,
+     "seconds": 12.84,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-02",
+     "kind": "language",
+     "ok": true,
+     "tokens": 547,
+     "seconds": 9.74,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12241",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 3741,
+     "seconds": 59.85,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-03",
+     "kind": "math",
+     "ok": true,
+     "tokens": 779,
+     "seconds": 13.77,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-10053",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 468,
+     "seconds": 8.74,
+     "finish": "stop",
+     "thought": true
+    }
+   ],
+   "measured": "2026-12-24 07:52",
+   "drive_read_gib": 5.07,
+   "against_baseline": {
+    "questions": 11,
+    "gained": 0,
+    "lost": 1,
+    "p": 1.0,
+    "verdict": "no difference seen",
+    "tok_s_change_pct": 2.0
+   }
   }
  ],
  "resources": {
