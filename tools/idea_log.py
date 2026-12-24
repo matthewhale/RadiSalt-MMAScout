@@ -40,20 +40,55 @@ def measured() -> list[dict]:
             continue
         run = d["runs"][reference_index(d["runs"])]
         change = run.get("against_baseline")
-        if not change or d["method"].startswith("Repeat of the baseline"):
+        if not change or d["method"].startswith("Repeat of"):
             continue
         rows.append({"name": d["method"], "idea": d.get("idea") or d.get("feature") or "",
                      "chip": d.get("hw") or d["machine"], "model": d["model"], "engine": d["engine"],
+                     "baseline": d.get("baseline") or "", "tok_s": run.get("tok_s"),
                      "score": f'{run["right"]}/{run["n"]}', "n": run["n"], "gained": change["gained"], "lost": change["lost"],
                      "verdict": change["verdict"], "speed": change.get("tok_s_change_pct")})
     return rows
 
 
-def candidate(row: dict) -> bool:
+def baseline_repeats() -> list[dict]:
+    """Later runs of an unchanged baseline, used to see whether a speed gap is only run-to-run noise."""
+    repeats = []
+    for f in sorted((ROOT / "benchmarks" / "results" / "quick_screen").glob("*/*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        method = str(d.get("method") or "")
+        method_repeat = method.endswith(", repeat") or method.endswith("(repeat)")
+        if not method.startswith("Repeat of") and not method_repeat:
+            continue
+        run = d["runs"][reference_index(d["runs"])]
+        change = run.get("against_baseline") or {}
+        if run.get("tok_s") is None or run.get("errors"):
+            continue
+        repeats.append({"chip": d.get("hw") or d["machine"], "model": d["model"], "engine": d["engine"],
+                        "baseline": d.get("baseline") or "", "tok_s": run["tok_s"], "name": method,
+                        "method_repeat": method_repeat and not method.startswith("Repeat of"),
+                        "speed_vs_first": change.get("tok_s_change_pct")})
+    return repeats
+
+
+def candidate(row: dict, repeats: list[dict] | None = None) -> bool:
     """Worth longer tests: clearly better answers, or at least 15% faster without losing more than one question.
 
-    The same settings run twice on Qwen4 differed by 9% in tok/s and 7 of 32 answers, so smaller gaps are noise."""
+    The same settings run twice on Qwen4 differed by 9% in tok/s and 7 of 32 answers, so smaller gaps are noise.
+    A speed gap does not count when a repeat of the same baseline already moved by 15% or more, unless this run
+    is also 15% faster than that repeat."""
     faster = row["speed"] is not None and row["speed"] >= 15 and row["lost"] - row["gained"] <= 1
+    if faster and repeats and row.get("tok_s"):
+        same = [r for r in repeats if (r["chip"], r["model"], r["engine"], r["baseline"])
+                == (row["chip"], row["model"], row["engine"], row.get("baseline") or "")]
+        noisy = [r for r in same if not r.get("method_repeat") and abs(r.get("speed_vs_first") or 0) >= 15]
+        if noisy:
+            faster = all(row["tok_s"] >= r["tok_s"] * 1.15 for r in noisy)
+            again = [r for r in (repeats or []) if r.get("method_repeat")
+                     and (r["chip"], r["model"], r["engine"], r["baseline"])
+                     == (row["chip"], row["model"], row["engine"], row.get("baseline") or "")
+                     and r["name"].startswith(row["name"])]
+            if faster and again:
+                faster = all(r["tok_s"] >= base["tok_s"] * 1.15 for r in again for base in noisy)
     return row["verdict"] == "helps" or faster
 
 
@@ -82,7 +117,7 @@ def cells(r: dict) -> list:
 
 
 def write() -> Path:
-    log, rows = ideas(), measured()
+    log, rows, repeats = ideas(), measured(), baseline_repeats()
     head = ["Change", "Chip", "Model", "Engine", "Right", "Gained / lost", "Answers", "Speed"]
     text = "# Idea log: what has been tried to make models smarter, faster or smaller\n\n"
     text += ("Written by `tools/idea_log.py` from `benchmarks/ideas/` and the saved quick screens; do not edit. "
@@ -93,10 +128,12 @@ def write() -> Path:
     text += " · ".join(f"[{title}](#{title.lower().replace(' ', '-').replace(',', '')}): "
                        f"{sum(d['state'] == state for d in log.values())}"
                        for state, title, _ in SECTIONS if any(d["state"] == state for d in log.values())) + "\n"
-    good = [r for r in rows if candidate(r) and not contradicted(r, rows)]
+    good = [r for r in rows if candidate(r, repeats) and not contradicted(r, rows)]
     text += ("\n## Candidates for mainline\n\nFrom quick screens: clearly better answers, or 15% faster without losing "
              "more than one question. The same settings run twice on Qwen4 differed by 9% in speed and 7 of 32 "
-             "answers. Each still needs the longer tests and the owner's go-ahead.\n\n")
+             "answers. On Mistral MXFP4 the baseline itself repeated 19% and 22% faster than the first run, so a "
+             "speed gap there counts only when a rerun is still at least 15% faster than the baseline rerun. "
+             "Each still needs the longer tests and the owner's go-ahead.\n\n")
     text += table(head, [cells(r) for r in good]) if good else "None yet.\n"
     for state, title, meaning in SECTIONS:
         found = [(k, d) for k, d in log.items() if d["state"] == state]
