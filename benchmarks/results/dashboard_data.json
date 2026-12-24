@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-24T04:53:50.722984+00:00",
+  "generated_utc": "2026-12-24T04:59:03.911339+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -11144,6 +11144,26 @@
       "src": "benchmarks/results/quick_screen/RTX5060TI/mistral-mxfp4-frequency03.json",
       "g": "",
       "mem": "14.6 GB VRAM / +39.04 GB RAM / 492.54 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Mistral-5-Nano",
+      "k": "screen",
+      "s": "Quick screen v1 (19)",
+      "m": "Mistral-5-Nano Mistral-5-Nano-Preview-MXFP4.basalt",
+      "w": "Repetition penalty 1.05, effort low, temperature 0.7",
+      "e": "MMAScout-Nvidia v0.9.0 \u00b7 build not recorded",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "84.2% (16/19)",
+      "p": 84.2,
+      "v": "+5.3 pts vs 78.9%, +1/-0: No clear difference",
+      "t": "46.9",
+      "d": "2026-12-23 23:58",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/mistral-mxfp4-rep105.json",
+      "g": "",
+      "mem": "14.6 GB VRAM / +41.99 GB RAM / 446.43 GB read",
       "c": 0
     },
     {

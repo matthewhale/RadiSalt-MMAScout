@@ -5,8 +5,8 @@
  "what": "Cut unlikely tokens with min-p 0.05 or top-k 8.",
  "state": "mixed",
  "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, low effort; baseline 26/32, its repeat 27/32)",
- "outcome": "min-p 0.05: 26/32 (+3/-3). top-k 8: 26/32 (+3/-3, 13% slower). No gain.",
- "evidence": "local files on the test machine, not published",
+ "outcome": "min-p 0.05: 26/32 (+3/-3). top-k 8: 26/32 (+3/-3, 13% slower). No gain. On Strix Halo, min_p 0.05 scored 23/27 (+2/-1) and top_k 20 scored 22/27 (+0/-0), both against 22/27.",
+ "evidence": "benchmarks/results/quick_screen/RTX5060TI; benchmarks/results/quick_screen/STRIXHALO",
  "match": "^(min-p|top-k)",
  "next": "only worth retrying where sampling noise causes errors, for example at high temperature."
 }

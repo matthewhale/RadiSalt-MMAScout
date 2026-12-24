@@ -4,9 +4,9 @@
  "kind": "sampling",
  "what": "Penalise tokens already used, which may stop reasoning loops.",
  "state": "mixed",
- "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, then 48 questions with seed 43; baseline 26/32 and 32/48); GTX 1080 Ti, Ornith-9B on llama.cpp",
- "outcome": "Screen: frequency 0.3 scored 30/32 (+5/-1) against a 26/32 baseline. Confirmation on 48 questions, seed 43: 32/48 (+5/-5) against 32/48, so the gain did not repeat. Presence 0.5: 27/32 (+3/-2). Repetition 1.05: 21/32 (+2/-7, leans worse). On the 1080 Ti, one 8-question run: 4/8 with presence penalty vs 2/8 without. A later clean rerun of frequency 0.3 scored 25/32 (+4/-4) at 243.7 tok/s against 262.9, about 7% slower, with no request under 150 tok/s. The earlier 37% slowdown included stalled requests.",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4; Strix Halo, Qwen4 IQ8R on Radiance HIP 2.10.1; GTX 1080 Ti, Ornith-9B on llama.cpp",
+ "outcome": "Screen: frequency 0.3 scored 30/32 (+5/-1) against a 26/32 baseline. Confirmation on 48 questions, seed 43: 32/48 (+5/-5) against 32/48, so the gain did not repeat. Presence 0.5: 27/32 (+3/-2). Repetition 1.05: 21/32 (+2/-7, leans worse). A later clean rerun of frequency 0.3 scored 25/32 (+4/-4) at 243.7 tok/s against 262.9. On Strix Halo, frequency 0.5 scored 9/19 (+1/-8) against 22/27 and hurts; presence 0.5 scored 16/23 (+1/-4); repetition 1.1 scored 17/23 (+3/-5). On the 1080 Ti, one 8-question run: 4/8 with presence penalty vs 2/8 without.",
  "evidence": "benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4-frequency03.json; qwen4-nvfp4-frequency03-s43.json; benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
  "match": "penalty",
- "next": "leave frequency penalty off unless a later seed shows a gain; keep repetition (multiplicative) penalties off, since they hit digits and repeated answer words."
+ "next": "leave these penalties off. On the other passing packs, frequency 0.3 and repetition 1.05 showed no gain: NVFP4-MX8 23/32 and 23/27, IQ3_XXS 24/32 and 24/32, Inkling 23/32 and 24/32, Flash-Next 8/10 and 6/11, Mistral 15/18 and 16/19. Speed on the NVFP4-MX8 penalty runs included stalled requests and is not used."
 }

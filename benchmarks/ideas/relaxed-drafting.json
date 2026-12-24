@@ -7,6 +7,6 @@
  "where": "Published upstream: RTX 5090 + 5060 Ti, Flash-Next; local RTX 5060 Ti, Qwen4 NVFP4",
  "outcome": "Upstream IQ3_XXS at temperature 1.0: 332.5 tok/s exact vs 366.9 at P=0.5 (+10.3%). Local clean rerun: relaxed drafting 0.5 scored 26/32 (+3/-2) at 265.4 tok/s against 25/32 at 262.9. No gain on this screen.",
  "evidence": "engines/cuda/docs/precision/qwen38-flash-next.md; benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4-speed3-relaxed.json",
- "next": "leave relaxed drafting off for this Qwen4 pack; the upstream speed gain was on a different model and temperature.",
+ "next": "leave relaxed drafting off for this Qwen4 pack. On Strix Halo, Radiance HIP 2.10.1 refused startup because relaxed-drafting is not a key.",
  "match": "^Relaxed drafting"
 }

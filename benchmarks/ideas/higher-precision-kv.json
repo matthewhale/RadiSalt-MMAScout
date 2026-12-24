@@ -4,8 +4,8 @@
  "kind": "precision",
  "what": "Raise KV precision to int8, fp8 or fp16 to improve answers.",
  "state": "mixed",
- "where": "RTX 5060 Ti; Qwen4-35B-A3B, Inkling-2-Mini (32 questions, low effort)",
- "outcome": "No gain beyond noise: Qwen4 int8 27/32 (+3/-2, 4% slower), fp16 24/32 (+2/-4, 9% slower) vs NVFP4; Inkling fp8 24/32, int8 23/32, fp16 22/32 vs NVFP4.",
- "evidence": "benchmarks/results/quick_screen/RTX5060TI; local files on the test machine, not published",
+ "where": "RTX 5060 Ti; Qwen4-35B-A3B, Inkling-2-Mini. Strix Halo, Qwen4 IQ8R on Radiance HIP 2.10.1.",
+ "outcome": "No gain beyond noise: Qwen4 int8 27/32 (+3/-2, 4% slower), fp16 24/32 (+2/-4, 9% slower) vs NVFP4; Inkling fp8 24/32, int8 23/32, fp16 22/32 vs NVFP4. Strix Halo: bf16 KV 16/24 (+1/-5) and i8 17/24 (+1/-4) against 22/27. fp8, nvfp4, i4r and i6r failed at startup on that engine.",
+ "evidence": "benchmarks/results/quick_screen/RTX5060TI; benchmarks/results/quick_screen/STRIXHALO",
  "match": "^KV cache (int8|fp16|fp8) instead of nvfp4"
 }

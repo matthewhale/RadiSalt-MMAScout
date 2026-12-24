@@ -4,9 +4,9 @@
  "kind": "sampling",
  "what": "Alternative rules for trimming the token distribution.",
  "state": "mixed",
- "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, low effort; baseline 26/32, its repeat 27/32)",
- "outcome": "Typical 0.9: 24/32 (+2/-4, 40% slower). Tail-free 0.95: 25/32 (+2/-3). top-a 0.2: 24/32 (+3/-5, 35% slower). No gain.",
- "evidence": "local files on the test machine, not published",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4. Strix Halo, Qwen4 IQ8R on Radiance HIP 2.10.1.",
+ "outcome": "Typical 0.9: 24/32 (+2/-4). Tail-free 0.95: 25/32 (+2/-3). top-a 0.2: 24/32 (+3/-5). No gain. The earlier speed drops on typical and top-a included requests under 150 tok/s, so those slowdowns are not settled. On Strix Halo, typical_p 0.5 scored 25/29 (+3/-2) against 22/27, within noise; tfs and top_a were accepted and ignored, so they were not screened.",
+ "evidence": "benchmarks/results/quick_screen/RTX5060TI; benchmarks/results/quick_screen/STRIXHALO",
  "match": "^(Typical|Tail-free|top-a)",
  "next": "find out why typical and top-a slow decoding before any retry."
 }

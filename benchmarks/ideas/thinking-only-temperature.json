@@ -5,8 +5,8 @@
  "what": "Use a different temperature (0.3 or 1.0) inside the reasoning block.",
  "state": "mixed",
  "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, low effort; baseline 26/32, its repeat 27/32)",
- "outcome": "0.3: 24/32 (+3/-5). 1.0: 22/32 (+2/-6, 26% slower, longer thinking). Neither is better.",
- "evidence": "local files on the test machine, not published",
+ "outcome": "0.3: 24/32 (+3/-5). 1.0: 22/32 (+2/-6, longer thinking). Neither is better. The 1.0 speed figure included requests under 150 tok/s. On Strix Halo, Radiance HIP 2.10.1 accepted thinking_temperature and ignored it, so it was not screened there.",
+ "evidence": "benchmarks/results/quick_screen/RTX5060TI; benchmarks/results/quick_screen/STRIXHALO/qwen4-iq8r-df2-thinktemp.json",
  "match": "thinking temperature",
  "next": "try 0.5 for thinking; do not raise it above the answer temperature."
 }

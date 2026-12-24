@@ -4,9 +4,9 @@
  "kind": "reasoning",
  "what": "Project a direction out of the hidden state instead of adding it.",
  "state": "mixed",
- "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, low effort; baseline 26/32)",
- "outcome": "Projecting each direction out (layers 14-34): formal 26/32 (+3/-3), direct 23/32 (+0/-3), certainty 24/32 (+2/-4), focus 25/32 (+2/-3). No gain.",
- "evidence": "local files on the test machine, not published",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, low effort; baseline 26/32). Strix Halo Radiance HIP 2.10.1 could not run it.",
+ "outcome": "Projecting each direction out (layers 14-34): formal 26/32 (+3/-3), direct 23/32 (+0/-3), certainty 24/32 (+2/-4), focus 25/32 (+2/-3). No gain. On Strix Halo the server refused startup: cvec-mode is not a key, so ablation was not screened there.",
+ "evidence": "benchmarks/results/quick_screen/RTX5060TI; benchmarks/results/quick_screen/STRIXHALO/qwen4-iq8r-df2-ablate.json",
  "match": "^Direction removed",
  "next": "not worth longer tests as it stands; if retried, try single layers to find one that carries the trait."
 }

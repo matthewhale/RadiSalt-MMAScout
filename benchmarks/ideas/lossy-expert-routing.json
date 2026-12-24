@@ -8,5 +8,5 @@
  "outcome": "Local: route prior 1.5 scored 23/32 (+1/-4). Tail skip 7 scored 23/32 (+1/-4); a clean rerun scored 24/32 (+3/-4) at 248.8 tok/s against 25/32 at 262.9. Published upstream: EXL3 conv/struct/prose 108/172/109 tok/s off, 118/191/118 tail-skip, 136/392/138 route-prior; Flash-Next NVFP4 281.6 to 289 tok/s with KLD 0.061 to 0.224; on IQ3_S it got slower (341 to 314).",
  "evidence": "engines/cuda/docs/precision/exl3.md; engines/cuda/docs/precision/qwen38-flash-next.md; benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4-speed3-tailskip.json",
  "match": "^Route (prior|tail)",
- "next": "leave both off for this resident Qwen4 pack; try them only where experts stream from RAM or disk."
+ "next": "leave both off for this resident Qwen4 pack. On Strix Halo, Radiance HIP 2.10.1 refused startup because route-prior and route-tail-skip are not keys."
 }
