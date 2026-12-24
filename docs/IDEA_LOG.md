@@ -269,6 +269,7 @@ Why is given in the result column.
 | Script filter auto | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 25/32 | +3 / -3 | no difference seen | +2% |
 | Script filter auto | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 24/32 | +2 / -4 | no difference seen | -6% |
 | Script filter auto | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 27/32 | +5 / -2 | leans better, test more | +6% |
+| Script filter ban-cjk | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 20/24 | +2 / -1 | no difference seen | +28% |
 | Script filter ban-cjk | RTX 5060 Ti 16G + 64G RAM | Qwen4 Flash-Next | MMAScout-Nvidia | 6/10 | +0 / -1 | no difference seen | +2% |
 | Script filter ban-cjk | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/32 | +2 / -5 | leans worse, test more | -3% |
 | Separate thinking temperature 0.3 (answer stays 0.7) | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 23/32 | +3 / -3 | no difference seen | +5% |
