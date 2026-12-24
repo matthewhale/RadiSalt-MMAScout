@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T09:18:35Z",
+ "updated": "2026-12-24T09:24:43Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -26304,6 +26304,51 @@
    "first_published": "2026-12-24T09:18:35Z",
    "in_current_source": true,
    "family": "Qwen4-35B-A3B"
+  },
+  {
+   "record_id": "screen:qwen4-iq3xxs-think-temp05-s43.json:low-t0.7",
+   "kind": "screen",
+   "source_file": "benchmarks/results/quick_screen/RTX5060TI/qwen4-iq3xxs-think-temp05-s43.json",
+   "suite": "Quick screen v1 (48)",
+   "type": "quick screen",
+   "label": "qwen4-iq3xxs-think-temp05-s43",
+   "reference": false,
+   "model": "Qwen4-35B-A3B Qwen4-35B-A3B-UD-IQ3_XXS.basalt",
+   "pack": "Qwen4-35B-A3B-UD-IQ3_XXS.basalt",
+   "engine_version": "v0.9.0",
+   "pack_gib": 28.8,
+   "engine": "MMAScout-Nvidia v0.9.0",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "change": "Separate thinking temperature 0.5 (answer stays 0.7), seed 43, effort low, temperature 0.7",
+   "baseline_id": "screen:qwen4-iq3xxs-s43.json:low-t0.7",
+   "effort": "low",
+   "temperature": 0.7,
+   "seeds": [
+    43
+   ],
+   "thinking": "on",
+   "passed": 36,
+   "n": 48,
+   "score_pct": 75.0,
+   "tok_s": 140.8,
+   "tokens": 43805,
+   "seconds": 311.1,
+   "per_item": "111101110101111111011111010001110111110111011110",
+   "vram_mib": 15243,
+   "ram_added_gib": 13.0,
+   "drive_read_gib": 1.3,
+   "load_s": 46,
+   "status": "complete",
+   "measured": "2026-12-24 04:24",
+   "origin": "stock Unsloth quant in our pack format",
+   "first_published": "2026-12-24T09:24:43Z",
+   "in_current_source": true,
+   "family": "Qwen4-35B-A3B",
+   "result": "No clear difference",
+   "baseline_score_pct": 72.9,
+   "diff_pts": 2.1,
+   "gained": 7,
+   "lost": 6
   },
   {
    "record_id": "speed:STRIX_HALO_TESTING_DATA.md:strix-nemochonk-flash-iq1",
