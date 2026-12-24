@@ -5,7 +5,7 @@
  "what": "Store a few layers at each end of a low-bit model in a higher precision.",
  "state": "mixed",
  "where": "RTX 5060 Ti; Qwen4-35B-A3B, Qwen Flash-Next, NemoChonk",
- "outcome": "Paired screens, RTX 5060 Ti: Qwen4 IQ1_S with 1-4 MXFP8 layers per end scored 18-19/32 against 16/32 without (each +6 to +8 / -3 to -5, none beyond noise); all five are far below NVFP4 (26/32). NVFP4 with 2 MXFP8 layers: 25/32 vs 26/32, 18% slower. Flash-Next IQ1_S with 1 or 2 layers: identical on the 11-12 shared questions. Earlier 50-question runs: GSM 47-49 and HumanEval 46-49 of 50 with no trend; NemoChonk 40 to 39 GSM and 30 to 33 HumanEval.",
+ "outcome": "Paired screens, RTX 5060 Ti: Qwen4 IQ1_S with 1-4 MXFP8 layers per end scored 18-19/32 against 16/32 without (each +6 to +8 / -3 to -5, none beyond noise); all five are far below NVFP4 (26/32). NVFP4 with 2 MXFP8 layers: 25/32 vs 26/32, 18% slower. Flash-Next IQ1_S with 1 or 2 layers: identical on the 11-12 shared questions. Hard Gauntlet, one attempt: Flash-Next IQ1_S with 2 MXFP8 layers 8/8, without bookends 6/8 (missed the last two checks). Earlier 50-question runs: GSM 47-49 and HumanEval 46-49 of 50 with no trend; NemoChonk 40 to 39 GSM and 30 to 33 HumanEval.",
  "evidence": "benchmarks/results/iq1s_bookend_*.json; benchmarks/results/NemoChonk_*; benchmarks/results/local_gauntlet_5060ti.json",
- "next": "a small gain on IQ1_S is possible but would need several hundred questions to show; it does not rescue IQ1_S."
+ "next": "repeat the Flash-Next Hard Gauntlet on seeds 43 and 44; one attempt of 8/8 against 6/8 is not enough to call bookends a gain. A small gain on Qwen4 IQ1_S would need several hundred questions, and bookends do not rescue IQ1_S."
 }
