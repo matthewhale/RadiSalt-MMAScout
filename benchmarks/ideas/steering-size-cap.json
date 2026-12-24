@@ -3,10 +3,11 @@
  "goal": "smarter",
  "kind": "engine",
  "what": "Limit the added vector to a set share of the hidden state's size on each layer.",
- "state": "testing",
- "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4, branch feat/steering-size-cap",
- "outcome": "The serving path on this branch applies the cap when BASALT_CVEC_MAX_RATIO is set. Screens are running; no score yet.",
- "evidence": "",
+ "state": "mixed",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4, branch feat/steering-size-cap (32-question screen; build check 26/32 at 264 tok/s)",
+ "outcome": "The cap is applied in the serving path when BASALT_CVEC_MAX_RATIO is set. At strength +1 toward formal, caps 0.1 and 0.05 still cut off every or almost every reply (0/8). Cap 0.025 finished all 8 calibration questions and scored 5/8. On the full screen, all eight directions at strength 1 with that cap scored 18/32 to 24/32 against 26/32: formal +1 lost 8 and gained none, uncertain lost 8 and gained 1, and the best was context-first at 24/32 (+2/-4). The cap stops the looping that strength 1 caused, but no direction gained.",
+ "evidence": "benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4-capbuild.json and qwen4-nvfp4-cap-*.json",
  "branch": "feat/steering-size-cap",
- "next": "finish the capped steering screens and compare them with the uncapped runs at strength 0.12."
+ "match": "^Steering toward .* capped",
+ "next": "do not turn steering on for correctness. If tone is judged separately, start from cap 0.025 and strength 1, which at least finishes its answers."
 }
