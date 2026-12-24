@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T07:50:55Z",
+ "updated": "2026-12-24T07:57:01Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -25461,6 +25461,51 @@
    "diff_pts": 6.2,
    "gained": 5,
    "lost": 3
+  },
+  {
+   "record_id": "screen:inkling-nvfp4-mx8-rep105.json:low-t0.7",
+   "kind": "screen",
+   "source_file": "benchmarks/results/quick_screen/RTX5060TI/inkling-nvfp4-mx8-rep105.json",
+   "suite": "Quick screen v1 (32)",
+   "type": "quick screen",
+   "label": "inkling-nvfp4-mx8-rep105",
+   "reference": false,
+   "model": "Inkling-2-Mini Inkling-2-Mini-NVFP4-MX8.basalt",
+   "pack": "Inkling-2-Mini-NVFP4-MX8.basalt",
+   "engine_version": "v0.9.0",
+   "pack_gib": 18.3,
+   "engine": "MMAScout-Nvidia v0.9.0",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "change": "Repetition penalty 1.05, effort low, temperature 0.7",
+   "baseline_id": "screen:inkling-nvfp4-mx8.json:low-t0.7",
+   "effort": "low",
+   "temperature": 0.7,
+   "seeds": [
+    42
+   ],
+   "thinking": "on",
+   "passed": 22,
+   "n": 32,
+   "score_pct": 68.8,
+   "tok_s": 128.3,
+   "tokens": 37553,
+   "seconds": 292.6,
+   "per_item": "01110101010101010111110101111111",
+   "vram_mib": 15303,
+   "ram_added_gib": 8.66,
+   "drive_read_gib": 0.06,
+   "load_s": 25,
+   "status": "complete",
+   "measured": "2026-12-24 02:56",
+   "origin": "build not recorded",
+   "first_published": "2026-12-24T07:57:01Z",
+   "in_current_source": true,
+   "family": "Inkling-2-Mini",
+   "result": "No clear difference",
+   "baseline_score_pct": 71.9,
+   "diff_pts": -3.1,
+   "gained": 3,
+   "lost": 4
   },
   {
    "record_id": "speed:STRIX_HALO_TESTING_DATA.md:strix-nemochonk-flash-iq1",
