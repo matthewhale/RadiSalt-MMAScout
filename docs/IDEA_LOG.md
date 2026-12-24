@@ -48,7 +48,7 @@ Screens running or queued.
 | Idea | Goal | What it is | Where measured | Result |
 |---|---|---|---|---|
 | **Int8 KV instead of fp8 for Mistral** (`int8-kv-over-fp8`) | faster | Use int8 KV in place of the model's fp8 KV. | RTX 5060 Ti, Mistral-5-Nano (32-question screen) | One partial screen: 16/19 (+2/-1) and about 12% faster, which is close to run-to-run noise; not confirmed. Quick screens: 1, listed below. Next: repeat both arms before believing the speed gain. |
-| **Dynamic temperature and quadratic smoothing** (`dynamic-temperature-smoothing`) | smarter | Vary temperature with model uncertainty or reshape the probability curve. | RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, then 48 questions with seed 43) | Dynamic temperature 0.3-1.1: 25/32 (+2/-3, 13% slower). Quadratic smoothing 0.25: screen 28/32 (+4/-2); confirmation 36/48 (+8/-4) against 32/48, sign test p=0.39, at 254 tok/s vs 253. The direction repeated but the difference is not beyond chance. Quick screens: 5, listed below. Next: one more seed is running. On Strix Halo, Radiance HIP 2.10.1 refused dynamic temperature and ignored smoothing_factor, so neither was screened there. |
+| **Dynamic temperature and quadratic smoothing** (`dynamic-temperature-smoothing`) | smarter | Vary temperature with model uncertainty or reshape the probability curve. | RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, then 48 questions with seed 43) | Dynamic temperature 0.3-1.1: 25/32 (+2/-3, 13% slower). Quadratic smoothing 0.25: screen 28/32 (+4/-2); confirmation 36/48 (+8/-4) against 32/48, sign test p=0.39, at 254 tok/s vs 253. The direction repeated but the difference is not beyond chance. Quick screens: 6, listed below. Next: one more seed is running. On Strix Halo, Radiance HIP 2.10.1 refused dynamic temperature and ignored smoothing_factor, so neither was screened there. |
 
 ## Mixed
 
@@ -210,6 +210,7 @@ Why is given in the result column.
 | MTP drafter only (no DFlash 2 block) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/32 | +1 / -4 | leans worse, test more | -34% |
 | MTP drafter only (speed recheck) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/30 | +2 / -6 | leans worse, test more | -21% |
 | Presence penalty 0.5 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 27/32 | +3 / -2 | no difference seen | -9% |
+| Quadratic smoothing 0.25 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 22/32 | +4 / -5 | no difference seen | -7% |
 | Quadratic smoothing 0.25 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 22/32 | +1 / -4 | leans worse, test more | -3% |
 | Quadratic smoothing 0.25 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 28/32 | +4 / -2 | no difference seen | -11% |
 | Quadratic smoothing 0.25 (confirmation: 48 questions, seed 43) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 36/48 | +8 / -4 | leans better, test more | +0% |
