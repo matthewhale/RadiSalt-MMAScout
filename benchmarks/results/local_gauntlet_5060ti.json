@@ -374,6 +374,46 @@
           "pass": true
         }
       }
+    },
+    {
+      "model": "MMAScout-Nvidia \u00b7 Qwen4-Flash-Next IQ1_S (no bookends) (5060 Ti, 63.9 GiB; screen, one attempt)",
+      "provider": "Local (MMAScout)",
+      "engine": "MMAScout-Nvidia",
+      "pack_gib": 63.9,
+      "measured": "2026-12-23",
+      "attempts": [
+        6
+      ],
+      "elapsed_s": 564.1,
+      "passed": 6,
+      "total": 8,
+      "pct": 75.0,
+      "checks": {
+        "q1": {
+          "pass": true
+        },
+        "q2": {
+          "pass": true
+        },
+        "q3": {
+          "pass": true
+        },
+        "q4": {
+          "pass": true
+        },
+        "q5": {
+          "pass": true
+        },
+        "q6": {
+          "pass": true
+        },
+        "q7": {
+          "pass": false
+        },
+        "q8": {
+          "pass": false
+        }
+      }
     }
   ]
 }
