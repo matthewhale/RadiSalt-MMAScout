@@ -12,7 +12,7 @@
  "origin": null,
  "idea": "script-filter",
  "flags": {},
- "note": "",
+ "note": "Temperature sweep of an unclear screen. Each setting is compared with the same pack at the same effort and temperature, seed 42, on the questions both runs reached.",
  "baseline": "qfn-iq1s-2l",
  "runs": [
   {
@@ -151,7 +151,8 @@
     "p": 1.0,
     "verdict": "no difference seen",
     "tok_s_change_pct": 1.0
-   }
+   },
+   "baseline_setting": "low:0.7"
   },
   {
    "temperature": 0.0,
@@ -274,13 +275,14 @@
    "measured": "2026-12-24 11:31",
    "drive_read_gib": 4.72,
    "against_baseline": {
-    "questions": 11,
+    "questions": 9,
     "gained": 0,
     "lost": 1,
     "p": 1.0,
     "verdict": "no difference seen",
-    "tok_s_change_pct": 3.2
-   }
+    "tok_s_change_pct": 1.5
+   },
+   "baseline_setting": "low:0.0"
   },
   {
    "temperature": 0.3,
@@ -421,13 +423,126 @@
    "measured": "2026-12-24 11:36",
    "drive_read_gib": 6.94,
    "against_baseline": {
-    "questions": 13,
-    "gained": 1,
+    "questions": 9,
+    "gained": 0,
     "lost": 1,
     "p": 1.0,
     "verdict": "no difference seen",
-    "tok_s_change_pct": 2.5
-   }
+    "tok_s_change_pct": -0.2
+   },
+   "baseline_setting": "low:0.3"
+  },
+  {
+   "temperature": 1.0,
+   "effort": "low",
+   "seed": 42,
+   "n": 9,
+   "right": 4,
+   "by_kind": {
+    "knowledge": "1/5",
+    "math": "1/2",
+    "language": "2/2"
+   },
+   "tokens": 19302,
+   "seconds": 313.1,
+   "tok_s": 61.6,
+   "cut_off": 0,
+   "errors": 0,
+   "thought_on": 9,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 3412,
+     "seconds": 55.59,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": false,
+     "tokens": 1598,
+     "seconds": 26.51,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 3639,
+     "seconds": 57.4,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": true,
+     "tokens": 598,
+     "seconds": 10.76,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-923",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 1456,
+     "seconds": 24.07,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-02",
+     "kind": "math",
+     "ok": true,
+     "tokens": 3665,
+     "seconds": 56.89,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-5896",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 741,
+     "seconds": 13.74,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-02",
+     "kind": "language",
+     "ok": true,
+     "tokens": 376,
+     "seconds": 7.23,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12241",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 3817,
+     "seconds": 60.96,
+     "finish": "stop",
+     "thought": true
+    }
+   ],
+   "measured": "2026-12-24 11:41",
+   "drive_read_gib": 4.48,
+   "against_baseline": {
+    "questions": 9,
+    "gained": 1,
+    "lost": 2,
+    "p": 1.0,
+    "verdict": "no difference seen",
+    "tok_s_change_pct": 1.3
+   },
+   "baseline_setting": "low:1.0"
   }
  ],
  "resources": {
