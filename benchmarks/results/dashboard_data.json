@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-24T00:02:08.117213+00:00",
+  "generated_utc": "2026-12-24T00:12:50.834536+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -2837,6 +2837,47 @@
         "detail": "MMAScout-Nvidia, version not recorded \u00b7 MMAScout build (requantized from BF16)"
       },
       {
+        "model": "MMAScout-Nvidia \u00b7 Mistral-5-Nano MXFP4 (full reference) (5060 Ti, 55.1 GiB; screen, one attempt)",
+        "provider": "Local (MMAScout)",
+        "engine": "MMAScout-Nvidia",
+        "pack_gib": 55.1,
+        "measured": "2026-12-23",
+        "attempts": [
+          8
+        ],
+        "elapsed_s": 675.8,
+        "passed": 8,
+        "total": 8,
+        "pct": 100.0,
+        "checks": {
+          "q1": {
+            "pass": true
+          },
+          "q2": {
+            "pass": true
+          },
+          "q3": {
+            "pass": true
+          },
+          "q4": {
+            "pass": true
+          },
+          "q5": {
+            "pass": true
+          },
+          "q6": {
+            "pass": true
+          },
+          "q7": {
+            "pass": true
+          },
+          "q8": {
+            "pass": true
+          }
+        },
+        "detail": "MMAScout-Nvidia, version not recorded \u00b7 build not recorded"
+      },
+      {
         "model": "Strix Halo Qwen4-35B-A3B W4NL-I8",
         "provider": "Local (Strix Halo)",
         "passed": 8,
@@ -2986,60 +3027,6 @@
           }
         },
         "detail": "MMAScout-Pascal (sm_61) or llama.cpp (see row label) 1a3452a \u00b7 stock quant (publisher's file)"
-      },
-      {
-        "model": "MMAScout \u00b7 Mistral-5-Nano IQ2_XS+2L (Local 16 GB)",
-        "provider": "Local (MMAScout)",
-        "elapsed_s": 149.9,
-        "usage": {
-          "prompt_tokens": 689,
-          "completion_tokens": 13072,
-          "total_tokens": 13761,
-          "prompt_tokens_details": {
-            "cached_tokens": 0
-          },
-          "completion_tokens_details": {
-            "reasoning_tokens": 12291
-          }
-        },
-        "passed": 3,
-        "total": 8,
-        "pct": 37.5,
-        "checks": {
-          "q1": {
-            "pass": false,
-            "detail": "got=27334 exp=13333"
-          },
-          "q2": {
-            "pass": true,
-            "detail": "n=9 acro=MMASCOUTS has_e=False bad_len=[]"
-          },
-          "q3": {
-            "pass": true,
-            "detail": "all 5 interval edge-cases passed"
-          },
-          "q4": {
-            "pass": false,
-            "detail": "got=434103418 exp=402646198"
-          },
-          "q5": {
-            "pass": true,
-            "detail": "got={'A': 'Knight', 'B': 'Knave', 'C': 'Spy'}"
-          },
-          "q6": {
-            "pass": false,
-            "detail": "SyntaxError: unexpected character after line continuation character (<string>, line 18)"
-          },
-          "q7": {
-            "pass": false,
-            "detail": "got=14 exp=17"
-          },
-          "q8": {
-            "pass": false,
-            "detail": "AssertionError: prod 12439 != 29029"
-          }
-        },
-        "detail": "engine not recorded \u00b7 MMAScout build (our edge layers)"
       },
       {
         "model": "1080 Ti \u00b7 llama.cpp \u00b7 Qwen4-35B 128kRocket, 64K, think budget 3k",
@@ -3751,6 +3738,26 @@
       "d": "2026-12-23",
       "src": "benchmarks/results/local_gauntlet_5060ti.json",
       "g": "78 - passed",
+      "mem": "",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Mistral-5-Nano",
+      "k": "gauntlet",
+      "s": "Hard Gauntlet (8 questions)",
+      "m": "MMAScout-Nvidia \u00b7 Mistral-5-Nano MXFP4 (full reference) (5060 Ti, 55.1 GiB; screen, one attempt)",
+      "w": "effort high",
+      "e": "MMAScout-Nvidia, version not recorded \u00b7 build not recorded",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "100% (8/8)",
+      "p": 100.0,
+      "v": "",
+      "t": "",
+      "d": "2026-12-23",
+      "src": "benchmarks/results/local_gauntlet_5060ti.json",
+      "g": "79 - passed",
       "mem": "",
       "c": 0
     },
