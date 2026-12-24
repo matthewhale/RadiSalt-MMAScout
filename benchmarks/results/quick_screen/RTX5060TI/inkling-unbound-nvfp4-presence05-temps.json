@@ -12,7 +12,7 @@
  "origin": null,
  "idea": "repetition-penalties",
  "flags": {},
- "note": "",
+ "note": "Temperature sweep of an unclear screen. Each setting is compared with the same pack at the same effort and temperature, seed 42, on the questions both runs reached.",
  "baseline": "inkling-unbound-nvfp4",
  "runs": [
   {
@@ -187,7 +187,8 @@
     "p": 1.0,
     "verdict": "no difference seen",
     "tok_s_change_pct": -3.3
-   }
+   },
+   "baseline_setting": "low:0.7"
   },
   {
    "temperature": 0.0,
@@ -360,8 +361,9 @@
     "lost": 2,
     "p": 0.5,
     "verdict": "no difference seen",
-    "tok_s_change_pct": -1.1
-   }
+    "tok_s_change_pct": 1.9
+   },
+   "baseline_setting": "low:0.0"
   },
   {
    "temperature": 0.3,
@@ -530,19 +532,195 @@
    "drive_read_gib": 0.02,
    "against_baseline": {
     "questions": 16,
-    "gained": 0,
-    "lost": 1,
+    "gained": 2,
+    "lost": 2,
     "p": 1.0,
     "verdict": "no difference seen",
-    "tok_s_change_pct": -1.4
-   }
+    "tok_s_change_pct": 2.1
+   },
+   "baseline_setting": "low:0.3"
+  },
+  {
+   "temperature": 1.0,
+   "effort": "low",
+   "seed": 42,
+   "n": 16,
+   "right": 9,
+   "by_kind": {
+    "knowledge": "2/8",
+    "math": "4/4",
+    "language": "3/4"
+   },
+   "tokens": 15273,
+   "seconds": 120.9,
+   "tok_s": 126.3,
+   "cut_off": 0,
+   "errors": 0,
+   "thought_on": 16,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 1216,
+     "seconds": 10.53,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": true,
+     "tokens": 755,
+     "seconds": 5.09,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 3150,
+     "seconds": 25.47,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": true,
+     "tokens": 803,
+     "seconds": 5.43,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-923",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 580,
+     "seconds": 5.88,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-02",
+     "kind": "math",
+     "ok": true,
+     "tokens": 920,
+     "seconds": 6.7,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-5896",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 143,
+     "seconds": 1.74,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-02",
+     "kind": "language",
+     "ok": true,
+     "tokens": 326,
+     "seconds": 2.56,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12241",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 1835,
+     "seconds": 14.62,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-03",
+     "kind": "math",
+     "ok": true,
+     "tokens": 347,
+     "seconds": 2.54,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-10053",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 1025,
+     "seconds": 8.57,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-03",
+     "kind": "language",
+     "ok": true,
+     "tokens": 644,
+     "seconds": 4.94,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-4614",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 1593,
+     "seconds": 12.72,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-04",
+     "kind": "math",
+     "ok": true,
+     "tokens": 702,
+     "seconds": 3.87,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-4960",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 495,
+     "seconds": 5.22,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-04",
+     "kind": "language",
+     "ok": false,
+     "tokens": 739,
+     "seconds": 5.02,
+     "finish": "stop",
+     "thought": true
+    }
+   ],
+   "measured": "2026-12-24 00:56",
+   "drive_read_gib": 0.03,
+   "against_baseline": {
+    "questions": 16,
+    "gained": 1,
+    "lost": 4,
+    "p": 0.375,
+    "verdict": "leans worse, test more",
+    "tok_s_change_pct": -1.9
+   },
+   "baseline_setting": "low:1.0"
   }
  ],
  "resources": {
   "load_s": 25,
   "load_drive_read_gib": 17.9,
   "vram_before_mib": 451,
-  "vram_peak_mib": 15230,
+  "vram_peak_mib": 15274,
   "ram_added_gib": 11.48,
   "run_drive_read_gib": 0.2
  }
