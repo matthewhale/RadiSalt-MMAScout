@@ -8,6 +8,6 @@
  "outcome": "Layers 14-34. Strength 1 and 0.5 break the model (looping); 0.25 gave 4/8 (+1/-3). At 0.12 all eight directions lost net answers (18/32 to 24/32; formal and uncertain clearly hurt), mostly knowledge questions. At 0.06 they are within noise (22/32 to 27/32). No direction or strength gained. Earlier runs with the generator's default method were discarded: each layer had a random sign.",
  "evidence": "benchmarks/results/quick_screen/RTX5060TI",
  "branch": "feat/linguistic-steering",
- "next": "a size cap (steering-size-cap) stopped the strength-1 looping, and all eight directions still scored 18/32 to 24/32 against 26/32. Do not retry uncapped steering for correctness. On Strix Halo the screen could not start: no control vector was found for that model. Judge tone separately; this screen only measures correctness.",
+ "next": "a size cap (steering-size-cap) stopped the strength-1 looping, and all eight directions still scored 18/32 to 24/32 against 26/32. Do not retry uncapped steering for correctness. On Strix Halo the screen could not start: no control vector was found for that model. Flash-Next uses the same serving code, but the saved vectors are for Qwen4-35B, and no Flash-Next vectors have been made. The Flash-Next GGUF is about 62 GiB on this 64 GB machine, so vector generation was not started. Judge tone separately; this screen only measures correctness.",
  "match": "^Steering vector"
 }

@@ -5,7 +5,7 @@
  "what": "Rotated 8-bit keys with 5-bit values.",
  "state": "works",
  "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, low effort; baseline 26/32); published upstream: RTX 5090, Flash-Next NVFP4",
- "outcome": "Local: k8v5 25/32 (+2/-3), no difference seen. Published upstream: 928 vs 1,056 bytes per cell with quality equal to int8 (KLD +0.0007, within noise); structured decode 457 vs 484 tok/s.",
+ "outcome": "Local: k8v5 25/32 (+2/-3), no difference seen. On Flash-Next IQ1_S with 2 bookend layers, k8v5 scored 6/10 (+0/-1) at 57.2 tok/s against 10/14 at 59.5, on the 10 questions both runs reached. Errors 0, thinking on, none cut off. Published upstream: 928 vs 1,056 bytes per cell with quality equal to int8 (KLD +0.0007, within noise); structured decode 457 vs 484 tok/s.",
  "evidence": "engines/cuda/docs/precision/qwen38-flash-next.md",
  "match": "^KV cache k8v5"
 }

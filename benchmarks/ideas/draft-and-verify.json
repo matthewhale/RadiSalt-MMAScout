@@ -5,6 +5,6 @@
  "what": "A small drafter proposes a block of tokens and the full model checks them in one pass.",
  "state": "works",
  "where": "Published upstream: RTX 5090, Qwen4-35B-A3B; RTX 5090 + 5060 Ti, Qwen Flash-Next; local RTX 5060 Ti",
- "outcome": "Qwen4: 313 tok/s without drafter; 369 prose, 445 conversation, 1,080 structured with it. Flash-Next IQ3_XXS: 183.9 to 319.8 tok/s with bit-identical greedy output. Local (RTX 5060 Ti, Qwen4 screen): speculation off 106 tok/s vs 278 with it.",
+ "outcome": "Qwen4: 313 tok/s without drafter; 369 prose, 445 conversation, 1,080 structured with it. Flash-Next IQ3_XXS: 183.9 to 319.8 tok/s with bit-identical greedy output. Local (RTX 5060 Ti, Qwen4 screen): speculation off 106 tok/s vs 278 with it. The local Flash-Next IQ1_S pack with 2 bookend layers starts with verify window 0. Asking for a window of 4 failed to load: the pack has no draft layer. On Mistral MXFP4, speculation off scored 15/19 (+2/-2) against 15/19, with errors 0, thinking on, and none cut off. That run was 44.8 tok/s. The first Mistral baseline was 41.8, and a later baseline repeat was 51.0, so 44.8 is not a speed gain.",
  "evidence": "engines/cuda/docs/models/qwen4-35b-a3b.md; engines/cuda/docs/precision/qwen38-flash-next.md"
 }

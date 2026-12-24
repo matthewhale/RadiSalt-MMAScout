@@ -147,12 +147,12 @@ reads while loading.
 
 | Method | How to switch it on | Notes |
 |---|---|---|
-| KV cache format | MMAScout engine config, `"kv": "int8"`, `"fp16"`, `"fp8"` or `"nvfp4"` (which ones depends on the model) | Also record context size if VRAM changes what fits |
+| KV cache format | MMAScout engine config, `"kv": "int8"`, `"fp16"`, `"fp8"` or `"nvfp4"` (which ones depends on the model) | Also record context size if VRAM changes what fits. Flash-Next accepts nvfp4, int8, fp16, k8v4 and k8v5. Mistral MXFP4 accepts fp8 and int8; bf16 is refused at startup. |
 | Linguistic steering vectors | MMAScout engine config, per model: `"control-vector-scaled": "NAME.gguf:1"`, `"control-vector-layer-range": [14, 34]` | Works on models served by the `qwen4exp` code (Qwen4-35B-A3B). Run `:1` and `:-1` |
 | Sampling methods | `quick_screen.py --extra '{...}'`, one per run: `min_p`, `top_k`, `typical`, `tfs`, `top_a`, `xtc_probability` + `xtc_threshold`, `dynatemp_min` + `dynatemp_max`, `smoothing_factor`, `repetition_penalty`, `presence_penalty`, `frequency_penalty` | `typical`, `tfs`, `top_a`, `xtc`, dynamic temperature and smoothing need `"more-samplers": "on"` and `top_k` 1..64. Add `"top_k": 20` when the pack does not already sample inside that range, and say so in `--method`. Qwen4 and Flash-Next already sample at top_k 20. Inkling and Mistral MXFP4 do not. A refused request is not a score. |
 | Thinking controls | `--extra '{"thinking_temperature": 0.3}'` or `'{"reasoning_budget": 1024}'` | Separate temperature for the thinking block; cap on thinking tokens |
 | Direction removed (ablation) | Engine config: the steering keys plus `"cvec-mode": "project"` | One run per vector |
-| Lossy routing and drafting | Engine config: `"route-prior": 1.5`, `"route-tail-skip": 7`, `"relaxed-drafting": 0.5` | Faster and, by the engine's own warning, less accurate; measure both |
+| Lossy routing and drafting | Engine config: `"route-prior": 1.5`, `"route-tail-skip": 7`, `"relaxed-drafting": 0.5` | Faster and, by the engine's own warning, less accurate; measure both. Read the server line: the flag name must appear. Flash-Next IQ1_S accepts the routing flags. Relaxed drafting does nothing there while the verify window is 0. Mistral MXFP4 refuses all three flags, and mmap-experts, at startup. |
 
 - Make vectors with `--method mean`. The default (PCA) gives each layer a random sign, so `:1` and `:-1` mean nothing.
 - Vectors come from llama.cpp's `tools/cvector-generator` (used only to make the file; the runs are on our engine),
@@ -172,6 +172,8 @@ Not testable as an answer-quality screen, and why:
 | Shared-KV radix cache and swarm hot-swap | Standalone speed benchmarks; answers do not depend on them |
 | Exact speculative decoding (MTP, DSpark) | Same answer distribution by design; a speed test |
 | Choice-Point | Tested on three models with no gain beyond noise; dropped |
+| Flash-Next IQ1_S speculation | This pack has no draft layer. The server starts with verify window 0, and a window of 4 fails to load |
+| Flash-Next steering vectors | The saved vectors are for Qwen4-35B. The Flash-Next GGUF is about 62 GiB on this 64 GB machine, so vectors were not generated |
 
 Result files go in `benchmarks/results/quick_screen/<MACHINE>/`; commit them with your testing file. Replies stay in
 your temp folder and are not published.
