@@ -1,0 +1,12 @@
+{
+ "title": "Reproducible decoding",
+ "goal": "smarter",
+ "kind": "engine",
+ "what": "Fix the engine's decision costs so the same prompt, seed and settings give the same answer twice.",
+ "state": "works",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4, MMAScout engine (two identical 32-question screens)",
+ "outcome": "Two runs with reproducible mode on matched on all 32 extracted answers and scores (23/32 both times). Without it, a repeat of the baseline flipped 7 of 32 answers. The mode scored 23/32 against 26/32 for the ordinary baseline (+1/-4), so it is a measurement switch, not a quality gain.",
+ "evidence": "benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4-repro-a.json; qwen4-nvfp4-repro-b.json",
+ "match": "^Reproducible mode",
+ "next": "use it when a paired screen must separate a real change from run-to-run flips; keep it off for ordinary serving until its speed is measured on a clean run."
+}

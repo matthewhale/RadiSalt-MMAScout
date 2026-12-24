@@ -5,6 +5,6 @@
  "what": "Raise the reasoning effort level.",
  "state": "works",
  "where": "RTX 5060 Ti; Inkling-2-Mini, Qwen4",
- "outcome": "Inkling MMLU-Pro 100: low 77%, medium 81%, high 82%, max 82% (711 to 4,088 tokens per question). Qwen4 xhigh gave no gain over high (98.2 vs 99.0) at twice the time.",
+ "outcome": "Inkling MMLU-Pro 100: low 77%, medium 81%, high 82%, max 82% (711 to 4,088 tokens per question). Qwen4 xhigh gave no gain over high (98.2 vs 99.0) at twice the time. On the short quick-screen sweeps, high effort leaned better on Inkling MX8 (8/8, +4/-0) and Qwen4 IQ3_XXS (14/16, +3/-0); those sets are too small to call.",
  "evidence": "benchmarks/results; local files on the test machine, not published"
 }

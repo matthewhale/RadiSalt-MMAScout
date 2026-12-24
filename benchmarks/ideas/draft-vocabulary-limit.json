@@ -3,8 +3,10 @@
  "goal": "faster",
  "kind": "engine",
  "what": "Let the drafter predict only a subset of the vocabulary.",
- "state": "built, not measured",
- "where": "",
- "outcome": "No recorded measurement was gathered.",
- "evidence": "engines/cuda/docs/configuration"
+ "state": "mixed",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4, MMAScout engine (32-question screen)",
+ "outcome": "Drafter limited to 24,000 tokens: 23/32 (+2/-5) against 26/32, at 273 tok/s vs 278. No speed gain, and the score leans worse, within the run-to-run noise of this screen.",
+ "evidence": "benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4-draftvocab.json",
+ "match": "Drafter scores a shortened vocabulary",
+ "next": "leave the full vocabulary on; a smaller list did not pay for itself on this model."
 }

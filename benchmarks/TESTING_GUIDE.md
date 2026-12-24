@@ -211,6 +211,10 @@ Run the baseline a second time with nothing changed (`--method "Repeat of the ba
 (RTX 5060 Ti, temperature 0.7) the repeat flipped 7 of 32 answers (+4 / -3) and its tok/s differed by 9%. Treat
 differences of that size as nothing. To claim a speed gain under about 15%, run both arms again.
 
+With the engine's reproducible mode on (`"reproducible": true` in the model config), two identical Qwen4 screens matched on all 32 answers (23/32 both times), against 26/32 for the ordinary baseline. Use that mode when a paired screen has to tell a real change from those flips.
+
+Some runs also stall: several requests fall under 150 tok/s on Qwen4, which normally decodes near 250 tok/s, and the average speed drops even though draft acceptance stays near 69%. If a speed figure disagrees with a rerun by more than 15%, check the per-request speeds in the server log before trusting either number.
+
 ## Ideas, new features and new architectures
 
 Every idea for making a model smarter, faster or smaller goes in the log: one file each,

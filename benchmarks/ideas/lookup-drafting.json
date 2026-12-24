@@ -3,8 +3,10 @@
  "goal": "faster",
  "kind": "engine",
  "what": "Draft by copying continuations already seen in the context, also as a fallback for a low-bit drafter.",
- "state": "built, not measured",
- "where": "",
- "outcome": "Present upstream; no recorded speed measurement. The fallback for the Scout drafter is only an idea.",
- "evidence": "engines/cuda/docs/precision/qwen38-27b.md"
+ "state": "testing",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4, MMAScout engine (32-question screen, run twice)",
+ "outcome": "Lookup off: first run 22/32 (+2/-6) at 175 tok/s; second run 24/32 (+0/-5) at 268 tok/s. Both speed figures are unsettled: the first run had 8 requests under 150 tok/s, and the baseline beside the second run was slowed the same way (178 tok/s). Draft acceptance was about 69% in both lookup-off runs.",
+ "evidence": "benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4-nolookup.json; qwen4-nvfp4-speed2-nolookup.json",
+ "match": "Lookup drafting off",
+ "next": "rerun lookup off next to a baseline that stays above 150 tok/s on every request, then judge the speed."
 }

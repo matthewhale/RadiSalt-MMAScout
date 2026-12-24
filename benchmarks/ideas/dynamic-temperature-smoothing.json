@@ -4,9 +4,9 @@
  "kind": "sampling",
  "what": "Vary temperature with model uncertainty or reshape the probability curve.",
  "state": "testing",
- "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, low effort; baseline 26/32, its repeat 27/32)",
- "outcome": "Dynamic temperature 0.3-1.1: 25/32 (+2/-3, 13% slower). Quadratic smoothing 0.25: 28/32 (+4/-2, 11% slower). Neither is beyond noise.",
- "evidence": "local files on the test machine, not published",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, then 48 questions with seed 43)",
+ "outcome": "Dynamic temperature 0.3-1.1: 25/32 (+2/-3, 13% slower). Quadratic smoothing 0.25: screen 28/32 (+4/-2); confirmation 36/48 (+8/-4) against 32/48, sign test p=0.39, at 254 tok/s vs 253. The direction repeated but the difference is not beyond chance.",
+ "evidence": "benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4-smooth025.json; qwen4-nvfp4-smooth025-s43.json; qwen4-nvfp4-s43.json",
  "match": "^(Dynamic temperature|Quadratic smoothing)",
- "next": "confirm smoothing on 48 questions with a new seed."
+ "next": "one more seed, or the Hard Gauntlet, before treating smoothing as a gain; leave dynamic temperature off."
 }

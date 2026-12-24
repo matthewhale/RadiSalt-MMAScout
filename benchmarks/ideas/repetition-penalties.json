@@ -3,10 +3,10 @@
  "goal": "smarter",
  "kind": "sampling",
  "what": "Penalise tokens already used, which may stop reasoning loops.",
- "state": "testing",
- "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, low effort; baseline 26/32, its repeat 27/32); GTX 1080 Ti, Ornith-9B on llama.cpp",
- "outcome": "Frequency 0.3: 30/32 (+5/-1, 37% slower). Presence 0.5: 27/32 (+3/-2). Repetition 1.05: 21/32 (+2/-7, leans worse). On the 1080 Ti, one 8-question run: 4/8 with presence penalty vs 2/8 without.",
- "evidence": "benchmarks/results/PASCAL_1080TI_TESTING_DATA.md; local files on the test machine, not published",
+ "state": "mixed",
+ "where": "RTX 5060 Ti, Qwen4-35B-A3B NVFP4 (32-question screen, then 48 questions with seed 43; baseline 26/32 and 32/48); GTX 1080 Ti, Ornith-9B on llama.cpp",
+ "outcome": "Screen: frequency 0.3 scored 30/32 (+5/-1) against a 26/32 baseline. Confirmation on 48 questions, seed 43: 32/48 (+5/-5) against 32/48, so the gain did not repeat. Presence 0.5: 27/32 (+3/-2). Repetition 1.05: 21/32 (+2/-7, leans worse). On the 1080 Ti, one 8-question run: 4/8 with presence penalty vs 2/8 without. Speed figures from the frequency runs include stretches under 150 tok/s and are not settled.",
+ "evidence": "benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4-frequency03.json; qwen4-nvfp4-frequency03-s43.json; benchmarks/results/PASCAL_1080TI_TESTING_DATA.md",
  "match": "penalty",
- "next": "confirm frequency 0.3 on 48 questions with a new seed, find why it decodes slower, and keep repetition (multiplicative) penalties off or narrow: they hit digits and repeated answer words."
+ "next": "leave frequency penalty off unless a later seed shows a gain; keep repetition (multiplicative) penalties off, since they hit digits and repeated answer words."
 }

@@ -3,8 +3,10 @@
  "goal": "faster",
  "kind": "engine",
  "what": "Run host-resident experts on the CPU in parallel with the GPU instead of copying them over.",
- "state": "works",
- "where": "Published upstream: two Radeon R9700 + Ryzen 9950X, Flash-Next int8",
- "outcome": "Mean decode 99.9 to 125.1 tok/s over 9 runs; prefill unchanged. Expected to hurt on unified memory (not measured).",
- "evidence": "engines/hip/docs/CPU-TAIL.md"
+ "state": "mixed",
+ "where": "Published upstream: two Radeon R9700 + Ryzen 9950X, Flash-Next int8. Local: RTX 5060 Ti, Qwen4-35B-A3B NVFP4",
+ "outcome": "Upstream: mean decode 99.9 to 125.1 tok/s over 9 runs. Local screen: memory-mapped experts 23/32 (+1/-4) at 140 tok/s with 10.5 GiB read from the drive; CPU-resident experts 23/30 (+5/-3 against the memory-mapped run) at 131 tok/s. The ordinary baseline was 26/32 at 278 tok/s. On this card neither setting was faster. Several requests in both local runs fell under 150 tok/s, so the exact slowdown needs a clean rerun.",
+ "evidence": "engines/hip/docs/CPU-TAIL.md; benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4-mmap.json; qwen4-nvfp4-cpuexperts.json",
+ "match": "Experts memory-mapped|Cold experts held in RAM",
+ "next": "keep experts copied into RAM on this 16 GB card; rerun the speed comparison if the drive-read cost matters for a larger pack."
 }
