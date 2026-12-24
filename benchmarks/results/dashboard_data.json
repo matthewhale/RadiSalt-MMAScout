@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-24T17:51:23.527867+00:00",
+  "generated_utc": "2026-12-24T17:53:27.927252+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -14343,7 +14343,7 @@
       "d": "2026-12-24 12:48",
       "src": "benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4cal-mx8-tfs095-temps.json",
       "g": "",
-      "mem": "14.9 GB VRAM / +18.02 GB RAM / 0.53 GB read",
+      "mem": "14.9 GB VRAM / +18.48 GB RAM / 0.53 GB read",
       "c": 0
     },
     {
@@ -14363,7 +14363,47 @@
       "d": "2026-12-24 12:50",
       "src": "benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4cal-mx8-tfs095-temps.json",
       "g": "",
-      "mem": "14.9 GB VRAM / +18.02 GB RAM / 0.52 GB read",
+      "mem": "14.9 GB VRAM / +18.48 GB RAM / 0.52 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Qwen4-35B-A3B",
+      "k": "screen",
+      "s": "Quick screen v1 (16)",
+      "m": "Qwen4-35B-A3B Qwen4-35B-A3B-NVFP4cal-MX8-MMAScout.basalt",
+      "w": "Tail-free sampling 0.95, temperature sweep, effort low, temperature 0.3",
+      "e": "MMAScout-Nvidia v0.9.0 \u00b7 MMAScout build (requantized from BF16)",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "93.8% (15/16)",
+      "p": 93.8,
+      "v": "+18.8 pts vs 75%, +3/-0: No clear difference",
+      "t": "262.8",
+      "d": "2026-12-24 12:51",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4cal-mx8-tfs095-temps.json",
+      "g": "",
+      "mem": "14.9 GB VRAM / +18.48 GB RAM / 0.3 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Qwen4-35B-A3B",
+      "k": "screen",
+      "s": "Quick screen v1 (16)",
+      "m": "Qwen4-35B-A3B Qwen4-35B-A3B-NVFP4cal-MX8-MMAScout.basalt",
+      "w": "Tail-free sampling 0.95, temperature sweep, effort low, temperature 1",
+      "e": "MMAScout-Nvidia v0.9.0 \u00b7 MMAScout build (requantized from BF16)",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "87.5% (14/16)",
+      "p": 87.5,
+      "v": "+12.5 pts vs 75%, +3/-1: No clear difference",
+      "t": "274.6",
+      "d": "2026-12-24 12:52",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4cal-mx8-tfs095-temps.json",
+      "g": "",
+      "mem": "14.9 GB VRAM / +18.48 GB RAM / 0.17 GB read",
       "c": 0
     },
     {
