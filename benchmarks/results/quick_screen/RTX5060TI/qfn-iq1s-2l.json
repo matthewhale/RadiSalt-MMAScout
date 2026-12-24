@@ -695,6 +695,117 @@
     "verdict": "no difference seen",
     "tok_s_change_pct": 1.7
    }
+  },
+  {
+   "temperature": 0.3,
+   "effort": "low",
+   "seed": 42,
+   "n": 9,
+   "right": 6,
+   "by_kind": {
+    "knowledge": "2/5",
+    "math": "2/2",
+    "language": "2/2"
+   },
+   "tokens": 19524,
+   "seconds": 319.7,
+   "tok_s": 61.1,
+   "cut_off": 0,
+   "errors": 0,
+   "thought_on": 9,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 3421,
+     "seconds": 56.34,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": true,
+     "tokens": 1406,
+     "seconds": 23.64,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 3719,
+     "seconds": 59.57,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": true,
+     "tokens": 2846,
+     "seconds": 45.35,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-923",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 962,
+     "seconds": 17.06,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-02",
+     "kind": "math",
+     "ok": true,
+     "tokens": 2502,
+     "seconds": 39.6,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-5896",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 573,
+     "seconds": 11.02,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-02",
+     "kind": "language",
+     "ok": true,
+     "tokens": 377,
+     "seconds": 7.28,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12241",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 3718,
+     "seconds": 59.8,
+     "finish": "stop",
+     "thought": true
+    }
+   ],
+   "measured": "2026-12-24 07:30",
+   "drive_read_gib": 5.98,
+   "against_first_setting": {
+    "questions": 9,
+    "gained": 0,
+    "lost": 0,
+    "p": 1.0,
+    "verdict": "no difference seen",
+    "tok_s_change_pct": 2.7
+   }
   }
  ],
  "resources": {
@@ -707,7 +818,7 @@
  },
  "sweep_resources": {
   "vram_before_mib": 507,
-  "vram_peak_mib": 15101,
+  "vram_peak_mib": 15105,
   "ram_added_gib": 40.08
  }
 }
