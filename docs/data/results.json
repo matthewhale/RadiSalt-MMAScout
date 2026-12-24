@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T09:53:00Z",
+ "updated": "2026-12-24T09:59:38Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -26568,6 +26568,51 @@
    "diff_pts": 0.0,
    "gained": 5,
    "lost": 5
+  },
+  {
+   "record_id": "screen:qfn-iq1s-2l-minp005.json:low-t0.7",
+   "kind": "screen",
+   "source_file": "benchmarks/results/quick_screen/RTX5060TI/qfn-iq1s-2l-minp005.json",
+   "suite": "Quick screen v1 (9)",
+   "type": "quick screen",
+   "label": "qfn-iq1s-2l-minp005",
+   "reference": false,
+   "model": "Qwen4 Flash-Next QFN-UD-IQ1_S-MX8-2L.basalt",
+   "pack": "QFN-UD-IQ1_S-MX8-2L.basalt",
+   "engine_version": "v0.9.0",
+   "pack_gib": 71.0,
+   "engine": "MMAScout-Nvidia v0.9.0",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "change": "min-p 0.05, effort low, temperature 0.7",
+   "baseline_id": "screen:qfn-iq1s-2l.json:low-t0.7",
+   "effort": "low",
+   "temperature": 0.7,
+   "seeds": [
+    42
+   ],
+   "thinking": "on",
+   "passed": 4,
+   "n": 9,
+   "score_pct": 44.4,
+   "tok_s": 60.4,
+   "tokens": 18643,
+   "seconds": 308.7,
+   "per_item": "010110010",
+   "vram_mib": 15152,
+   "ram_added_gib": 36.49,
+   "drive_read_gib": 8.97,
+   "load_s": 72,
+   "status": "complete",
+   "measured": "2026-12-24 04:59",
+   "origin": "MMAScout build (Unsloth quant with our MXFP8 edge layers)",
+   "first_published": "2026-12-24T09:59:38Z",
+   "in_current_source": true,
+   "family": "Qwen3.8-Flash-Next",
+   "result": "No clear difference",
+   "baseline_score_pct": 66.7,
+   "diff_pts": -22.3,
+   "gained": 0,
+   "lost": 2
   },
   {
    "record_id": "speed:STRIX_HALO_TESTING_DATA.md:strix-nemochonk-flash-iq1",

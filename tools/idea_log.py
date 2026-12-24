@@ -44,7 +44,7 @@ def measured() -> list[dict]:
             continue
         rows.append({"name": d["method"], "idea": d.get("idea") or d.get("feature") or "",
                      "chip": d.get("hw") or d["machine"], "model": d["model"], "engine": d["engine"],
-                     "score": f'{run["right"]}/{run["n"]}', "gained": change["gained"], "lost": change["lost"],
+                     "score": f'{run["right"]}/{run["n"]}', "n": run["n"], "gained": change["gained"], "lost": change["lost"],
                      "verdict": change["verdict"], "speed": change.get("tok_s_change_pct")})
     return rows
 
@@ -55,6 +55,19 @@ def candidate(row: dict) -> bool:
     The same settings run twice on Qwen4 differed by 9% in tok/s and 7 of 32 answers, so smaller gaps are noise."""
     faster = row["speed"] is not None and row["speed"] >= 15 and row["lost"] - row["gained"] <= 1
     return row["verdict"] == "helps" or faster
+
+
+def contradicted(row: dict, rows: list[dict]) -> bool:
+    """A 32-question help is not a candidate once a 48-question confirmation of the same change does not help."""
+    stem = row["name"].split(",")[0]
+    for other in rows:
+        if other is row or other.get("n", 0) < 48 or other["verdict"] == "helps":
+            continue
+        if (other["chip"], other["model"], other["engine"]) != (row["chip"], row["model"], row["engine"]):
+            continue
+        if other["name"].split(",")[0] == stem:
+            return True
+    return False
 
 
 def table(head: list[str], rows: list[list]) -> str:
@@ -80,7 +93,7 @@ def write() -> Path:
     text += " · ".join(f"[{title}](#{title.lower().replace(' ', '-').replace(',', '')}): "
                        f"{sum(d['state'] == state for d in log.values())}"
                        for state, title, _ in SECTIONS if any(d["state"] == state for d in log.values())) + "\n"
-    good = [r for r in rows if candidate(r)]
+    good = [r for r in rows if candidate(r) and not contradicted(r, rows)]
     text += ("\n## Candidates for mainline\n\nFrom quick screens: clearly better answers, or 15% faster without losing "
              "more than one question. The same settings run twice on Qwen4 differed by 9% in speed and 7 of 32 "
              "answers. Each still needs the longer tests and the owner's go-ahead.\n\n")
