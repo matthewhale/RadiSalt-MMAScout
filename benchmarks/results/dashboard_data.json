@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-24T08:58:14.811669+00:00",
+  "generated_utc": "2026-12-24T09:02:19.788506+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -12304,6 +12304,26 @@
       "src": "benchmarks/results/quick_screen/RTX5060TI/inkling-unbound-nvfp4-think-budget1024.json",
       "g": "",
       "mem": "14.9 GB VRAM / +8.6 GB RAM / 0 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Qwen4-35B-A3B",
+      "k": "screen",
+      "s": "Quick screen v1 (32)",
+      "m": "Qwen4-35B-A3B Qwen4-35B-A3B-UD-IQ3_XXS.basalt",
+      "w": "Tail-free sampling 0.95, longer limit, effort low, temperature 0.7",
+      "e": "MMAScout-Nvidia v0.9.0 \u00b7 stock Unsloth quant in our pack format",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "84.4% (27/32)",
+      "p": 84.4,
+      "v": "+12.5 pts vs 71.9%, +5/-1: No clear difference",
+      "t": "186.8",
+      "d": "2026-12-24 04:01",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/qwen4-iq3xxs-tfs095-full.json",
+      "g": "",
+      "mem": "14.9 GB VRAM / +13.09 GB RAM / 1.1 GB read",
       "c": 0
     },
     {
