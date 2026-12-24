@@ -380,7 +380,7 @@
       }
     },
     {
-      "model": "MMAScout-Nvidia \u00b7 Qwen4-Flash-Next IQ1_S (no bookends) (5060 Ti, 63.9 GiB; middle of attempts 6, 7, 0)",
+      "model": "MMAScout-Nvidia \u00b7 Qwen4-Flash-Next IQ1_S (no bookends) (5060 Ti, 63.9 GiB; middle of attempts 6, 7, 7)",
       "provider": "Local (MMAScout)",
       "engine": "MMAScout-Nvidia",
       "pack_gib": 63.9,
@@ -388,12 +388,12 @@
       "attempts": [
         6,
         7,
-        0
+        7
       ],
-      "elapsed_s": 564.1,
-      "passed": 6,
+      "elapsed_s": 562.0,
+      "passed": 7,
       "total": 8,
-      "pct": 75.0,
+      "pct": 87.5,
       "checks": {
         "q1": {
           "pass": true
@@ -417,7 +417,7 @@
           "pass": false
         },
         "q8": {
-          "pass": false
+          "pass": true
         }
       }
     },

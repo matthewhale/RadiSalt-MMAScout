@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T02:29:28Z",
+ "updated": "2026-12-24T02:39:28Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -2566,7 +2566,7 @@
    "source_file": "benchmarks/results/local_gauntlet_5060ti.json",
    "suite": "Hard Gauntlet (8 questions)",
    "machine": "RTX 5060 Ti 16G + 64G RAM",
-   "model": "MMAScout-Nvidia · Qwen4-Flash-Next IQ1_S (no bookends) (5060 Ti, 63.9 GiB; middle of attempts 6, 7, 0)",
+   "model": "MMAScout-Nvidia · Qwen4-Flash-Next IQ1_S (no bookends) (5060 Ti, 63.9 GiB; middle of attempts 6, 7, 7)",
    "provider": "Local (MMAScout)",
    "engine": "MMAScout-Nvidia, version not recorded",
    "measured": "2026-12-23",
@@ -2574,16 +2574,16 @@
    "attempts": [
     6,
     7,
-    0
+    7
    ],
    "effort": "high",
    "thinking": "on",
    "temperature": 0.6,
    "max_tokens": 48000,
-   "passed": 6,
+   "passed": 7,
    "n": 8,
-   "score_pct": 75.0,
-   "seconds": 564.1,
+   "score_pct": 87.5,
+   "seconds": 562.0,
    "checks": {
     "q1": {
      "pass": true
@@ -2607,13 +2607,13 @@
      "pass": false
     },
     "q8": {
-     "pass": false
+     "pass": true
     }
    },
    "origin": "build not recorded",
    "first_published": "2026-12-24T00:35:27Z",
    "in_current_source": true,
-   "updated": "2026-12-24T02:20:57Z",
+   "updated": "2026-12-24T02:39:28Z",
    "history": [
     {
      "replaced": "2026-12-24T02:20:57Z",
@@ -2629,6 +2629,59 @@
      "pack_gib": 63.9,
      "attempts": [
       6
+     ],
+     "effort": "high",
+     "thinking": "on",
+     "temperature": 0.6,
+     "max_tokens": 48000,
+     "passed": 6,
+     "n": 8,
+     "score_pct": 75.0,
+     "seconds": 564.1,
+     "checks": {
+      "q1": {
+       "pass": true
+      },
+      "q2": {
+       "pass": true
+      },
+      "q3": {
+       "pass": true
+      },
+      "q4": {
+       "pass": true
+      },
+      "q5": {
+       "pass": true
+      },
+      "q6": {
+       "pass": true
+      },
+      "q7": {
+       "pass": false
+      },
+      "q8": {
+       "pass": false
+      }
+     },
+     "origin": "build not recorded"
+    },
+    {
+     "replaced": "2026-12-24T02:39:28Z",
+     "record_id": "gauntlet:local_gauntlet_5060ti.json:MMAScout-Nvidia · Qwen4-Flash-Next IQ1_S (no bookends)",
+     "kind": "gauntlet",
+     "source_file": "benchmarks/results/local_gauntlet_5060ti.json",
+     "suite": "Hard Gauntlet (8 questions)",
+     "machine": "RTX 5060 Ti 16G + 64G RAM",
+     "model": "MMAScout-Nvidia · Qwen4-Flash-Next IQ1_S (no bookends) (5060 Ti, 63.9 GiB; middle of attempts 6, 7, 0)",
+     "provider": "Local (MMAScout)",
+     "engine": "MMAScout-Nvidia, version not recorded",
+     "measured": "2026-12-23",
+     "pack_gib": 63.9,
+     "attempts": [
+      6,
+      7,
+      0
      ],
      "effort": "high",
      "thinking": "on",

@@ -5,7 +5,7 @@
  "what": "Re-quantize NVFP4 weights using calibration and error feedback instead of plain rounding.",
  "state": "mixed",
  "where": "Published upstream: RTX 5090, Qwen4; local RTX 5060 Ti, Qwen4",
- "outcome": "Upstream KLD fell by 0.0225 and top-1 rose 0.99 points. Locally, calibrated NVFP4 with MXFP8 scored 84.7% vs 83.7% on 300 MMLU-Pro items at 212.9 vs 219.6 tok/s. Quick screen on the 5060 Ti: 24/32 at 256 tok/s, within noise of plain NVFP4 (26/32). Hard Gauntlet, one attempt: 3/8, while plain NVFP4 scored 8/8, 8/8 and 5/8 and NVFP4 with 2 MXFP8 layers scored 7/8, 7/8 and 8/8. The attempt finished normally with thinking on, so the low score is not a cut-off reply.",
+ "outcome": "Upstream KLD fell by 0.0225 and top-1 rose 0.99 points. Locally, calibrated NVFP4 with MXFP8 scored 84.7% vs 83.7% on 300 MMLU-Pro items at 212.9 vs 219.6 tok/s. Quick screen on the 5060 Ti: 24/32 at 256 tok/s, within noise of plain NVFP4 (26/32). Hard Gauntlet: 3/8, 5/8 and 8/8, while plain NVFP4 scored 8/8, 8/8 and 5/8. The first attempt finished normally with thinking on, so the 3/8 was not a cut-off reply. Three attempts are not enough to call calibrated weights worse.",
  "evidence": "engines/cuda/docs/precision/qwen4-35b-a3b.md; benchmarks/results/quick_screen/RTX5060TI; benchmarks/results/local_gauntlet_5060ti.json",
- "next": "repeat the Hard Gauntlet on seeds 43 and 44 before judging the 3/8; one attempt is not enough, since plain NVFP4 itself scored 5/8 on one seed."
+ "next": "more Hard Gauntlet seeds if this pack is a release candidate; the three scores already span the same range as plain NVFP4."
 }

@@ -5,7 +5,7 @@
  "what": "Compare the model's native 4-bit format with a much smaller 2-bit pack plus bookends.",
  "state": "mixed",
  "where": "RTX 5060 Ti, Mistral-5-Nano",
- "outcome": "MXFP4 55.15 GiB, 29.3/100.9 tok/s, GSM 49/50, HE 50/50; IQ2_XXS with 2 layers 35.83 GiB, 86.9/206.3 tok/s, 48/50 and 49/50. The 2-bit pack was faster and smaller for one item lost on each set. Hard Gauntlet on this machine, one attempt: Mistral MXFP4 scored 8/8 at 44.9 tok/s.",
+ "outcome": "MXFP4 55.15 GiB, 29.3/100.9 tok/s, GSM 49/50, HE 50/50; IQ2_XXS with 2 layers 35.83 GiB, 86.9/206.3 tok/s, 48/50 and 49/50. The 2-bit pack was faster and smaller for one item lost on each set. Hard Gauntlet on this machine: Mistral MXFP4 scored 8/8, 3/8 and 3/8. The first attempt ran at 44.9 tok/s; the later two ran near 150-167 tok/s and still returned finished JSON answers.",
  "evidence": "benchmarks/results/NemoChonk_*",
  "next": "Not screened: MMAScout-Nvidia v0.9.0 refuses both Mistral 2-bit packs at load (its Mistral path reads only MXFP4 experts), and no build in this repository's history reads them. Re-check the earlier figures with the build that made them, or add 2-bit expert support to the Mistral path."
 }
