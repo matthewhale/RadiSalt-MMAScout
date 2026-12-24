@@ -20,7 +20,7 @@ Measured gain, on the chip and model named. Test it first on a new architecture.
 
 | Idea | Goal | What it is | Where measured | Result |
 |---|---|---|---|---|
-| **Swap experts by observed use** (`adaptive-expert-swaps`) | faster | Move frequently routed experts into VRAM while serving. | Published upstream: RTX 5080 16 GB, EXL3 pack | Upstream hit rate 83.3% gave 161 tok/s; default 96 swaps 92.7% and 200; 256 swaps 93.1% and 208. Local clean rerun on Qwen4 NVFP4: 256 swaps scored 26/32 (+4/-3) at 254.7 tok/s against 25/32 at 262.9. No gain over the default. Quick screens: 2, listed below. |
+| **Swap experts by observed use** (`adaptive-expert-swaps`) | faster | Move frequently routed experts into VRAM while serving. | Published upstream: RTX 5080 16 GB, EXL3 pack | Upstream hit rate 83.3% gave 161 tok/s; default 96 swaps 92.7% and 200; 256 swaps 93.1% and 208. Local clean rerun on Qwen4 NVFP4: 256 swaps scored 26/32 (+4/-3) at 254.7 tok/s against 25/32 at 262.9. No gain over the default. Quick screens: 3, listed below. |
 | **Block drafter with verify (DFlash2 / MTP)** (`draft-and-verify`) | faster | A small drafter proposes a block of tokens and the full model checks them in one pass. | Published upstream: RTX 5090, Qwen4-35B-A3B; RTX 5090 + 5060 Ti, Qwen Flash-Next; local RTX 5060 Ti | Qwen4: 313 tok/s without drafter; 369 prose, 445 conversation, 1,080 structured with it. Flash-Next IQ3_XXS: 183.9 to 319.8 tok/s with bit-identical greedy output. Local (RTX 5060 Ti, Qwen4 screen): speculation off 106 tok/s vs 278 with it. The local Flash-Next IQ1_S pack with 2 bookend layers starts with verify window 0. Asking for a window of 4 failed to load: the pack has no draft layer. On Mistral MXFP4, speculation off scored 15/19 (+2/-2) against 15/19, with errors 0, thinking on, and none cut off. That run was 44.8 tok/s. The first Mistral baseline was 41.8, and a later baseline repeat was 51.0, so 44.8 is not a speed gain. Quick screens: 3, listed below. |
 | **Speculative decoding for sampled requests** (`exact-sampled-speculation`) | faster | Verify drafts under sampling so replies still follow the model's own distribution. | Published upstream: Qwen3.8-27B | Total-variation distance 0.001 to 0.003 from the true distribution, which is at sampling-noise level. |
 | **Put the shared instructions first** (`identical-charter-first`) | faster | Order prompts so every agent starts with byte-identical text and unique text comes last. | RTX 5060 Ti, Qwen4-35B-A3B | 9,931 of 9,957 tokens were reused; 1.23 s vs 1.6 s cold. |
@@ -162,6 +162,7 @@ Why is given in the result column.
 
 | Change | Chip | Model | Engine | Right | Gained / lost | Answers | Speed |
 |---|---|---|---|---|---|---|---|
+| Adaptive expert swaps 256 per round | RTX 5060 Ti 16G + 64G RAM | Qwen4 Flash-Next | MMAScout-Nvidia | 5/9 | +0 / -1 | no difference seen | +0% |
 | Adaptive expert swaps 256 per round | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 28/32 | +2 / -0 | no difference seen | -40% |
 | Adaptive expert swaps 256 per round (clean speed rerun) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 22/32 | +3 / -6 | leans worse, test more | -33% |
 | Adaptive expert swaps 256 per round (second clean speed rerun) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 26/32 | +4 / -3 | no difference seen | -3% |
