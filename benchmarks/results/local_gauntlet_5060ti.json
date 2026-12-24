@@ -416,42 +416,44 @@
       }
     },
     {
-      "model": "MMAScout-Nvidia \u00b7 Qwen4-35B-A3B calibrated NVFP4 + MXFP8 (5060 Ti, 33.4 GiB; screen, one attempt)",
+      "model": "MMAScout-Nvidia \u00b7 Qwen4-35B-A3B calibrated NVFP4 + MXFP8 (5060 Ti, 33.4 GiB; middle of attempts 3, 5, 8)",
       "provider": "Local (MMAScout)",
       "engine": "MMAScout-Nvidia",
       "pack_gib": 33.4,
       "measured": "2026-12-23",
       "attempts": [
-        3
+        3,
+        5,
+        8
       ],
-      "elapsed_s": 96.3,
-      "passed": 3,
+      "elapsed_s": 62.3,
+      "passed": 5,
       "total": 8,
-      "pct": 37.5,
+      "pct": 62.5,
       "checks": {
         "q1": {
           "pass": true
         },
         "q2": {
-          "pass": true
+          "pass": false
         },
         "q3": {
-          "pass": false
+          "pass": true
         },
         "q4": {
-          "pass": false
+          "pass": true
         },
         "q5": {
-          "pass": false
+          "pass": true
         },
         "q6": {
-          "pass": true
+          "pass": false
         },
         "q7": {
           "pass": false
         },
         "q8": {
-          "pass": false
+          "pass": true
         }
       }
     }

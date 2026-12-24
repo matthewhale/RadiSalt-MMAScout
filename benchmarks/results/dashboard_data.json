@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-24T01:36:06.598402+00:00",
+  "generated_utc": "2026-12-24T01:38:52.339317+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -3908,12 +3908,12 @@
       "f": "Qwen4-35B-A3B",
       "k": "gauntlet",
       "s": "Hard Gauntlet (8 questions)",
-      "m": "MMAScout-Nvidia \u00b7 Qwen4-35B-A3B calibrated NVFP4 + MXFP8 (5060 Ti, 33.4 GiB; screen, one attempt)",
+      "m": "MMAScout-Nvidia \u00b7 Qwen4-35B-A3B calibrated NVFP4 + MXFP8 (5060 Ti, 33.4 GiB; middle of attempts 3, 5, 8)",
       "w": "effort high",
       "e": "MMAScout-Nvidia, version not recorded \u00b7 build not recorded",
       "h": "RTX 5060 Ti 16G + 64G RAM",
-      "sc": "37.5% (3/8)",
-      "p": 37.5,
+      "sc": "62.5% (5/8)",
+      "p": 62.5,
       "v": "",
       "t": "",
       "d": "2026-12-23",
