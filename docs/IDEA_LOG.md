@@ -261,6 +261,7 @@ Why is given in the result column.
 | Route tail skip 7 (clean speed rerun) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 24/32 | +3 / -4 | no difference seen | -5% |
 | Route tail skip 7 (drops low-ranked experts not on the GPU) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/32 | +1 / -4 | leans worse, test more | -43% |
 | Route tail skip 7 (speed recheck) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 26/32 | +0 / -3 | leans worse, test more | +50% |
+| Script filter auto | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/32 | +2 / -2 | no difference seen | -0% |
 | Script filter auto | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 25/32 | +3 / -3 | no difference seen | +2% |
 | Script filter auto | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 24/32 | +2 / -4 | no difference seen | -6% |
 | Script filter auto | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 27/32 | +5 / -2 | leans better, test more | +6% |
