@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-24T19:31:41.106683+00:00",
+  "generated_utc": "2026-12-24T19:35:45.928269+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -14944,6 +14944,26 @@
       "src": "benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4cal-mx8-kvk8v4.json",
       "g": "",
       "mem": "14.9 GB VRAM / +20.38 GB RAM / 1.29 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Qwen4-35B-A3B",
+      "k": "screen",
+      "s": "Quick screen v1 (32)",
+      "m": "Qwen4-35B-A3B Qwen4-35B-A3B-NVFP4cal-MX8-MMAScout.basalt",
+      "w": "KV cache k8v5 instead of nvfp4, effort low, temperature 0.7",
+      "e": "MMAScout-Nvidia v0.9.0 \u00b7 MMAScout build (requantized from BF16)",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "84.4% (27/32)",
+      "p": 84.4,
+      "v": "+9.4 pts vs 75%, +5/-2: No clear difference",
+      "t": "236.9",
+      "d": "2026-12-24 14:35",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4cal-mx8-kvk8v5.json",
+      "g": "",
+      "mem": "14.9 GB VRAM / +17.8 GB RAM / 1.11 GB read",
       "c": 0
     },
     {
