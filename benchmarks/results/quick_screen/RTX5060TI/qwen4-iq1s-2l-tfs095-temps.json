@@ -12,7 +12,7 @@
  "origin": null,
  "idea": "tail-trimming-samplers",
  "flags": {},
- "note": "",
+ "note": "Temperature sweep of an unclear screen. Each setting is compared with the same pack at the same effort and temperature, seed 42, on the questions both runs reached.",
  "baseline": "qwen4-iq1s-2l",
  "runs": [
   {
@@ -160,7 +160,8 @@
     "p": 0.688,
     "verdict": "no difference seen",
     "tok_s_change_pct": -61.5
-   }
+   },
+   "baseline_setting": "low:0.7"
   },
   {
    "temperature": 0.0,
@@ -508,6 +509,180 @@
     "p": 1.0,
     "verdict": "no difference seen",
     "tok_s_change_pct": -44.0
+   }
+  },
+  {
+   "temperature": 1.0,
+   "effort": "low",
+   "seed": 42,
+   "n": 16,
+   "right": 8,
+   "by_kind": {
+    "knowledge": "4/8",
+    "math": "2/4",
+    "language": "2/4"
+   },
+   "tokens": 20858,
+   "seconds": 197.2,
+   "tok_s": 105.8,
+   "cut_off": 0,
+   "errors": 0,
+   "thought_on": 15,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 1019,
+     "seconds": 8.01,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": true,
+     "tokens": 893,
+     "seconds": 17.19,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 3473,
+     "seconds": 28.13,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": true,
+     "tokens": 599,
+     "seconds": 2.81,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-923",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 269,
+     "seconds": 15.9,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-02",
+     "kind": "math",
+     "ok": false,
+     "tokens": 668,
+     "seconds": 5.61,
+     "finish": "stop",
+     "thought": false
+    },
+    {
+     "id": "mmlu-5896",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 405,
+     "seconds": 2.6,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-02",
+     "kind": "language",
+     "ok": false,
+     "tokens": 113,
+     "seconds": 0.68,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12241",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 3477,
+     "seconds": 18.56,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-03",
+     "kind": "math",
+     "ok": true,
+     "tokens": 335,
+     "seconds": 18.27,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-10053",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 1924,
+     "seconds": 11.78,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-03",
+     "kind": "language",
+     "ok": true,
+     "tokens": 264,
+     "seconds": 8.36,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-4614",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 3231,
+     "seconds": 33.23,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-04",
+     "kind": "math",
+     "ok": false,
+     "tokens": 3595,
+     "seconds": 17.97,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-4960",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 217,
+     "seconds": 3.91,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-04",
+     "kind": "language",
+     "ok": false,
+     "tokens": 376,
+     "seconds": 4.17,
+     "finish": "stop",
+     "thought": true
+    }
+   ],
+   "measured": "2026-12-27 02:43",
+   "drive_read_gib": 0.89,
+   "against_baseline": {
+    "questions": 16,
+    "gained": 2,
+    "lost": 2,
+    "p": 1.0,
+    "verdict": "no difference seen",
+    "tok_s_change_pct": -49.4
    }
   }
  ],

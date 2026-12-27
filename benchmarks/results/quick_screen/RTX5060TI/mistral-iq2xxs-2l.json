@@ -1,0 +1,132 @@
+{
+ "test": "quick_probe_v1",
+ "label": "mistral-iq2xxs-2l",
+ "machine": "RTX5060TI",
+ "hw": "RTX 5060 Ti 16G + 64G RAM",
+ "model": "Mistral-5-Nano",
+ "pack": "Mistral-5-Nano-Preview-UD-IQ2_XXS-2L-MXFP4-MMAScout.basalt",
+ "pack_gib": 35.8,
+ "engine": "MMAScout-Nvidia",
+ "method": "",
+ "engine_version": "v0.9.0",
+ "origin": null,
+ "idea": "",
+ "flags": {
+  "BASALT_REFILL_UNBUFFERED": "1"
+ },
+ "note": "",
+ "baseline": null,
+ "runs": [
+  {
+   "temperature": 0.7,
+   "effort": "low",
+   "seed": 42,
+   "n": 9,
+   "right": 4,
+   "by_kind": {
+    "knowledge": "2/5",
+    "math": "1/2",
+    "language": "1/2"
+   },
+   "tokens": 10561,
+   "seconds": 97.8,
+   "tok_s": 108.0,
+   "cut_off": 0,
+   "errors": 2,
+   "thought_on": 6,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 3269,
+     "seconds": 21.56,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": true,
+     "tokens": 1852,
+     "seconds": 17.66,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 3469,
+     "seconds": 33.7,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": true,
+     "tokens": 830,
+     "seconds": 4.1,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-923",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 200,
+     "seconds": 12.76,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-02",
+     "kind": "math",
+     "ok": false,
+     "tokens": 605,
+     "seconds": 4.37,
+     "finish": "stop",
+     "thought": false
+    },
+    {
+     "id": "mmlu-5896",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 336,
+     "seconds": 3.65,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-02",
+     "kind": "language",
+     "ok": false,
+     "tokens": 0,
+     "seconds": 0.0,
+     "finish": "error",
+     "thought": false
+    },
+    {
+     "id": "mmlu-12241",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 0,
+     "seconds": 0.0,
+     "finish": "error",
+     "thought": false
+    }
+   ],
+   "measured": "2026-12-27 02:43",
+   "drive_read_gib": 0.2
+  }
+ ],
+ "resources": {
+  "load_s": 0,
+  "load_drive_read_gib": 0.0,
+  "vram_before_mib": 12452,
+  "vram_peak_mib": 12962,
+  "ram_added_gib": 0.6,
+  "run_drive_read_gib": 0.2
+ }
+}
