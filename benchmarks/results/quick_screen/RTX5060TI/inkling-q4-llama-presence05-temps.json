@@ -89,14 +89,53 @@
     "verdict": "no difference seen",
     "tok_s_change_pct": -66.6
    }
+  },
+  {
+   "temperature": 0.0,
+   "effort": "low",
+   "seed": 42,
+   "n": 1,
+   "right": 0,
+   "by_kind": {
+    "knowledge": "0/1",
+    "math": "0/0",
+    "language": "0/0"
+   },
+   "tokens": 1647,
+   "seconds": 471.6,
+   "tok_s": 3.5,
+   "cut_off": 0,
+   "errors": 0,
+   "thought_on": 1,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 1647,
+     "seconds": 471.59,
+     "finish": "stop",
+     "thought": true
+    }
+   ],
+   "measured": "2026-12-27 01:14",
+   "drive_read_gib": 6.39,
+   "against_baseline": {
+    "questions": 1,
+    "gained": 0,
+    "lost": 0,
+    "p": 1.0,
+    "verdict": "no difference seen",
+    "tok_s_change_pct": -92.6
+   }
   }
  ],
  "resources": {
   "load_s": 5,
   "load_drive_read_gib": 0.01,
   "vram_before_mib": 6968,
-  "vram_peak_mib": 15930,
-  "ram_added_gib": 33.29,
+  "vram_peak_mib": 15964,
+  "ram_added_gib": 33.3,
   "run_drive_read_gib": 2.86
  }
 }
