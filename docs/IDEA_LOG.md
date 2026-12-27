@@ -261,7 +261,7 @@ Why is given in the result column.
 | Presence penalty 0.5 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | llama.cpp b13468 | 13/17 | +4 / -0 | leans better, test more | +4% |
 | Presence penalty 0.5 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 21/32 | +2 / -6 | leans worse, test more | -3% |
 | Presence penalty 0.5 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 15/19 | +2 / -2 | no difference seen | +6% |
-| Presence penalty 0.5 | RTX 5060 Ti 16G + 64G RAM | Muse-Glimmer-1.5-30B | llama.cpp b13468 | 11/11 | +1 / -0 | no difference seen | -23% |
+| Presence penalty 0.5 | RTX 5060 Ti 16G + 64G RAM | Muse-Glimmer-1.5-30B | llama.cpp b13468 | 1/2 | +0 / -1 | no difference seen | -95% |
 | Presence penalty 0.5 | RTX 5060 Ti 16G + 64G RAM | Qwen4 Flash-Next | MMAScout-Nvidia | 6/9 | +0 / -0 | no difference seen | -17% |
 | Presence penalty 0.5 | RTX 5060 Ti 16G + 64G RAM | Qwen4 Flash-Next | MMAScout-Nvidia | 6/10 | +1 / -2 | no difference seen | +0% |
 | Presence penalty 0.5 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 18/32 | +3 / -4 | no difference seen | -5% |
