@@ -12,7 +12,7 @@
  "origin": null,
  "idea": "repetition-penalties",
  "flags": {},
- "note": "",
+ "note": "Temperature sweep of an unclear screen. Each setting is compared with the same pack at the same effort and temperature, seed 42, on the questions both runs reached.",
  "baseline": "qwen4-iq1s-1l",
  "runs": [
   {
@@ -79,7 +79,8 @@
     "p": 0.5,
     "verdict": "no difference seen",
     "tok_s_change_pct": -83.0
-   }
+   },
+   "baseline_setting": "low:0.7"
   },
   {
    "temperature": 0.0,
@@ -220,6 +221,72 @@
     "p": 1.0,
     "verdict": "no difference seen",
     "tok_s_change_pct": -81.8
+   }
+  },
+  {
+   "temperature": 1.0,
+   "effort": "low",
+   "seed": 42,
+   "n": 4,
+   "right": 1,
+   "by_kind": {
+    "knowledge": "0/2",
+    "math": "1/1",
+    "language": "0/1"
+   },
+   "tokens": 2827,
+   "seconds": 82.2,
+   "tok_s": 34.4,
+   "cut_off": 0,
+   "errors": 2,
+   "thought_on": 2,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 1621,
+     "seconds": 39.05,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": true,
+     "tokens": 1206,
+     "seconds": 43.16,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 0,
+     "seconds": 0.0,
+     "finish": "error",
+     "thought": false
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": false,
+     "tokens": 0,
+     "seconds": 0.0,
+     "finish": "error",
+     "thought": false
+    }
+   ],
+   "measured": "2026-12-27 00:59",
+   "drive_read_gib": 18.47,
+   "against_baseline": {
+    "questions": 4,
+    "gained": 0,
+    "lost": 2,
+    "p": 0.5,
+    "verdict": "no difference seen",
+    "tok_s_change_pct": -83.3
    }
   }
  ],
