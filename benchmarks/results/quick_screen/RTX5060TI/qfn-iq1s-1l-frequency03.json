@@ -1,0 +1,129 @@
+{
+ "test": "quick_probe_v1",
+ "label": "qfn-iq1s-1l-frequency03",
+ "machine": "RTX5060TI",
+ "hw": "RTX 5060 Ti 16G + 64G RAM",
+ "model": "Qwen4 Flash-Next",
+ "pack": "QFN-UD-IQ1_S-MX8-1L.basalt",
+ "pack_gib": 67.4,
+ "engine": "MMAScout-Nvidia",
+ "method": "Frequency penalty 0.3",
+ "engine_version": "v0.9.0",
+ "origin": null,
+ "idea": "repetition-penalties",
+ "flags": {},
+ "note": "",
+ "baseline": "qfn-iq1s-1l",
+ "runs": [
+  {
+   "temperature": 0.7,
+   "effort": "low",
+   "seed": 42,
+   "n": 8,
+   "right": 4,
+   "by_kind": {
+    "knowledge": "1/4",
+    "math": "2/2",
+    "language": "1/2"
+   },
+   "tokens": 15093,
+   "seconds": 306.1,
+   "tok_s": 49.3,
+   "cut_off": 0,
+   "errors": 0,
+   "thought_on": 8,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 3373,
+     "seconds": 64.61,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": true,
+     "tokens": 1446,
+     "seconds": 33.21,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 3701,
+     "seconds": 73.2,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": false,
+     "tokens": 860,
+     "seconds": 18.06,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-923",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 1242,
+     "seconds": 27.0,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-02",
+     "kind": "math",
+     "ok": true,
+     "tokens": 3448,
+     "seconds": 65.37,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-5896",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 653,
+     "seconds": 15.87,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-02",
+     "kind": "language",
+     "ok": true,
+     "tokens": 370,
+     "seconds": 8.81,
+     "finish": "stop",
+     "thought": true
+    }
+   ],
+   "measured": "2026-12-26 20:40",
+   "drive_read_gib": 49.73,
+   "against_baseline": {
+    "questions": 8,
+    "gained": 0,
+    "lost": 2,
+    "p": 0.5,
+    "verdict": "no difference seen",
+    "tok_s_change_pct": -20.5
+   }
+  }
+ ],
+ "resources": {
+  "load_s": 70,
+  "load_drive_read_gib": 45.72,
+  "vram_before_mib": 552,
+  "vram_peak_mib": 15235,
+  "ram_added_gib": 31.7,
+  "run_drive_read_gib": 49.73
+ }
+}
