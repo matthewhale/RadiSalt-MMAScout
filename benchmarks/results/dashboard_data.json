@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-27T05:28:37.228927+00:00",
+  "generated_utc": "2026-12-27T05:36:45.856581+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -16304,6 +16304,46 @@
       "src": "benchmarks/results/quick_screen/RTX5060TI/qwen4-iq1s-scriptauto.json",
       "g": "",
       "mem": "12.1 GB VRAM / +13.36 GB RAM / 1.32 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Inkling-2-Mini",
+      "k": "screen",
+      "s": "Quick screen v1 (10)",
+      "m": "Inkling-2-Mini Inkling-2-Mini-UD-Q4_K_XL.gguf",
+      "w": "Tail-free sampling 0.95, effort low, temperature 0.7",
+      "e": "llama.cpp b13468 version: 1.2.0-dev (build 13468, commit 87a9305f0) \u00b7 stock quant (publisher's file)",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "50% (5/10)",
+      "p": 50.0,
+      "v": "+0 pts vs 50%, +0/-0: No clear difference",
+      "t": "30",
+      "d": "2026-12-27 00:34",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/inkling-q4-llama-tfs095.json",
+      "g": "",
+      "mem": "14.2 GB VRAM / +19.96 GB RAM / 0.94 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Qwen3.8-Flash-Next",
+      "k": "screen",
+      "s": "Quick screen v1 (8)",
+      "m": "Qwen4 Flash-Next QFN-UD-IQ1_S-MX8-1L.basalt",
+      "w": "Script filter ban-latin, effort low, temperature 0.7",
+      "e": "MMAScout-Nvidia v0.9.0 \u00b7 MMAScout build (Unsloth quant with our MXFP8 edge layers)",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "50% (4/8)",
+      "p": 50.0,
+      "v": "-25 pts vs 75%, +0/-2: No clear difference",
+      "t": "22.3",
+      "d": "2026-12-27 00:34",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/qfn-iq1s-1l-scriptbanlatin.json",
+      "g": "",
+      "mem": "14.2 GB VRAM / +4.09 GB RAM / 0.88 GB read",
       "c": 0
     },
     {
