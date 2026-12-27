@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T09:54:29Z",
+ "updated": "2026-12-27T10:00:35Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -40269,6 +40269,46 @@
    "measured": "2026-12-27 04:53",
    "origin": "stock quant (publisher's file)",
    "first_published": "2026-12-27T09:54:29Z",
+   "in_current_source": true,
+   "family": "Inkling-2-Mini"
+  },
+  {
+   "record_id": "screen:inkling-iq3s-llama-scriptauto.json:low-t0.7",
+   "kind": "screen",
+   "source_file": "benchmarks/results/quick_screen/RTX5060TI/inkling-iq3s-llama-scriptauto.json",
+   "suite": "Quick screen v1 (23)",
+   "type": "quick screen",
+   "label": "inkling-iq3s-llama-scriptauto",
+   "reference": false,
+   "model": "Inkling-2-Mini Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
+   "pack": "Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
+   "engine_version": "version: 1.2.0-dev (build 13468, commit 87a9305f0)",
+   "pack_gib": 10.6,
+   "engine": "llama.cpp b13468 version: 1.2.0-dev (build 13468, commit 87a9305f0)",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "change": "Script filter auto, effort low, temperature 0.7",
+   "baseline_id": "screen:inkling-iq3s-llama.json:low-t0.7",
+   "effort": "low",
+   "temperature": 0.7,
+   "seeds": [
+    42
+   ],
+   "thinking": "on",
+   "passed": 15,
+   "n": 23,
+   "score_pct": 65.2,
+   "tok_s": 81.0,
+   "tokens": 31923,
+   "seconds": 394.0,
+   "per_item": "01110110011101110111010",
+   "vram_mib": 11546,
+   "ram_added_gib": 15.18,
+   "drive_read_gib": 1.09,
+   "load_s": 7,
+   "status": "complete",
+   "measured": "2026-12-27 05:00",
+   "origin": "stock quant (publisher's file)",
+   "first_published": "2026-12-27T10:00:35Z",
    "in_current_source": true,
    "family": "Inkling-2-Mini"
   },
