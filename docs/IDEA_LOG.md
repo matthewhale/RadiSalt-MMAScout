@@ -392,7 +392,7 @@ Why is given in the result column.
 | Steering vector toward main point first (strength +0.06, layers 14-34) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 25/32 | +3 / -4 | no difference seen | -9% |
 | Steering vector toward main point first (strength +0.12, layers 14-34) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 21/32 | +1 / -6 | leans worse, test more | -13% |
 | Tail-free sampling 0.95 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | llama.cpp b13468 | 5/10 | +0 / -0 | no difference seen | -37% |
-| Tail-free sampling 0.95 | RTX 5060 Ti 16G + 64G RAM | Muse-Glimmer-1.5-30B | llama.cpp b13468 | 2/2 | +0 / -0 | no difference seen | -90% |
+| Tail-free sampling 0.95 | RTX 5060 Ti 16G + 64G RAM | Muse-Glimmer-1.5-30B | llama.cpp b13468 | 1/2 | +0 / -1 | no difference seen | -91% |
 | Tail-free sampling 0.95 | RTX 5060 Ti 16G + 64G RAM | Qwen4 Flash-Next | MMAScout-Nvidia | 5/9 | +0 / -1 | no difference seen | -20% |
 | Tail-free sampling 0.95 | RTX 5060 Ti 16G + 64G RAM | Qwen4 Flash-Next | MMAScout-Nvidia | 6/10 | +0 / -1 | no difference seen | +2% |
 | Tail-free sampling 0.95 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 20/32 | +4 / -3 | no difference seen | +13% |
