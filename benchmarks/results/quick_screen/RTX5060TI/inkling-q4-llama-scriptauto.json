@@ -1,0 +1,66 @@
+{
+ "test": "quick_probe_v1",
+ "label": "inkling-q4-llama-scriptauto",
+ "machine": "RTX5060TI",
+ "hw": "RTX 5060 Ti 16G + 64G RAM",
+ "model": "Inkling-2-Mini",
+ "pack": "Inkling-2-Mini-UD-Q4_K_XL.gguf",
+ "pack_gib": 16.4,
+ "engine": "llama.cpp b13468",
+ "method": "Script filter auto",
+ "engine_version": "version: 1.2.0-dev (build 13468, commit 87a9305f0)",
+ "origin": null,
+ "idea": "script-filter",
+ "flags": {},
+ "note": "",
+ "baseline": "inkling-q4-llama",
+ "runs": [
+  {
+   "temperature": 0.7,
+   "effort": "low",
+   "seed": 42,
+   "n": 1,
+   "right": 0,
+   "by_kind": {
+    "knowledge": "0/1",
+    "math": "0/0",
+    "language": "0/0"
+   },
+   "tokens": 837,
+   "seconds": 714.7,
+   "tok_s": 1.2,
+   "cut_off": 0,
+   "errors": 0,
+   "thought_on": 1,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 837,
+     "seconds": 714.72,
+     "finish": "stop",
+     "thought": true
+    }
+   ],
+   "measured": "2026-12-27 01:26",
+   "drive_read_gib": 1.43,
+   "against_baseline": {
+    "questions": 1,
+    "gained": 0,
+    "lost": 0,
+    "p": 1.0,
+    "verdict": "no difference seen",
+    "tok_s_change_pct": -97.5
+   }
+  }
+ ],
+ "resources": {
+  "load_s": 0,
+  "load_drive_read_gib": 0.0,
+  "vram_before_mib": 14435,
+  "vram_peak_mib": 15964,
+  "ram_added_gib": 10.8,
+  "run_drive_read_gib": 1.43
+ }
+}
