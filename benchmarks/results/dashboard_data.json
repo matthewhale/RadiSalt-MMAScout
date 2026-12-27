@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-27T08:26:28.485899+00:00",
+  "generated_utc": "2026-12-27T08:34:36.590631+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -16829,26 +16829,6 @@
     {
       "b": "",
       "u": "",
-      "f": "Inkling-2-Mini",
-      "k": "screen",
-      "s": "Quick screen v1 (18)",
-      "m": "Inkling-2-Mini Inkling-2-Mini-UD-Q4_K_XL.gguf",
-      "w": "Script filter auto, effort low, temperature 0.7",
-      "e": "llama.cpp b13468 version: 1.2.0-dev (build 13468, commit 87a9305f0) \u00b7 stock quant (publisher's file)",
-      "h": "RTX 5060 Ti 16G + 64G RAM",
-      "sc": "55.6% (10/18)",
-      "p": 55.6,
-      "v": "",
-      "t": "48.3",
-      "d": "2026-12-27 02:59",
-      "src": "benchmarks/results/quick_screen/RTX5060TI/inkling-q4-llama-scriptauto.json",
-      "g": "",
-      "mem": "14.1 GB VRAM / +20.34 GB RAM / 0.43 GB read",
-      "c": 0
-    },
-    {
-      "b": "",
-      "u": "",
       "f": "Muse-Glimmer",
       "k": "screen",
       "s": "Quick screen v1 (13)",
@@ -16924,6 +16904,26 @@
       "src": "benchmarks/results/quick_screen/RTX5060TI/muse-q4-llama-tfs095.json",
       "g": "",
       "mem": "14.1 GB VRAM / +15.04 GB RAM / 2.72 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Muse-Glimmer",
+      "k": "screen",
+      "s": "Quick screen v1 (13)",
+      "m": "Muse-Glimmer-1.5-30B Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf",
+      "w": "Script filter auto, effort low, temperature 0.7",
+      "e": "llama.cpp b13468 version: 1.2.0-dev (build 13468, commit 87a9305f0) \u00b7 stock quant (publisher's file)",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "84.6% (11/13)",
+      "p": 84.6,
+      "v": "",
+      "t": "19.7",
+      "d": "2026-12-27 03:33",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/muse-q4-llama-scriptauto.json",
+      "g": "",
+      "mem": "14.1 GB VRAM / +16.68 GB RAM / 1.22 GB read",
       "c": 0
     },
     {

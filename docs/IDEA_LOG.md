@@ -311,9 +311,9 @@ Why is given in the result column.
 | Route tail skip 7 (drops low-ranked experts not on the GPU) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/32 | +1 / -4 | leans worse, test more | -43% |
 | Route tail skip 7 (speed recheck) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 26/32 | +0 / -3 | leans worse, test more | +50% |
 | Script filter auto | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 23/32 | +0 / -0 | no difference seen | +1% |
-| Script filter auto | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | llama.cpp b13468 | 10/18 | +0 / -0 | no difference seen | +2% |
 | Script filter auto | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 25/32 | +0 / -0 | no difference seen | +1% |
 | Script filter auto | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 20/22 | +2 / -0 | no difference seen | +21% |
+| Script filter auto | RTX 5060 Ti 16G + 64G RAM | Muse-Glimmer-1.5-30B | llama.cpp b13468 | 11/13 | +1 / -1 | no difference seen | +1% |
 | Script filter auto | RTX 5060 Ti 16G + 64G RAM | Qwen4 Flash-Next | MMAScout-Nvidia | 5/9 | +0 / -1 | no difference seen | -18% |
 | Script filter auto | RTX 5060 Ti 16G + 64G RAM | Qwen4 Flash-Next | MMAScout-Nvidia | 3/9 | +0 / -3 | leans worse, test more | +2% |
 | Script filter auto | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 19/32 | +0 / -0 | no difference seen | +2% |
