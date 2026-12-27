@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-27T00:44:48.764069+00:00",
+  "generated_utc": "2026-12-27T00:52:56.449562+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -15244,6 +15244,26 @@
       "src": "benchmarks/results/quick_screen/RTX5060TI/qfn-iq1s-1l-topk8.json",
       "g": "",
       "mem": "14.9 GB VRAM / +31.87 GB RAM / 69.65 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Qwen3.8-Flash-Next",
+      "k": "screen",
+      "s": "Quick screen v1 (9)",
+      "m": "Qwen4 Flash-Next QFN-UD-IQ1_S-MX8-1L.basalt",
+      "w": "Tail-free sampling 0.95, effort low, temperature 0.7",
+      "e": "MMAScout-Nvidia v0.9.0 \u00b7 MMAScout build (Unsloth quant with our MXFP8 edge layers)",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "55.6% (5/9)",
+      "p": 55.6,
+      "v": "-11.1 pts vs 66.7%, +0/-1: No clear difference",
+      "t": "49.7",
+      "d": "2026-12-26 19:51",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/qfn-iq1s-1l-tfs095.json",
+      "g": "",
+      "mem": "14.8 GB VRAM / +29.64 GB RAM / 52.39 GB read",
       "c": 0
     },
     {
