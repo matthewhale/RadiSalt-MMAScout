@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T06:38:05Z",
+ "updated": "2026-12-27T06:42:11Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -37228,7 +37228,7 @@
    "measured": "2026-12-27 00:43",
    "origin": "MMAScout build (Unsloth quant with our MXFP8 edge layers)",
    "first_published": "2026-12-27T05:44:56Z",
-   "in_current_source": true,
+   "in_current_source": false,
    "family": "Qwen4-35B-A3B",
    "result": "No clear difference",
    "baseline_score_pct": 100.0,
@@ -37273,7 +37273,7 @@
    "measured": "2026-12-27 00:43",
    "origin": "MMAScout build (Unsloth quant with our MXFP8 edge layers)",
    "first_published": "2026-12-27T05:44:56Z",
-   "in_current_source": true,
+   "in_current_source": false,
    "family": "Qwen4-35B-A3B",
    "result": "No clear difference",
    "baseline_score_pct": 100.0,
@@ -37318,7 +37318,7 @@
    "measured": "2026-12-27 00:43",
    "origin": "MMAScout build (Unsloth quant with our MXFP8 edge layers)",
    "first_published": "2026-12-27T05:44:56Z",
-   "in_current_source": true,
+   "in_current_source": false,
    "family": "Qwen4-35B-A3B",
    "result": "No clear difference",
    "baseline_score_pct": 100.0,
@@ -37363,7 +37363,7 @@
    "measured": "2026-12-27 00:43",
    "origin": "MMAScout build (Unsloth quant with our MXFP8 edge layers)",
    "first_published": "2026-12-27T05:44:56Z",
-   "in_current_source": true,
+   "in_current_source": false,
    "family": "Qwen4-35B-A3B",
    "result": "No clear difference",
    "baseline_score_pct": 100.0,
