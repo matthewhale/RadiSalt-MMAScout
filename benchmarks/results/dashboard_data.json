@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-27T08:08:05.994901+00:00",
+  "generated_utc": "2026-12-27T08:14:12.363753+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -16613,26 +16613,6 @@
       "k": "screen",
       "s": "Quick screen v1 (2)",
       "m": "Muse-Glimmer-1.5-30B Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf",
-      "w": "top-k 20, effort low, temperature 0.7",
-      "e": "llama.cpp b13468 version: 1.2.0-dev (build 13468, commit 87a9305f0) \u00b7 stock quant (publisher's file)",
-      "h": "RTX 5060 Ti 16G + 64G RAM",
-      "sc": "50% (1/2)",
-      "p": 50.0,
-      "v": "-50 pts vs 100%, +0/-1: No clear difference",
-      "t": "2",
-      "d": "2026-12-27 02:02",
-      "src": "benchmarks/results/quick_screen/RTX5060TI/muse-q4-llama-topk20.json",
-      "g": "",
-      "mem": "15.5 GB VRAM / +9.31 GB RAM / 3.22 GB read",
-      "c": 0
-    },
-    {
-      "b": "",
-      "u": "",
-      "f": "Muse-Glimmer",
-      "k": "screen",
-      "s": "Quick screen v1 (2)",
-      "m": "Muse-Glimmer-1.5-30B Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf",
       "w": "Tail-free sampling 0.95, effort low, temperature 0.7",
       "e": "llama.cpp b13468 version: 1.2.0-dev (build 13468, commit 87a9305f0) \u00b7 stock quant (publisher's file)",
       "h": "RTX 5060 Ti 16G + 64G RAM",
@@ -16924,6 +16904,26 @@
       "src": "benchmarks/results/quick_screen/RTX5060TI/muse-q4-llama-minp005.json",
       "g": "",
       "mem": "14.1 GB VRAM / +15.2 GB RAM / 0.6 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Muse-Glimmer",
+      "k": "screen",
+      "s": "Quick screen v1 (15)",
+      "m": "Muse-Glimmer-1.5-30B Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf",
+      "w": "Presence penalty 0.5, effort low, temperature 0.7",
+      "e": "llama.cpp b13468 version: 1.2.0-dev (build 13468, commit 87a9305f0) \u00b7 stock quant (publisher's file)",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "93.3% (14/15)",
+      "p": 93.3,
+      "v": "",
+      "t": "19.9",
+      "d": "2026-12-27 03:13",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/muse-q4-llama-presence05.json",
+      "g": "",
+      "mem": "14.1 GB VRAM / +15.15 GB RAM / 0.25 GB read",
       "c": 0
     },
     {
