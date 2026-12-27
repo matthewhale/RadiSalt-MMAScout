@@ -1,0 +1,120 @@
+{
+ "test": "quick_probe_v1",
+ "label": "qfn-iq1s-1l-minp005",
+ "machine": "RTX5060TI",
+ "hw": "RTX 5060 Ti 16G + 64G RAM",
+ "model": "Qwen4 Flash-Next",
+ "pack": "QFN-UD-IQ1_S-MX8-1L.basalt",
+ "pack_gib": 67.4,
+ "engine": "MMAScout-Nvidia",
+ "method": "min-p 0.05",
+ "engine_version": "v0.9.0",
+ "origin": null,
+ "idea": "min-p-top-k",
+ "flags": {},
+ "note": "",
+ "baseline": "qfn-iq1s-1l",
+ "runs": [
+  {
+   "temperature": 0.7,
+   "effort": "low",
+   "seed": 42,
+   "n": 7,
+   "right": 4,
+   "by_kind": {
+    "knowledge": "1/4",
+    "math": "2/2",
+    "language": "1/1"
+   },
+   "tokens": 13468,
+   "seconds": 300.8,
+   "tok_s": 44.8,
+   "cut_off": 0,
+   "errors": 0,
+   "thought_on": 7,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 3429,
+     "seconds": 82.24,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": true,
+     "tokens": 1287,
+     "seconds": 32.18,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 3686,
+     "seconds": 76.28,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": true,
+     "tokens": 959,
+     "seconds": 21.61,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-923",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 1076,
+     "seconds": 23.82,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-02",
+     "kind": "math",
+     "ok": true,
+     "tokens": 2490,
+     "seconds": 49.91,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-5896",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 541,
+     "seconds": 14.78,
+     "finish": "stop",
+     "thought": true
+    }
+   ],
+   "measured": "2026-12-26 19:15",
+   "drive_read_gib": 43.27,
+   "against_baseline": {
+    "questions": 7,
+    "gained": 0,
+    "lost": 1,
+    "p": 1.0,
+    "verdict": "no difference seen",
+    "tok_s_change_pct": -27.7
+   }
+  }
+ ],
+ "resources": {
+  "load_s": 96,
+  "load_drive_read_gib": 54.54,
+  "vram_before_mib": 580,
+  "vram_peak_mib": 15157,
+  "ram_added_gib": 25.75,
+  "run_drive_read_gib": 43.27
+ }
+}
