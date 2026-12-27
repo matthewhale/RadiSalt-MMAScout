@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-27T11:22:03.414535+00:00",
+  "generated_utc": "2026-12-27T11:30:12.168522+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -17304,6 +17304,26 @@
       "src": "benchmarks/results/quick_screen/RTX5060TI/muse-q4-llama-xtc.json",
       "g": "",
       "mem": "14.0 GB VRAM / +20.48 GB RAM / 0.63 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Muse-Glimmer",
+      "k": "screen",
+      "s": "Quick screen v1 (12)",
+      "m": "Muse-Glimmer-1.5-30B Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf",
+      "w": "Typical sampling 0.9, effort low, temperature 0.7",
+      "e": "llama.cpp b13468 version: 1.2.0-dev (build 13468, commit 87a9305f0) \u00b7 stock quant (publisher's file)",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "91.7% (11/12)",
+      "p": 91.7,
+      "v": "",
+      "t": "19.4",
+      "d": "2026-12-27 06:28",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/muse-q4-llama-typical09.json",
+      "g": "",
+      "mem": "14.1 GB VRAM / +14.64 GB RAM / 0.71 GB read",
       "c": 0
     },
     {
