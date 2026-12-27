@@ -1,0 +1,258 @@
+{
+ "test": "quick_probe_v1",
+ "label": "mistral-iq2xs-2l",
+ "machine": "RTX5060TI",
+ "hw": "RTX 5060 Ti 16G + 64G RAM",
+ "model": "Mistral-5-Nano",
+ "pack": "Mistral-5-Nano-Preview-IQ2_XS-2L-MXFP4-MMAScout.basalt",
+ "pack_gib": 38.0,
+ "engine": "MMAScout-Nvidia",
+ "method": "",
+ "engine_version": "v0.9.0",
+ "origin": null,
+ "idea": "",
+ "flags": {
+  "BASALT_REFILL_UNBUFFERED": "1"
+ },
+ "note": "",
+ "baseline": null,
+ "runs": [
+  {
+   "temperature": 0.7,
+   "effort": "low",
+   "seed": 42,
+   "n": 23,
+   "right": 12,
+   "by_kind": {
+    "knowledge": "5/12",
+    "math": "4/6",
+    "language": "3/5"
+   },
+   "tokens": 35384,
+   "seconds": 314.0,
+   "tok_s": 112.7,
+   "cut_off": 0,
+   "errors": 0,
+   "thought_on": 22,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 3269,
+     "seconds": 23.53,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": true,
+     "tokens": 1852,
+     "seconds": 10.85,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 3469,
+     "seconds": 34.03,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": true,
+     "tokens": 830,
+     "seconds": 4.2,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-923",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 200,
+     "seconds": 4.01,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-02",
+     "kind": "math",
+     "ok": false,
+     "tokens": 605,
+     "seconds": 17.69,
+     "finish": "stop",
+     "thought": false
+    },
+    {
+     "id": "mmlu-5896",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 336,
+     "seconds": 3.71,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-02",
+     "kind": "language",
+     "ok": true,
+     "tokens": 151,
+     "seconds": 3.0,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12241",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 3508,
+     "seconds": 33.43,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-03",
+     "kind": "math",
+     "ok": true,
+     "tokens": 438,
+     "seconds": 3.6,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-10053",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 944,
+     "seconds": 7.67,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-03",
+     "kind": "language",
+     "ok": false,
+     "tokens": 329,
+     "seconds": 2.51,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-4614",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 3243,
+     "seconds": 35.64,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-04",
+     "kind": "math",
+     "ok": true,
+     "tokens": 3532,
+     "seconds": 16.47,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-4960",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 213,
+     "seconds": 2.55,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-04",
+     "kind": "language",
+     "ok": false,
+     "tokens": 327,
+     "seconds": 16.12,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-5900",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 107,
+     "seconds": 1.82,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-05",
+     "kind": "math",
+     "ok": true,
+     "tokens": 741,
+     "seconds": 9.68,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-4647",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 781,
+     "seconds": 5.25,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-05",
+     "kind": "language",
+     "ok": true,
+     "tokens": 674,
+     "seconds": 5.56,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-11402",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 3077,
+     "seconds": 22.83,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-06",
+     "kind": "math",
+     "ok": false,
+     "tokens": 3162,
+     "seconds": 28.49,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-8847",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 3596,
+     "seconds": 21.36,
+     "finish": "stop",
+     "thought": true
+    }
+   ],
+   "measured": "2026-12-27 02:41",
+   "drive_read_gib": 1.54
+  }
+ ],
+ "resources": {
+  "load_s": 0,
+  "load_drive_read_gib": 0.0,
+  "vram_before_mib": 12476,
+  "vram_peak_mib": 12856,
+  "ram_added_gib": 3.57,
+  "run_drive_read_gib": 1.54
+ }
+}

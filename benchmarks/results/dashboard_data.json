@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-27T07:37:26.713499+00:00",
+  "generated_utc": "2026-12-27T07:41:32.502044+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -16823,7 +16823,7 @@
       "d": "2026-12-27 02:33",
       "src": "benchmarks/results/quick_screen/RTX5060TI/qwen4-iq1s-2l-tfs095-temps.json",
       "g": "",
-      "mem": "12.7 GB VRAM / +12.78 GB RAM / 0.94 GB read",
+      "mem": "12.7 GB VRAM / +13.99 GB RAM / 0.94 GB read",
       "c": 0
     },
     {
@@ -16863,7 +16863,47 @@
       "d": "2026-12-27 02:36",
       "src": "benchmarks/results/quick_screen/RTX5060TI/qwen4-iq1s-2l-tfs095-temps.json",
       "g": "",
-      "mem": "12.7 GB VRAM / +12.78 GB RAM / 0.6 GB read",
+      "mem": "12.7 GB VRAM / +13.99 GB RAM / 0.6 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Qwen4-35B-A3B",
+      "k": "screen",
+      "s": "Quick screen v1 (16)",
+      "m": "Qwen4-35B-A3B Qwen4-35B-A3B-UD-IQ1_S-MX8-Bookends.basalt",
+      "w": "Tail-free 0.95, temperature sweep, effort low, temperature 0.3",
+      "e": "MMAScout-Nvidia v0.9.0 \u00b7 MMAScout build (Unsloth quant with our MXFP8 edge layers)",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "56.2% (9/16)",
+      "p": 56.2,
+      "v": "+6.2 pts vs 50%, +3/-2: No clear difference",
+      "t": "117.1",
+      "d": "2026-12-27 02:40",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/qwen4-iq1s-2l-tfs095-temps.json",
+      "g": "",
+      "mem": "12.7 GB VRAM / +13.99 GB RAM / 0.87 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Mistral-5-Nano",
+      "k": "screen",
+      "s": "Quick screen v1 (23)",
+      "m": "Mistral-5-Nano Mistral-5-Nano-Preview-IQ2_XS-2L-MXFP4-MMAScout.basalt",
+      "w": "effort low, temperature 0.7",
+      "e": "MMAScout-Nvidia v0.9.0 \u00b7 MMAScout build (our edge layers)",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "52.2% (12/23)",
+      "p": 52.2,
+      "v": "",
+      "t": "112.7",
+      "d": "2026-12-27 02:41",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/mistral-iq2xs-2l.json",
+      "g": "52 - failed: scores too low",
+      "mem": "12.6 GB VRAM / +3.57 GB RAM / 1.54 GB read",
       "c": 0
     },
     {
