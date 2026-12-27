@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-27T03:40:10.113398+00:00",
+  "generated_utc": "2026-12-27T03:44:15.515650+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -15824,6 +15824,26 @@
       "src": "benchmarks/results/quick_screen/RTX5060TI/qwen4-iq1s-2l-tfs095.json",
       "g": "",
       "mem": "12.9 GB VRAM / +13.12 GB RAM / 2.1 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Qwen4-35B-A3B",
+      "k": "screen",
+      "s": "Quick screen v1 (32)",
+      "m": "Qwen4-35B-A3B Qwen4-35B-A3B-UD-IQ1_S-MX8-Bookends.basalt",
+      "w": "Dynamic temperature 0.3 to 1.1, effort low, temperature 0.7",
+      "e": "MMAScout-Nvidia v0.9.0 \u00b7 MMAScout build (Unsloth quant with our MXFP8 edge layers)",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "50% (16/32)",
+      "p": 50.0,
+      "v": "-6.2 pts vs 56.2%, +2/-4: No clear difference",
+      "t": "204.5",
+      "d": "2026-12-26 22:43",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/qwen4-iq1s-2l-dynatemp.json",
+      "g": "",
+      "mem": "12.8 GB VRAM / +12.03 GB RAM / 1.81 GB read",
       "c": 0
     },
     {
