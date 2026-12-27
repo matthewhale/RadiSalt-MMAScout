@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T03:50:22Z",
+ "updated": "2026-12-27T03:54:28Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -35901,6 +35901,51 @@
    "diff_pts": 0.0,
    "gained": 3,
    "lost": 3
+  },
+  {
+   "record_id": "screen:qwen4-iq1s-2l-scriptauto.json:low-t0.7",
+   "kind": "screen",
+   "source_file": "benchmarks/results/quick_screen/RTX5060TI/qwen4-iq1s-2l-scriptauto.json",
+   "suite": "Quick screen v1 (24)",
+   "type": "quick screen",
+   "label": "qwen4-iq1s-2l-scriptauto",
+   "reference": false,
+   "model": "Qwen4-35B-A3B Qwen4-35B-A3B-UD-IQ1_S-MX8-Bookends.basalt",
+   "pack": "Qwen4-35B-A3B-UD-IQ1_S-MX8-Bookends.basalt",
+   "engine_version": "v0.9.0",
+   "pack_gib": 24.2,
+   "engine": "MMAScout-Nvidia v0.9.0",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "change": "Script filter auto, effort low, temperature 0.7",
+   "baseline_id": "screen:qwen4-iq1s-2l.json:low-t0.7",
+   "effort": "low",
+   "temperature": 0.7,
+   "seeds": [
+    42
+   ],
+   "thinking": "on",
+   "passed": 13,
+   "n": 24,
+   "score_pct": 54.2,
+   "tok_s": 153.8,
+   "tokens": 38321,
+   "seconds": 249.2,
+   "per_item": "110100110100011001110011",
+   "vram_mib": 13241,
+   "ram_added_gib": 11.2,
+   "drive_read_gib": 1.09,
+   "load_s": 44,
+   "status": "complete",
+   "measured": "2026-12-26 22:53",
+   "origin": "MMAScout build (Unsloth quant with our MXFP8 edge layers)",
+   "first_published": "2026-12-27T03:54:28Z",
+   "in_current_source": true,
+   "family": "Qwen4-35B-A3B",
+   "result": "No clear difference",
+   "baseline_score_pct": 54.2,
+   "diff_pts": 0.0,
+   "gained": 0,
+   "lost": 0
   },
   {
    "record_id": "speed:STRIX_HALO_TESTING_DATA.md:strix-nemochonk-flash-iq1",
