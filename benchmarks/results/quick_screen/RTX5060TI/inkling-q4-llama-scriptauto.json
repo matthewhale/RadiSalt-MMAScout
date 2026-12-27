@@ -1,0 +1,210 @@
+{
+ "test": "quick_probe_v1",
+ "label": "inkling-q4-llama-scriptauto",
+ "machine": "RTX5060TI",
+ "hw": "RTX 5060 Ti 16G + 64G RAM",
+ "model": "Inkling-2-Mini",
+ "pack": "Inkling-2-Mini-UD-Q4_K_XL.gguf",
+ "pack_gib": 16.4,
+ "engine": "llama.cpp b13468",
+ "method": "Script filter auto",
+ "engine_version": "version: 1.2.0-dev (build 13468, commit 87a9305f0)",
+ "origin": null,
+ "idea": "repetition-penalties",
+ "flags": {},
+ "note": "",
+ "baseline": "inkling-q4-llama",
+ "runs": [
+  {
+   "temperature": 0.7,
+   "effort": "low",
+   "seed": 42,
+   "n": 17,
+   "right": 9,
+   "by_kind": {
+    "knowledge": "1/9",
+    "math": "4/4",
+    "language": "4/4"
+   },
+   "tokens": 17172,
+   "seconds": 361.7,
+   "tok_s": 47.5,
+   "cut_off": 1,
+   "errors": 0,
+   "thought_on": 17,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 837,
+     "seconds": 18.67,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": true,
+     "tokens": 901,
+     "seconds": 17.99,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 1720,
+     "seconds": 34.53,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": true,
+     "tokens": 876,
+     "seconds": 18.26,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-923",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 1504,
+     "seconds": 32.54,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-02",
+     "kind": "math",
+     "ok": true,
+     "tokens": 881,
+     "seconds": 18.8,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-5896",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 175,
+     "seconds": 4.15,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-02",
+     "kind": "language",
+     "ok": true,
+     "tokens": 748,
+     "seconds": 15.89,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12241",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 86.56,
+     "finish": "length",
+     "thought": true
+    },
+    {
+     "id": "math-03",
+     "kind": "math",
+     "ok": true,
+     "tokens": 395,
+     "seconds": 8.51,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-10053",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 1178,
+     "seconds": 24.75,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-03",
+     "kind": "language",
+     "ok": true,
+     "tokens": 852,
+     "seconds": 17.62,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-4614",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 602,
+     "seconds": 12.64,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-04",
+     "kind": "math",
+     "ok": true,
+     "tokens": 934,
+     "seconds": 19.49,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-4960",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 374,
+     "seconds": 8.2,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-04",
+     "kind": "language",
+     "ok": true,
+     "tokens": 830,
+     "seconds": 17.22,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-5900",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 269,
+     "seconds": 5.87,
+     "finish": "stop",
+     "thought": true
+    }
+   ],
+   "measured": "2026-12-27 03:39",
+   "drive_read_gib": 2.66,
+   "against_baseline": {
+    "questions": 13,
+    "gained": 0,
+    "lost": 0,
+    "p": 1.0,
+    "verdict": "no difference seen",
+    "tok_s_change_pct": 0.4
+   }
+  }
+ ],
+ "resources": {
+  "load_s": 30,
+  "load_drive_read_gib": 16.44,
+  "vram_before_mib": 352,
+  "vram_peak_mib": 14344,
+  "ram_added_gib": 21.04,
+  "run_drive_read_gib": 2.66
+ }
+}
