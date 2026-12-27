@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T09:32:01Z",
+ "updated": "2026-12-27T09:38:46Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -40144,7 +40144,7 @@
    "measured": "2026-12-27 04:31",
    "origin": "stock quant (publisher's file)",
    "first_published": "2026-12-27T09:32:01Z",
-   "in_current_source": true,
+   "in_current_source": false,
    "family": "Inkling-2-Mini",
    "result": "No clear difference",
    "baseline_score_pct": 0.0,
