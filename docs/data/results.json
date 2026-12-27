@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T09:21:51Z",
+ "updated": "2026-12-27T09:32:01Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -40106,6 +40106,51 @@
    "first_published": "2026-12-27T09:21:51Z",
    "in_current_source": true,
    "family": "Inkling-2-Mini"
+  },
+  {
+   "record_id": "screen:inkling-iq3s-llama-minp005.json:low-t0.7",
+   "kind": "screen",
+   "source_file": "benchmarks/results/quick_screen/RTX5060TI/inkling-iq3s-llama-minp005.json",
+   "suite": "Quick screen v1 (1)",
+   "type": "quick screen",
+   "label": "inkling-iq3s-llama-minp005",
+   "reference": false,
+   "model": "Inkling-2-Mini Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
+   "pack": "Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
+   "engine_version": "version: 1.2.0-dev (build 13468, commit 87a9305f0)",
+   "pack_gib": 10.6,
+   "engine": "llama.cpp b13468 version: 1.2.0-dev (build 13468, commit 87a9305f0)",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "change": "min-p 0.05, effort low, temperature 0.7",
+   "baseline_id": "screen:inkling-iq3s-llama.json:low-t0.7",
+   "effort": "low",
+   "temperature": 0.7,
+   "seeds": [
+    42
+   ],
+   "thinking": "on",
+   "passed": 1,
+   "n": 1,
+   "score_pct": 100.0,
+   "tok_s": 5.2,
+   "tokens": 2441,
+   "seconds": 466.9,
+   "per_item": "1",
+   "vram_mib": 15972,
+   "ram_added_gib": 31.04,
+   "drive_read_gib": 48.61,
+   "load_s": 16,
+   "status": "complete",
+   "measured": "2026-12-27 04:31",
+   "origin": "stock quant (publisher's file)",
+   "first_published": "2026-12-27T09:32:01Z",
+   "in_current_source": true,
+   "family": "Inkling-2-Mini",
+   "result": "No clear difference",
+   "baseline_score_pct": 0.0,
+   "diff_pts": 100.0,
+   "gained": 1,
+   "lost": 0
   },
   {
    "record_id": "speed:STRIX_HALO_TESTING_DATA.md:strix-nemochonk-flash-iq1",
