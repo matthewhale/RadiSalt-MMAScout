@@ -10,7 +10,7 @@
  "method": "top-k 20",
  "engine_version": "version: 1.2.0-dev (build 13468, commit 87a9305f0)",
  "origin": null,
- "idea": "min-p-top-k",
+ "idea": "repetition-penalties",
  "flags": {},
  "note": "",
  "baseline": "muse-q4-llama",
@@ -20,56 +20,56 @@
    "effort": "low",
    "seed": 42,
    "n": 2,
-   "right": 2,
+   "right": 1,
    "by_kind": {
-    "knowledge": "1/1",
+    "knowledge": "0/1",
     "math": "1/1",
     "language": "0/0"
    },
-   "tokens": 837,
-   "seconds": 439.2,
-   "tok_s": 1.9,
+   "tokens": 462,
+   "seconds": 227.8,
+   "tok_s": 2.0,
    "cut_off": 0,
-   "errors": 0,
-   "thought_on": 2,
+   "errors": 1,
+   "thought_on": 1,
    "items": [
     {
      "id": "mmlu-11297",
      "kind": "knowledge",
-     "ok": true,
-     "tokens": 375,
-     "seconds": 223.72,
-     "finish": "stop",
-     "thought": true
+     "ok": false,
+     "tokens": 0,
+     "seconds": 0.0,
+     "finish": "error",
+     "thought": false
     },
     {
      "id": "math-01",
      "kind": "math",
      "ok": true,
      "tokens": 462,
-     "seconds": 215.49,
+     "seconds": 227.76,
      "finish": "stop",
      "thought": true
     }
    ],
-   "measured": "2026-12-27 01:58",
-   "drive_read_gib": 5.01,
+   "measured": "2026-12-27 02:02",
+   "drive_read_gib": 3.22,
    "against_baseline": {
     "questions": 2,
     "gained": 0,
-    "lost": 0,
+    "lost": 1,
     "p": 1.0,
     "verdict": "no difference seen",
-    "tok_s_change_pct": -90.3
+    "tok_s_change_pct": -89.7
    }
   }
  ],
  "resources": {
   "load_s": 0,
   "load_drive_read_gib": 0.0,
-  "vram_before_mib": 14263,
+  "vram_before_mib": 14393,
   "vram_peak_mib": 15886,
-  "ram_added_gib": 13.49,
-  "run_drive_read_gib": 5.01
+  "ram_added_gib": 9.31,
+  "run_drive_read_gib": 3.22
  }
 }
