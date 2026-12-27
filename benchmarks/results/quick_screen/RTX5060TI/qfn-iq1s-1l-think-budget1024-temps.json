@@ -1,0 +1,102 @@
+{
+ "test": "quick_probe_v1",
+ "label": "qfn-iq1s-1l-think-budget1024-temps",
+ "machine": "RTX5060TI",
+ "hw": "RTX 5060 Ti 16G + 64G RAM",
+ "model": "Qwen4 Flash-Next",
+ "pack": "QFN-UD-IQ1_S-MX8-1L.basalt",
+ "pack_gib": 67.4,
+ "engine": "MMAScout-Nvidia",
+ "method": "Thinking budget 1024 tokens, temperature sweep",
+ "engine_version": "v0.9.0",
+ "origin": null,
+ "idea": "thinking-token-budget",
+ "flags": {},
+ "note": "",
+ "baseline": "qfn-iq1s-1l",
+ "runs": [
+  {
+   "temperature": 0.7,
+   "effort": "low",
+   "seed": 42,
+   "n": 5,
+   "right": 3,
+   "by_kind": {
+    "knowledge": "1/3",
+    "math": "1/1",
+    "language": "1/1"
+   },
+   "tokens": 6391,
+   "seconds": 306.0,
+   "tok_s": 20.9,
+   "cut_off": 0,
+   "errors": 0,
+   "thought_on": 5,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 1624,
+     "seconds": 32.59,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": true,
+     "tokens": 1173,
+     "seconds": 91.79,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 1793,
+     "seconds": 113.96,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": true,
+     "tokens": 801,
+     "seconds": 31.57,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-923",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 1000,
+     "seconds": 36.11,
+     "finish": "stop",
+     "thought": true
+    }
+   ],
+   "measured": "2026-12-27 00:41",
+   "drive_read_gib": 40.35,
+   "against_baseline": {
+    "questions": 5,
+    "gained": 0,
+    "lost": 1,
+    "p": 1.0,
+    "verdict": "no difference seen",
+    "tok_s_change_pct": -66.3
+   }
+  }
+ ],
+ "resources": {
+  "load_s": 79,
+  "load_drive_read_gib": 51.73,
+  "vram_before_mib": 498,
+  "vram_peak_mib": 15250,
+  "ram_added_gib": 20.74,
+  "run_drive_read_gib": 40.35
+ }
+}
