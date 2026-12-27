@@ -19,48 +19,120 @@
    "temperature": 0.7,
    "effort": "low",
    "seed": 42,
-   "n": 1,
-   "right": 0,
+   "n": 9,
+   "right": 8,
    "by_kind": {
-    "knowledge": "0/1",
-    "math": "0/0",
-    "language": "0/0"
+    "knowledge": "4/5",
+    "math": "2/2",
+    "language": "2/2"
    },
-   "tokens": 891,
-   "seconds": 432.6,
-   "tok_s": 2.1,
+   "tokens": 4871,
+   "seconds": 424.0,
+   "tok_s": 11.5,
    "cut_off": 0,
    "errors": 0,
-   "thought_on": 1,
+   "thought_on": 9,
    "items": [
     {
      "id": "mmlu-11297",
      "kind": "knowledge",
      "ok": false,
      "tokens": 891,
-     "seconds": 432.55,
+     "seconds": 47.05,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": true,
+     "tokens": 449,
+     "seconds": 24.08,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 696,
+     "seconds": 57.9,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": true,
+     "tokens": 380,
+     "seconds": 42.36,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-923",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 321,
+     "seconds": 56.07,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-02",
+     "kind": "math",
+     "ok": true,
+     "tokens": 917,
+     "seconds": 64.66,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-5896",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 145,
+     "seconds": 23.11,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-02",
+     "kind": "language",
+     "ok": true,
+     "tokens": 225,
+     "seconds": 44.04,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12241",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 847,
+     "seconds": 64.77,
      "finish": "stop",
      "thought": true
     }
    ],
-   "measured": "2026-12-27 02:21",
-   "drive_read_gib": 6.26,
+   "measured": "2026-12-27 02:28",
+   "drive_read_gib": 0.86,
    "against_baseline": {
-    "questions": 1,
-    "gained": 0,
+    "questions": 9,
+    "gained": 1,
     "lost": 1,
     "p": 1.0,
     "verdict": "no difference seen",
-    "tok_s_change_pct": -89.2
+    "tok_s_change_pct": -41.0
    }
   }
  ],
  "resources": {
   "load_s": 0,
   "load_drive_read_gib": 0.0,
-  "vram_before_mib": 14392,
+  "vram_before_mib": 14384,
   "vram_peak_mib": 15918,
-  "ram_added_gib": 10.35,
-  "run_drive_read_gib": 6.26
+  "ram_added_gib": 8.67,
+  "run_drive_read_gib": 0.86
  }
 }

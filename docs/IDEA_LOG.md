@@ -208,7 +208,7 @@ Why is given in the result column.
 | Frequency penalty 0.3 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | llama.cpp b13468 | 4/5 | +2 / -0 | no difference seen | -51% |
 | Frequency penalty 0.3 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 23/32 | +1 / -3 | no difference seen | -2% |
 | Frequency penalty 0.3 | RTX 5060 Ti 16G + 64G RAM | Mistral-5-Nano | MMAScout-Nvidia | 15/18 | +2 / -1 | no difference seen | +10% |
-| Frequency penalty 0.3 | RTX 5060 Ti 16G + 64G RAM | Muse-Glimmer-1.5-30B | llama.cpp b13468 | 0/1 | +0 / -1 | no difference seen | -89% |
+| Frequency penalty 0.3 | RTX 5060 Ti 16G + 64G RAM | Muse-Glimmer-1.5-30B | llama.cpp b13468 | 8/9 | +1 / -1 | no difference seen | -41% |
 | Frequency penalty 0.3 | RTX 5060 Ti 16G + 64G RAM | Qwen4 Flash-Next | MMAScout-Nvidia | 4/8 | +0 / -2 | no difference seen | -20% |
 | Frequency penalty 0.3 | RTX 5060 Ti 16G + 64G RAM | Qwen4 Flash-Next | MMAScout-Nvidia | 8/10 | +1 / -0 | no difference seen | +2% |
 | Frequency penalty 0.3 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 15/32 | +3 / -7 | leans worse, test more | -0% |

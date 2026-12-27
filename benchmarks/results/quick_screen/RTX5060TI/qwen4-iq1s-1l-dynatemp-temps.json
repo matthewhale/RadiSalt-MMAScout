@@ -12,7 +12,7 @@
  "origin": null,
  "idea": "dynamic-temperature-smoothing",
  "flags": {},
- "note": "",
+ "note": "Temperature sweep of an unclear screen. Each setting is compared with the same pack at the same effort and temperature, seed 42, on the questions both runs reached.",
  "baseline": "qwen4-iq1s-1l",
  "runs": [
   {
@@ -88,6 +88,73 @@
     "p": 0.5,
     "verdict": "no difference seen",
     "tok_s_change_pct": -95.5
+   },
+   "baseline_setting": "low:0.7"
+  },
+  {
+   "temperature": 0.0,
+   "effort": "low",
+   "seed": 42,
+   "n": 4,
+   "right": 2,
+   "by_kind": {
+    "knowledge": "1/2",
+    "math": "1/1",
+    "language": "0/1"
+   },
+   "tokens": 1071,
+   "seconds": 72.6,
+   "tok_s": 14.7,
+   "cut_off": 0,
+   "errors": 2,
+   "thought_on": 2,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 648,
+     "seconds": 40.18,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": true,
+     "tokens": 423,
+     "seconds": 32.45,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 0,
+     "seconds": 0.0,
+     "finish": "error",
+     "thought": false
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": false,
+     "tokens": 0,
+     "seconds": 0.0,
+     "finish": "error",
+     "thought": false
+    }
+   ],
+   "measured": "2026-12-27 02:28",
+   "drive_read_gib": 0.15,
+   "against_baseline": {
+    "questions": 4,
+    "gained": 0,
+    "lost": 1,
+    "p": 1.0,
+    "verdict": "no difference seen",
+    "tok_s_change_pct": -92.9
    }
   }
  ],
@@ -95,7 +162,7 @@
   "load_s": 0,
   "load_drive_read_gib": 0.0,
   "vram_before_mib": 14354,
-  "vram_peak_mib": 14406,
+  "vram_peak_mib": 14412,
   "ram_added_gib": 0.17,
   "run_drive_read_gib": 0.42
  }
