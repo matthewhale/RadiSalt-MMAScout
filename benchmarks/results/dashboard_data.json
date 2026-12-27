@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-27T11:09:49.406087+00:00",
+  "generated_utc": "2026-12-27T11:15:56.567793+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -17264,6 +17264,26 @@
       "src": "benchmarks/results/quick_screen/RTX5060TI/inkling-q4-llama-topa02.json",
       "g": "",
       "mem": "14.0 GB VRAM / +21.01 GB RAM / 0.59 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Inkling-2-Mini",
+      "k": "screen",
+      "s": "Quick screen v1 (20)",
+      "m": "Inkling-2-Mini Inkling-2-Mini-UD-Q4_K_XL.gguf",
+      "w": "Dynamic temperature 0.3 to 1.1, effort low, temperature 0.7",
+      "e": "llama.cpp b13468 version: 1.2.0-dev (build 13468, commit 87a9305f0) \u00b7 stock quant (publisher's file)",
+      "h": "RTX 5060 Ti 16G + 64G RAM",
+      "sc": "60% (12/20)",
+      "p": 60.0,
+      "v": "",
+      "t": "53",
+      "d": "2026-12-27 06:14",
+      "src": "benchmarks/results/quick_screen/RTX5060TI/inkling-q4-llama-dynatemp.json",
+      "g": "",
+      "mem": "14.0 GB VRAM / +20.95 GB RAM / 0.08 GB read",
       "c": 0
     },
     {
