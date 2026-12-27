@@ -12,7 +12,7 @@
  "origin": null,
  "idea": "thinking-token-budget",
  "flags": {},
- "note": "",
+ "note": "Temperature sweep of an unclear screen. Each setting is compared with the same pack at the same effort and temperature, seed 42, on the questions both runs reached.",
  "baseline": "qfn-iq1s-1l",
  "runs": [
   {
@@ -88,7 +88,8 @@
     "p": 1.0,
     "verdict": "no difference seen",
     "tok_s_change_pct": -66.3
-   }
+   },
+   "baseline_setting": "low:0.7"
   }
  ],
  "resources": {
