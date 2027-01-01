@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T20:49:02Z",
+ "updated": "2027-01-01T20:55:10Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -67114,6 +67114,50 @@
    "diff_pts": 6.2,
    "gained": 4,
    "lost": 2
+  },
+  {
+   "record_id": "screen:inkling-nvfp4-mx8-n48.json:low-t0.7",
+   "kind": "screen",
+   "source_file": "benchmarks/results/quick_screen/RTX5060TI/inkling-nvfp4-mx8-n48.json",
+   "suite": "Quick screen v1 (48)",
+   "type": "quick screen",
+   "label": "inkling-nvfp4-mx8-n48",
+   "reference": false,
+   "model": "Inkling-2-Mini Inkling-2-Mini-NVFP4-MX8.basalt",
+   "pack": "Inkling-2-Mini-NVFP4-MX8.basalt",
+   "engine_version": "v0.9.0",
+   "pack_gib": 18.3,
+   "engine": "MMAScout-Nvidia v0.9.0",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "change": "Baseline, NVFP4-MX8, 48 questions, seed 42, effort low, temperature 0.7",
+   "baseline_id": "screen:inkling-nvfp4-mx8.json:low-t0.7",
+   "effort": "low",
+   "temperature": 0.7,
+   "seeds": [
+    42
+   ],
+   "thinking": "on",
+   "passed": 35,
+   "n": 48,
+   "score_pct": 72.9,
+   "tok_s": 128.1,
+   "tokens": 48052,
+   "seconds": 375.0,
+   "per_item": "010111010111011001111101111111111111010111010101",
+   "knowledge": "12/24",
+   "math": "12/12",
+   "language": "11/12",
+   "score_x_tok": 93.4,
+   "vram_mib": 14719,
+   "ram_added_gib": 10.42,
+   "drive_read_gib": 0.1,
+   "load_s": 29,
+   "status": "complete",
+   "measured": "2027-01-01 15:54",
+   "origin": "build not recorded",
+   "first_published": "2027-01-01T20:55:10Z",
+   "in_current_source": true,
+   "family": "Inkling-2-Mini"
   },
   {
    "record_id": "speed:STRIX_HALO_TESTING_DATA.md:strix-nemochonk-flash-iq1",
