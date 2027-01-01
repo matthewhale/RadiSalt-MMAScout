@@ -1,0 +1,92 @@
+[
+ {
+  "label": "qfn-iq1s-2l-relaxed",
+  "why": "relaxed drafting is on, but this pack's verify window is 0 so no drafts are checked",
+  "server": "[server] Qwen4 Flash-Next  ram-reserve=1024MiB ram-cache=0MiB kv=nvfp4 ctx=24576 reserve=700MiB relaxed-drafting=0.5 verify-window=0 temp=1.0 top_p=0.95 top_k=20"
+ },
+ {
+  "label": "mistral-mxfp4-kvbf16",
+  "why": "engine exited: [server] ready    http://127.0.0.1:18086/v1  openai+anthropic  stats http://127.0.0.1:18086/ [server] error: model 'Mistral-5-Nano': C:\\Models\\basalt\\Mistral-5-Nano-Preview-MXFP4.basalt: --kv bf16: invalid value; accepted: fp8 (default), int8 (requested --kv bf16) [server] error: no model passed its",
+  "server": ""
+ },
+ {
+  "label": "mistral-mxfp4-routeprior",
+  "why": "engine exited: [server] ready    http://127.0.0.1:18086/v1  openai+anthropic  stats http://127.0.0.1:18086/ [server] error: model 'Mistral-5-Nano': C:\\Models\\basalt\\Mistral-5-Nano-Preview-MXFP4.basalt: unknown argument: --route-prior (requested --kv fp8) [server] error: no model passed its checks: C:\\Models\\basalt",
+  "server": ""
+ },
+ {
+  "label": "mistral-mxfp4-tailskip",
+  "why": "engine exited: [server] ready    http://127.0.0.1:18086/v1  openai+anthropic  stats http://127.0.0.1:18086/ [server] error: model 'Mistral-5-Nano': C:\\Models\\basalt\\Mistral-5-Nano-Preview-MXFP4.basalt: unknown argument: --route-tail-skip (requested --kv fp8) [server] error: no model passed its checks: C:\\Models\\ba",
+  "server": ""
+ },
+ {
+  "label": "mistral-mxfp4-relaxed",
+  "why": "engine exited: [server] ready    http://127.0.0.1:18086/v1  openai+anthropic  stats http://127.0.0.1:18086/ [server] error: model 'Mistral-5-Nano': C:\\Models\\basalt\\Mistral-5-Nano-Preview-MXFP4.basalt: unknown argument: --relaxed-drafting (requested --kv fp8) [server] error: no model passed its checks: C:\\Models\\b",
+  "server": ""
+ },
+ {
+  "label": "mistral-mxfp4-mmap",
+  "why": "engine exited: [server] ready    http://127.0.0.1:18086/v1  openai+anthropic  stats http://127.0.0.1:18086/ [server] error: model 'Mistral-5-Nano': C:\\Models\\basalt\\Mistral-5-Nano-Preview-MXFP4.basalt: unknown argument: --mmap-experts (requested --kv fp8) [server] error: no model passed its checks: C:\\Models\\basal",
+  "server": ""
+ },
+ {
+  "label": "qfn-iq1s-2l-nolookup",
+  "why": "lookup drafting is off, but this pack's verify window is 0 so no drafts are checked",
+  "server": "[server] Qwen4 Flash-Next  ram-reserve=1024MiB ram-cache=0MiB kv=nvfp4 ctx=24576 reserve=700MiB suffix-draft=0 verify-window=0 temp=1.0 top_p=0.95 top_k=20"
+ },
+ {
+  "label": "mistral-mxfp4-swaps256",
+  "why": "engine exited: [server] ready    http://127.0.0.1:18086/v1  openai+anthropic  stats http://127.0.0.1:18086/ [server] error: model 'Mistral-5-Nano': C:\\Models\\basalt\\Mistral-5-Nano-Preview-MXFP4.basalt: unknown argument: --adapt-swaps (requested --kv fp8) [server] error: no model passed its checks: C:\\Models\\basalt",
+  "server": ""
+ },
+ {
+  "label": "mistral-mxfp4-nolookup",
+  "why": "engine exited: [server] ready    http://127.0.0.1:18086/v1  openai+anthropic  stats http://127.0.0.1:18086/ [server] error: model 'Mistral-5-Nano': C:\\Models\\basalt\\Mistral-5-Nano-Preview-MXFP4.basalt: unknown argument: --suffix-draft (requested --kv fp8) [server] error: no model passed its checks: C:\\Models\\basal",
+  "server": ""
+ },
+ {
+  "label": "inkling-nvfp4-mx8-routeprior",
+  "why": "engine exited: [server] ready    http://127.0.0.1:18086/v1  openai+anthropic  stats http://127.0.0.1:18086/ [server] error: model 'Inkling-2-Mini': E:\\Models\\basalt\\Inkling-2-Mini-NVFP4-MX8.basalt: unknown argument: --route-prior (requested --kv nvfp4) [server] error: no model passed its checks: E:\\Models\\basalt\\I",
+  "server": ""
+ },
+ {
+  "label": "inkling-nvfp4-mx8-tailskip",
+  "why": "engine exited: [server] ready    http://127.0.0.1:18086/v1  openai+anthropic  stats http://127.0.0.1:18086/ [server] error: model 'Inkling-2-Mini': E:\\Models\\basalt\\Inkling-2-Mini-NVFP4-MX8.basalt: unknown argument: --route-tail-skip (requested --kv nvfp4) [server] error: no model passed its checks: E:\\Models\\basa",
+  "server": ""
+ },
+ {
+  "label": "inkling-nvfp4-mx8-relaxed",
+  "why": "engine exited: [server] ready    http://127.0.0.1:18086/v1  openai+anthropic  stats http://127.0.0.1:18086/ [server] error: model 'Inkling-2-Mini': E:\\Models\\basalt\\Inkling-2-Mini-NVFP4-MX8.basalt: unknown argument: --relaxed-drafting (requested --kv nvfp4) [server] error: no model passed its checks: E:\\Models\\bas",
+  "server": ""
+ },
+ {
+  "label": "inkling-nvfp4-mx8-mmap",
+  "why": "engine exited: [server] ready    http://127.0.0.1:18086/v1  openai+anthropic  stats http://127.0.0.1:18086/ [server] error: model 'Inkling-2-Mini': E:\\Models\\basalt\\Inkling-2-Mini-NVFP4-MX8.basalt: unknown argument: --mmap-experts (requested --kv nvfp4) [server] error: no model passed its checks: E:\\Models\\basalt\\",
+  "server": ""
+ },
+ {
+  "label": "inkling-nvfp4-mx8-swaps256",
+  "why": "engine exited: [server] ready    http://127.0.0.1:18086/v1  openai+anthropic  stats http://127.0.0.1:18086/ [server] error: model 'Inkling-2-Mini': E:\\Models\\basalt\\Inkling-2-Mini-NVFP4-MX8.basalt: unknown argument: --adapt-swaps (requested --kv nvfp4) [server] error: no model passed its checks: E:\\Models\\basalt\\I",
+  "server": ""
+ },
+ {
+  "label": "mistral-iq2xs-2l-methods",
+  "why": "Baselines scored on 2026-12-27, but later serves fail before probe: mistral5: experts.layout: bad line '2 18 18 3422552064 2408448' (also saw port 18086 in use when chaining without release_port). Method/KV screens not scored until reload is stable.",
+  "server": "[server] error: Mistral-5-Nano did not load: mistral5: experts.layout: bad line '2 18 18 3422552064 2408448'"
+ },
+ {
+  "label": "mistral-iq2xxs-2l-methods",
+  "why": "same experts.layout reload failure as mistral-iq2xs-2l-methods on RTX 5060 Ti build v0.9.0",
+  "server": ""
+ },
+ {
+  "label": "dory2-loop-count",
+  "why": "Dory 2.0 loop count 1 to 4 is not screened on RTX 5060 Ti: no Dory file on disk, llama.cpp b13468 has no dory2 architecture, and MMAScout has no Dory serve path. NVIDIA's published token and score tables stay published scores, not our measurements.",
+  "server": ""
+ },
+ {
+  "label": "inkling-loop-count",
+  "why": "MMAScout-Nvidia now accepts --loop-count 1 to 4 on Inkling 2 Mini. The pack stores 3. Screens of 1, 2, 3 and 4 are the measurement; a count other than 3 turns the drafter off.",
+  "server": "loop-count is on the Inkling serve line"
+ }
+]

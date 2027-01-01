@@ -26,7 +26,7 @@ COLUMNS = ["record_id", "family", "kind", "measured", "first_published", "update
            "load_s", "vram_mib", "ram_mib", "watts", "status", "note", "baseline_score_pct", "diff_pts", "gained", "lost",
            "result", "screen", "screen_score", "ram_added_gib", "drive_read_gib", "benchmark",
            "publisher", "source_type", "published", "url", "engine_version",
-           "engine_build", "origin"]
+           "engine_build", "origin", "knowledge", "math", "language", "score_x_tok"]
 FRONTIER_NOTE = ("One attempt, no tools, collected through coding-agent subagents; which model served each run was not "
                  "independently confirmed.")
 
@@ -171,6 +171,23 @@ def from_saved_files() -> list[dict]:
     return out
 
 
+def kind_fields(run: dict) -> dict:
+    """Knowledge, math and language counts, plus score percent times tok/s."""
+    by = run.get("by_kind") or {}
+    if not by:
+        counts = {}
+        for item in run.get("items") or []:
+            kind = item.get("kind")
+            if kind:
+                hit, total = counts.get(kind, (0, 0))
+                counts[kind] = (hit + int(bool(item.get("ok"))), total + 1)
+        by = {kind: f"{hit}/{total}" for kind, (hit, total) in counts.items()}
+    fields = {kind: by[kind] for kind in ("knowledge", "math", "language") if by.get(kind)}
+    if run.get("tok_s") and run.get("n"):
+        fields["score_x_tok"] = round(100 * run["right"] / run["n"] * run["tok_s"] / 100, 1)
+    return fields
+
+
 def from_quick_screens() -> list[dict]:
     out = []
     for path in sorted((RESULTS / "quick_screen").glob("*/*.json")):
@@ -204,6 +221,7 @@ def from_quick_screens() -> list[dict]:
                 thinking="on" if run.get("thought_on") else "off", passed=run["right"], n=run["n"],
                 score_pct=round(100 * run["right"] / run["n"], 1), tok_s=run.get("tok_s"), tokens=run.get("tokens"),
                 seconds=run.get("seconds"), per_item="".join("1" if i["ok"] else "0" for i in run["items"]),
+                **kind_fields(run),
                 vram_mib=res.get("vram_peak_mib"), ram_added_gib=res.get("ram_added_gib"),
                 drive_read_gib=run.get("drive_read_gib", None if index else res.get("run_drive_read_gib")), load_s=res.get("load_s"),
                 status="partial" if run.get("errors") else "complete",

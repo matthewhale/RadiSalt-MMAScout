@@ -1,0 +1,12 @@
+{
+ "title": "Looped depth and loop count",
+ "goal": "faster",
+ "kind": "reasoning",
+ "what": "Run a shared block of layers more than once per token, and set how many times it loops.",
+ "state": "screening",
+ "where": "Inkling 2 Mini NVFP4-MX8 on MMAScout-Nvidia, RTX 5060 Ti. Dory 2.0 and a Qwen4 loop adapter are not on this machine.",
+ "outcome": "MMAScout-Nvidia now takes --loop-count 1 to 4. The pack's trained count is 3. A different count turns the drafter off. Scores for 1, 2, 3 and 4 are being measured on the quick screen.",
+ "evidence": "benchmarks/results/quick_screen/RTX5060TI/",
+ "match": "^Loop count|^Baseline, loop count",
+ "next": "Compare loop counts 1, 2, 3 and 4 on the same questions. Record score, knowledge, math, language, output tokens, tok/s, VRAM, RAM and NVMe. Keep 3 as the trained baseline. Do not treat a 1-to-4 change as a sampler."
+}

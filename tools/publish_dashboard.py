@@ -272,9 +272,14 @@ def explore_rows(records: list[dict]) -> list[dict]:
         frontier = r["family"] in ("Claude Opus", "Claude Sonnet", "GPT", "Grok", "Gemini", "DeepSeek V4.1 Flash")
         if kind == "published":
             what = f'published by {r["publisher"]} ({r["source_type"]})' + (f', {r["settings"]}' if r.get("settings") else "")
+        ratio = r.get("score_x_tok")
+        if ratio is None and r.get("score_pct") is not None and r.get("tok_s"):
+            ratio = round(r["score_pct"] * r["tok_s"] / 100, 1)
         rows.append({"b": found[0] if found else "", "u": r.get("url", ""), "f": r["family"], "k": kind, "s": r.get("suite") or ("Speed (tok/s, 1 / 4 requests)" if r["kind"] == "speed" else ""),
                      "m": r.get("model", ""), "w": what, "e": " · ".join(x for x in (r.get("engine") or r.get("provider", ""), r.get("origin")) if x),
                      "h": r.get("machine", ""), "sc": score, "p": r.get("score_pct"), "v": versus, "t": speed,
+                     "rx": f"{ratio:g}" if ratio is not None else "", "rn": ratio,
+                     "kn": r.get("knowledge", ""), "ma": r.get("math", ""), "la": r.get("language", ""),
                      "d": r.get("measured") or r.get("published") or "", "src": r["source_file"],
                      "g": (f'{r["screen_score"]} - {r["screen"]}' if r.get("screen_score") is not None else r.get("screen", "")),
                      "mem": " / ".join(x for x in (
@@ -298,11 +303,11 @@ EXPLORE_JS = """
   add(fam, [...new Set(rows.map(r => r.f))].sort());
   add(kind, [...new Set(rows.map(r => r.k))].sort());
   const repo = 'https://github.com/matthewhale/RadiSalt-MMAScout/blob/main/';
-  const keys = ['s', 'm', 'w', 'sc', 'v', 't', 'mem', 'g', 'e', 'h', 'd'], order = {col: null, dir: 1};
+  const keys = ['s', 'm', 'w', 'sc', 'rx', 't', 'kn', 'ma', 'la', 'v', 'mem', 'g', 'e', 'h', 'd'], order = {col: 4, dir: -1};
   [...body.closest('table').tHead.rows[0].cells].slice(0, keys.length).forEach((th, i) => {
     th.style.cursor = 'pointer'; th.title = 'Click to sort';
     th.addEventListener('click', () => {
-      order.dir = order.col === i ? -order.dir : (['sc', 't', 'g', 'd'].includes(keys[i]) ? -1 : 1);
+      order.dir = order.col === i ? -order.dir : (['sc', 'rx', 't', 'kn', 'ma', 'la', 'g', 'd'].includes(keys[i]) ? -1 : 1);
       order.col = i; draw();
     });
   });
@@ -313,17 +318,15 @@ EXPLORE_JS = """
     const benches = new Set(mine.map(r => r.b).filter(Boolean));
     const extra = fam.value && cloud.checked ? rows.filter(r => r.c && r.f !== fam.value &&
       (suites.has(r.s) || (r.k === 'published' && benches.has(r.b)))) : [];
-    const shown = mine.concat(extra).sort((a, b) => a.s.localeCompare(b.s) || (b.p ?? -1) - (a.p ?? -1) || b.d.localeCompare(a.d));
-    if (order.col !== null) {
-      const key = keys[order.col], num = v => { const n = parseFloat(v); return Number.isNaN(n) ? -Infinity : n; };
-      shown.sort((a, b) => order.dir * (['sc', 't', 'g'].includes(key) ? num(a[key]) - num(b[key])
-        : String(a[key]).localeCompare(String(b[key]))));
-    }
+    const shown = mine.concat(extra);
+    const key = keys[order.col ?? 4], num = v => { const n = parseFloat(v); return Number.isNaN(n) ? -Infinity : n; };
+    shown.sort((a, b) => order.dir * (['sc', 'rx', 't', 'kn', 'ma', 'la', 'g'].includes(key) ? num(a[key]) - num(b[key])
+      : String(a[key]).localeCompare(String(b[key]))));
     body.textContent = '';
     for (const r of shown) {
       const tr = body.insertRow();
       if (r.c) tr.style.color = 'var(--info)';
-      for (const key of keys) tr.insertCell().textContent = r[key];
+      for (const key of keys) tr.insertCell().textContent = r[key] ?? '';
       const a = document.createElement('a');
       a.href = r.u || repo + r.src; a.textContent = r.u ? new URL(r.u).hostname : r.src.split('/').pop();
       tr.insertCell().appendChild(a);
@@ -337,11 +340,73 @@ EXPLORE_JS = """
 """
 
 
+MATH_TYPES = (
+    ("math-01", "Divisible"), ("math-02", "Remainder"), ("math-03", "Paths"), ("math-04", "Recurrence"),
+    ("math-05", "Remainders"), ("math-06", "Factorial"), ("math-07", "Coins"), ("math-08", "Primes"),
+    ("math-09", "Percents"), ("math-10", "Matrix"), ("math-11", "Dice"), ("math-12", "Palindromes"),
+)
+
+
+def math_section() -> str:
+    """Probe math by question type, plus the longer math tests already measured."""
+    rows = []
+    for path in sorted((RESULTS_DIR / "quick_screen").glob("*/*.json")):
+        d = json.loads(path.read_text(encoding="utf-8"))
+        if d.get("method") and not str(d["method"]).startswith(("Baseline", "Repeat of")):
+            continue
+        runs = d.get("runs") or []
+        if not runs or runs[0].get("right") is None:
+            continue
+        run = runs[build_dataset.pick_settings.reference_index(runs)]
+        marks = {item["id"]: ("1" if item.get("ok") else "0") for item in run.get("items") or []}
+        math = (run.get("by_kind") or {}).get("math", "")
+        rows.append([d.get("label", path.stem), d.get("model", ""), math] + [marks.get(ident, "—") for ident, _ in MATH_TYPES])
+    longer = []
+    for name, title, ask in (
+        ("qwen4_mx8_gsm8k100.json", "GSM8K-100", "grade-school word problems"),
+        ("qwen4_mx8_aime2026_full.json", "AIME 2026", "contest integers"),
+    ):
+        path = RESULTS_DIR / name
+        if path.exists():
+            g = json.loads(path.read_text(encoding="utf-8"))
+            longer.append([g.get("model", name), title, f'{g["passed"]}/{g["total"]}', f'{g["pct"]:g}%', ask])
+    gauntlet = RESULTS_DIR / "local_gauntlet_5060ti.json"
+    gauntlet_rows = []
+    if gauntlet.exists():
+        for item in json.loads(gauntlet.read_text(encoding="utf-8"))["results"]:
+            checks = item.get("checks") or {}
+            marks = []
+            for key in ("q1", "q4", "q7", "q8"):
+                got = checks.get(key)
+                marks.append("—" if got is None else ("1" if (got.get("pass") if isinstance(got, dict) else got) else "0"))
+            gauntlet_rows.append([item["model"].split("·")[-1].split("(")[0].strip(), f'{item["passed"]}/{item["total"]}', *marks])
+    if not rows and not longer:
+        return ""
+    head = "".join(f"<th>{html.escape(h)}</th>" for h in ("Setup", "Model", "Math", *[name for _, name in MATH_TYPES]))
+    body = "".join("<tr>" + "".join(f"<td>{html.escape(str(c))}</td>" for c in row) + "</tr>" for row in rows)
+    longer_body = "".join("<tr>" + "".join(f"<td>{html.escape(str(c))}</td>" for c in row) + "</tr>" for row in longer)
+    gauntlet_body = "".join("<tr>" + "".join(f"<td>{html.escape(str(c))}</td>" for c in row) + "</tr>" for row in gauntlet_rows)
+    return (
+        '<div class="section"><h2 style="margin-bottom:8px;">Math, by question type</h2>'
+        '<div class="sub" style="margin-bottom:10px;">Each quick-screen math question is one type. 1 is right, 0 is a miss, '
+        "and a dash means the run stopped before that question. A 32-question screen reaches the first eight types. "
+        "GSM8K-100, AIME 2026, and the Hard Gauntlet math questions are separate measured tests.</div>"
+        f'<div class="tbl-wrap" style="max-height:480px;overflow:auto;"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+        '<h2 style="margin:18px 0 8px;">Longer math tests</h2>'
+        '<div class="tbl-wrap"><table><thead><tr><th>Model</th><th>Test</th><th>Right</th><th>Score</th><th>What it asks</th></tr></thead>'
+        f"<tbody>{longer_body}</tbody></table></div>"
+        '<h2 style="margin:18px 0 8px;">Hard Gauntlet math questions</h2>'
+        '<div class="tbl-wrap"><table><thead><tr><th>Model</th><th>Gauntlet</th><th>Count</th><th>Sequence</th><th>Grid</th><th>Primes</th></tr></thead>'
+        f"<tbody>{gauntlet_body}</tbody></table></div></div>"
+    )
+
+
 def explore_section(rows: list[dict]) -> str:
     if not rows:
         return ""
-    head = "".join(f"<th>{h}</th>" for h in ("Test", "Model / pack", "What was run", "Score", "Against baseline",
-                                             "tok/s", "Memory / drive", "5-min screen", "Engine", "Hardware",
+    head = "".join(f"<th>{h}</th>" for h in ("Test", "Model / pack", "What was run", "Score", "Score × tok/s",
+                                             "tok/s", "Knowledge", "Math", "Language", "Against baseline",
+                                             "Memory / drive", "5-min screen", "Engine", "Hardware",
                                              "Measured", "Source"))
     data = json.dumps(rows, ensure_ascii=False).replace("</", "<\\/")
     pick = 'style="background:var(--surf2);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:5px 8px;"'
@@ -350,7 +415,9 @@ def explore_section(rows: list[dict]) -> str:
         '<div class="sub" style="margin-bottom:10px;">Pick a model to see each way it was run, on every engine and '
         "machine, with frontier models on the same tests in blue. <b>Better</b> or <b>Worse</b> means the questions gained "
         "and lost are unlikely to be chance (sign test, 5%). Small tests and single runs prove little, and MMLU-Pro here "
-        "is a fixed sample of short questions. Choice-Point was dropped on 2026-12-23: no gain beyond noise.</div>",
+        "is a fixed sample of short questions. Score × tok/s is the score percent times measured tok/s. "
+        "Click a column to sort. A 32-question screen reaches math-01 through math-08. Choice-Point was dropped "
+        "on 2026-12-23: no gain beyond noise.</div>",
         f'<div class="row" style="margin-bottom:10px;"><label>Model <select id="x-family" {pick}><option value="">All models'
         f'</option></select></label><label>Kind <select id="x-kind" {pick}><option value="">All kinds</option></select>'
         f'</label><label>5-min screen <select id="x-screen" {pick}><option value="hide">hide failed (not yet '
@@ -375,7 +442,7 @@ DOWNLOADS = (
 
 def build_html(data: dict) -> str:
     data_json = json.dumps(data, ensure_ascii=False)
-    ab_html = DOWNLOADS + explore_section(data.get("explore") or [])
+    ab_html = DOWNLOADS + explore_section(data.get("explore") or []) + math_section()
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
