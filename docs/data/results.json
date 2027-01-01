@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T20:30:43Z",
+ "updated": "2027-01-01T20:36:42Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -66923,6 +66923,50 @@
    "diff_pts": -4.2,
    "gained": 6,
    "lost": 8
+  },
+  {
+   "record_id": "screen:qwen4-nvfp4-n48.json:low-t0.7",
+   "kind": "screen",
+   "source_file": "benchmarks/results/quick_screen/RTX5060TI/qwen4-nvfp4-n48.json",
+   "suite": "Quick screen v1 (48)",
+   "type": "quick screen",
+   "label": "qwen4-nvfp4-n48",
+   "reference": false,
+   "model": "Qwen4-35B-A3B Qwen4-35B-A3B-NVFP4-MMAScout.basalt",
+   "pack": "Qwen4-35B-A3B-NVFP4-MMAScout.basalt",
+   "engine_version": "v0.9.0",
+   "pack_gib": 32.0,
+   "engine": "MMAScout-Nvidia v0.9.0",
+   "machine": "RTX 5060 Ti 16G + 64G RAM",
+   "change": "Baseline, NVFP4, 48 questions, seed 42, effort low, temperature 0.7",
+   "baseline_id": "screen:qwen4-nvfp4.json:low-t0.7",
+   "effort": "low",
+   "temperature": 0.7,
+   "seeds": [
+    42
+   ],
+   "thinking": "on",
+   "passed": 36,
+   "n": 48,
+   "score_pct": 75.0,
+   "tok_s": 253.2,
+   "tokens": 48942,
+   "seconds": 193.3,
+   "per_item": "110111110111011111010101110101110111110111011110",
+   "knowledge": "13/24",
+   "math": "12/12",
+   "language": "11/12",
+   "score_x_tok": 189.9,
+   "vram_mib": 15126,
+   "ram_added_gib": 15.57,
+   "drive_read_gib": 1.92,
+   "load_s": 52,
+   "status": "complete",
+   "measured": "2027-01-01 15:36",
+   "origin": "MMAScout build (requantized from BF16)",
+   "first_published": "2027-01-01T20:36:42Z",
+   "in_current_source": true,
+   "family": "Qwen4-35B-A3B"
   },
   {
    "record_id": "speed:STRIX_HALO_TESTING_DATA.md:strix-nemochonk-flash-iq1",
