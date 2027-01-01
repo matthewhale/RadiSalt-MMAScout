@@ -263,6 +263,7 @@ Why is given in the result column.
 | Lookup drafting off (clean speed rerun) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 26/32 | +4 / -3 | no difference seen | +2% |
 | Lookup drafting off (drafter only) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 22/32 | +2 / -6 | leans worse, test more | -37% |
 | Lookup drafting off (speed recheck) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 24/32 | +0 / -5 | leans worse, test more | +51% |
+| Loop count 1, speculation off | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | MMAScout-Nvidia | 0/11 | +0 / -7 | hurts | +90% |
 | MTP drafter only (no DFlash 2 block) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/32 | +1 / -4 | leans worse, test more | -34% |
 | MTP drafter only (speed recheck) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/30 | +2 / -6 | leans worse, test more | -21% |
 | Presence penalty 0.5 | RTX 5060 Ti 16G + 64G RAM | Inkling-2-Mini | llama.cpp b13468 | 13/23 | +1 / -3 | no difference seen | -1% |
