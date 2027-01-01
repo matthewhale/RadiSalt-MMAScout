@@ -174,6 +174,7 @@ Why is given in the result column.
 | Baseline for confirmations (48 questions, seed 44) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 35/48 | +1 / -4 | leans worse, test more | -10% |
 | Baseline for speed rechecks | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 29/32 | +4 / -1 | leans better, test more | -36% |
 | Baseline, NVFP4, 32 questions, seed 43 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 21/32 | +1 / -6 | leans worse, test more | -6% |
+| Baseline, NVFP4, 32 questions, seed 44 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 27/32 | +3 / -2 | no difference seen | -4% |
 | Baseline, NVFP4, 48 questions, seed 42 | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 36/48 | +3 / -5 | no difference seen | -9% |
 | Cold experts computed by the CPU (clean speed rerun) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 24/32 | +4 / -5 | no difference seen | -15% |
 | Cold experts held in RAM and computed by the CPU (against memory-mapped) | RTX 5060 Ti 16G + 64G RAM | Qwen4-35B-A3B | MMAScout-Nvidia | 23/30 | +5 / -3 | no difference seen | -6% |
