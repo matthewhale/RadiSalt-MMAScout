@@ -1,0 +1,102 @@
+{
+ "test": "quick_probe_v1",
+ "label": "inkling-nvfp4-mx8-loop4",
+ "machine": "RTX5060TI",
+ "hw": "RTX 5060 Ti 16G + 64G RAM",
+ "model": "Inkling-2-Mini",
+ "pack": "Inkling-2-Mini-NVFP4-MX8.basalt",
+ "pack_gib": 18.3,
+ "engine": "MMAScout-Nvidia",
+ "method": "Loop count 4, speculation off",
+ "engine_version": "v0.9.0",
+ "origin": null,
+ "idea": "looped-depth",
+ "flags": {},
+ "note": "MMAScout-Nvidia --loop-count; drafter off so every count uses the same decode path",
+ "baseline": "inkling-nvfp4-mx8-loop3",
+ "runs": [
+  {
+   "temperature": 0.7,
+   "effort": "low",
+   "seed": 42,
+   "n": 5,
+   "right": 0,
+   "by_kind": {
+    "knowledge": "0/3",
+    "math": "0/1",
+    "language": "0/1"
+   },
+   "tokens": 20480,
+   "seconds": 330.6,
+   "tok_s": 62.0,
+   "cut_off": 5,
+   "errors": 0,
+   "thought_on": 4,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 66.08,
+     "finish": "length",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 66.16,
+     "finish": "length",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 66.1,
+     "finish": "length",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 66.41,
+     "finish": "length",
+     "thought": true
+    },
+    {
+     "id": "mmlu-923",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 65.82,
+     "finish": "length",
+     "thought": false
+    }
+   ],
+   "measured": "2027-01-01 14:56",
+   "drive_read_gib": 59.8,
+   "against_baseline": {
+    "questions": 5,
+    "gained": 0,
+    "lost": 2,
+    "p": 0.5,
+    "verdict": "no difference seen",
+    "tok_s_change_pct": -15.3
+   }
+  }
+ ],
+ "resources": {
+  "load_s": 29,
+  "load_drive_read_gib": 17.22,
+  "vram_before_mib": 1312,
+  "vram_peak_mib": 15679,
+  "ram_added_gib": 26.55,
+  "run_drive_read_gib": 59.8
+ }
+}
