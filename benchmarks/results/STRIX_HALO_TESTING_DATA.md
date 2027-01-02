@@ -47,6 +47,8 @@ On 2027-01-02 Flash-Next tier-s, the KEEP pack, was swept on the first 16 questi
 
 On 2027-01-02 Flash IQ1_S was served again. Context 65536 with host-headroom 8192 crashed twice during load. Context 131072 loaded in 30.3 s and held 75.11 GiB, with 13.23 GiB read from the pack on disk. A 64-token chat probe at effort low was aborted by the client at 180.02 s after 9 reasoning tokens, 0.1 tok/s, first token 33.04 s. Raising the host pool from 2 GiB to 10 GiB moved 8.72 GiB of experts into the host pool and left 13.04 GiB on disk. The same probe again aborted at 180.02 s after 9 reasoning tokens at 0.1 tok/s, first token 32.85 s. The full 32-question screen was not started. This is not a score.
 
+On 2027-01-02 Qwen4 MMAScout DF2 was served again at context 131072 with 4 slots for an AA v5.0.2 xhigh rerun. The runner still sends SimpleQA at effort low and max_tokens 512. That stage finished 4/100, with 92 abstentions and 4 wrong, and 13 requests hit the 512-token cap. LiveCodeBench xhigh scored 19/30 in 2,736.6 s. Six problems hit the 32,768-token cap: one of those passed and five failed. The first four finished HLE items all hit 49,152 tokens with reasoning only and empty content, and the stage was stopped. One HLE item from the same slice was then run with a 98,304-token cap. It finished length after 1,424.0 s with 98,304 reasoning tokens and empty content, 69.0 tok/s. CritPt was not started. None of these xhigh figures is a published intelligence score. Source: `strix_halo_qwen4_df2_aa_xhigh_rerun.json`.
+
 On 2027-01-02 Flash-Next I4I8 was served again at context 65536 with 4 slots. The standard counting bench, effort none and temperature 0.6, often stops before 256 tokens. Four 1-slot repeats returned 6, 21, 21, and 256 tokens. Three 4-slot repeats returned 791, 588, and 789 tokens, not 1,024. Those aggregates are not full benches. With ignore_eos, one slot returned 256 tokens at 25.59 tok/s, and four slots returned 1,024 tokens at 71.76 tok/s. Two later 4-slot ignore_eos repeats also returned 1,024 tokens, at 77.41 and 68.4 tok/s. Unified memory on that serve was 76,271.3 MiB. The ignore_eos bench averaged 100.94 W over 7 samples. Speed used effort none, so it stays unpublished. Source: `strix_halo_qwen38_flash_next_i4i8_ignore_eos.json`.
 
 
@@ -105,6 +107,7 @@ DF2 question results: Q1 pass, Q2 pass, Q3 fail, Q4 pass, Q5 pass, Q6 fail, Q7 p
 | --- | --- | --- | --- | --- |
 | Qwen4 MMAScout DF2 | none | LiveCodeBench v5, 30 problems | 10/30 = 33.3% | Yes, and label effort `none`. This is a finished run, weaker than the truncated xhigh partial. |
 | Qwen4 MMAScout DF2 | xhigh | SimpleQA-100, HLE-Diamond-60, LiveCodeBench v5-30, CritPt-15 | Partial file only | No. Saved as `strix_halo_qwen4_df2_aa_xhigh_truncated.json`. Do not publish 16/30 LCB, 3/60 HLE, 5/100 SimpleQA, or 0/15 CritPt as intelligence scores. |
+| Qwen4 MMAScout DF2 | xhigh | LiveCodeBench v5-30 rerun, plus unfinished SimpleQA and HLE | LCB 19/30 with 5 cap fails; HLE unfinished | No. Saved as `strix_halo_qwen4_df2_aa_xhigh_rerun.json`. Do not publish 19/30, 4/100, or 0/4. |
 
 CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA non-hallucination 86.0%, LiveCodeBench v5 56.2%, AIME 2025-I 85.7%, CritPt compile 8/8.
 
@@ -116,6 +119,7 @@ CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA n
 - Nano 2L gauntlet rerun watts 112.92 as a throughput-run wattage. The throughput run is 115.35 W.
 - Flash IQ1 as a standard 1-slot/4-slot result. The 0.073 tok/s figure is one 64-token disk-tier sample.
 - Flash-Next I4I8 standard 4-slot aggregates of 77.89, 62.24, 55.81, 46.69, or 68.66 tok/s as a full 1,024-token bench. Those runs stopped early. The full-length ignore_eos samples stay unpublished because effort was none.
+- AA xhigh rerun figures from `strix_halo_qwen4_df2_aa_xhigh_rerun.json`: SimpleQA 4/100, LiveCodeBench 19/30, and HLE 0/4. Cap hits left those runs unfinished.
 - Flash bookend packs as benchmarked. They are split, not converted.
 - The idle RAPL sample of 44.33 W after the Flash decode. That is not a bench wattage.
 
@@ -124,6 +128,7 @@ CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA n
 - `benchmarks/results/strix_halo_qwen4_df2.json`
 - `benchmarks/results/strix_halo_qwen4_df2_aa.json`
 - `benchmarks/results/strix_halo_qwen4_df2_aa_xhigh_truncated.json`
+- `benchmarks/results/strix_halo_qwen4_df2_aa_xhigh_rerun.json`
 - `benchmarks/results/strix_halo_qwen4_df2_cap16384.json`
 - `benchmarks/results/strix_halo_nemochonk_2l_bf16.json`
 - `benchmarks/results/strix_halo_nemochonk_2l_bf16_gauntlet.json`

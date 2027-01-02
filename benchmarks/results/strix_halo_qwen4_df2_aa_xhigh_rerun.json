@@ -1,0 +1,69 @@
+{
+  "timestamp_utc": "2027-01-02T17:09:12+00:00",
+  "hw": "strix-halo-128g",
+  "hwLabel": "AMD Strix Halo 128G Unified",
+  "engine": "Radiance HIP (.rad)",
+  "tag": "qwen4_df2_aa_xhigh_rerun",
+  "model": "qwen4-df2",
+  "pack": "qwen4-35b-a3b-mmascout-df2.rad",
+  "pack_gib": 39.58,
+  "context": 131072,
+  "max_num_seqs": 4,
+  "kv": "k8v4",
+  "num_speculative_tokens": 7,
+  "engine_version": "2.10.1",
+  "engine_build": null,
+  "publish": false,
+  "simpleqa": {
+    "effort": "low",
+    "max_tokens": 512,
+    "n": 100,
+    "correct": 4,
+    "abstain": 92,
+    "wrong": 4,
+    "accuracy_pct": 4.0,
+    "non_hallucination_pct": 96.0,
+    "wall_s": 216.2,
+    "length_stops": 13,
+    "note": "The runner sends SimpleQA at effort low and max_tokens 512 even when the run tag is xhigh. 13 requests finished length at 512 tokens. This is not a published score."
+  },
+  "livecodebench_v5": {
+    "effort": "xhigh",
+    "max_tokens": 32768,
+    "n": 30,
+    "passed": 19,
+    "pct": 63.3,
+    "mean_tok": 11416.2,
+    "wall_s": 2736.6,
+    "cap_hits": 6,
+    "cap_pass": 1,
+    "cap_fail": 5,
+    "note": "Five problems hit the 32,768-token cap and failed. This is not a finished LiveCodeBench score."
+  },
+  "hle_diamond": {
+    "effort": "xhigh",
+    "max_tokens": 49152,
+    "started": 8,
+    "finished_items": 4,
+    "passed": 0,
+    "cap_hits": 4,
+    "aborted_when_client_stopped": 4,
+    "note": "The first four finished HLE items all hit 49,152 tokens with reasoning only and empty content. The stage was stopped. This is not an HLE score."
+  },
+  "hle_probe": {
+    "effort": "xhigh",
+    "max_tokens": 98304,
+    "finish": "length",
+    "completion_tokens": 98304,
+    "reasoning_tokens": 98304,
+    "content_chars": 0,
+    "seconds": 1424.0,
+    "tok_s": 69.0,
+    "note": "One HLE item from the same 60-question slice was rerun with a 98,304-token cap. It finished length with 98,304 reasoning tokens and empty content. Raising the cap did not produce an answer."
+  },
+  "critpt": {
+    "started": false,
+    "note": "CritPt was not started because xhigh HLE still does not finish an answer."
+  },
+  "note": "AA v5.0.2 xhigh on Qwen4 MMAScout DF2 is still unpublished. SimpleQA hit the 512-token cap on 13 requests. LiveCodeBench scored 19/30, but 5 problems were cut off at 32,768 tokens. HLE answers did not appear at 49,152 or 98,304 tokens. Server /version reported radiance 2.10.1. No MMAScout-Strix-Halo commit was reported."
+}
