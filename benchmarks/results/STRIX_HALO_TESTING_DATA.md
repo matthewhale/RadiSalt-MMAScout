@@ -49,6 +49,8 @@ On 2027-01-02 Flash IQ1_S was served again. Context 65536 with host-headroom 819
 
 On 2027-01-02 Qwen4 MMAScout DF2 was served again at context 131072 with 4 slots for an AA v5.0.2 xhigh rerun. The runner still sends SimpleQA at effort low and max_tokens 512. That stage finished 4/100, with 92 abstentions and 4 wrong, and 13 requests hit the 512-token cap. LiveCodeBench xhigh scored 19/30 in 2,736.6 s. Six problems hit the 32,768-token cap: one of those passed and five failed. The first four finished HLE items all hit 49,152 tokens with reasoning only and empty content, and the stage was stopped. One HLE item from the same slice was then run with a 98,304-token cap. It finished length after 1,424.0 s with 98,304 reasoning tokens and empty content, 69.0 tok/s. CritPt was not started. None of these xhigh figures is a published intelligence score. Source: `strix_halo_qwen4_df2_aa_xhigh_rerun.json`.
 
+On 2027-01-02 Qwen4 MMAScout DF2 was served at context 262144 with 1 slot for mega-context. With effort none, a 120,016-token needle did not return the key: the first try hit a 64-token cap, and a 512-token retry finished stop without the key. With effort low and temperature 0, a 120,015-token needle returned the key in 41.73 s, and a 248,003-token needle returned the key in 89.87 s. Both thinking-on runs finished stop. The 256K prompt had 2,048 cached tokens. Unified memory on that serve was 27,509.1 MiB. Watts were not recorded. Source: `strix_halo_qwen4_df2_megactx.json`.
+
 On 2027-01-02 Flash-Next I4I8 was served again at context 65536 with 4 slots. The standard counting bench, effort none and temperature 0.6, often stops before 256 tokens. Four 1-slot repeats returned 6, 21, 21, and 256 tokens. Three 4-slot repeats returned 791, 588, and 789 tokens, not 1,024. Those aggregates are not full benches. With ignore_eos, one slot returned 256 tokens at 25.59 tok/s, and four slots returned 1,024 tokens at 71.76 tok/s. Two later 4-slot ignore_eos repeats also returned 1,024 tokens, at 77.41 and 68.4 tok/s. Unified memory on that serve was 76,271.3 MiB. The ignore_eos bench averaged 100.94 W over 7 samples. Speed used effort none, so it stays unpublished. Source: `strix_halo_qwen38_flash_next_i4i8_ignore_eos.json`.
 
 
@@ -141,6 +143,7 @@ CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA n
 - `benchmarks/results/strix_halo_qwen38_flash_next_i4i8_4slot.json`
 - `benchmarks/results/strix_halo_qwen38_flash_next_i4i8_ignore_eos.json`
 - `benchmarks/results/strix_halo_qwen38_flash_next_i4i8_cap49152.json`
+- `benchmarks/results/strix_halo_qwen4_df2_megactx.json`
 - `benchmarks/results/strix_halo_qwen38_flash_next_megactx.json`
 - `benchmarks/results/strix_halo_qwen38_flash_next_megactx_256k.json`
 - `benchmarks/results/strix_halo_qwen4_df2_terminal_bench_2t.json`
