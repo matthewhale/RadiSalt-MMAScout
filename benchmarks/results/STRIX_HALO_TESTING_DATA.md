@@ -43,6 +43,8 @@ Terminal-Bench 2.0 slice on DF2 finished 2 tasks in 45m 47s. `bn-fit-modify` pas
 
 Flash 1F3B MXFP4 is still not converted. The Flash 2L screen timeout is a failed run, not a score.
 
+On 2027-01-02 Flash-Next tier-s, the KEEP pack, was swept on the first 16 questions. The finished baseline at effort low and temperature 0.7 scored 11/16 on those same 16. Low at 0.0 scored 11/16 at 41.0 tok/s, +2/-2. Low at 0.3 scored 11/16 at 41.7 tok/s, +1/-1. Low at 1.0 scored 11/16 at 40.6 tok/s, +1/-1. Medium at 0.6 scored 11/16 at 41.6 tok/s, +1/-1. Medium at 0.0 scored 12/16 at 42.6 tok/s, +1/-0. Each of those runs hit the 4,096-token cap on 2 questions. Effort high at 0.6 was refused because the chat template takes low, medium, and xhigh. That refused run is not a score. Xhigh at 0.6 scored 9/16 at 34.8 tok/s, +1/-3, and hit the cap on 4 questions. No setting cleared the sign test. These are 16-question sweeps, not 32-question scores. Source: `flash-next-tier-s-settings.json`.
+
 On 2027-01-02 Flash IQ1_S was served again. Context 65536 with host-headroom 8192 crashed twice during load. Context 131072 loaded in 30.3 s and held 75.11 GiB, with 13.23 GiB read from the pack on disk. A 64-token chat probe at effort low was aborted by the client at 180.02 s after 9 reasoning tokens, 0.1 tok/s, first token 33.04 s. Raising the host pool from 2 GiB to 10 GiB moved 8.72 GiB of experts into the host pool and left 13.04 GiB on disk. The same probe again aborted at 180.02 s after 9 reasoning tokens at 0.1 tok/s, first token 32.85 s. The full 32-question screen was not started. This is not a score.
 
 
