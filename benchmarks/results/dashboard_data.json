@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2027-01-02T05:57:03.370883+00:00",
+  "generated_utc": "2027-01-02T07:27:20.930491+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -8742,7 +8742,7 @@
       "la": "0/0",
       "d": "2026-12-23 13:27",
       "src": "benchmarks/results/quick_screen/STRIXHALO/nemochonk-nano-2l-bf16.json",
-      "g": "100 - failed: under 40 tok/s",
+      "g": "34 - failed: under 40 tok/s",
       "mem": "+0.3 GB RAM / 0.42 GB read",
       "c": 0
     },
@@ -22194,6 +22194,31 @@
       "src": "benchmarks/results/quick_screen/STRIXHALO/qwen4-bf16-df2-all32.json",
       "g": "78 - failed: under 40 tok/s",
       "mem": "+1.03 GB RAM / 15.78 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Mistral-5-Nano",
+      "k": "screen",
+      "s": "Quick screen v1 (32)",
+      "m": "NemoChonk-Nano-95B-A7B NemoChonk-Nano-95B-A7B-Preview-IQ1_S-2L-BF16-MMAScout.rad",
+      "w": "effort low, temperature 0.7",
+      "e": "Radiance HIP 2.10.1, MMAScout-Strix build not recorded \u00b7 MMAScout build",
+      "h": "AMD Strix Halo 128 GB",
+      "sc": "34.4% (11/32)",
+      "p": 34.4,
+      "v": "",
+      "t": "11",
+      "rx": "3.8",
+      "rn": 3.8,
+      "kn": "2/16",
+      "ma": "2/8",
+      "la": "7/8",
+      "d": "2027-01-02 02:27",
+      "src": "benchmarks/results/quick_screen/STRIXHALO/nemochonk-nano-2l-bf16-all32.json",
+      "g": "34 - failed: under 40 tok/s",
+      "mem": "+1.8 GB RAM / 5.34 GB read",
       "c": 0
     },
     {

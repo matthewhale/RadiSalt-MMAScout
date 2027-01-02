@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T05:57:02Z",
+ "updated": "2027-01-02T07:27:20Z",
  "guide": "benchmarks/TESTING_GUIDE.md",
  "records": [
   {
@@ -12846,7 +12846,7 @@
    ],
    "family": "Mistral-5-Nano",
    "screen": "failed: under 40 tok/s",
-   "screen_score": 100
+   "screen_score": 34
   },
   {
    "record_id": "screen:qwen4-nvfp4-steer-pragmatic_directness-plus-s0.06.json:low-t0.7",
@@ -67602,6 +67602,50 @@
    "family": "Qwen4-35B-A3B",
    "screen": "failed: under 40 tok/s",
    "screen_score": 78
+  },
+  {
+   "record_id": "screen:nemochonk-nano-2l-bf16-all32.json:low-t0.7",
+   "kind": "screen",
+   "source_file": "benchmarks/results/quick_screen/STRIXHALO/nemochonk-nano-2l-bf16-all32.json",
+   "suite": "Quick screen v1 (32)",
+   "type": "quick screen",
+   "label": "nemochonk-nano-2l-bf16",
+   "reference": true,
+   "model": "NemoChonk-Nano-95B-A7B NemoChonk-Nano-95B-A7B-Preview-IQ1_S-2L-BF16-MMAScout.rad",
+   "pack": "NemoChonk-Nano-95B-A7B-Preview-IQ1_S-2L-BF16-MMAScout.rad",
+   "engine_version": "2.10.1",
+   "origin": "MMAScout build",
+   "pack_gib": 46.58,
+   "engine": "Radiance HIP 2.10.1, MMAScout-Strix build not recorded",
+   "machine": "AMD Strix Halo 128 GB",
+   "change": "effort low, temperature 0.7",
+   "effort": "low",
+   "temperature": 0.7,
+   "seeds": [
+    42
+   ],
+   "thinking": "on",
+   "passed": 11,
+   "n": 32,
+   "score_pct": 34.4,
+   "tok_s": 11.0,
+   "tokens": 58551,
+   "seconds": 5331.6,
+   "per_item": "10010001000000110101000100010101",
+   "knowledge": "2/16",
+   "math": "2/8",
+   "language": "7/8",
+   "score_x_tok": 3.8,
+   "ram_added_gib": 1.8,
+   "drive_read_gib": 5.34,
+   "status": "complete",
+   "note": "KV i8. host-headroom-mib 8192. Server /version reported radiance 2.10.1. No MMAScout-Strix-Halo commit was reported. Weights were on the card: VRAM 41.07 GiB, host pool 630.00 MiB, container on disk 0 B. BF16 edge layers.",
+   "measured": "2027-01-02 02:27",
+   "first_published": "2027-01-02T07:27:20Z",
+   "in_current_source": true,
+   "family": "Mistral-5-Nano",
+   "screen": "failed: under 40 tok/s",
+   "screen_score": 34
   },
   {
    "record_id": "speed:STRIX_HALO_TESTING_DATA.md:strix-nemochonk-flash-iq1",
