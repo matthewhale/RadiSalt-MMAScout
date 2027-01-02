@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2027-01-02T04:48:10.063328+00:00",
+  "generated_utc": "2027-01-02T05:32:27.759865+00:00",
   "bench_rows": [
     {
       "order": 0,
@@ -8117,7 +8117,7 @@
       "la": "0/0",
       "d": "2026-12-23 12:20",
       "src": "benchmarks/results/quick_screen/STRIXHALO/qwen38-flash-next-i4i8.json",
-      "g": "62 - failed: under 40 tok/s",
+      "g": "66 - failed: under 40 tok/s",
       "mem": "+1.6 GB RAM / 1.47 GB read",
       "c": 0
     },
@@ -8242,7 +8242,7 @@
       "la": "3/3",
       "d": "2026-12-23 12:36",
       "src": "benchmarks/results/quick_screen/STRIXHALO/qwen38-flash-next-i4i8.json",
-      "g": "62 - failed: under 40 tok/s",
+      "g": "66 - failed: under 40 tok/s",
       "mem": "+1.6 GB RAM",
       "c": 0
     },
@@ -22169,6 +22169,31 @@
       "src": "benchmarks/results/quick_screen/STRIXHALO/qwen4-iq6r-df2-all32.json",
       "g": "81 - passed",
       "mem": "+1.37 GB RAM / 0.68 GB read",
+      "c": 0
+    },
+    {
+      "b": "",
+      "u": "",
+      "f": "Qwen3.8-Flash-Next",
+      "k": "screen",
+      "s": "Quick screen v1 (32)",
+      "m": "Qwen3.8-Flash-Next qwen38-flash-next-i4i8.rad",
+      "w": "effort low, temperature 0.7",
+      "e": "Radiance HIP 2.10.1, MMAScout-Strix build not recorded \u00b7 MMAScout build",
+      "h": "AMD Strix Halo 128 GB",
+      "sc": "65.6% (21/32)",
+      "p": 65.6,
+      "v": "",
+      "t": "24.4",
+      "rx": "16",
+      "rn": 16.0,
+      "kn": "6/16",
+      "ma": "7/8",
+      "la": "8/8",
+      "d": "2027-01-02 00:32",
+      "src": "benchmarks/results/quick_screen/STRIXHALO/qwen38-flash-next-i4i8-all32.json",
+      "g": "66 - failed: under 40 tok/s",
+      "mem": "+3.99 GB RAM / 22.23 GB read",
       "c": 0
     },
     {
