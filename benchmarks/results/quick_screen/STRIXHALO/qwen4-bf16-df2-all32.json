@@ -4,7 +4,7 @@
  "machine": "STRIXHALO",
  "hw": "AMD Strix Halo 128 GB",
  "model": "Qwen4-35B-A3B",
- "pack": "Qwen4-35B-A3B-BF16-DF2-MMAScout.rad",
+ "pack": "qwen4-35b-a3b-bf16-df2.rad",
  "pack_gib": 104.88,
  "engine": "Radiance HIP",
  "method": "",
@@ -12,63 +12,324 @@
  "origin": "MMAScout build",
  "idea": "",
  "flags": {},
- "note": "KV k8v4, speculative tokens 7, n-gram on disk. Resident load failed under the 64 GiB card budget, so weights-disk-tier was on with host-pool-mib 2048. gpu-memory-mib 65536, host-headroom-mib 8192. Server /version reported radiance 2.10.1. No MMAScout-Strix-Halo commit was reported.",
+ "note": "KV k8v4, speculative tokens 7, n-gram on disk. host-headroom-mib 8192. No gpu-memory-mib cap. Server /version reported radiance 2.10.1. No MMAScout-Strix-Halo commit was reported. Server log said dflash2 proposes 7 tokens. Weights were on the card: VRAM 64.95 GiB, host pool 970.00 MiB, container on disk 0 B.",
  "baseline": null,
  "runs": [
   {
    "temperature": 0.7,
    "effort": "low",
    "seed": 42,
-   "n": 3,
-   "right": 1,
+   "n": 32,
+   "right": 25,
    "by_kind": {
-    "knowledge": "1/2",
-    "math": "0/1",
-    "language": "0/0"
+    "knowledge": "10/16",
+    "math": "8/8",
+    "language": "7/8"
    },
-   "tokens": 497,
-   "seconds": 165.7,
-   "tok_s": 3.0,
-   "cut_off": 0,
-   "errors": 2,
-   "thought_on": 1,
+   "tokens": 35093,
+   "seconds": 1410.2,
+   "tok_s": 24.9,
+   "cut_off": 3,
+   "errors": 0,
+   "thought_on": 32,
    "items": [
     {
      "id": "mmlu-11297",
      "kind": "knowledge",
      "ok": true,
      "tokens": 497,
-     "seconds": 165.69,
+     "seconds": 21.21,
      "finish": "stop",
      "thought": true
     },
     {
      "id": "math-01",
      "kind": "math",
-     "ok": false,
-     "tokens": 0,
-     "seconds": 0.0,
-     "finish": "error",
-     "thought": false
+     "ok": true,
+     "tokens": 694,
+     "seconds": 20.28,
+     "finish": "stop",
+     "thought": true
     },
     {
      "id": "mmlu-12229",
      "kind": "knowledge",
+     "ok": true,
+     "tokens": 2545,
+     "seconds": 103.4,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": true,
+     "tokens": 528,
+     "seconds": 16.07,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-923",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 984,
+     "seconds": 64.29,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-02",
+     "kind": "math",
+     "ok": true,
+     "tokens": 2702,
+     "seconds": 67.97,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-5896",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 424,
+     "seconds": 28.85,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-02",
+     "kind": "language",
      "ok": false,
-     "tokens": 0,
-     "seconds": 0.0,
-     "finish": "error",
-     "thought": false
+     "tokens": 266,
+     "seconds": 9.95,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12241",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 214.7,
+     "finish": "length",
+     "thought": true
+    },
+    {
+     "id": "math-03",
+     "kind": "math",
+     "ok": true,
+     "tokens": 276,
+     "seconds": 8.21,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-10053",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 337,
+     "seconds": 18.08,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-03",
+     "kind": "language",
+     "ok": true,
+     "tokens": 263,
+     "seconds": 9.4,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-4614",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 866,
+     "seconds": 33.65,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-04",
+     "kind": "math",
+     "ok": true,
+     "tokens": 1632,
+     "seconds": 33.16,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-4960",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 323,
+     "seconds": 19.59,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-04",
+     "kind": "language",
+     "ok": true,
+     "tokens": 416,
+     "seconds": 15.69,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-5900",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 188,
+     "seconds": 10.05,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-05",
+     "kind": "math",
+     "ok": true,
+     "tokens": 768,
+     "seconds": 18.87,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-4647",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 570,
+     "seconds": 20.81,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-05",
+     "kind": "language",
+     "ok": true,
+     "tokens": 595,
+     "seconds": 18.21,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-11402",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 185.97,
+     "finish": "length",
+     "thought": true
+    },
+    {
+     "id": "math-06",
+     "kind": "math",
+     "ok": true,
+     "tokens": 1033,
+     "seconds": 23.34,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-8847",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 4096,
+     "seconds": 155.64,
+     "finish": "length",
+     "thought": true
+    },
+    {
+     "id": "lang-06",
+     "kind": "language",
+     "ok": true,
+     "tokens": 1006,
+     "seconds": 43.01,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-10787",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 731,
+     "seconds": 49.37,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-07",
+     "kind": "math",
+     "ok": true,
+     "tokens": 946,
+     "seconds": 25.9,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-556",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 1184,
+     "seconds": 57.5,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-07",
+     "kind": "language",
+     "ok": true,
+     "tokens": 253,
+     "seconds": 7.35,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-5138",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 887,
+     "seconds": 52.96,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-08",
+     "kind": "math",
+     "ok": true,
+     "tokens": 1590,
+     "seconds": 41.99,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-5577",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 117,
+     "seconds": 7.0,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-08",
+     "kind": "language",
+     "ok": true,
+     "tokens": 184,
+     "seconds": 7.78,
+     "finish": "stop",
+     "thought": true
     }
    ],
-   "measured": "2027-01-01 22:55",
-   "drive_read_gib": 664.41
+   "measured": "2027-01-02 00:56",
+   "drive_read_gib": 15.78
   }
  ],
  "resources": {
   "vram_before_mib": null,
   "vram_peak_mib": null,
-  "ram_added_gib": 1.84,
-  "run_drive_read_gib": 664.41
+  "ram_added_gib": 1.03,
+  "run_drive_read_gib": 15.78
  }
 }
