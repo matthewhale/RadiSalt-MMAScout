@@ -1,0 +1,101 @@
+{
+  "timestamp_utc": "2027-01-02T15:08:59+00:00",
+  "hw": "strix-halo-128g",
+  "hwLabel": "AMD Strix Halo 128G Unified",
+  "engine": "Radiance HIP (.rad)",
+  "tag": "qwen38_flash_next_i4i8_ignore_eos",
+  "model": "qwen38-flash-next-i4i8",
+  "pack": "qwen38-flash-next-i4i8.rad",
+  "pack_bytes": 119377273856,
+  "pack_gib": 111.18,
+  "max_model_len": 65536,
+  "max_num_seqs": 4,
+  "kv": "i8",
+  "ngram_placement": "disk",
+  "reasoning_effort": "none",
+  "temperature": 0.6,
+  "max_tokens": 256,
+  "prompt": "Count upward from 1, one integer per line, and do not stop until you are finished.",
+  "engine_version": "2.10.1",
+  "engine_build": null,
+  "standard_1slot_repeats": [
+    {"finish": "stop", "completion_tokens": 6, "seconds": 0.339},
+    {"finish": "stop", "completion_tokens": 21, "seconds": 0.918},
+    {"finish": "stop", "completion_tokens": 21, "seconds": 0.921},
+    {"finish": "length", "completion_tokens": 256, "seconds": 9.919}
+  ],
+  "standard_4slot_repeats": [
+    {
+      "completion_tokens": 791,
+      "wall_s": 14.172,
+      "aggregate_tok_s": 55.81,
+      "requests": [
+        {"finish": "length", "completion_tokens": 256},
+        {"finish": "stop", "completion_tokens": 23},
+        {"finish": "length", "completion_tokens": 256},
+        {"finish": "length", "completion_tokens": 256}
+      ]
+    },
+    {
+      "completion_tokens": 588,
+      "wall_s": 12.593,
+      "aggregate_tok_s": 46.69,
+      "requests": [
+        {"finish": "length", "completion_tokens": 256},
+        {"finish": "stop", "completion_tokens": 23},
+        {"finish": "stop", "completion_tokens": 53},
+        {"finish": "length", "completion_tokens": 256}
+      ]
+    },
+    {
+      "completion_tokens": 789,
+      "wall_s": 11.491,
+      "aggregate_tok_s": 68.66,
+      "requests": [
+        {"finish": "length", "completion_tokens": 256},
+        {"finish": "length", "completion_tokens": 256},
+        {"finish": "length", "completion_tokens": 256},
+        {"finish": "stop", "completion_tokens": 21}
+      ]
+    }
+  ],
+  "ignore_eos_1slot": {
+    "slots": 1,
+    "wall_s": 10.006,
+    "completion_tokens": 256,
+    "finish": "length",
+    "aggregate_tok_s": 25.59
+  },
+  "ignore_eos_4slot": {
+    "slots": 4,
+    "wall_s": 14.269,
+    "completion_tokens": 1024,
+    "aggregate_tok_s": 71.76,
+    "per_request_tok_s": [17.94, 18.02, 17.94, 17.94],
+    "requests": [
+      {"finish": "length", "completion_tokens": 256, "seconds": 14.268},
+      {"finish": "length", "completion_tokens": 256, "seconds": 14.21},
+      {"finish": "length", "completion_tokens": 256, "seconds": 14.267},
+      {"finish": "length", "completion_tokens": 256, "seconds": 14.267}
+    ]
+  },
+  "ignore_eos_4slot_repeats": [
+    {"completion_tokens": 1024, "wall_s": 13.229, "aggregate_tok_s": 77.41},
+    {"completion_tokens": 1024, "wall_s": 14.97, "aggregate_tok_s": 68.4}
+  ],
+  "memory": {
+    "radiance_working_set_mib": 11668.3,
+    "gpu_dedicated_mib": 65190.4,
+    "gpu_shared_mib": 11080.9,
+    "unified_mib": 76271.3,
+    "vram_bytes_mib": 68373.7,
+    "kv_bytes_total_mib": 3729.9,
+    "kv_tokens_total": 262204,
+    "max_num_seqs": 4,
+    "engine_version": "2.10.1"
+  },
+  "avg_watts": 100.94,
+  "watt_samples": 7,
+  "publish": false,
+  "note": "Standard counting bench with effort none often stops early on this pack. Four 1-slot repeats returned 6, 21, 21, and 256 tokens. Three 4-slot repeats returned 791, 588, and 789 tokens, not 1024. Those aggregates are not full benches. With ignore_eos, one slot returned 256 tokens at 25.59 tok/s, and four slots returned 1024 tokens at 71.76 tok/s. Two later 4-slot ignore_eos repeats also returned 1024 tokens, at 77.41 and 68.4 tok/s. Speed used effort none, so it stays unpublished. Server /version reported radiance 2.10.1. No MMAScout-Strix-Halo commit was reported. Context 65536, KV i8, n-gram on disk."
+}

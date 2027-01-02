@@ -47,6 +47,8 @@ On 2027-01-02 Flash-Next tier-s, the KEEP pack, was swept on the first 16 questi
 
 On 2027-01-02 Flash IQ1_S was served again. Context 65536 with host-headroom 8192 crashed twice during load. Context 131072 loaded in 30.3 s and held 75.11 GiB, with 13.23 GiB read from the pack on disk. A 64-token chat probe at effort low was aborted by the client at 180.02 s after 9 reasoning tokens, 0.1 tok/s, first token 33.04 s. Raising the host pool from 2 GiB to 10 GiB moved 8.72 GiB of experts into the host pool and left 13.04 GiB on disk. The same probe again aborted at 180.02 s after 9 reasoning tokens at 0.1 tok/s, first token 32.85 s. The full 32-question screen was not started. This is not a score.
 
+On 2027-01-02 Flash-Next I4I8 was served again at context 65536 with 4 slots. The standard counting bench, effort none and temperature 0.6, often stops before 256 tokens. Four 1-slot repeats returned 6, 21, 21, and 256 tokens. Three 4-slot repeats returned 791, 588, and 789 tokens, not 1,024. Those aggregates are not full benches. With ignore_eos, one slot returned 256 tokens at 25.59 tok/s, and four slots returned 1,024 tokens at 71.76 tok/s. Two later 4-slot ignore_eos repeats also returned 1,024 tokens, at 77.41 and 68.4 tok/s. Unified memory on that serve was 76,271.3 MiB. The ignore_eos bench averaged 100.94 W over 7 samples. Speed used effort none, so it stays unpublished. Source: `strix_halo_qwen38_flash_next_i4i8_ignore_eos.json`.
+
 
 ## Engine build and origin
 
@@ -113,6 +115,7 @@ CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA n
 - DF2 unified memory from `gpu_shared_mib` 5094.8.
 - Nano 2L gauntlet rerun watts 112.92 as a throughput-run wattage. The throughput run is 115.35 W.
 - Flash IQ1 as a standard 1-slot/4-slot result. The 0.073 tok/s figure is one 64-token disk-tier sample.
+- Flash-Next I4I8 standard 4-slot aggregates of 77.89, 62.24, 55.81, 46.69, or 68.66 tok/s as a full 1,024-token bench. Those runs stopped early. The full-length ignore_eos samples stay unpublished because effort was none.
 - Flash bookend packs as benchmarked. They are split, not converted.
 - The idle RAPL sample of 44.33 W after the Flash decode. That is not a bench wattage.
 
@@ -130,6 +133,8 @@ CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA n
 - `benchmarks/results/strix_halo_qwen4_w4nl_i8.json`
 - `benchmarks/results/strix_halo_qwen4_bf16_df2.json`
 - `benchmarks/results/strix_halo_qwen38_flash_next_i4i8.json`
+- `benchmarks/results/strix_halo_qwen38_flash_next_i4i8_4slot.json`
+- `benchmarks/results/strix_halo_qwen38_flash_next_i4i8_ignore_eos.json`
 - `benchmarks/results/strix_halo_qwen38_flash_next_i4i8_cap49152.json`
 - `benchmarks/results/strix_halo_qwen38_flash_next_megactx.json`
 - `benchmarks/results/strix_halo_qwen38_flash_next_megactx_256k.json`
@@ -269,6 +274,32 @@ CUDA Mistral-5 IQ2_XS+2L AA already on the dashboard, for comparison: SimpleQA n
       "vram_mib": 80294.3,
       "settings": "i8",
       "note": "Speed sample used effort none, so it is not published.",
+      "engine_build": null,
+      "origin": "MMAScout build (ISTA-DASLab GGUF requantized to I4 experts and I8 trunk)"
+    },
+    {
+      "id": "strix-qwen38-flash-next-i4i8-ignore-eos",
+      "publish": false,
+      "label": "Strix Halo Qwen3.8-Flash-Next I4I8, ignore_eos full-length decode",
+      "family": "qwen38-flash-next",
+      "pack_gib": 111.18,
+      "context": 65536,
+      "tps1": 25.59,
+      "tps4": 71.76,
+      "tps4_completion_tokens": 1024,
+      "watts": 100.94,
+      "unified_mib": 76271.3,
+      "kv": "i8",
+      "ngram_placement": "disk",
+      "source": "benchmarks/results/strix_halo_qwen38_flash_next_i4i8_ignore_eos.json",
+      "measured": "2027-01-02",
+      "thinking": "off",
+      "prefill_tps": null,
+      "load_s": null,
+      "ram_mib": null,
+      "vram_mib": 76271.3,
+      "settings": "i8, ignore_eos",
+      "note": "Standard counting bench often stops before 256 tokens, so those aggregates are not full benches. This row is the ignore_eos run that returned 256 and 1,024 tokens. Speed sample used effort none, so it is not published.",
       "engine_build": null,
       "origin": "MMAScout build (ISTA-DASLab GGUF requantized to I4 experts and I8 trunk)"
     },
