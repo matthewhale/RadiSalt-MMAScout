@@ -43,6 +43,8 @@ Terminal-Bench 2.0 slice on DF2 finished 2 tasks in 45m 47s. `bn-fit-modify` pas
 
 Flash 1F3B MXFP4 is still not converted. The Flash 2L screen timeout is a failed run, not a score.
 
+On 2027-01-02 Flash IQ1_S was served again. Context 65536 with host-headroom 8192 crashed twice during load. Context 131072 loaded in 30.3 s and held 75.11 GiB, with 13.23 GiB read from the pack on disk. A 64-token chat probe at effort low was aborted by the client at 180.02 s after 9 reasoning tokens, 0.1 tok/s, first token 33.04 s. Raising the host pool from 2 GiB to 10 GiB moved 8.72 GiB of experts into the host pool and left 13.04 GiB on disk. The same probe again aborted at 180.02 s after 9 reasoning tokens at 0.1 tok/s, first token 32.85 s. The full 32-question screen was not started. This is not a score.
+
 
 ## Engine build and origin
 
