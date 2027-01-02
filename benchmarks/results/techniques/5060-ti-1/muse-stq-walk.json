@@ -1,0 +1,419 @@
+{
+ "test": "quick_probe_v1 fixed hard 12",
+ "label": "muse-stq-walk",
+ "machine": "5060-ti-1",
+ "hw": "RTX 5060 Ti 16G + 64G RAM",
+ "key": "muse-stq",
+ "model": "Muse-Glimmer-1.5-30B",
+ "pack": "Muse-Glimmer-1.5-30B-STQ-3.00bpw-Attn3.50.basalt",
+ "pack_gib": 13.86,
+ "engine": "MMAScout-Nvidia",
+ "engine_version": "v0.12.0 (1a6323991e-dirty)",
+ "technique": "walk",
+ "what": "Ordered context walk",
+ "planned_n": 12,
+ "size_added_gib": 0,
+ "settings": {
+  "effort": "low",
+  "temperature": 0.7,
+  "top_p": 0.95,
+  "seeds": [
+   42
+  ],
+  "max_tokens": 4096,
+  "kv": "int8",
+  "context": 32768
+ },
+ "note": "Up to 6 rechecks in order, with the question and the later answer.",
+ "status": "finished",
+ "detail": "",
+ "n": 12,
+ "errors": [],
+ "summary": [
+  {
+   "level": "pass 0",
+   "n": 12,
+   "right": 7,
+   "right32": 7,
+   "n32": 12,
+   "tokens": 10728,
+   "seconds": 83.4,
+   "sec_per_answer": 6.9,
+   "tok_per_answer": 894,
+   "last_tok_per_answer": 894,
+   "tok_s": 128.6,
+   "cut_off": 0,
+   "overflow": 0
+  },
+  {
+   "level": "after walk",
+   "n": 12,
+   "right": 8,
+   "right32": 8,
+   "n32": 12,
+   "tokens": 25209,
+   "seconds": 257.6,
+   "sec_per_answer": 21.5,
+   "tok_per_answer": 2101,
+   "last_tok_per_answer": 158,
+   "tok_s": 97.8,
+   "cut_off": 0,
+   "overflow": 0,
+   "gained": 1,
+   "lost": 0,
+   "p": 1.0,
+   "verdict": "no difference seen"
+  }
+ ],
+ "items": [
+  {
+   "id": "mmlu-12229",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": false,
+     "answer": "E",
+     "tokens": 1877,
+     "seconds": 18.33,
+     "last_tokens": 1877,
+     "last_seconds": 18.33,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "after walk",
+     "ok": false,
+     "answer": "E",
+     "tokens": 4371,
+     "seconds": 52.43,
+     "last_tokens": 248,
+     "last_seconds": 3.99,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ],
+   "steps": 6
+  },
+  {
+   "id": "mmlu-8847",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": false,
+     "answer": "C",
+     "tokens": 3294,
+     "seconds": 23.27,
+     "last_tokens": 3294,
+     "last_seconds": 23.27,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "after walk",
+     "ok": true,
+     "answer": "G",
+     "tokens": 6909,
+     "seconds": 61.41,
+     "last_tokens": 136,
+     "last_seconds": 2.87,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ],
+   "steps": 6
+  },
+  {
+   "id": "mmlu-12241",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "J",
+     "tokens": 849,
+     "seconds": 6.42,
+     "last_tokens": 849,
+     "last_seconds": 6.42,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "after walk",
+     "ok": true,
+     "answer": "J",
+     "tokens": 1502,
+     "seconds": 16.73,
+     "last_tokens": 59,
+     "last_seconds": 1.42,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ],
+   "steps": 6
+  },
+  {
+   "id": "mmlu-10787",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": false,
+     "answer": "B",
+     "tokens": 225,
+     "seconds": 2.73,
+     "last_tokens": 225,
+     "last_seconds": 2.73,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "after walk",
+     "ok": false,
+     "answer": "F",
+     "tokens": 1472,
+     "seconds": 17.73,
+     "last_tokens": 309,
+     "last_seconds": 3.5,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ],
+   "steps": 6
+  },
+  {
+   "id": "mmlu-923",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "F",
+     "tokens": 328,
+     "seconds": 3.8,
+     "last_tokens": 328,
+     "last_seconds": 3.8,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "after walk",
+     "ok": true,
+     "answer": "F",
+     "tokens": 943,
+     "seconds": 12.61,
+     "last_tokens": 152,
+     "last_seconds": 1.99,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ],
+   "steps": 6
+  },
+  {
+   "id": "mmlu-4614",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": false,
+     "answer": "H",
+     "tokens": 317,
+     "seconds": 2.0,
+     "last_tokens": 317,
+     "last_seconds": 2.0,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "after walk",
+     "ok": false,
+     "answer": "H",
+     "tokens": 1171,
+     "seconds": 9.79,
+     "last_tokens": 175,
+     "last_seconds": 1.57,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ],
+   "steps": 6
+  },
+  {
+   "id": "mmlu-11297",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "J",
+     "tokens": 576,
+     "seconds": 5.64,
+     "last_tokens": 576,
+     "last_seconds": 5.64,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "after walk",
+     "ok": true,
+     "answer": "J",
+     "tokens": 1240,
+     "seconds": 14.51,
+     "last_tokens": 90,
+     "last_seconds": 1.37,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ],
+   "steps": 6
+  },
+  {
+   "id": "lang-07",
+   "kind": "language",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "bead",
+     "tokens": 417,
+     "seconds": 1.68,
+     "last_tokens": 417,
+     "last_seconds": 1.68,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "after walk",
+     "ok": true,
+     "answer": "bead",
+     "tokens": 1281,
+     "seconds": 10.56,
+     "last_tokens": 168,
+     "last_seconds": 1.69,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ],
+   "steps": 6
+  },
+  {
+   "id": "mmlu-556",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": false,
+     "answer": "C",
+     "tokens": 528,
+     "seconds": 4.86,
+     "last_tokens": 528,
+     "last_seconds": 4.86,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "after walk",
+     "ok": false,
+     "answer": "C",
+     "tokens": 1587,
+     "seconds": 17.73,
+     "last_tokens": 128,
+     "last_seconds": 1.71,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ],
+   "steps": 6
+  },
+  {
+   "id": "mmlu-4647",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "J",
+     "tokens": 607,
+     "seconds": 4.29,
+     "last_tokens": 607,
+     "last_seconds": 4.29,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "after walk",
+     "ok": true,
+     "answer": "J",
+     "tokens": 1494,
+     "seconds": 13.75,
+     "last_tokens": 109,
+     "last_seconds": 1.19,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ],
+   "steps": 6
+  },
+  {
+   "id": "mmlu-11402",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "C",
+     "tokens": 1007,
+     "seconds": 6.75,
+     "last_tokens": 1007,
+     "last_seconds": 6.75,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "after walk",
+     "ok": true,
+     "answer": "C",
+     "tokens": 1584,
+     "seconds": 15.68,
+     "last_tokens": 103,
+     "last_seconds": 1.6,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ],
+   "steps": 6
+  },
+  {
+   "id": "math-07",
+   "kind": "math",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "187",
+     "tokens": 703,
+     "seconds": 3.63,
+     "last_tokens": 703,
+     "last_seconds": 3.63,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "after walk",
+     "ok": true,
+     "answer": "187",
+     "tokens": 1655,
+     "seconds": 14.72,
+     "last_tokens": 213,
+     "last_seconds": 2.21,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ],
+   "steps": 6
+  }
+ ],
+ "measured": "2027-01-02 08:04"
+}

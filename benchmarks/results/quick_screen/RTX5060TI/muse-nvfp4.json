@@ -1,0 +1,103 @@
+{
+ "test": "quick_probe_v1",
+ "label": "muse-nvfp4",
+ "machine": "RTX5060TI",
+ "hw": "RTX 5060 Ti 16G + 64G RAM",
+ "model": "Muse-Glimmer-1.5-30B",
+ "pack": "Muse-Glimmer-1.5-30B-NVFP4.basalt",
+ "pack_gib": 17.98,
+ "engine": "MMAScout-Nvidia",
+ "method": "Baseline, NVFP4, KV int8, drafter off, embedding and tail layers in RAM",
+ "engine_version": "v0.10.0",
+ "origin": null,
+ "idea": "",
+ "flags": {},
+ "note": "MMAScout-Nvidia VRAM/RAM split so the 17.98 GiB pack fits this 16 GB card",
+ "baseline": null,
+ "runs": [
+  {
+   "temperature": 0.7,
+   "effort": "low",
+   "seed": 42,
+   "n": 6,
+   "right": 5,
+   "by_kind": {
+    "knowledge": "2/3",
+    "math": "2/2",
+    "language": "1/1"
+   },
+   "tokens": 3321,
+   "seconds": 382.9,
+   "tok_s": 8.7,
+   "cut_off": 0,
+   "errors": 0,
+   "thought_on": 6,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 704,
+     "seconds": 76.92,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": true,
+     "tokens": 429,
+     "seconds": 46.9,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 741,
+     "seconds": 81.18,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "lang-01",
+     "kind": "language",
+     "ok": true,
+     "tokens": 429,
+     "seconds": 47.39,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "mmlu-923",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 340,
+     "seconds": 37.34,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-02",
+     "kind": "math",
+     "ok": true,
+     "tokens": 678,
+     "seconds": 93.14,
+     "finish": "stop",
+     "thought": true
+    }
+   ],
+   "measured": "2027-01-01 19:32",
+   "drive_read_gib": 19.22
+  }
+ ],
+ "resources": {
+  "load_s": 20,
+  "load_drive_read_gib": 14.74,
+  "vram_before_mib": 267,
+  "vram_peak_mib": 15986,
+  "ram_added_gib": 24.7,
+  "run_drive_read_gib": 19.22
+ }
+}

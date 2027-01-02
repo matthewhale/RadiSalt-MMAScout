@@ -14,7 +14,9 @@ keeps its earlier values in `history`.
 
 Frontier and other cloud models belong in it too. Use their published scores for the standard benchmarks rather than
 paying to run long tests on them. Run them ourselves only on our own short tests (such as the Hard Gauntlet), and say in
-`note` how the answers were collected.
+`note` how the answers were collected. Graded answers on our fixed question sets go in
+`results/<model>_reference.json` (see `grok5_reference.json`); the page ranks them beside local runs on the same
+questions. Finished loop, recheck and helper runs go in `results/techniques/<machine>/`.
 
 ## Rules
 
@@ -126,11 +128,11 @@ python benchmarks/pick_settings.py
 Add `--launch "<server command>"` to have the script start and stop the server, which also measures load time and drive
 reads while loading.
 
-- **Screen score (0-100):** percent right at the reference setting, effort low and temperature 0.7, 4,096 answer tokens.
-  A run stopped by the 5-minute limit is scored on the questions it reached and shows that number.
-  The page also shows **Score × tok/s**: that percent times measured decode tok/s. Click a column to sort.
-  Knowledge, math, and language are counted separately. A 32-question screen reaches math-01 through math-08.
-- **Pass:** the reference setting runs at 40 tok/s or more and scores within 12 points of the best model screened.
+- **Screen score (0-100):** percent right on the same first 32 questions at the reference setting, effort low and temperature 0.7, 4,096 answer tokens.
+  A run stopped by the 5-minute limit is not scored as a percent of the questions it reached. It is marked **needs full 32-question screen** until it finishes those same 32.
+  The page also shows **Score × tok/s**: each run's own percent times measured decode tok/s. Click a column to sort.
+  Knowledge, math, and language are counted separately for each run. A 32-question screen reaches math-01 through math-08.
+- **Pass:** the reference setting finishes the same 32 questions, runs at 40 tok/s or more, and scores within 12 points of the best finished model.
   Otherwise the setup is marked failed, and the page hides its runs by default. Setups never screened stay visible. The
   mark applies to the machine that ran the screen, since speed depends on hardware.
 - **Check before failing a slow run:** if the time limit cut the run short and the score is below the line, run the

@@ -192,6 +192,8 @@ def from_quick_screens() -> list[dict]:
     out = []
     for path in sorted((RESULTS / "quick_screen").glob("*/*.json")):
         d = json.loads(path.read_text(encoding="utf-8"))
+        if not d.get("runs"):
+            continue  # other experiments kept in the same folder
         res = d.get("resources", {})
         reference, tries = pick_settings.reference_index(d["runs"]), {}
         for index, run in enumerate(d["runs"]):
@@ -229,6 +231,65 @@ def from_quick_screens() -> list[dict]:
     return out
 
 
+def from_techniques() -> list[dict]:
+    """Finished loop, recheck and helper runs: one record per level, each compared with the run's first level."""
+    out = []
+    for path in sorted((RESULTS / "techniques").glob("*/*.json")):
+        d = json.loads(path.read_text(encoding="utf-8"))
+        if d.get("status") != "finished" or not d.get("summary") or d.get("errors"):
+            continue
+        s, base = d.get("settings") or {}, d["technique"] == "baseline"
+        full = d["test"] == "quick_probe_v1"
+        suite = f"Quick screen v1 ({d['n']})" if full else d["test"].replace("quick_probe_v1", "Quick screen v1")
+        first = f"test:{path.name}:{d['summary'][0]['level']}"
+        for i, lv in enumerate(d["summary"]):
+            items = [{"kind": it.get("kind"), "ok": bool(v["ok"])} for it in d["items"] for v in it["levels"]
+                     if v["level"] == lv["level"]]
+            bits = "".join("1" if it["ok"] else "0" for it in items)
+            if len(bits) != lv["n"] or bits.count("1") != lv["right"]:
+                continue
+            by = kind_fields({"items": items, "tok_s": lv.get("tok_s"), "n": lv["n"], "right": lv["right"]})
+            out.append(record(
+                "test", path, lv["level"], suite=suite, type="technique", model=f"{d['model']} {d['pack']}",
+                pack=d["pack"], pack_gib=d.get("pack_gib"), engine=d.get("engine"),
+                engine_version=d.get("engine_version"), machine=d.get("hw"),
+                change=f"baseline, {lv['level']}" if base else f"{d['what']}: {lv['level']}",
+                baseline_id=first if i and not base else None, effort=s.get("effort"), thinking="on",
+                temperature=s.get("temperature"), max_tokens=s.get("max_tokens"), context=s.get("context"),
+                passed=lv["right"], n=lv["n"], score_pct=round(100 * lv["right"] / lv["n"], 1), per_item=bits,
+                tokens=lv.get("tokens"), seconds=lv.get("seconds"), tok_s=lv.get("tok_s"), status="complete",
+                note=" ".join(x for x in (d.get("note"), d.get("detail")) if x), measured=d.get("measured"), **by))
+    return out
+
+
+def from_references() -> list[dict]:
+    """Frontier models that answered our own question sets. Only finished tests are published."""
+    out = []
+    probe = json.loads((ROOT / "benchmarks" / "question_sets" / "quick_probe_v1.json").read_text(encoding="utf-8"))
+    kinds = {i["id"]: i["kind"] for i in probe["items"]}
+    for path in sorted(RESULTS.glob("*_reference.json")):
+        d = json.loads(path.read_text(encoding="utf-8"))
+        if d.get("thinking") != "on":
+            continue
+        common = dict(model=d["model"], provider=d["provider"], machine="provider cloud", measured=d["measured"],
+                      effort=d.get("effort"), thinking="on", note=d.get("note"))
+        g = d.get("gauntlet")
+        if g:
+            out.append(record("gauntlet", path, d["model"], suite="Hard Gauntlet (8 questions)", passed=g["passed"],
+                              n=g["total"], score_pct=g["pct"], checks=g.get("checks"), **common))
+        for t in d.get("tests", []):
+            if t.get("status") != "complete":
+                continue
+            screen = t["suite"].startswith("Quick screen")
+            by = kind_fields({"items": [{"kind": kinds.get(i), "ok": b == "1"}
+                                        for i, b in zip(t["ids"], t["per_item"])]}) if screen else {}
+            out.append(record("screen" if screen else "test", path, t["key"], suite=t["suite"],
+                              type="quick screen" if screen else "quality", change="one attempt, no tools",
+                              passed=t.get("passed"), n=t["n"], score_pct=t["score_pct"], per_item=t.get("per_item"),
+                              status="complete", **by, **common))
+    return out
+
+
 def from_published() -> list[dict]:
     """Scores other people published, each with the page it was read from. Kept apart from measured results."""
     path = RESULTS / "published_scores.json"
@@ -244,7 +305,7 @@ def from_published() -> list[dict]:
             "published", path, ident if seen[ident] == 1 else f"{ident}|{seen[ident]}", benchmark=r["benchmark"],
             suite=suite, model=r["model"], score_pct=r["score"], settings=r.get("settings"), provider=r["publisher"],
             publisher=r["publisher"], source_type=r["source_type"], published=r.get("published"), url=r["url"],
-            note=f"Published figure, not measured here. Read on {data['collected']}."))
+            note=f"Published figure, not measured here. Read on {r.get('collected') or data['collected']}."))
     return out
 
 
@@ -283,12 +344,12 @@ def describe(records: list[dict]) -> None:
 
 def screen_status(records: list[dict]) -> None:
     """Mark every record of a model setup that has been quick-screened on that machine as passed or failed."""
-    verdicts = pick_settings.judge(list(pick_settings.rows()))
+    found = list(pick_settings.rows())
+    verdicts = pick_settings.judge(found)
     keys = {}
     engine_kind = lambda e: "llama" if "llama" in str(e or "").lower() else "other"
     norm = lambda s: re.sub(r"[^a-z0-9]", "", str(s or "").lower().replace(".basalt", "").replace(".gguf", ""))
-    scores = {r["label"]: round(100 * r["passed"] / r["n"]) for r in records
-              if r["kind"] == "screen" and r.get("reference")}
+    scores = {r["label"]: round(r["pct"]) for r in found if r["reference"] and r["complete"]}
     for r in records:
         if r["kind"] != "screen":
             continue
@@ -386,7 +447,8 @@ def build() -> list[dict]:
     path = OUT / "results.json"
     before = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    current = (from_testing_files() + from_gauntlet_files() + from_saved_files() + from_quick_screens()
+    current = (from_testing_files() + from_gauntlet_files() + from_saved_files() + from_quick_screens() + from_techniques()
+               + from_references()
                + from_published())
     describe(current)
     records = merge(current, before.get("records", []), now)

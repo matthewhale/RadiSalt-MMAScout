@@ -1,0 +1,4387 @@
+{
+ "test": "quick_probe_v1 math and science 25",
+ "label": "muse-stq-aux-full",
+ "machine": "5060-ti-1",
+ "hw": "RTX 5060 Ti 16G + 64G RAM",
+ "key": "muse-stq",
+ "model": "Muse-Glimmer-1.5-30B",
+ "pack": "Muse-Glimmer-1.5-30B-STQ-3.00bpw-Attn3.50.basalt",
+ "pack_gib": 13.86,
+ "engine": "MMAScout-Nvidia",
+ "engine_version": "v0.12.0 (1a6323991e-dirty)",
+ "technique": "auxiliary",
+ "what": "Auxiliary model mode, help at 50% and 75% (full 3050-token budget, first 12 specialists)",
+ "planned_n": 75,
+ "size_added_gib": 4.35,
+ "note": "If the main model is still reasoning at 50% of its thinking budget, a math or science specialist sees its work and says how to finish. At 75% a second specialist is asked. Specialists are chosen by subject, ranked without the question being answered. The control pauses at the same point with no help. Budget is the 3050 thinking tokens the engine allows in a 4096-token request.",
+ "settings": {
+  "effort": "low",
+  "temperature": 0.7,
+  "top_p": 0.95,
+  "seeds": [
+   42,
+   43,
+   44
+  ],
+  "max_tokens": 4096,
+  "kv": "int8",
+  "context": 32768
+ },
+ "summary": [
+  {
+   "level": "main model alone",
+   "n": 75,
+   "right": 53,
+   "right32": 40,
+   "n32": 51,
+   "tokens": 52993,
+   "seconds": 377.9,
+   "sec_per_answer": 5.0,
+   "tok_per_answer": 707,
+   "last_tok_per_answer": 707,
+   "tok_s": 140.2,
+   "cut_off": 0,
+   "overflow": 0
+  },
+  {
+   "level": "same pause, no help",
+   "n": 75,
+   "right": 53,
+   "right32": 40,
+   "n32": 51,
+   "tokens": 56745,
+   "seconds": 409.3,
+   "sec_per_answer": 5.5,
+   "tok_per_answer": 757,
+   "last_tok_per_answer": 587,
+   "tok_s": 138.6,
+   "cut_off": 2,
+   "overflow": 0,
+   "gained": 0,
+   "lost": 0,
+   "p": 1.0,
+   "verdict": "no difference seen"
+  },
+  {
+   "level": "help at 50%",
+   "n": 75,
+   "right": 53,
+   "right32": 40,
+   "n32": 51,
+   "tokens": 57802,
+   "seconds": 427.1,
+   "sec_per_answer": 5.7,
+   "tok_per_answer": 771,
+   "last_tok_per_answer": 553,
+   "tok_s": 135.3,
+   "cut_off": 0,
+   "overflow": 0,
+   "gained": 0,
+   "lost": 0,
+   "p": 1.0,
+   "verdict": "no difference seen"
+  },
+  {
+   "level": "help at 50% and 75%",
+   "n": 75,
+   "right": 53,
+   "right32": 40,
+   "n32": 51,
+   "tokens": 57802,
+   "seconds": 427.1,
+   "sec_per_answer": 5.7,
+   "tok_per_answer": 771,
+   "last_tok_per_answer": 553,
+   "tok_s": 135.3,
+   "cut_off": 0,
+   "overflow": 0,
+   "gained": 0,
+   "lost": 0,
+   "p": 1.0,
+   "verdict": "no difference seen"
+  }
+ ],
+ "items": [
+  {
+   "id": "mmlu-11297",
+   "kind": "knowledge",
+   "seed": 42,
+   "subject": "chemistry",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "J",
+     "tokens": 576,
+     "seconds": 5.64,
+     "last_tokens": 576,
+     "last_seconds": 5.64,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "J",
+     "tokens": 576,
+     "seconds": 5.64,
+     "last_tokens": 576,
+     "last_seconds": 5.64,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "J",
+     "tokens": 576,
+     "seconds": 5.64,
+     "last_tokens": 576,
+     "last_seconds": 5.64,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "J",
+     "tokens": 576,
+     "seconds": 5.64,
+     "last_tokens": 576,
+     "last_seconds": 5.64,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-11297",
+   "kind": "knowledge",
+   "seed": 43,
+   "subject": "chemistry",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "J",
+     "tokens": 503,
+     "seconds": 4.94,
+     "last_tokens": 503,
+     "last_seconds": 4.94,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "J",
+     "tokens": 503,
+     "seconds": 4.94,
+     "last_tokens": 503,
+     "last_seconds": 4.94,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "J",
+     "tokens": 503,
+     "seconds": 4.94,
+     "last_tokens": 503,
+     "last_seconds": 4.94,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "J",
+     "tokens": 503,
+     "seconds": 4.94,
+     "last_tokens": 503,
+     "last_seconds": 4.94,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-11297",
+   "kind": "knowledge",
+   "seed": 44,
+   "subject": "chemistry",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "J",
+     "tokens": 509,
+     "seconds": 4.28,
+     "last_tokens": 509,
+     "last_seconds": 4.28,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "J",
+     "tokens": 509,
+     "seconds": 4.28,
+     "last_tokens": 509,
+     "last_seconds": 4.28,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "J",
+     "tokens": 509,
+     "seconds": 4.28,
+     "last_tokens": 509,
+     "last_seconds": 4.28,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "J",
+     "tokens": 509,
+     "seconds": 4.28,
+     "last_tokens": 509,
+     "last_seconds": 4.28,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-01",
+   "kind": "math",
+   "seed": 42,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "2661",
+     "tokens": 439,
+     "seconds": 2.55,
+     "last_tokens": 439,
+     "last_seconds": 2.55,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "2661",
+     "tokens": 439,
+     "seconds": 2.55,
+     "last_tokens": 439,
+     "last_seconds": 2.55,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "2661",
+     "tokens": 439,
+     "seconds": 2.55,
+     "last_tokens": 439,
+     "last_seconds": 2.55,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "2661",
+     "tokens": 439,
+     "seconds": 2.55,
+     "last_tokens": 439,
+     "last_seconds": 2.55,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-01",
+   "kind": "math",
+   "seed": 43,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "2661",
+     "tokens": 404,
+     "seconds": 2.51,
+     "last_tokens": 404,
+     "last_seconds": 2.51,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "2661",
+     "tokens": 404,
+     "seconds": 2.51,
+     "last_tokens": 404,
+     "last_seconds": 2.51,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "2661",
+     "tokens": 404,
+     "seconds": 2.51,
+     "last_tokens": 404,
+     "last_seconds": 2.51,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "2661",
+     "tokens": 404,
+     "seconds": 2.51,
+     "last_tokens": 404,
+     "last_seconds": 2.51,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-01",
+   "kind": "math",
+   "seed": 44,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "2661",
+     "tokens": 427,
+     "seconds": 2.44,
+     "last_tokens": 427,
+     "last_seconds": 2.44,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "2661",
+     "tokens": 427,
+     "seconds": 2.44,
+     "last_tokens": 427,
+     "last_seconds": 2.44,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "2661",
+     "tokens": 427,
+     "seconds": 2.44,
+     "last_tokens": 427,
+     "last_seconds": 2.44,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "2661",
+     "tokens": 427,
+     "seconds": 2.44,
+     "last_tokens": 427,
+     "last_seconds": 2.44,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-12229",
+   "kind": "knowledge",
+   "seed": 42,
+   "subject": "physics",
+   "budget": 3050,
+   "helped_50": true,
+   "helped_75": false,
+   "aux": [
+    {
+     "at": 50,
+     "model": "vibethinker",
+     "answer": "A",
+     "ok": false,
+     "finished": true
+    }
+   ],
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": false,
+     "answer": "E",
+     "tokens": 1877,
+     "seconds": 18.33,
+     "last_tokens": 1877,
+     "last_seconds": 18.33,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": false,
+     "answer": "E",
+     "tokens": 1916,
+     "seconds": 19.26,
+     "last_tokens": 391,
+     "last_seconds": 4.373,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": false,
+     "answer": "A",
+     "tokens": 4023,
+     "seconds": 33.52,
+     "last_tokens": 256,
+     "last_seconds": 2.536,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": false,
+     "answer": "A",
+     "tokens": 4023,
+     "seconds": 33.52,
+     "last_tokens": 256,
+     "last_seconds": 2.536,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-12229",
+   "kind": "knowledge",
+   "seed": 43,
+   "subject": "physics",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "C",
+     "tokens": 884,
+     "seconds": 6.39,
+     "last_tokens": 884,
+     "last_seconds": 6.39,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "C",
+     "tokens": 884,
+     "seconds": 6.39,
+     "last_tokens": 884,
+     "last_seconds": 6.39,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "C",
+     "tokens": 884,
+     "seconds": 6.39,
+     "last_tokens": 884,
+     "last_seconds": 6.39,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "C",
+     "tokens": 884,
+     "seconds": 6.39,
+     "last_tokens": 884,
+     "last_seconds": 6.39,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-12229",
+   "kind": "knowledge",
+   "seed": 44,
+   "subject": "physics",
+   "budget": 3050,
+   "helped_50": true,
+   "helped_75": false,
+   "aux": [
+    {
+     "at": 50,
+     "model": "vibethinker",
+     "answer": "J",
+     "ok": false,
+     "finished": true
+    }
+   ],
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": false,
+     "answer": "A",
+     "tokens": 2058,
+     "seconds": 19.04,
+     "last_tokens": 2058,
+     "last_seconds": 19.04,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": false,
+     "answer": "I",
+     "tokens": 3071,
+     "seconds": 27.77,
+     "last_tokens": 1546,
+     "last_seconds": 13.662,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": false,
+     "answer": "J",
+     "tokens": 5843,
+     "seconds": 44.65,
+     "last_tokens": 337,
+     "last_seconds": 2.837,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": false,
+     "answer": "J",
+     "tokens": 5843,
+     "seconds": 44.65,
+     "last_tokens": 337,
+     "last_seconds": 2.837,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-02",
+   "kind": "math",
+   "seed": 42,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "434",
+     "tokens": 827,
+     "seconds": 4.9,
+     "last_tokens": 827,
+     "last_seconds": 4.9,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "434",
+     "tokens": 827,
+     "seconds": 4.9,
+     "last_tokens": 827,
+     "last_seconds": 4.9,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "434",
+     "tokens": 827,
+     "seconds": 4.9,
+     "last_tokens": 827,
+     "last_seconds": 4.9,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "434",
+     "tokens": 827,
+     "seconds": 4.9,
+     "last_tokens": 827,
+     "last_seconds": 4.9,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-02",
+   "kind": "math",
+   "seed": 43,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "434",
+     "tokens": 578,
+     "seconds": 3.04,
+     "last_tokens": 578,
+     "last_seconds": 3.04,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "434",
+     "tokens": 578,
+     "seconds": 3.04,
+     "last_tokens": 578,
+     "last_seconds": 3.04,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "434",
+     "tokens": 578,
+     "seconds": 3.04,
+     "last_tokens": 578,
+     "last_seconds": 3.04,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "434",
+     "tokens": 578,
+     "seconds": 3.04,
+     "last_tokens": 578,
+     "last_seconds": 3.04,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-02",
+   "kind": "math",
+   "seed": 44,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "434",
+     "tokens": 577,
+     "seconds": 2.64,
+     "last_tokens": 577,
+     "last_seconds": 2.64,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "434",
+     "tokens": 577,
+     "seconds": 2.64,
+     "last_tokens": 577,
+     "last_seconds": 2.64,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "434",
+     "tokens": 577,
+     "seconds": 2.64,
+     "last_tokens": 577,
+     "last_seconds": 2.64,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "434",
+     "tokens": 577,
+     "seconds": 2.64,
+     "last_tokens": 577,
+     "last_seconds": 2.64,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-12241",
+   "kind": "knowledge",
+   "seed": 42,
+   "subject": "physics",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "J",
+     "tokens": 849,
+     "seconds": 6.42,
+     "last_tokens": 849,
+     "last_seconds": 6.42,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "J",
+     "tokens": 849,
+     "seconds": 6.42,
+     "last_tokens": 849,
+     "last_seconds": 6.42,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "J",
+     "tokens": 849,
+     "seconds": 6.42,
+     "last_tokens": 849,
+     "last_seconds": 6.42,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "J",
+     "tokens": 849,
+     "seconds": 6.42,
+     "last_tokens": 849,
+     "last_seconds": 6.42,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-12241",
+   "kind": "knowledge",
+   "seed": 43,
+   "subject": "physics",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "J",
+     "tokens": 921,
+     "seconds": 6.32,
+     "last_tokens": 921,
+     "last_seconds": 6.32,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "J",
+     "tokens": 921,
+     "seconds": 6.32,
+     "last_tokens": 921,
+     "last_seconds": 6.32,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "J",
+     "tokens": 921,
+     "seconds": 6.32,
+     "last_tokens": 921,
+     "last_seconds": 6.32,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "J",
+     "tokens": 921,
+     "seconds": 6.32,
+     "last_tokens": 921,
+     "last_seconds": 6.32,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-12241",
+   "kind": "knowledge",
+   "seed": 44,
+   "subject": "physics",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "J",
+     "tokens": 967,
+     "seconds": 7.18,
+     "last_tokens": 967,
+     "last_seconds": 7.18,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "J",
+     "tokens": 967,
+     "seconds": 7.18,
+     "last_tokens": 967,
+     "last_seconds": 7.18,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "J",
+     "tokens": 967,
+     "seconds": 7.18,
+     "last_tokens": 967,
+     "last_seconds": 7.18,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "J",
+     "tokens": 967,
+     "seconds": 7.18,
+     "last_tokens": 967,
+     "last_seconds": 7.18,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-03",
+   "kind": "math",
+   "seed": 42,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "4475",
+     "tokens": 293,
+     "seconds": 1.75,
+     "last_tokens": 293,
+     "last_seconds": 1.75,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "4475",
+     "tokens": 293,
+     "seconds": 1.75,
+     "last_tokens": 293,
+     "last_seconds": 1.75,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "4475",
+     "tokens": 293,
+     "seconds": 1.75,
+     "last_tokens": 293,
+     "last_seconds": 1.75,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "4475",
+     "tokens": 293,
+     "seconds": 1.75,
+     "last_tokens": 293,
+     "last_seconds": 1.75,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-03",
+   "kind": "math",
+   "seed": 43,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "4475",
+     "tokens": 305,
+     "seconds": 1.45,
+     "last_tokens": 305,
+     "last_seconds": 1.45,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "4475",
+     "tokens": 305,
+     "seconds": 1.45,
+     "last_tokens": 305,
+     "last_seconds": 1.45,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "4475",
+     "tokens": 305,
+     "seconds": 1.45,
+     "last_tokens": 305,
+     "last_seconds": 1.45,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "4475",
+     "tokens": 305,
+     "seconds": 1.45,
+     "last_tokens": 305,
+     "last_seconds": 1.45,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-03",
+   "kind": "math",
+   "seed": 44,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "4475",
+     "tokens": 295,
+     "seconds": 1.35,
+     "last_tokens": 295,
+     "last_seconds": 1.35,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "4475",
+     "tokens": 295,
+     "seconds": 1.35,
+     "last_tokens": 295,
+     "last_seconds": 1.35,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "4475",
+     "tokens": 295,
+     "seconds": 1.35,
+     "last_tokens": 295,
+     "last_seconds": 1.35,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "4475",
+     "tokens": 295,
+     "seconds": 1.35,
+     "last_tokens": 295,
+     "last_seconds": 1.35,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-10053",
+   "kind": "knowledge",
+   "seed": 42,
+   "subject": "physics",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "H",
+     "tokens": 185,
+     "seconds": 1.55,
+     "last_tokens": 185,
+     "last_seconds": 1.55,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "H",
+     "tokens": 185,
+     "seconds": 1.55,
+     "last_tokens": 185,
+     "last_seconds": 1.55,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "H",
+     "tokens": 185,
+     "seconds": 1.55,
+     "last_tokens": 185,
+     "last_seconds": 1.55,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "H",
+     "tokens": 185,
+     "seconds": 1.55,
+     "last_tokens": 185,
+     "last_seconds": 1.55,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-10053",
+   "kind": "knowledge",
+   "seed": 43,
+   "subject": "physics",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "H",
+     "tokens": 251,
+     "seconds": 2.29,
+     "last_tokens": 251,
+     "last_seconds": 2.29,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "H",
+     "tokens": 251,
+     "seconds": 2.29,
+     "last_tokens": 251,
+     "last_seconds": 2.29,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "H",
+     "tokens": 251,
+     "seconds": 2.29,
+     "last_tokens": 251,
+     "last_seconds": 2.29,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "H",
+     "tokens": 251,
+     "seconds": 2.29,
+     "last_tokens": 251,
+     "last_seconds": 2.29,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-10053",
+   "kind": "knowledge",
+   "seed": 44,
+   "subject": "physics",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "H",
+     "tokens": 184,
+     "seconds": 1.63,
+     "last_tokens": 184,
+     "last_seconds": 1.63,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "H",
+     "tokens": 184,
+     "seconds": 1.63,
+     "last_tokens": 184,
+     "last_seconds": 1.63,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "H",
+     "tokens": 184,
+     "seconds": 1.63,
+     "last_tokens": 184,
+     "last_seconds": 1.63,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "H",
+     "tokens": 184,
+     "seconds": 1.63,
+     "last_tokens": 184,
+     "last_seconds": 1.63,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-4614",
+   "kind": "knowledge",
+   "seed": 42,
+   "subject": "chemistry",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": false,
+     "answer": "H",
+     "tokens": 317,
+     "seconds": 2.0,
+     "last_tokens": 317,
+     "last_seconds": 2.0,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": false,
+     "answer": "H",
+     "tokens": 317,
+     "seconds": 2.0,
+     "last_tokens": 317,
+     "last_seconds": 2.0,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": false,
+     "answer": "H",
+     "tokens": 317,
+     "seconds": 2.0,
+     "last_tokens": 317,
+     "last_seconds": 2.0,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": false,
+     "answer": "H",
+     "tokens": 317,
+     "seconds": 2.0,
+     "last_tokens": 317,
+     "last_seconds": 2.0,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-4614",
+   "kind": "knowledge",
+   "seed": 43,
+   "subject": "chemistry",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": false,
+     "answer": "H",
+     "tokens": 1523,
+     "seconds": 13.65,
+     "last_tokens": 1523,
+     "last_seconds": 13.65,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": false,
+     "answer": "H",
+     "tokens": 1523,
+     "seconds": 13.65,
+     "last_tokens": 1523,
+     "last_seconds": 13.65,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": false,
+     "answer": "H",
+     "tokens": 1523,
+     "seconds": 13.65,
+     "last_tokens": 1523,
+     "last_seconds": 13.65,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": false,
+     "answer": "H",
+     "tokens": 1523,
+     "seconds": 13.65,
+     "last_tokens": 1523,
+     "last_seconds": 13.65,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-4614",
+   "kind": "knowledge",
+   "seed": 44,
+   "subject": "chemistry",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "I",
+     "tokens": 333,
+     "seconds": 2.13,
+     "last_tokens": 333,
+     "last_seconds": 2.13,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "I",
+     "tokens": 333,
+     "seconds": 2.13,
+     "last_tokens": 333,
+     "last_seconds": 2.13,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "I",
+     "tokens": 333,
+     "seconds": 2.13,
+     "last_tokens": 333,
+     "last_seconds": 2.13,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "I",
+     "tokens": 333,
+     "seconds": 2.13,
+     "last_tokens": 333,
+     "last_seconds": 2.13,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-04",
+   "kind": "math",
+   "seed": 42,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "174773",
+     "tokens": 560,
+     "seconds": 2.23,
+     "last_tokens": 560,
+     "last_seconds": 2.23,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "174773",
+     "tokens": 560,
+     "seconds": 2.23,
+     "last_tokens": 560,
+     "last_seconds": 2.23,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "174773",
+     "tokens": 560,
+     "seconds": 2.23,
+     "last_tokens": 560,
+     "last_seconds": 2.23,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "174773",
+     "tokens": 560,
+     "seconds": 2.23,
+     "last_tokens": 560,
+     "last_seconds": 2.23,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-04",
+   "kind": "math",
+   "seed": 43,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "174773",
+     "tokens": 579,
+     "seconds": 2.06,
+     "last_tokens": 579,
+     "last_seconds": 2.06,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "174773",
+     "tokens": 579,
+     "seconds": 2.06,
+     "last_tokens": 579,
+     "last_seconds": 2.06,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "174773",
+     "tokens": 579,
+     "seconds": 2.06,
+     "last_tokens": 579,
+     "last_seconds": 2.06,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "174773",
+     "tokens": 579,
+     "seconds": 2.06,
+     "last_tokens": 579,
+     "last_seconds": 2.06,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-04",
+   "kind": "math",
+   "seed": 44,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "174773",
+     "tokens": 613,
+     "seconds": 2.2,
+     "last_tokens": 613,
+     "last_seconds": 2.2,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "174773",
+     "tokens": 613,
+     "seconds": 2.2,
+     "last_tokens": 613,
+     "last_seconds": 2.2,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "174773",
+     "tokens": 613,
+     "seconds": 2.2,
+     "last_tokens": 613,
+     "last_seconds": 2.2,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "174773",
+     "tokens": 613,
+     "seconds": 2.2,
+     "last_tokens": 613,
+     "last_seconds": 2.2,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-05",
+   "kind": "math",
+   "seed": 42,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "668",
+     "tokens": 437,
+     "seconds": 2.31,
+     "last_tokens": 437,
+     "last_seconds": 2.31,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "668",
+     "tokens": 437,
+     "seconds": 2.31,
+     "last_tokens": 437,
+     "last_seconds": 2.31,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "668",
+     "tokens": 437,
+     "seconds": 2.31,
+     "last_tokens": 437,
+     "last_seconds": 2.31,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "668",
+     "tokens": 437,
+     "seconds": 2.31,
+     "last_tokens": 437,
+     "last_seconds": 2.31,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-05",
+   "kind": "math",
+   "seed": 43,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "668",
+     "tokens": 552,
+     "seconds": 2.93,
+     "last_tokens": 552,
+     "last_seconds": 2.93,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "668",
+     "tokens": 552,
+     "seconds": 2.93,
+     "last_tokens": 552,
+     "last_seconds": 2.93,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "668",
+     "tokens": 552,
+     "seconds": 2.93,
+     "last_tokens": 552,
+     "last_seconds": 2.93,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "668",
+     "tokens": 552,
+     "seconds": 2.93,
+     "last_tokens": 552,
+     "last_seconds": 2.93,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-05",
+   "kind": "math",
+   "seed": 44,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "668",
+     "tokens": 570,
+     "seconds": 3.29,
+     "last_tokens": 570,
+     "last_seconds": 3.29,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "668",
+     "tokens": 570,
+     "seconds": 3.29,
+     "last_tokens": 570,
+     "last_seconds": 3.29,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "668",
+     "tokens": 570,
+     "seconds": 3.29,
+     "last_tokens": 570,
+     "last_seconds": 3.29,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "668",
+     "tokens": 570,
+     "seconds": 3.29,
+     "last_tokens": 570,
+     "last_seconds": 3.29,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-4647",
+   "kind": "knowledge",
+   "seed": 42,
+   "subject": "chemistry",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "J",
+     "tokens": 607,
+     "seconds": 4.29,
+     "last_tokens": 607,
+     "last_seconds": 4.29,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "J",
+     "tokens": 607,
+     "seconds": 4.29,
+     "last_tokens": 607,
+     "last_seconds": 4.29,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "J",
+     "tokens": 607,
+     "seconds": 4.29,
+     "last_tokens": 607,
+     "last_seconds": 4.29,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "J",
+     "tokens": 607,
+     "seconds": 4.29,
+     "last_tokens": 607,
+     "last_seconds": 4.29,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-4647",
+   "kind": "knowledge",
+   "seed": 43,
+   "subject": "chemistry",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "J",
+     "tokens": 505,
+     "seconds": 3.13,
+     "last_tokens": 505,
+     "last_seconds": 3.13,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "J",
+     "tokens": 505,
+     "seconds": 3.13,
+     "last_tokens": 505,
+     "last_seconds": 3.13,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "J",
+     "tokens": 505,
+     "seconds": 3.13,
+     "last_tokens": 505,
+     "last_seconds": 3.13,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "J",
+     "tokens": 505,
+     "seconds": 3.13,
+     "last_tokens": 505,
+     "last_seconds": 3.13,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-4647",
+   "kind": "knowledge",
+   "seed": 44,
+   "subject": "chemistry",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "J",
+     "tokens": 493,
+     "seconds": 3.05,
+     "last_tokens": 493,
+     "last_seconds": 3.05,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "J",
+     "tokens": 493,
+     "seconds": 3.05,
+     "last_tokens": 493,
+     "last_seconds": 3.05,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "J",
+     "tokens": 493,
+     "seconds": 3.05,
+     "last_tokens": 493,
+     "last_seconds": 3.05,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "J",
+     "tokens": 493,
+     "seconds": 3.05,
+     "last_tokens": 493,
+     "last_seconds": 3.05,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-11402",
+   "kind": "knowledge",
+   "seed": 42,
+   "subject": "physics",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "C",
+     "tokens": 1007,
+     "seconds": 6.75,
+     "last_tokens": 1007,
+     "last_seconds": 6.75,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "C",
+     "tokens": 1007,
+     "seconds": 6.75,
+     "last_tokens": 1007,
+     "last_seconds": 6.75,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "C",
+     "tokens": 1007,
+     "seconds": 6.75,
+     "last_tokens": 1007,
+     "last_seconds": 6.75,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "C",
+     "tokens": 1007,
+     "seconds": 6.75,
+     "last_tokens": 1007,
+     "last_seconds": 6.75,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-11402",
+   "kind": "knowledge",
+   "seed": 43,
+   "subject": "physics",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "C",
+     "tokens": 1329,
+     "seconds": 10.44,
+     "last_tokens": 1329,
+     "last_seconds": 10.44,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "C",
+     "tokens": 1329,
+     "seconds": 10.44,
+     "last_tokens": 1329,
+     "last_seconds": 10.44,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "C",
+     "tokens": 1329,
+     "seconds": 10.44,
+     "last_tokens": 1329,
+     "last_seconds": 10.44,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "C",
+     "tokens": 1329,
+     "seconds": 10.44,
+     "last_tokens": 1329,
+     "last_seconds": 10.44,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-11402",
+   "kind": "knowledge",
+   "seed": 44,
+   "subject": "physics",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": false,
+     "answer": "B",
+     "tokens": 956,
+     "seconds": 7.59,
+     "last_tokens": 956,
+     "last_seconds": 7.59,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": false,
+     "answer": "B",
+     "tokens": 956,
+     "seconds": 7.59,
+     "last_tokens": 956,
+     "last_seconds": 7.59,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": false,
+     "answer": "B",
+     "tokens": 956,
+     "seconds": 7.59,
+     "last_tokens": 956,
+     "last_seconds": 7.59,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": false,
+     "answer": "B",
+     "tokens": 956,
+     "seconds": 7.59,
+     "last_tokens": 956,
+     "last_seconds": 7.59,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-06",
+   "kind": "math",
+   "seed": 42,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "99",
+     "tokens": 379,
+     "seconds": 2.44,
+     "last_tokens": 379,
+     "last_seconds": 2.44,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "99",
+     "tokens": 379,
+     "seconds": 2.44,
+     "last_tokens": 379,
+     "last_seconds": 2.44,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "99",
+     "tokens": 379,
+     "seconds": 2.44,
+     "last_tokens": 379,
+     "last_seconds": 2.44,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "99",
+     "tokens": 379,
+     "seconds": 2.44,
+     "last_tokens": 379,
+     "last_seconds": 2.44,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-06",
+   "kind": "math",
+   "seed": 43,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "99",
+     "tokens": 691,
+     "seconds": 4.34,
+     "last_tokens": 691,
+     "last_seconds": 4.34,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "99",
+     "tokens": 691,
+     "seconds": 4.34,
+     "last_tokens": 691,
+     "last_seconds": 4.34,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "99",
+     "tokens": 691,
+     "seconds": 4.34,
+     "last_tokens": 691,
+     "last_seconds": 4.34,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "99",
+     "tokens": 691,
+     "seconds": 4.34,
+     "last_tokens": 691,
+     "last_seconds": 4.34,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-06",
+   "kind": "math",
+   "seed": 44,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "99",
+     "tokens": 456,
+     "seconds": 2.48,
+     "last_tokens": 456,
+     "last_seconds": 2.48,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "99",
+     "tokens": 456,
+     "seconds": 2.48,
+     "last_tokens": 456,
+     "last_seconds": 2.48,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "99",
+     "tokens": 456,
+     "seconds": 2.48,
+     "last_tokens": 456,
+     "last_seconds": 2.48,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "99",
+     "tokens": 456,
+     "seconds": 2.48,
+     "last_tokens": 456,
+     "last_seconds": 2.48,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-8847",
+   "kind": "knowledge",
+   "seed": 42,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": true,
+   "helped_75": false,
+   "aux": [
+    {
+     "at": 50,
+     "model": "physics-4b",
+     "answer": "E",
+     "ok": false,
+     "finished": true
+    }
+   ],
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": false,
+     "answer": "C",
+     "tokens": 3294,
+     "seconds": 23.27,
+     "last_tokens": 3294,
+     "last_seconds": 23.27,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": false,
+     "answer": "F",
+     "tokens": 4348,
+     "seconds": 33.48,
+     "last_tokens": 274,
+     "last_seconds": 1.778,
+     "cut_off": true,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": false,
+     "answer": "E",
+     "tokens": 2759,
+     "seconds": 25.47,
+     "last_tokens": 309,
+     "last_seconds": 3.19,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": false,
+     "answer": "E",
+     "tokens": 2759,
+     "seconds": 25.47,
+     "last_tokens": 309,
+     "last_seconds": 3.19,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-8847",
+   "kind": "knowledge",
+   "seed": 43,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": true,
+   "helped_75": false,
+   "aux": [
+    {
+     "at": 50,
+     "model": "physics-4b",
+     "answer": "C",
+     "ok": false,
+     "finished": true
+    }
+   ],
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": false,
+     "answer": "I",
+     "tokens": 2317,
+     "seconds": 18.88,
+     "last_tokens": 2317,
+     "last_seconds": 18.88,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": false,
+     "answer": "I",
+     "tokens": 2682,
+     "seconds": 22.06,
+     "last_tokens": 1157,
+     "last_seconds": 9.636,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": false,
+     "answer": "C",
+     "tokens": 2455,
+     "seconds": 25.34,
+     "last_tokens": 109,
+     "last_seconds": 2.305,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": false,
+     "answer": "C",
+     "tokens": 2455,
+     "seconds": 25.34,
+     "last_tokens": 109,
+     "last_seconds": 2.305,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-8847",
+   "kind": "knowledge",
+   "seed": 44,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": true,
+   "helped_75": false,
+   "aux": [
+    {
+     "at": 50,
+     "model": "physics-4b",
+     "answer": "C",
+     "ok": false,
+     "finished": true
+    }
+   ],
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": false,
+     "answer": "F",
+     "tokens": 3078,
+     "seconds": 20.92,
+     "last_tokens": 3078,
+     "last_seconds": 20.92,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": false,
+     "answer": "F",
+     "tokens": 4359,
+     "seconds": 29.31,
+     "last_tokens": 285,
+     "last_seconds": 1.305,
+     "cut_off": true,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": false,
+     "answer": "C",
+     "tokens": 2353,
+     "seconds": 20.68,
+     "last_tokens": 103,
+     "last_seconds": 1.736,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": false,
+     "answer": "C",
+     "tokens": 2353,
+     "seconds": 20.68,
+     "last_tokens": 103,
+     "last_seconds": 1.736,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-07",
+   "kind": "math",
+   "seed": 42,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "187",
+     "tokens": 703,
+     "seconds": 3.63,
+     "last_tokens": 703,
+     "last_seconds": 3.63,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "187",
+     "tokens": 703,
+     "seconds": 3.63,
+     "last_tokens": 703,
+     "last_seconds": 3.63,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "187",
+     "tokens": 703,
+     "seconds": 3.63,
+     "last_tokens": 703,
+     "last_seconds": 3.63,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "187",
+     "tokens": 703,
+     "seconds": 3.63,
+     "last_tokens": 703,
+     "last_seconds": 3.63,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-07",
+   "kind": "math",
+   "seed": 43,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "187",
+     "tokens": 564,
+     "seconds": 3.01,
+     "last_tokens": 564,
+     "last_seconds": 3.01,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "187",
+     "tokens": 564,
+     "seconds": 3.01,
+     "last_tokens": 564,
+     "last_seconds": 3.01,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "187",
+     "tokens": 564,
+     "seconds": 3.01,
+     "last_tokens": 564,
+     "last_seconds": 3.01,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "187",
+     "tokens": 564,
+     "seconds": 3.01,
+     "last_tokens": 564,
+     "last_seconds": 3.01,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-07",
+   "kind": "math",
+   "seed": 44,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "187",
+     "tokens": 564,
+     "seconds": 2.77,
+     "last_tokens": 564,
+     "last_seconds": 2.77,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "187",
+     "tokens": 564,
+     "seconds": 2.77,
+     "last_tokens": 564,
+     "last_seconds": 2.77,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "187",
+     "tokens": 564,
+     "seconds": 2.77,
+     "last_tokens": 564,
+     "last_seconds": 2.77,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "187",
+     "tokens": 564,
+     "seconds": 2.77,
+     "last_tokens": 564,
+     "last_seconds": 2.77,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-556",
+   "kind": "knowledge",
+   "seed": 42,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": false,
+     "answer": "C",
+     "tokens": 528,
+     "seconds": 4.86,
+     "last_tokens": 528,
+     "last_seconds": 4.86,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": false,
+     "answer": "C",
+     "tokens": 528,
+     "seconds": 4.86,
+     "last_tokens": 528,
+     "last_seconds": 4.86,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": false,
+     "answer": "C",
+     "tokens": 528,
+     "seconds": 4.86,
+     "last_tokens": 528,
+     "last_seconds": 4.86,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": false,
+     "answer": "C",
+     "tokens": 528,
+     "seconds": 4.86,
+     "last_tokens": 528,
+     "last_seconds": 4.86,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-556",
+   "kind": "knowledge",
+   "seed": 43,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": false,
+     "answer": "C",
+     "tokens": 704,
+     "seconds": 5.88,
+     "last_tokens": 704,
+     "last_seconds": 5.88,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": false,
+     "answer": "C",
+     "tokens": 704,
+     "seconds": 5.88,
+     "last_tokens": 704,
+     "last_seconds": 5.88,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": false,
+     "answer": "C",
+     "tokens": 704,
+     "seconds": 5.88,
+     "last_tokens": 704,
+     "last_seconds": 5.88,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": false,
+     "answer": "C",
+     "tokens": 704,
+     "seconds": 5.88,
+     "last_tokens": 704,
+     "last_seconds": 5.88,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-556",
+   "kind": "knowledge",
+   "seed": 44,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": false,
+     "answer": "C",
+     "tokens": 548,
+     "seconds": 4.75,
+     "last_tokens": 548,
+     "last_seconds": 4.75,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": false,
+     "answer": "C",
+     "tokens": 548,
+     "seconds": 4.75,
+     "last_tokens": 548,
+     "last_seconds": 4.75,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": false,
+     "answer": "C",
+     "tokens": 548,
+     "seconds": 4.75,
+     "last_tokens": 548,
+     "last_seconds": 4.75,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": false,
+     "answer": "C",
+     "tokens": 548,
+     "seconds": 4.75,
+     "last_tokens": 548,
+     "last_seconds": 4.75,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-08",
+   "kind": "math",
+   "seed": 42,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "19",
+     "tokens": 556,
+     "seconds": 4.26,
+     "last_tokens": 556,
+     "last_seconds": 4.26,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "19",
+     "tokens": 556,
+     "seconds": 4.26,
+     "last_tokens": 556,
+     "last_seconds": 4.26,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "19",
+     "tokens": 556,
+     "seconds": 4.26,
+     "last_tokens": 556,
+     "last_seconds": 4.26,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "19",
+     "tokens": 556,
+     "seconds": 4.26,
+     "last_tokens": 556,
+     "last_seconds": 4.26,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-08",
+   "kind": "math",
+   "seed": 43,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "19",
+     "tokens": 505,
+     "seconds": 3.38,
+     "last_tokens": 505,
+     "last_seconds": 3.38,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "19",
+     "tokens": 505,
+     "seconds": 3.38,
+     "last_tokens": 505,
+     "last_seconds": 3.38,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "19",
+     "tokens": 505,
+     "seconds": 3.38,
+     "last_tokens": 505,
+     "last_seconds": 3.38,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "19",
+     "tokens": 505,
+     "seconds": 3.38,
+     "last_tokens": 505,
+     "last_seconds": 3.38,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-08",
+   "kind": "math",
+   "seed": 44,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "19",
+     "tokens": 844,
+     "seconds": 6.85,
+     "last_tokens": 844,
+     "last_seconds": 6.85,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "19",
+     "tokens": 844,
+     "seconds": 6.85,
+     "last_tokens": 844,
+     "last_seconds": 6.85,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "19",
+     "tokens": 844,
+     "seconds": 6.85,
+     "last_tokens": 844,
+     "last_seconds": 6.85,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "19",
+     "tokens": 844,
+     "seconds": 6.85,
+     "last_tokens": 844,
+     "last_seconds": 6.85,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-8931",
+   "kind": "knowledge",
+   "seed": 42,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": false,
+     "answer": "B",
+     "tokens": 269,
+     "seconds": 2.45,
+     "last_tokens": 269,
+     "last_seconds": 2.45,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": false,
+     "answer": "B",
+     "tokens": 269,
+     "seconds": 2.45,
+     "last_tokens": 269,
+     "last_seconds": 2.45,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": false,
+     "answer": "B",
+     "tokens": 269,
+     "seconds": 2.45,
+     "last_tokens": 269,
+     "last_seconds": 2.45,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": false,
+     "answer": "B",
+     "tokens": 269,
+     "seconds": 2.45,
+     "last_tokens": 269,
+     "last_seconds": 2.45,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-8931",
+   "kind": "knowledge",
+   "seed": 43,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "G",
+     "tokens": 217,
+     "seconds": 1.57,
+     "last_tokens": 217,
+     "last_seconds": 1.57,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "G",
+     "tokens": 217,
+     "seconds": 1.57,
+     "last_tokens": 217,
+     "last_seconds": 1.57,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "G",
+     "tokens": 217,
+     "seconds": 1.57,
+     "last_tokens": 217,
+     "last_seconds": 1.57,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "G",
+     "tokens": 217,
+     "seconds": 1.57,
+     "last_tokens": 217,
+     "last_seconds": 1.57,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-8931",
+   "kind": "knowledge",
+   "seed": 44,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "G",
+     "tokens": 220,
+     "seconds": 1.89,
+     "last_tokens": 220,
+     "last_seconds": 1.89,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "G",
+     "tokens": 220,
+     "seconds": 1.89,
+     "last_tokens": 220,
+     "last_seconds": 1.89,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "G",
+     "tokens": 220,
+     "seconds": 1.89,
+     "last_tokens": 220,
+     "last_seconds": 1.89,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "G",
+     "tokens": 220,
+     "seconds": 1.89,
+     "last_tokens": 220,
+     "last_seconds": 1.89,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-09",
+   "kind": "math",
+   "seed": 42,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "12810",
+     "tokens": 333,
+     "seconds": 1.65,
+     "last_tokens": 333,
+     "last_seconds": 1.65,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "12810",
+     "tokens": 333,
+     "seconds": 1.65,
+     "last_tokens": 333,
+     "last_seconds": 1.65,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "12810",
+     "tokens": 333,
+     "seconds": 1.65,
+     "last_tokens": 333,
+     "last_seconds": 1.65,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "12810",
+     "tokens": 333,
+     "seconds": 1.65,
+     "last_tokens": 333,
+     "last_seconds": 1.65,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-09",
+   "kind": "math",
+   "seed": 43,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "12810",
+     "tokens": 309,
+     "seconds": 1.61,
+     "last_tokens": 309,
+     "last_seconds": 1.61,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "12810",
+     "tokens": 309,
+     "seconds": 1.61,
+     "last_tokens": 309,
+     "last_seconds": 1.61,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "12810",
+     "tokens": 309,
+     "seconds": 1.61,
+     "last_tokens": 309,
+     "last_seconds": 1.61,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "12810",
+     "tokens": 309,
+     "seconds": 1.61,
+     "last_tokens": 309,
+     "last_seconds": 1.61,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-09",
+   "kind": "math",
+   "seed": 44,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "12810",
+     "tokens": 303,
+     "seconds": 1.46,
+     "last_tokens": 303,
+     "last_seconds": 1.46,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "12810",
+     "tokens": 303,
+     "seconds": 1.46,
+     "last_tokens": 303,
+     "last_seconds": 1.46,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "12810",
+     "tokens": 303,
+     "seconds": 1.46,
+     "last_tokens": 303,
+     "last_seconds": 1.46,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "12810",
+     "tokens": 303,
+     "seconds": 1.46,
+     "last_tokens": 303,
+     "last_seconds": 1.46,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-10338",
+   "kind": "knowledge",
+   "seed": 42,
+   "subject": "physics",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": false,
+     "answer": "B",
+     "tokens": 768,
+     "seconds": 6.03,
+     "last_tokens": 768,
+     "last_seconds": 6.03,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": false,
+     "answer": "B",
+     "tokens": 768,
+     "seconds": 6.03,
+     "last_tokens": 768,
+     "last_seconds": 6.03,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": false,
+     "answer": "B",
+     "tokens": 768,
+     "seconds": 6.03,
+     "last_tokens": 768,
+     "last_seconds": 6.03,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": false,
+     "answer": "B",
+     "tokens": 768,
+     "seconds": 6.03,
+     "last_tokens": 768,
+     "last_seconds": 6.03,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-10338",
+   "kind": "knowledge",
+   "seed": 43,
+   "subject": "physics",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": false,
+     "answer": "D",
+     "tokens": 1186,
+     "seconds": 9.71,
+     "last_tokens": 1186,
+     "last_seconds": 9.71,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": false,
+     "answer": "D",
+     "tokens": 1186,
+     "seconds": 9.71,
+     "last_tokens": 1186,
+     "last_seconds": 9.71,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": false,
+     "answer": "D",
+     "tokens": 1186,
+     "seconds": 9.71,
+     "last_tokens": 1186,
+     "last_seconds": 9.71,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": false,
+     "answer": "D",
+     "tokens": 1186,
+     "seconds": 9.71,
+     "last_tokens": 1186,
+     "last_seconds": 9.71,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-10338",
+   "kind": "knowledge",
+   "seed": 44,
+   "subject": "physics",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": false,
+     "answer": "B",
+     "tokens": 1106,
+     "seconds": 8.3,
+     "last_tokens": 1106,
+     "last_seconds": 8.3,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": false,
+     "answer": "B",
+     "tokens": 1106,
+     "seconds": 8.3,
+     "last_tokens": 1106,
+     "last_seconds": 8.3,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": false,
+     "answer": "B",
+     "tokens": 1106,
+     "seconds": 8.3,
+     "last_tokens": 1106,
+     "last_seconds": 8.3,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": false,
+     "answer": "B",
+     "tokens": 1106,
+     "seconds": 8.3,
+     "last_tokens": 1106,
+     "last_seconds": 8.3,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-10",
+   "kind": "math",
+   "seed": 42,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "695",
+     "tokens": 403,
+     "seconds": 2.36,
+     "last_tokens": 403,
+     "last_seconds": 2.36,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "695",
+     "tokens": 403,
+     "seconds": 2.36,
+     "last_tokens": 403,
+     "last_seconds": 2.36,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "695",
+     "tokens": 403,
+     "seconds": 2.36,
+     "last_tokens": 403,
+     "last_seconds": 2.36,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "695",
+     "tokens": 403,
+     "seconds": 2.36,
+     "last_tokens": 403,
+     "last_seconds": 2.36,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-10",
+   "kind": "math",
+   "seed": 43,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "695",
+     "tokens": 366,
+     "seconds": 1.92,
+     "last_tokens": 366,
+     "last_seconds": 1.92,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "695",
+     "tokens": 366,
+     "seconds": 1.92,
+     "last_tokens": 366,
+     "last_seconds": 1.92,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "695",
+     "tokens": 366,
+     "seconds": 1.92,
+     "last_tokens": 366,
+     "last_seconds": 1.92,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "695",
+     "tokens": 366,
+     "seconds": 1.92,
+     "last_tokens": 366,
+     "last_seconds": 1.92,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-10",
+   "kind": "math",
+   "seed": 44,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "695",
+     "tokens": 379,
+     "seconds": 1.75,
+     "last_tokens": 379,
+     "last_seconds": 1.75,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "695",
+     "tokens": 379,
+     "seconds": 1.75,
+     "last_tokens": 379,
+     "last_seconds": 1.75,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "695",
+     "tokens": 379,
+     "seconds": 1.75,
+     "last_tokens": 379,
+     "last_seconds": 1.75,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "695",
+     "tokens": 379,
+     "seconds": 1.75,
+     "last_tokens": 379,
+     "last_seconds": 1.75,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-9321",
+   "kind": "knowledge",
+   "seed": 42,
+   "subject": "physics",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "I",
+     "tokens": 349,
+     "seconds": 3.78,
+     "last_tokens": 349,
+     "last_seconds": 3.78,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "I",
+     "tokens": 349,
+     "seconds": 3.78,
+     "last_tokens": 349,
+     "last_seconds": 3.78,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "I",
+     "tokens": 349,
+     "seconds": 3.78,
+     "last_tokens": 349,
+     "last_seconds": 3.78,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "I",
+     "tokens": 349,
+     "seconds": 3.78,
+     "last_tokens": 349,
+     "last_seconds": 3.78,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-9321",
+   "kind": "knowledge",
+   "seed": 43,
+   "subject": "physics",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": false,
+     "answer": "B",
+     "tokens": 323,
+     "seconds": 2.91,
+     "last_tokens": 323,
+     "last_seconds": 2.91,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": false,
+     "answer": "B",
+     "tokens": 323,
+     "seconds": 2.91,
+     "last_tokens": 323,
+     "last_seconds": 2.91,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": false,
+     "answer": "B",
+     "tokens": 323,
+     "seconds": 2.91,
+     "last_tokens": 323,
+     "last_seconds": 2.91,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": false,
+     "answer": "B",
+     "tokens": 323,
+     "seconds": 2.91,
+     "last_tokens": 323,
+     "last_seconds": 2.91,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-9321",
+   "kind": "knowledge",
+   "seed": 44,
+   "subject": "physics",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "I",
+     "tokens": 447,
+     "seconds": 4.35,
+     "last_tokens": 447,
+     "last_seconds": 4.35,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "I",
+     "tokens": 447,
+     "seconds": 4.35,
+     "last_tokens": 447,
+     "last_seconds": 4.35,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "I",
+     "tokens": 447,
+     "seconds": 4.35,
+     "last_tokens": 447,
+     "last_seconds": 4.35,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "I",
+     "tokens": 447,
+     "seconds": 4.35,
+     "last_tokens": 447,
+     "last_seconds": 4.35,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-11",
+   "kind": "math",
+   "seed": 42,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "271",
+     "tokens": 510,
+     "seconds": 2.89,
+     "last_tokens": 510,
+     "last_seconds": 2.89,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "271",
+     "tokens": 510,
+     "seconds": 2.89,
+     "last_tokens": 510,
+     "last_seconds": 2.89,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "271",
+     "tokens": 510,
+     "seconds": 2.89,
+     "last_tokens": 510,
+     "last_seconds": 2.89,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "271",
+     "tokens": 510,
+     "seconds": 2.89,
+     "last_tokens": 510,
+     "last_seconds": 2.89,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-11",
+   "kind": "math",
+   "seed": 43,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "271",
+     "tokens": 622,
+     "seconds": 3.59,
+     "last_tokens": 622,
+     "last_seconds": 3.59,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "271",
+     "tokens": 622,
+     "seconds": 3.59,
+     "last_tokens": 622,
+     "last_seconds": 3.59,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "271",
+     "tokens": 622,
+     "seconds": 3.59,
+     "last_tokens": 622,
+     "last_seconds": 3.59,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "271",
+     "tokens": 622,
+     "seconds": 3.59,
+     "last_tokens": 622,
+     "last_seconds": 3.59,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-11",
+   "kind": "math",
+   "seed": 44,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": true,
+     "answer": "271",
+     "tokens": 673,
+     "seconds": 3.79,
+     "last_tokens": 673,
+     "last_seconds": 3.79,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": true,
+     "answer": "271",
+     "tokens": 673,
+     "seconds": 3.79,
+     "last_tokens": 673,
+     "last_seconds": 3.79,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": true,
+     "answer": "271",
+     "tokens": 673,
+     "seconds": 3.79,
+     "last_tokens": 673,
+     "last_seconds": 3.79,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": true,
+     "answer": "271",
+     "tokens": 673,
+     "seconds": 3.79,
+     "last_tokens": 673,
+     "last_seconds": 3.79,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-4486",
+   "kind": "knowledge",
+   "seed": 42,
+   "subject": "chemistry",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": false,
+     "answer": "A",
+     "tokens": 824,
+     "seconds": 7.89,
+     "last_tokens": 824,
+     "last_seconds": 7.89,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": false,
+     "answer": "A",
+     "tokens": 824,
+     "seconds": 7.89,
+     "last_tokens": 824,
+     "last_seconds": 7.89,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": false,
+     "answer": "A",
+     "tokens": 824,
+     "seconds": 7.89,
+     "last_tokens": 824,
+     "last_seconds": 7.89,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": false,
+     "answer": "A",
+     "tokens": 824,
+     "seconds": 7.89,
+     "last_tokens": 824,
+     "last_seconds": 7.89,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-4486",
+   "kind": "knowledge",
+   "seed": 43,
+   "subject": "chemistry",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": false,
+     "answer": "A",
+     "tokens": 653,
+     "seconds": 5.53,
+     "last_tokens": 653,
+     "last_seconds": 5.53,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": false,
+     "answer": "A",
+     "tokens": 653,
+     "seconds": 5.53,
+     "last_tokens": 653,
+     "last_seconds": 5.53,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": false,
+     "answer": "A",
+     "tokens": 653,
+     "seconds": 5.53,
+     "last_tokens": 653,
+     "last_seconds": 5.53,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": false,
+     "answer": "A",
+     "tokens": 653,
+     "seconds": 5.53,
+     "last_tokens": 653,
+     "last_seconds": 5.53,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-4486",
+   "kind": "knowledge",
+   "seed": 44,
+   "subject": "chemistry",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": false,
+     "answer": "A",
+     "tokens": 784,
+     "seconds": 6.19,
+     "last_tokens": 784,
+     "last_seconds": 6.19,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": false,
+     "answer": "A",
+     "tokens": 784,
+     "seconds": 6.19,
+     "last_tokens": 784,
+     "last_seconds": 6.19,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": false,
+     "answer": "A",
+     "tokens": 784,
+     "seconds": 6.19,
+     "last_tokens": 784,
+     "last_seconds": 6.19,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": false,
+     "answer": "A",
+     "tokens": 784,
+     "seconds": 6.19,
+     "last_tokens": 784,
+     "last_seconds": 6.19,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-12",
+   "kind": "math",
+   "seed": 42,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": false,
+     "answer": "5934",
+     "tokens": 667,
+     "seconds": 3.29,
+     "last_tokens": 667,
+     "last_seconds": 3.29,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": false,
+     "answer": "5934",
+     "tokens": 667,
+     "seconds": 3.29,
+     "last_tokens": 667,
+     "last_seconds": 3.29,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": false,
+     "answer": "5934",
+     "tokens": 667,
+     "seconds": 3.29,
+     "last_tokens": 667,
+     "last_seconds": 3.29,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": false,
+     "answer": "5934",
+     "tokens": 667,
+     "seconds": 3.29,
+     "last_tokens": 667,
+     "last_seconds": 3.29,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-12",
+   "kind": "math",
+   "seed": 43,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": false,
+     "answer": "6207",
+     "tokens": 579,
+     "seconds": 2.77,
+     "last_tokens": 579,
+     "last_seconds": 2.77,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": false,
+     "answer": "6207",
+     "tokens": 579,
+     "seconds": 2.77,
+     "last_tokens": 579,
+     "last_seconds": 2.77,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": false,
+     "answer": "6207",
+     "tokens": 579,
+     "seconds": 2.77,
+     "last_tokens": 579,
+     "last_seconds": 2.77,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": false,
+     "answer": "6207",
+     "tokens": 579,
+     "seconds": 2.77,
+     "last_tokens": 579,
+     "last_seconds": 2.77,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-12",
+   "kind": "math",
+   "seed": 44,
+   "subject": "math",
+   "budget": 3050,
+   "helped_50": false,
+   "helped_75": false,
+   "levels": [
+    {
+     "level": "main model alone",
+     "ok": false,
+     "answer": "5964",
+     "tokens": 682,
+     "seconds": 3.81,
+     "last_tokens": 682,
+     "last_seconds": 3.81,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "same pause, no help",
+     "ok": false,
+     "answer": "5964",
+     "tokens": 682,
+     "seconds": 3.81,
+     "last_tokens": 682,
+     "last_seconds": 3.81,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50%",
+     "ok": false,
+     "answer": "5964",
+     "tokens": 682,
+     "seconds": 3.81,
+     "last_tokens": 682,
+     "last_seconds": 3.81,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "help at 50% and 75%",
+     "ok": false,
+     "answer": "5964",
+     "tokens": 682,
+     "seconds": 3.81,
+     "last_tokens": 682,
+     "last_seconds": 3.81,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  }
+ ],
+ "n": 75,
+ "errors": [],
+ "status": "finished",
+ "detail": "help asked on 5/75 at 50%, 0 at 75%",
+ "measured": "2027-01-02 07:29",
+ "budget": {
+  "kind": "full",
+  "median_tokens": 3050,
+  "triggered_50": 5,
+  "triggered_75": 0
+ },
+ "auxiliary_models": [
+  {
+   "id": "physics-4b",
+   "model": "PhysicsReasoner-4B",
+   "pack": "PhysicsReasoner-4B-Q4_K_M.gguf",
+   "pack_gib": 2.55
+  },
+  {
+   "id": "vibethinker",
+   "model": "VibeThinker-3B",
+   "pack": "VibeThinker-3B.Q4_K_M.gguf",
+   "pack_gib": 1.8
+  }
+ ],
+ "auxiliary_engine": "llama.cpp b13468",
+ "helped_only": [
+  {
+   "level": "main model alone",
+   "n": 5,
+   "right": 0,
+   "right32": 0,
+   "n32": 5,
+   "tokens": 12624,
+   "seconds": 100.4,
+   "sec_per_answer": 20.1,
+   "tok_per_answer": 2525,
+   "last_tok_per_answer": 2525,
+   "tok_s": 125.7,
+   "cut_off": 0,
+   "overflow": 0
+  },
+  {
+   "level": "same pause, no help",
+   "n": 5,
+   "right": 0,
+   "right32": 0,
+   "n32": 5,
+   "tokens": 16376,
+   "seconds": 131.9,
+   "sec_per_answer": 26.4,
+   "tok_per_answer": 3275,
+   "last_tok_per_answer": 731,
+   "tok_s": 124.2,
+   "cut_off": 2,
+   "overflow": 0,
+   "gained": 0,
+   "lost": 0,
+   "p": 1.0,
+   "verdict": "no difference seen"
+  },
+  {
+   "level": "help at 50%",
+   "n": 5,
+   "right": 0,
+   "right32": 0,
+   "n32": 5,
+   "tokens": 17433,
+   "seconds": 149.7,
+   "sec_per_answer": 29.9,
+   "tok_per_answer": 3487,
+   "last_tok_per_answer": 223,
+   "tok_s": 116.5,
+   "cut_off": 0,
+   "overflow": 0,
+   "gained": 0,
+   "lost": 0,
+   "p": 1.0,
+   "verdict": "no difference seen"
+  },
+  {
+   "level": "help at 50% and 75%",
+   "n": 5,
+   "right": 0,
+   "right32": 0,
+   "n32": 5,
+   "tokens": 17433,
+   "seconds": 149.7,
+   "sec_per_answer": 29.9,
+   "tok_per_answer": 3487,
+   "last_tok_per_answer": 223,
+   "tok_s": 116.5,
+   "cut_off": 0,
+   "overflow": 0,
+   "gained": 0,
+   "lost": 0,
+   "p": 1.0,
+   "verdict": "no difference seen"
+  }
+ ],
+ "against_control": {
+  "gained": 0,
+  "lost": 0,
+  "p": 1.0,
+  "verdict": "no difference seen"
+ },
+ "auxiliary_calls": {
+  "n": 5,
+  "right": 0,
+  "unfinished": 0
+ }
+}

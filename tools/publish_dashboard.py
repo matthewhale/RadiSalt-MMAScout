@@ -22,6 +22,7 @@ import idea_log  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_dataset  # noqa: E402
+import frontier_compare  # noqa: E402
 
 RESULTS_DIR = ROOT / "benchmarks" / "results"
 DOCS_OUT = ROOT / "docs" / "index.html"
@@ -205,6 +206,7 @@ def gauntlet_with_local(gauntlet: dict, ingests: list[dict], pascal: dict) -> di
     """Frontier rows as published, then the best local setup of each model on each machine."""
     local = [r for r in gauntlet["results"] if r["provider"].startswith("Local")]
     others = [r for r in gauntlet["results"] if not r["provider"].startswith("Local")]
+    others = sorted(others + frontier_compare.gauntlet(), key=lambda r: -r["passed"])
     def stamped(d, g):   # every local row says which engine and whose build
         engine = g.get("engine") or f"{d.get('engine', '')} {d.get('engine_version', '')}".strip()
         return {**g, "engine": engine, "engine_build": g.get("engine_build") or d.get("engine_build")}
@@ -360,8 +362,21 @@ def math_section() -> str:
         run = runs[build_dataset.pick_settings.reference_index(runs)]
         marks = {item["id"]: ("1" if item.get("ok") else "0") for item in run.get("items") or []}
         math = (run.get("by_kind") or {}).get("math", "")
-        rows.append([d.get("label", path.stem), d.get("model", ""), math] + [marks.get(ident, "—") for ident, _ in MATH_TYPES])
+        pack = Path(d.get("pack") or "").name or "pack not recorded"
+        tested = f'{d.get("model", "")} · {pack} · {d.get("engine", "")} {d.get("engine_version") or ""}'.strip()
+        rows.append([tested, d.get("model", ""), math] + [marks.get(ident, "—") for ident, _ in MATH_TYPES])
     longer = []
+    for ref in frontier_compare.references():
+        for t in ref["tests"]:
+            if t["status"] != "complete":
+                continue
+            if t["key"] == "probe":
+                marks = dict(zip(t["ids"], t["per_item"]))
+                hits = [marks[i] for i, _ in MATH_TYPES]
+                rows.insert(0, [f'{ref["model"]} · {ref["provider"]}', ref["model"], f'{hits.count("1")}/{len(hits)}', *hits])
+            ask = {"gsm8k": ("GSM8K-100", "grade-school word problems"), "aime": ("AIME 2026", "contest integers")}.get(t["key"])
+            if ask:
+                longer.append([ref["model"], ask[0], f'{t["passed"]}/{t["n"]}', f'{t["score_pct"]:g}%', ask[1]])
     for name, title, ask in (
         ("qwen4_mx8_gsm8k100.json", "GSM8K-100", "grade-school word problems"),
         ("qwen4_mx8_aime2026_full.json", "AIME 2026", "contest integers"),
@@ -371,7 +386,9 @@ def math_section() -> str:
             g = json.loads(path.read_text(encoding="utf-8"))
             longer.append([g.get("model", name), title, f'{g["passed"]}/{g["total"]}', f'{g["pct"]:g}%', ask])
     gauntlet = RESULTS_DIR / "local_gauntlet_5060ti.json"
-    gauntlet_rows = []
+    gauntlet_rows = [[g["model"], f'{g["passed"]}/{g["total"]}',
+                      *["1" if g["checks"][q]["pass"] else "0" for q in ("q1", "q4", "q7", "q8")]]
+                     for g in frontier_compare.gauntlet()]
     if gauntlet.exists():
         for item in json.loads(gauntlet.read_text(encoding="utf-8"))["results"]:
             checks = item.get("checks") or {}
@@ -382,7 +399,7 @@ def math_section() -> str:
             gauntlet_rows.append([item["model"].split("·")[-1].split("(")[0].strip(), f'{item["passed"]}/{item["total"]}', *marks])
     if not rows and not longer:
         return ""
-    head = "".join(f"<th>{html.escape(h)}</th>" for h in ("Setup", "Model", "Math", *[name for _, name in MATH_TYPES]))
+    head = "".join(f"<th>{html.escape(h)}</th>" for h in ("What was tested", "Model", "Math", *[name for _, name in MATH_TYPES]))
     body = "".join("<tr>" + "".join(f"<td>{html.escape(str(c))}</td>" for c in row) + "</tr>" for row in rows)
     longer_body = "".join("<tr>" + "".join(f"<td>{html.escape(str(c))}</td>" for c in row) + "</tr>" for row in longer)
     gauntlet_body = "".join("<tr>" + "".join(f"<td>{html.escape(str(c))}</td>" for c in row) + "</tr>" for row in gauntlet_rows)
@@ -514,7 +531,7 @@ def build_html(data: dict) -> str:
     <a class="pill" href="https://huggingface.co/FlopSterStudios/RadiSalt-MMAScout" target="_blank">Hugging Face Hub</a>
   </div>
   <div class="sub" style="margin-top:6px;">
-    Local consumer hardware (RTX 5060 Ti 16 GB + 64 GB RAM, and AMD Strix Halo 128 GB unified, and GTX 1080 Ti 11 GB; $0/M tokens) vs. Mainstream Frontier APIs (Anthropic Claude 5.6, OpenAI GPT-6.3 Astra / o3, xAI Grok 4.7).
+    Local consumer hardware (RTX 5060 Ti 16 GB + 64 GB RAM, and AMD Strix Halo 128 GB unified, and GTX 1080 Ti 11 GB; $0/M tokens) vs. Mainstream Frontier APIs (Anthropic Claude 5.6, OpenAI GPT-6.3 Astra / o3, SpaceX Grok 5, xAI Grok 4.7).
   </div>
 
   <div class="grid4">
@@ -529,6 +546,7 @@ def build_html(data: dict) -> str:
       <h2>Mainstream Frontier vs. Local MMAScout</h2>
       <div class="spacer"></div>
       <button class="btn active" id="btn-gauntlet" onclick="setFrontierMode('gauntlet')">Live Hard Gauntlet (Head-to-Head)</button>
+      <button class="btn" id="btn-same" onclick="setFrontierMode('same')">Same Tests (Head-to-Head)</button>
       <button class="btn" id="btn-cards" onclick="setFrontierMode('cards')">Published Scores (with sources)</button>
     </div>
     <div id="frontier-container"></div>
@@ -599,6 +617,8 @@ const DATA = {data_json};
 document.getElementById("updated-pill").textContent = "Updated " + DATA.generated_utc.replace("T", " ").slice(0, 16) + " UTC";
 
 let frontierMode = "gauntlet";
+let sameTest = 0;
+if (!(DATA.same || []).length) document.getElementById("btn-same").style.display = "none";
 let curFamily = "latest";
 let curHw = "all";
 let sortKey = "order";
@@ -608,6 +628,7 @@ function esc(s) {{ return String(s ?? "").replace(/[&<>"]/g, c => ({{"&":"&amp;"
 
 function renderFrontier() {{
   document.getElementById("btn-gauntlet").classList.toggle("active", frontierMode === "gauntlet");
+  document.getElementById("btn-same").classList.toggle("active", frontierMode === "same");
   document.getElementById("btn-cards").classList.toggle("active", frontierMode === "cards");
   const el = document.getElementById("frontier-container");
   const g = DATA.gauntlet;
@@ -635,6 +656,17 @@ function renderFrontier() {{
     }}
     html += `</tbody></table></div>`;
     el.innerHTML = html;
+  }} else if (frontierMode === "same") {{
+    const tests = DATA.same || [];
+    const t = tests[sameTest] || tests[0];
+    let html = `<div class="sub" style="margin-bottom:8px;">${{esc(DATA.sameNote || "")}}</div><div class="row">`;
+    tests.forEach((x, i) => {{ html += `<button class="btn ${{x === t ? "active" : ""}}" onclick="sameTest=${{i}};renderFrontier()">${{esc(x.suite)}}</button>`; }});
+    html += `</div><div class="tbl-wrap" style="max-height:640px;overflow:auto;"><table><thead><tr><th class="num">#</th><th>Model</th><th>Pack</th><th>What was run</th><th>Effort</th><th class="num">Right</th><th class="num">Score</th><th>Against ${{esc(t.reference || "reference")}}</th><th>Engine / provider</th><th>Hardware</th></tr></thead><tbody>`;
+    t.rows.forEach((r, i) => {{
+      const rank = t.rows.findIndex(o => o.pct === r.pct) + 1;
+      html += `<tr class="${{r.frontier ? "tone-info" : "tone-ok"}}"><td class="num">${{r.done ? rank : ""}}</td><td>${{esc(r.model)}}</td><td>${{esc(r.pack)}}${{r.gib ? `<div class="sub">${{Number(r.gib).toFixed(1)}} GiB</div>` : ""}}</td><td>${{esc(r.what)}}</td><td>${{esc(r.effort)}}</td><td class="num">${{esc(r.right)}}</td><td class="num"><b>${{r.done ? r.pct.toFixed(1) + "%" : ""}}</b></td><td>${{esc(r.versus)}}</td><td>${{esc(r.engine)}}</td><td>${{esc(r.machine)}}</td></tr>`;
+    }});
+    el.innerHTML = html + `</tbody></table></div>`;
   }} else {{
     let html = `<div class="sub" style="margin-bottom:8px;">Scores published by others, each linked to the page it was read from. They were not measured here. A test or question set with a different name is a different test, so do not set them against our small samples.</div>`;
     html += `<div class="tbl-wrap" style="max-height:640px;overflow:auto;"><table><thead><tr><th>Model</th><th>Test</th><th class="num">Score</th><th>Published by</th><th>Source</th></tr></thead><tbody>`;
@@ -730,6 +762,7 @@ function renderCost() {{
     {{ name: "Anthropic · Claude Opus 4.6 / 5.6", type: "Cloud API", watts: idleW, tps: 65, inP: 15.0, cacheP: 1.50, outP: 75.0, tone: "bad" }},
     {{ name: "Anthropic · Claude Sonnet 4.6 / 5.6", type: "Cloud API", watts: idleW, tps: 85, inP: 3.0, cacheP: 0.30, outP: 15.0, tone: "info" }},
     {{ name: "OpenAI · GPT-5.2 / 6.3 Astra", type: "Cloud API", watts: idleW, tps: 90, inP: 1.75, cacheP: 0.18, outP: 14.0, tone: "info" }},
+    {{ name: "SpaceX · Grok 5 (standard price)", type: "Cloud API", watts: idleW, tps: 145, inP: 2.0, cacheP: 0.20, outP: 6.0, tone: "info" }},
     {{ name: "xAI · Grok 4 / 4.7", type: "Cloud API", watts: idleW, tps: 95, inP: 3.0, cacheP: 0.75, outP: 15.0, tone: "info" }},
   ];
 
@@ -788,6 +821,8 @@ def main() -> None:
         "bench_rows": BENCH_ROWS + ingest_bench_rows(ingests) + pascal_bench_rows(pascal),
         "published": [r for r in explore if r["k"] == "published"],
         "gauntlet": gauntlet_with_local(gauntlet, ingests, pascal),
+        "same": frontier_compare.tables(),
+        "sameNote": " ".join([frontier_compare.NOTE] + [f"{r['model']}: {r['note']}" for r in frontier_compare.references()]),
         "harbor": harbor,
         "hw_matrix": HW_MATRIX,
         "hf_hub": HF_HUB,

@@ -1,0 +1,3056 @@
+{
+ "test": "quick_probe_v1",
+ "label": "muse-stq-recheck",
+ "machine": "5060-ti-1",
+ "hw": "RTX 5060 Ti 16G + 64G RAM",
+ "key": "muse-stq",
+ "model": "Muse-Glimmer-1.5-30B",
+ "pack": "Muse-Glimmer-1.5-30B-STQ-3.00bpw-Attn3.50.basalt",
+ "pack_gib": 13.86,
+ "engine": "MMAScout-Nvidia",
+ "engine_version": "v0.12.0 (1a6323991e-dirty)",
+ "technique": "recheck",
+ "what": "Plain recheck control 0-4",
+ "planned_n": 48,
+ "size_added_gib": 0,
+ "settings": {
+  "effort": "low",
+  "temperature": 0.7,
+  "top_p": 0.95,
+  "seeds": [
+   42
+  ],
+  "max_tokens": 4096,
+  "kv": "int8",
+  "context": 32768
+ },
+ "note": "Same loop count with no tagged junctions.",
+ "status": "finished",
+ "detail": "",
+ "n": 48,
+ "errors": [],
+ "summary": [
+  {
+   "level": "pass 0",
+   "n": 48,
+   "right": 35,
+   "right32": 24,
+   "n32": 32,
+   "tokens": 25989,
+   "seconds": 203.6,
+   "sec_per_answer": 4.2,
+   "tok_per_answer": 541,
+   "last_tok_per_answer": 541,
+   "tok_s": 127.6,
+   "cut_off": 0,
+   "overflow": 0
+  },
+  {
+   "level": "loop 1",
+   "n": 48,
+   "right": 34,
+   "right32": 24,
+   "n32": 32,
+   "tokens": 47707,
+   "seconds": 373.1,
+   "sec_per_answer": 7.8,
+   "tok_per_answer": 994,
+   "last_tok_per_answer": 452,
+   "tok_s": 127.9,
+   "cut_off": 0,
+   "overflow": 0,
+   "gained": 2,
+   "lost": 3,
+   "p": 1.0,
+   "verdict": "no difference seen"
+  },
+  {
+   "level": "loop 2",
+   "n": 48,
+   "right": 33,
+   "right32": 23,
+   "n32": 32,
+   "tokens": 68879,
+   "seconds": 527.6,
+   "sec_per_answer": 11.0,
+   "tok_per_answer": 1435,
+   "last_tok_per_answer": 441,
+   "tok_s": 130.6,
+   "cut_off": 0,
+   "overflow": 0,
+   "gained": 1,
+   "lost": 3,
+   "p": 0.625,
+   "verdict": "no difference seen"
+  },
+  {
+   "level": "loop 3",
+   "n": 48,
+   "right": 36,
+   "right32": 26,
+   "n32": 32,
+   "tokens": 87035,
+   "seconds": 649.8,
+   "sec_per_answer": 13.5,
+   "tok_per_answer": 1813,
+   "last_tok_per_answer": 378,
+   "tok_s": 133.9,
+   "cut_off": 0,
+   "overflow": 0,
+   "gained": 2,
+   "lost": 1,
+   "p": 1.0,
+   "verdict": "no difference seen"
+  },
+  {
+   "level": "loop 4",
+   "n": 48,
+   "right": 38,
+   "right32": 27,
+   "n32": 32,
+   "tokens": 106283,
+   "seconds": 784.2,
+   "sec_per_answer": 16.3,
+   "tok_per_answer": 2214,
+   "last_tok_per_answer": 401,
+   "tok_s": 135.5,
+   "cut_off": 0,
+   "overflow": 0,
+   "gained": 4,
+   "lost": 1,
+   "p": 0.375,
+   "verdict": "leans better, test more"
+  }
+ ],
+ "items": [
+  {
+   "id": "mmlu-11297",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "J",
+     "tokens": 576,
+     "seconds": 5.64,
+     "last_tokens": 576,
+     "last_seconds": 5.64,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "J",
+     "tokens": 1042,
+     "seconds": 10.12,
+     "last_tokens": 466,
+     "last_seconds": 4.48,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "J",
+     "tokens": 1387,
+     "seconds": 13.27,
+     "last_tokens": 345,
+     "last_seconds": 3.15,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "J",
+     "tokens": 1667,
+     "seconds": 15.44,
+     "last_tokens": 280,
+     "last_seconds": 2.17,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "J",
+     "tokens": 1967,
+     "seconds": 18.05,
+     "last_tokens": 300,
+     "last_seconds": 2.61,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-01",
+   "kind": "math",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "2661",
+     "tokens": 439,
+     "seconds": 2.55,
+     "last_tokens": 439,
+     "last_seconds": 2.55,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "2661",
+     "tokens": 728,
+     "seconds": 4.02,
+     "last_tokens": 289,
+     "last_seconds": 1.47,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "2661",
+     "tokens": 1011,
+     "seconds": 5.35,
+     "last_tokens": 283,
+     "last_seconds": 1.33,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "2661",
+     "tokens": 1346,
+     "seconds": 7.11,
+     "last_tokens": 335,
+     "last_seconds": 1.76,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "2661",
+     "tokens": 1632,
+     "seconds": 8.55,
+     "last_tokens": 286,
+     "last_seconds": 1.44,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-12229",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": false,
+     "answer": "E",
+     "tokens": 1877,
+     "seconds": 18.33,
+     "last_tokens": 1877,
+     "last_seconds": 18.33,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": false,
+     "answer": "E",
+     "tokens": 2549,
+     "seconds": 23.18,
+     "last_tokens": 672,
+     "last_seconds": 4.85,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": false,
+     "answer": "E",
+     "tokens": 3194,
+     "seconds": 27.11,
+     "last_tokens": 645,
+     "last_seconds": 3.93,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": false,
+     "answer": "E",
+     "tokens": 3798,
+     "seconds": 31.19,
+     "last_tokens": 604,
+     "last_seconds": 4.08,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": false,
+     "answer": "J",
+     "tokens": 4705,
+     "seconds": 38.56,
+     "last_tokens": 907,
+     "last_seconds": 7.37,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "lang-01",
+   "kind": "language",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "20",
+     "tokens": 425,
+     "seconds": 2.15,
+     "last_tokens": 425,
+     "last_seconds": 2.15,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "20",
+     "tokens": 812,
+     "seconds": 3.95,
+     "last_tokens": 387,
+     "last_seconds": 1.8,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "20",
+     "tokens": 1216,
+     "seconds": 5.69,
+     "last_tokens": 404,
+     "last_seconds": 1.74,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "20",
+     "tokens": 1625,
+     "seconds": 7.47,
+     "last_tokens": 409,
+     "last_seconds": 1.78,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "20",
+     "tokens": 2043,
+     "seconds": 9.51,
+     "last_tokens": 418,
+     "last_seconds": 2.04,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-923",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "F",
+     "tokens": 328,
+     "seconds": 3.8,
+     "last_tokens": 328,
+     "last_seconds": 3.8,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "F",
+     "tokens": 638,
+     "seconds": 6.89,
+     "last_tokens": 310,
+     "last_seconds": 3.09,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "F",
+     "tokens": 966,
+     "seconds": 10.16,
+     "last_tokens": 328,
+     "last_seconds": 3.27,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "F",
+     "tokens": 1162,
+     "seconds": 11.67,
+     "last_tokens": 196,
+     "last_seconds": 1.51,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "F",
+     "tokens": 1365,
+     "seconds": 13.16,
+     "last_tokens": 203,
+     "last_seconds": 1.49,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-02",
+   "kind": "math",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "434",
+     "tokens": 827,
+     "seconds": 4.9,
+     "last_tokens": 827,
+     "last_seconds": 4.9,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "434",
+     "tokens": 1559,
+     "seconds": 9.49,
+     "last_tokens": 732,
+     "last_seconds": 4.59,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "434",
+     "tokens": 2128,
+     "seconds": 12.53,
+     "last_tokens": 569,
+     "last_seconds": 3.04,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "434",
+     "tokens": 2679,
+     "seconds": 15.18,
+     "last_tokens": 551,
+     "last_seconds": 2.65,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "434",
+     "tokens": 3233,
+     "seconds": 18.18,
+     "last_tokens": 554,
+     "last_seconds": 3.0,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-5896",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "B",
+     "tokens": 228,
+     "seconds": 2.8,
+     "last_tokens": 228,
+     "last_seconds": 2.8,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "B",
+     "tokens": 476,
+     "seconds": 5.9,
+     "last_tokens": 248,
+     "last_seconds": 3.1,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": false,
+     "answer": "J",
+     "tokens": 728,
+     "seconds": 9.2,
+     "last_tokens": 252,
+     "last_seconds": 3.3,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "B",
+     "tokens": 906,
+     "seconds": 11.07,
+     "last_tokens": 178,
+     "last_seconds": 1.87,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "B",
+     "tokens": 1043,
+     "seconds": 12.17,
+     "last_tokens": 137,
+     "last_seconds": 1.1,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "lang-02",
+   "kind": "language",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "irnbapoi",
+     "tokens": 225,
+     "seconds": 1.25,
+     "last_tokens": 225,
+     "last_seconds": 1.25,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "irnbapoi",
+     "tokens": 411,
+     "seconds": 2.44,
+     "last_tokens": 186,
+     "last_seconds": 1.19,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "irnbapoi",
+     "tokens": 578,
+     "seconds": 3.42,
+     "last_tokens": 167,
+     "last_seconds": 0.98,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "irnbapoi",
+     "tokens": 762,
+     "seconds": 4.58,
+     "last_tokens": 184,
+     "last_seconds": 1.16,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "irnbapoi",
+     "tokens": 917,
+     "seconds": 5.4,
+     "last_tokens": 155,
+     "last_seconds": 0.82,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-12241",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "J",
+     "tokens": 849,
+     "seconds": 6.42,
+     "last_tokens": 849,
+     "last_seconds": 6.42,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "J",
+     "tokens": 1875,
+     "seconds": 15.42,
+     "last_tokens": 1026,
+     "last_seconds": 9.0,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "J",
+     "tokens": 3070,
+     "seconds": 26.19,
+     "last_tokens": 1195,
+     "last_seconds": 10.77,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "J",
+     "tokens": 3549,
+     "seconds": 28.82,
+     "last_tokens": 479,
+     "last_seconds": 2.63,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "J",
+     "tokens": 4146,
+     "seconds": 32.85,
+     "last_tokens": 597,
+     "last_seconds": 4.03,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-03",
+   "kind": "math",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "4475",
+     "tokens": 293,
+     "seconds": 1.75,
+     "last_tokens": 293,
+     "last_seconds": 1.75,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "4475",
+     "tokens": 587,
+     "seconds": 3.46,
+     "last_tokens": 294,
+     "last_seconds": 1.71,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "4475",
+     "tokens": 853,
+     "seconds": 4.83,
+     "last_tokens": 266,
+     "last_seconds": 1.37,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "4475",
+     "tokens": 1105,
+     "seconds": 6.22,
+     "last_tokens": 252,
+     "last_seconds": 1.39,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "4475",
+     "tokens": 1333,
+     "seconds": 7.41,
+     "last_tokens": 228,
+     "last_seconds": 1.19,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-10053",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "H",
+     "tokens": 185,
+     "seconds": 1.55,
+     "last_tokens": 185,
+     "last_seconds": 1.55,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "H",
+     "tokens": 359,
+     "seconds": 3.63,
+     "last_tokens": 174,
+     "last_seconds": 2.08,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "H",
+     "tokens": 488,
+     "seconds": 4.7,
+     "last_tokens": 129,
+     "last_seconds": 1.07,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "H",
+     "tokens": 591,
+     "seconds": 5.54,
+     "last_tokens": 103,
+     "last_seconds": 0.84,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "H",
+     "tokens": 727,
+     "seconds": 6.86,
+     "last_tokens": 136,
+     "last_seconds": 1.32,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "lang-03",
+   "kind": "language",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "falcon",
+     "tokens": 414,
+     "seconds": 2.68,
+     "last_tokens": 414,
+     "last_seconds": 2.68,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "falcon",
+     "tokens": 733,
+     "seconds": 4.27,
+     "last_tokens": 319,
+     "last_seconds": 1.59,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "falcon",
+     "tokens": 1040,
+     "seconds": 5.75,
+     "last_tokens": 307,
+     "last_seconds": 1.48,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "falcon",
+     "tokens": 1345,
+     "seconds": 7.13,
+     "last_tokens": 305,
+     "last_seconds": 1.38,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "falcon",
+     "tokens": 1645,
+     "seconds": 8.57,
+     "last_tokens": 300,
+     "last_seconds": 1.44,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-4614",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": false,
+     "answer": "H",
+     "tokens": 317,
+     "seconds": 2.0,
+     "last_tokens": 317,
+     "last_seconds": 2.0,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": false,
+     "answer": "H",
+     "tokens": 606,
+     "seconds": 3.92,
+     "last_tokens": 289,
+     "last_seconds": 1.92,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": false,
+     "answer": "H",
+     "tokens": 1112,
+     "seconds": 7.41,
+     "last_tokens": 506,
+     "last_seconds": 3.49,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": false,
+     "answer": "H",
+     "tokens": 1397,
+     "seconds": 8.92,
+     "last_tokens": 285,
+     "last_seconds": 1.51,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": false,
+     "answer": "H",
+     "tokens": 2181,
+     "seconds": 15.1,
+     "last_tokens": 784,
+     "last_seconds": 6.18,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-04",
+   "kind": "math",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "174773",
+     "tokens": 560,
+     "seconds": 2.23,
+     "last_tokens": 560,
+     "last_seconds": 2.23,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "174773",
+     "tokens": 1132,
+     "seconds": 4.29,
+     "last_tokens": 572,
+     "last_seconds": 2.06,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "174773",
+     "tokens": 1712,
+     "seconds": 6.27,
+     "last_tokens": 580,
+     "last_seconds": 1.98,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "174773",
+     "tokens": 2298,
+     "seconds": 8.42,
+     "last_tokens": 586,
+     "last_seconds": 2.15,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "174773",
+     "tokens": 2879,
+     "seconds": 10.49,
+     "last_tokens": 581,
+     "last_seconds": 2.07,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-4960",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": false,
+     "answer": "B",
+     "tokens": 405,
+     "seconds": 4.68,
+     "last_tokens": 405,
+     "last_seconds": 4.68,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": false,
+     "answer": "B",
+     "tokens": 702,
+     "seconds": 7.94,
+     "last_tokens": 297,
+     "last_seconds": 3.26,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": false,
+     "answer": "B",
+     "tokens": 978,
+     "seconds": 9.67,
+     "last_tokens": 276,
+     "last_seconds": 1.73,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": false,
+     "answer": "B",
+     "tokens": 1357,
+     "seconds": 12.98,
+     "last_tokens": 379,
+     "last_seconds": 3.31,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": false,
+     "answer": "B",
+     "tokens": 1612,
+     "seconds": 14.9,
+     "last_tokens": 255,
+     "last_seconds": 1.92,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "lang-04",
+   "kind": "language",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "htnysthpss",
+     "tokens": 414,
+     "seconds": 2.37,
+     "last_tokens": 414,
+     "last_seconds": 2.37,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "htnysthpss",
+     "tokens": 677,
+     "seconds": 3.87,
+     "last_tokens": 263,
+     "last_seconds": 1.5,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "htnysthpss",
+     "tokens": 973,
+     "seconds": 5.4,
+     "last_tokens": 296,
+     "last_seconds": 1.53,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "htnysthpss",
+     "tokens": 1229,
+     "seconds": 6.79,
+     "last_tokens": 256,
+     "last_seconds": 1.39,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "htnysthpss",
+     "tokens": 1564,
+     "seconds": 8.58,
+     "last_tokens": 335,
+     "last_seconds": 1.79,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-5900",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "J",
+     "tokens": 767,
+     "seconds": 8.02,
+     "last_tokens": 767,
+     "last_seconds": 8.02,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "J",
+     "tokens": 894,
+     "seconds": 9.27,
+     "last_tokens": 127,
+     "last_seconds": 1.25,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "J",
+     "tokens": 1300,
+     "seconds": 13.2,
+     "last_tokens": 406,
+     "last_seconds": 3.93,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "J",
+     "tokens": 1472,
+     "seconds": 14.57,
+     "last_tokens": 172,
+     "last_seconds": 1.37,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "J",
+     "tokens": 1599,
+     "seconds": 15.68,
+     "last_tokens": 127,
+     "last_seconds": 1.11,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-05",
+   "kind": "math",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "668",
+     "tokens": 437,
+     "seconds": 2.31,
+     "last_tokens": 437,
+     "last_seconds": 2.31,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "668",
+     "tokens": 914,
+     "seconds": 5.05,
+     "last_tokens": 477,
+     "last_seconds": 2.74,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "668",
+     "tokens": 1301,
+     "seconds": 6.77,
+     "last_tokens": 387,
+     "last_seconds": 1.72,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "668",
+     "tokens": 1609,
+     "seconds": 8.87,
+     "last_tokens": 308,
+     "last_seconds": 2.1,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "668",
+     "tokens": 1907,
+     "seconds": 10.42,
+     "last_tokens": 298,
+     "last_seconds": 1.55,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-4647",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "J",
+     "tokens": 607,
+     "seconds": 4.29,
+     "last_tokens": 607,
+     "last_seconds": 4.29,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": false,
+     "answer": "I",
+     "tokens": 1297,
+     "seconds": 9.58,
+     "last_tokens": 690,
+     "last_seconds": 5.29,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": false,
+     "answer": "I",
+     "tokens": 1886,
+     "seconds": 13.99,
+     "last_tokens": 589,
+     "last_seconds": 4.41,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "J",
+     "tokens": 2407,
+     "seconds": 17.97,
+     "last_tokens": 521,
+     "last_seconds": 3.98,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "J",
+     "tokens": 2808,
+     "seconds": 20.61,
+     "last_tokens": 401,
+     "last_seconds": 2.64,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "lang-05",
+   "kind": "language",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": false,
+     "answer": "10",
+     "tokens": 491,
+     "seconds": 2.28,
+     "last_tokens": 491,
+     "last_seconds": 2.28,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": false,
+     "answer": "10",
+     "tokens": 897,
+     "seconds": 4.17,
+     "last_tokens": 406,
+     "last_seconds": 1.89,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": false,
+     "answer": "10",
+     "tokens": 1202,
+     "seconds": 5.5,
+     "last_tokens": 305,
+     "last_seconds": 1.33,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": false,
+     "answer": "10",
+     "tokens": 1504,
+     "seconds": 6.88,
+     "last_tokens": 302,
+     "last_seconds": 1.38,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "8",
+     "tokens": 2015,
+     "seconds": 9.95,
+     "last_tokens": 511,
+     "last_seconds": 3.07,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-11402",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "C",
+     "tokens": 1007,
+     "seconds": 6.75,
+     "last_tokens": 1007,
+     "last_seconds": 6.75,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "C",
+     "tokens": 1586,
+     "seconds": 11.31,
+     "last_tokens": 579,
+     "last_seconds": 4.56,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "C",
+     "tokens": 2239,
+     "seconds": 15.37,
+     "last_tokens": 653,
+     "last_seconds": 4.06,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "C",
+     "tokens": 2867,
+     "seconds": 19.99,
+     "last_tokens": 628,
+     "last_seconds": 4.62,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "C",
+     "tokens": 3722,
+     "seconds": 26.46,
+     "last_tokens": 855,
+     "last_seconds": 6.47,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-06",
+   "kind": "math",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "99",
+     "tokens": 379,
+     "seconds": 2.44,
+     "last_tokens": 379,
+     "last_seconds": 2.44,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "99",
+     "tokens": 752,
+     "seconds": 4.73,
+     "last_tokens": 373,
+     "last_seconds": 2.29,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "99",
+     "tokens": 1072,
+     "seconds": 6.51,
+     "last_tokens": 320,
+     "last_seconds": 1.78,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "99",
+     "tokens": 1362,
+     "seconds": 8.13,
+     "last_tokens": 290,
+     "last_seconds": 1.62,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "99",
+     "tokens": 1652,
+     "seconds": 9.71,
+     "last_tokens": 290,
+     "last_seconds": 1.58,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-8847",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": false,
+     "answer": "C",
+     "tokens": 3294,
+     "seconds": 23.27,
+     "last_tokens": 3294,
+     "last_seconds": 23.27,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": false,
+     "answer": "C",
+     "tokens": 4844,
+     "seconds": 34.45,
+     "last_tokens": 1550,
+     "last_seconds": 11.18,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": false,
+     "answer": "C",
+     "tokens": 7922,
+     "seconds": 57.54,
+     "last_tokens": 3078,
+     "last_seconds": 23.09,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "G",
+     "tokens": 10700,
+     "seconds": 75.62,
+     "last_tokens": 2778,
+     "last_seconds": 18.08,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "G",
+     "tokens": 13337,
+     "seconds": 93.52,
+     "last_tokens": 2637,
+     "last_seconds": 17.9,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "lang-06",
+   "kind": "language",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "eli",
+     "tokens": 761,
+     "seconds": 10.21,
+     "last_tokens": 761,
+     "last_seconds": 10.21,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "eli",
+     "tokens": 1364,
+     "seconds": 15.11,
+     "last_tokens": 603,
+     "last_seconds": 4.9,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "eli",
+     "tokens": 1889,
+     "seconds": 19.83,
+     "last_tokens": 525,
+     "last_seconds": 4.72,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "eli",
+     "tokens": 2519,
+     "seconds": 25.16,
+     "last_tokens": 630,
+     "last_seconds": 5.33,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "eli",
+     "tokens": 2989,
+     "seconds": 28.86,
+     "last_tokens": 470,
+     "last_seconds": 3.7,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-10787",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": false,
+     "answer": "B",
+     "tokens": 225,
+     "seconds": 2.73,
+     "last_tokens": 225,
+     "last_seconds": 2.73,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": false,
+     "answer": "F",
+     "tokens": 650,
+     "seconds": 7.86,
+     "last_tokens": 425,
+     "last_seconds": 5.13,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": false,
+     "answer": "F",
+     "tokens": 930,
+     "seconds": 10.9,
+     "last_tokens": 280,
+     "last_seconds": 3.04,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": false,
+     "answer": "F",
+     "tokens": 1212,
+     "seconds": 13.8,
+     "last_tokens": 282,
+     "last_seconds": 2.9,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": false,
+     "answer": "B",
+     "tokens": 1435,
+     "seconds": 16.59,
+     "last_tokens": 223,
+     "last_seconds": 2.79,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-07",
+   "kind": "math",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "187",
+     "tokens": 703,
+     "seconds": 3.63,
+     "last_tokens": 703,
+     "last_seconds": 3.63,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "187",
+     "tokens": 1142,
+     "seconds": 6.05,
+     "last_tokens": 439,
+     "last_seconds": 2.42,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "187",
+     "tokens": 1507,
+     "seconds": 7.74,
+     "last_tokens": 365,
+     "last_seconds": 1.69,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "187",
+     "tokens": 1893,
+     "seconds": 9.52,
+     "last_tokens": 386,
+     "last_seconds": 1.78,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "187",
+     "tokens": 2258,
+     "seconds": 11.42,
+     "last_tokens": 365,
+     "last_seconds": 1.9,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-556",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": false,
+     "answer": "C",
+     "tokens": 528,
+     "seconds": 4.86,
+     "last_tokens": 528,
+     "last_seconds": 4.86,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": false,
+     "answer": "C",
+     "tokens": 1689,
+     "seconds": 17.03,
+     "last_tokens": 1161,
+     "last_seconds": 12.17,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": false,
+     "answer": "C",
+     "tokens": 2760,
+     "seconds": 27.35,
+     "last_tokens": 1071,
+     "last_seconds": 10.32,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": false,
+     "answer": "C",
+     "tokens": 3231,
+     "seconds": 31.49,
+     "last_tokens": 471,
+     "last_seconds": 4.14,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": false,
+     "answer": "C",
+     "tokens": 4227,
+     "seconds": 41.58,
+     "last_tokens": 996,
+     "last_seconds": 10.09,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "lang-07",
+   "kind": "language",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "bead",
+     "tokens": 417,
+     "seconds": 1.68,
+     "last_tokens": 417,
+     "last_seconds": 1.68,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "bead",
+     "tokens": 784,
+     "seconds": 3.28,
+     "last_tokens": 367,
+     "last_seconds": 1.6,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "bead",
+     "tokens": 1111,
+     "seconds": 5.02,
+     "last_tokens": 327,
+     "last_seconds": 1.74,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "bead",
+     "tokens": 1426,
+     "seconds": 6.47,
+     "last_tokens": 315,
+     "last_seconds": 1.45,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "bead",
+     "tokens": 1731,
+     "seconds": 8.12,
+     "last_tokens": 305,
+     "last_seconds": 1.65,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-5138",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": false,
+     "answer": "J",
+     "tokens": 151,
+     "seconds": 2.15,
+     "last_tokens": 151,
+     "last_seconds": 2.15,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "E",
+     "tokens": 523,
+     "seconds": 6.32,
+     "last_tokens": 372,
+     "last_seconds": 4.17,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "E",
+     "tokens": 768,
+     "seconds": 8.6,
+     "last_tokens": 245,
+     "last_seconds": 2.28,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "E",
+     "tokens": 954,
+     "seconds": 10.12,
+     "last_tokens": 186,
+     "last_seconds": 1.52,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "E",
+     "tokens": 1120,
+     "seconds": 11.52,
+     "last_tokens": 166,
+     "last_seconds": 1.4,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-08",
+   "kind": "math",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "19",
+     "tokens": 556,
+     "seconds": 4.26,
+     "last_tokens": 556,
+     "last_seconds": 4.26,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "19",
+     "tokens": 988,
+     "seconds": 7.19,
+     "last_tokens": 432,
+     "last_seconds": 2.93,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "19",
+     "tokens": 1377,
+     "seconds": 10.0,
+     "last_tokens": 389,
+     "last_seconds": 2.81,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "19",
+     "tokens": 1758,
+     "seconds": 12.84,
+     "last_tokens": 381,
+     "last_seconds": 2.84,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "19",
+     "tokens": 2077,
+     "seconds": 15.11,
+     "last_tokens": 319,
+     "last_seconds": 2.27,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-5577",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "C",
+     "tokens": 463,
+     "seconds": 4.77,
+     "last_tokens": 463,
+     "last_seconds": 4.77,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "C",
+     "tokens": 853,
+     "seconds": 7.38,
+     "last_tokens": 390,
+     "last_seconds": 2.61,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "C",
+     "tokens": 1326,
+     "seconds": 10.91,
+     "last_tokens": 473,
+     "last_seconds": 3.53,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "C",
+     "tokens": 1884,
+     "seconds": 15.97,
+     "last_tokens": 558,
+     "last_seconds": 5.06,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "C",
+     "tokens": 2283,
+     "seconds": 18.8,
+     "last_tokens": 399,
+     "last_seconds": 2.83,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "lang-08",
+   "kind": "language",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "critic",
+     "tokens": 178,
+     "seconds": 1.5,
+     "last_tokens": 178,
+     "last_seconds": 1.5,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "critic",
+     "tokens": 334,
+     "seconds": 2.83,
+     "last_tokens": 156,
+     "last_seconds": 1.33,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "critic",
+     "tokens": 469,
+     "seconds": 3.77,
+     "last_tokens": 135,
+     "last_seconds": 0.94,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "critic",
+     "tokens": 596,
+     "seconds": 4.58,
+     "last_tokens": 127,
+     "last_seconds": 0.81,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "critic",
+     "tokens": 722,
+     "seconds": 5.34,
+     "last_tokens": 126,
+     "last_seconds": 0.76,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-8931",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": false,
+     "answer": "B",
+     "tokens": 269,
+     "seconds": 2.45,
+     "last_tokens": 269,
+     "last_seconds": 2.45,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": false,
+     "answer": "B",
+     "tokens": 531,
+     "seconds": 4.88,
+     "last_tokens": 262,
+     "last_seconds": 2.43,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": false,
+     "answer": "B",
+     "tokens": 708,
+     "seconds": 6.35,
+     "last_tokens": 177,
+     "last_seconds": 1.47,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": false,
+     "answer": "B",
+     "tokens": 898,
+     "seconds": 8.02,
+     "last_tokens": 190,
+     "last_seconds": 1.67,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": false,
+     "answer": "B",
+     "tokens": 1211,
+     "seconds": 10.12,
+     "last_tokens": 313,
+     "last_seconds": 2.1,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-09",
+   "kind": "math",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "12810",
+     "tokens": 333,
+     "seconds": 1.65,
+     "last_tokens": 333,
+     "last_seconds": 1.65,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "12810",
+     "tokens": 632,
+     "seconds": 3.08,
+     "last_tokens": 299,
+     "last_seconds": 1.43,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "12810",
+     "tokens": 886,
+     "seconds": 4.23,
+     "last_tokens": 254,
+     "last_seconds": 1.15,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "12810",
+     "tokens": 1144,
+     "seconds": 5.56,
+     "last_tokens": 258,
+     "last_seconds": 1.33,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "12810",
+     "tokens": 1402,
+     "seconds": 6.87,
+     "last_tokens": 258,
+     "last_seconds": 1.31,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-3008",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "J",
+     "tokens": 410,
+     "seconds": 4.51,
+     "last_tokens": 410,
+     "last_seconds": 4.51,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "J",
+     "tokens": 783,
+     "seconds": 8.03,
+     "last_tokens": 373,
+     "last_seconds": 3.52,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "J",
+     "tokens": 1023,
+     "seconds": 9.92,
+     "last_tokens": 240,
+     "last_seconds": 1.89,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "J",
+     "tokens": 1270,
+     "seconds": 11.67,
+     "last_tokens": 247,
+     "last_seconds": 1.75,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "J",
+     "tokens": 1568,
+     "seconds": 13.97,
+     "last_tokens": 298,
+     "last_seconds": 2.3,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "lang-09",
+   "kind": "language",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "horizon",
+     "tokens": 252,
+     "seconds": 1.89,
+     "last_tokens": 252,
+     "last_seconds": 1.89,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "horizon",
+     "tokens": 414,
+     "seconds": 3.01,
+     "last_tokens": 162,
+     "last_seconds": 1.12,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "horizon",
+     "tokens": 584,
+     "seconds": 3.9,
+     "last_tokens": 170,
+     "last_seconds": 0.89,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "horizon",
+     "tokens": 724,
+     "seconds": 4.72,
+     "last_tokens": 140,
+     "last_seconds": 0.82,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "horizon",
+     "tokens": 864,
+     "seconds": 5.58,
+     "last_tokens": 140,
+     "last_seconds": 0.86,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-10338",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": false,
+     "answer": "B",
+     "tokens": 768,
+     "seconds": 6.03,
+     "last_tokens": 768,
+     "last_seconds": 6.03,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": false,
+     "answer": "B",
+     "tokens": 1796,
+     "seconds": 15.08,
+     "last_tokens": 1028,
+     "last_seconds": 9.05,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": false,
+     "answer": "D",
+     "tokens": 2679,
+     "seconds": 24.19,
+     "last_tokens": 883,
+     "last_seconds": 9.11,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": false,
+     "answer": "B",
+     "tokens": 3052,
+     "seconds": 27.72,
+     "last_tokens": 373,
+     "last_seconds": 3.53,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": false,
+     "answer": "B",
+     "tokens": 3468,
+     "seconds": 30.86,
+     "last_tokens": 416,
+     "last_seconds": 3.14,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-10",
+   "kind": "math",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "695",
+     "tokens": 403,
+     "seconds": 2.36,
+     "last_tokens": 403,
+     "last_seconds": 2.36,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "695",
+     "tokens": 658,
+     "seconds": 3.59,
+     "last_tokens": 255,
+     "last_seconds": 1.23,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "695",
+     "tokens": 921,
+     "seconds": 4.85,
+     "last_tokens": 263,
+     "last_seconds": 1.26,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "695",
+     "tokens": 1146,
+     "seconds": 6.08,
+     "last_tokens": 225,
+     "last_seconds": 1.23,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "695",
+     "tokens": 1454,
+     "seconds": 7.91,
+     "last_tokens": 308,
+     "last_seconds": 1.83,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-9321",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "I",
+     "tokens": 349,
+     "seconds": 3.78,
+     "last_tokens": 349,
+     "last_seconds": 3.78,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": false,
+     "answer": "B",
+     "tokens": 637,
+     "seconds": 7.17,
+     "last_tokens": 288,
+     "last_seconds": 3.39,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": false,
+     "answer": "B",
+     "tokens": 839,
+     "seconds": 9.13,
+     "last_tokens": 202,
+     "last_seconds": 1.96,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": false,
+     "answer": "B",
+     "tokens": 1091,
+     "seconds": 11.15,
+     "last_tokens": 252,
+     "last_seconds": 2.02,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": false,
+     "answer": "B",
+     "tokens": 1265,
+     "seconds": 12.67,
+     "last_tokens": 174,
+     "last_seconds": 1.52,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "lang-10",
+   "kind": "language",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "maple",
+     "tokens": 261,
+     "seconds": 1.26,
+     "last_tokens": 261,
+     "last_seconds": 1.26,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "maple",
+     "tokens": 440,
+     "seconds": 2.26,
+     "last_tokens": 179,
+     "last_seconds": 1.0,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "maple",
+     "tokens": 674,
+     "seconds": 3.52,
+     "last_tokens": 234,
+     "last_seconds": 1.26,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "maple",
+     "tokens": 893,
+     "seconds": 4.73,
+     "last_tokens": 219,
+     "last_seconds": 1.21,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "maple",
+     "tokens": 1112,
+     "seconds": 5.96,
+     "last_tokens": 219,
+     "last_seconds": 1.23,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-10982",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "A",
+     "tokens": 188,
+     "seconds": 1.64,
+     "last_tokens": 188,
+     "last_seconds": 1.64,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "A",
+     "tokens": 396,
+     "seconds": 3.97,
+     "last_tokens": 208,
+     "last_seconds": 2.33,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "A",
+     "tokens": 562,
+     "seconds": 5.66,
+     "last_tokens": 166,
+     "last_seconds": 1.69,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "A",
+     "tokens": 760,
+     "seconds": 7.34,
+     "last_tokens": 198,
+     "last_seconds": 1.68,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "A",
+     "tokens": 985,
+     "seconds": 9.49,
+     "last_tokens": 225,
+     "last_seconds": 2.15,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-11",
+   "kind": "math",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "271",
+     "tokens": 510,
+     "seconds": 2.89,
+     "last_tokens": 510,
+     "last_seconds": 2.89,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "271",
+     "tokens": 1450,
+     "seconds": 8.2,
+     "last_tokens": 940,
+     "last_seconds": 5.31,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "271",
+     "tokens": 2007,
+     "seconds": 11.09,
+     "last_tokens": 557,
+     "last_seconds": 2.89,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "271",
+     "tokens": 2552,
+     "seconds": 13.73,
+     "last_tokens": 545,
+     "last_seconds": 2.64,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "271",
+     "tokens": 3000,
+     "seconds": 15.88,
+     "last_tokens": 448,
+     "last_seconds": 2.15,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-4486",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": false,
+     "answer": "A",
+     "tokens": 824,
+     "seconds": 7.89,
+     "last_tokens": 824,
+     "last_seconds": 7.89,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": false,
+     "answer": "A",
+     "tokens": 1744,
+     "seconds": 16.73,
+     "last_tokens": 920,
+     "last_seconds": 8.84,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": false,
+     "answer": "A",
+     "tokens": 2300,
+     "seconds": 21.73,
+     "last_tokens": 556,
+     "last_seconds": 5.0,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": false,
+     "answer": "A",
+     "tokens": 2948,
+     "seconds": 27.75,
+     "last_tokens": 648,
+     "last_seconds": 6.02,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": false,
+     "answer": "A",
+     "tokens": 3582,
+     "seconds": 33.6,
+     "last_tokens": 634,
+     "last_seconds": 5.85,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "lang-11",
+   "kind": "language",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "yes",
+     "tokens": 178,
+     "seconds": 0.98,
+     "last_tokens": 178,
+     "last_seconds": 0.98,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "yes",
+     "tokens": 337,
+     "seconds": 2.11,
+     "last_tokens": 159,
+     "last_seconds": 1.13,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "yes",
+     "tokens": 497,
+     "seconds": 3.1,
+     "last_tokens": 160,
+     "last_seconds": 0.99,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "yes",
+     "tokens": 643,
+     "seconds": 3.93,
+     "last_tokens": 146,
+     "last_seconds": 0.83,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "yes",
+     "tokens": 760,
+     "seconds": 4.55,
+     "last_tokens": 117,
+     "last_seconds": 0.62,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-7569",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": false,
+     "answer": "E",
+     "tokens": 311,
+     "seconds": 3.95,
+     "last_tokens": 311,
+     "last_seconds": 3.95,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "J",
+     "tokens": 736,
+     "seconds": 9.83,
+     "last_tokens": 425,
+     "last_seconds": 5.88,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": false,
+     "answer": "E",
+     "tokens": 993,
+     "seconds": 12.59,
+     "last_tokens": 257,
+     "last_seconds": 2.76,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": false,
+     "answer": "E",
+     "tokens": 1173,
+     "seconds": 14.31,
+     "last_tokens": 180,
+     "last_seconds": 1.72,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "J",
+     "tokens": 1417,
+     "seconds": 17.4,
+     "last_tokens": 244,
+     "last_seconds": 3.09,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "math-12",
+   "kind": "math",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": false,
+     "answer": "5934",
+     "tokens": 667,
+     "seconds": 3.29,
+     "last_tokens": 667,
+     "last_seconds": 3.29,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": false,
+     "answer": "5934",
+     "tokens": 1153,
+     "seconds": 5.82,
+     "last_tokens": 486,
+     "last_seconds": 2.53,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": false,
+     "answer": "5934",
+     "tokens": 1611,
+     "seconds": 7.88,
+     "last_tokens": 458,
+     "last_seconds": 2.06,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": false,
+     "answer": "5934",
+     "tokens": 2060,
+     "seconds": 10.05,
+     "last_tokens": 449,
+     "last_seconds": 2.17,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": false,
+     "answer": "5934",
+     "tokens": 2393,
+     "seconds": 11.52,
+     "last_tokens": 333,
+     "last_seconds": 1.47,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "mmlu-11270",
+   "kind": "knowledge",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "E",
+     "tokens": 273,
+     "seconds": 3.28,
+     "last_tokens": 273,
+     "last_seconds": 3.28,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": false,
+     "answer": "H",
+     "tokens": 667,
+     "seconds": 7.91,
+     "last_tokens": 394,
+     "last_seconds": 4.63,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "E",
+     "tokens": 929,
+     "seconds": 10.95,
+     "last_tokens": 262,
+     "last_seconds": 3.04,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "E",
+     "tokens": 1074,
+     "seconds": 12.71,
+     "last_tokens": 145,
+     "last_seconds": 1.76,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "E",
+     "tokens": 1279,
+     "seconds": 14.64,
+     "last_tokens": 205,
+     "last_seconds": 1.93,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  },
+  {
+   "id": "lang-12",
+   "kind": "language",
+   "levels": [
+    {
+     "level": "pass 0",
+     "ok": true,
+     "answer": "committee",
+     "tokens": 667,
+     "seconds": 5.5,
+     "last_tokens": 667,
+     "last_seconds": 5.5,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 1",
+     "ok": true,
+     "answer": "committee",
+     "tokens": 936,
+     "seconds": 7.0,
+     "last_tokens": 269,
+     "last_seconds": 1.5,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 2",
+     "ok": true,
+     "answer": "committee",
+     "tokens": 1173,
+     "seconds": 8.53,
+     "last_tokens": 237,
+     "last_seconds": 1.53,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 3",
+     "ok": true,
+     "answer": "committee",
+     "tokens": 1397,
+     "seconds": 9.82,
+     "last_tokens": 224,
+     "last_seconds": 1.29,
+     "cut_off": false,
+     "overflow": 0
+    },
+    {
+     "level": "loop 4",
+     "ok": true,
+     "answer": "committee",
+     "tokens": 1649,
+     "seconds": 11.2,
+     "last_tokens": 252,
+     "last_seconds": 1.38,
+     "cut_off": false,
+     "overflow": 0
+    }
+   ]
+  }
+ ],
+ "measured": "2027-01-02 08:01"
+}
