@@ -1,0 +1,76 @@
+{
+  "timestamp_utc": "2027-01-02T13:45:40.730627+00:00",
+  "hw": "strix-halo-128g",
+  "hwLabel": "AMD Strix Halo 128G Unified",
+  "engine": "Radiance HIP (.rad)",
+  "tag": "qwen38_flash_next_i4i8_4slot",
+  "model": "qwen38-flash-next-i4i8",
+  "pack": "qwen38-flash-next-i4i8.rad",
+  "pack_bytes": 119377273856,
+  "pack_gib": 111.18,
+  "max_model_len": 65536,
+  "fingerprint": null,
+  "memory": {
+    "radiance_working_set_mib": 11370.9,
+    "gpu_dedicated_mib": 65192.5,
+    "gpu_shared_mib": 11007.2,
+    "unified_mib": 76199.7,
+    "vram_bytes_mib": 68373.7,
+    "kv_bytes_total_mib": 3729.9,
+    "kv_tokens_total": 262204,
+    "max_num_seqs": 4,
+    "engine_version": "2.10.1"
+  },
+  "throughput_1slot": {
+    "slots": 1,
+    "wall_s": 10.805,
+    "completion_tokens": 256,
+    "aggregate_tok_s": 23.69,
+    "per_request_tok_s": [
+      23.7
+    ]
+  },
+  "throughput_4slot": {
+    "slots": 4,
+    "wall_s": 12.676,
+    "completion_tokens": 789,
+    "aggregate_tok_s": 62.24,
+    "per_request_tok_s": [
+      15.93,
+      20.27,
+      20.2,
+      20.27
+    ]
+  },
+  "avg_watts": 101.17,
+  "watt_samples": 7,
+  "memory_after": {
+    "radiance_working_set_mib": 11660.5,
+    "gpu_dedicated_mib": 65191.5,
+    "gpu_shared_mib": 11077.8,
+    "unified_mib": 76269.3,
+    "vram_bytes_mib": 68373.7,
+    "kv_bytes_total_mib": 3729.9,
+    "kv_tokens_total": 262204,
+    "max_num_seqs": 4,
+    "engine_version": "2.10.1"
+  },
+  "note": "1-slot returned 256 tokens at 23.69 tok/s. 4-slot returned 789 tokens at 62.24 tok/s, not 1024, because one request finished stop after 21 tokens. A second 4-slot check returned 554 tokens: two requests finished stop after 21 tokens and two reached 256. Neither 4-slot run is a full 256-token bench. Speed sample used effort none. Server /version reported radiance 2.10.1. No MMAScout-Strix-Halo commit was reported. Weights by tier: VRAM 62.18 GiB, host pool 1.18 GiB, container on disk 0 B, mapped 47.68 GiB. max-num-seqs 4, context 65536, KV i8, n-gram on disk.",
+  "recheck_4slot": {
+    "completion_tokens": 554,
+    "aggregate_tok_s": 49.92,
+    "finish": [
+      "stop",
+      "length",
+      "length",
+      "stop"
+    ],
+    "per_request_completion_tokens": [
+      21,
+      256,
+      256,
+      21
+    ],
+    "note": "Not a full 256-token bench. Two requests stopped after 21 tokens."
+  }
+}

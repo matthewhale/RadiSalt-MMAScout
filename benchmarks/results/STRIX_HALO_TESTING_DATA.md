@@ -33,6 +33,10 @@ Qwen4 BF16-DF2 finished. The resident n-gram pin failed a later 320 KiB allocati
 
 Qwen3.8-Flash-Next I4I8 loads with i8 KV and the 47.68 GiB n-gram table on disk. k8v4 was rejected for head_dim 256 and gqa 12. Throughput is 23.74 tok/s on one slot. The warm 4-slot run returned 909 tokens at 77.89 tok/s. Unified memory is 80,294.3 MiB. Average RAPL package power is 105.78 W. The first Hard Gauntlet hit 49,152 tokens with empty content and was unscored. The 120,000-token rerun finished in 49,290 tokens and scored 8/8. Do not publish the capped run as 0/8.
 
+A 2027-01-02 remeasure of the same pack, context 65536 and 4 slots, returned 256 tokens at 23.69 tok/s on one slot. The 4-slot run returned 789 tokens at 62.24 tok/s. One request finished stop after 21 tokens. A second 4-slot check returned 554 tokens: two requests stopped after 21 tokens and two reached 256. Neither 4-slot run is a full 1,024-token bench. Unified memory on that serve was 76,199.7 MiB. The short bench averaged 101.17 W over 7 samples. Speed used effort none, so it stays unpublished. Source: `strix_halo_qwen38_flash_next_i4i8_4slot.json`.
+
+Nano 2L BF16 Hard Gauntlet remains unscored. On 2027-01-02 a high-effort stream of 8,192 tokens stayed entirely in reasoning, content stayed empty, and the reasoning text did not contain `"q1"`. The earlier 120,000-token run also ended with empty content. Do not publish 0/8.
+
 Flash-Next mega-context passed. A 120,004-token needle returned the key in 82.13 s. A 247,992-token needle returned the key in 202.02 s at context 262144.
 
 Terminal-Bench 2.0 slice on DF2 finished 2 tasks in 45m 47s. `bn-fit-modify` passed. `adaptive-rejection-sampler` hit AgentTimeoutError. Mean reward is 0.5. This is a slice, not a full Terminal-Bench score.
