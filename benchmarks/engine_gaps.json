@@ -86,7 +86,12 @@
  },
  {
   "label": "inkling-loop-count",
-  "why": "MMAScout-Nvidia now accepts --loop-count 1 to 4 on Inkling 2 Mini. The pack stores 3. Screens of 1, 2, 3 and 4 are the measurement; a count other than 3 turns the drafter off.",
+  "why": "MMAScout-Nvidia accepts --loop-count 1 to 4 on Inkling 2 Mini. The pack stores 3. With speculation off, loop 3 scored 14/21 at 73.2 tok/s. Loops 1, 2 and 4 scored 0 and hit the 4096-token cap. A count other than 3 turns the drafter off. Loop 3 with the drafter on is not screened yet.",
   "server": "loop-count is on the Inkling serve line"
+ },
+ {
+  "label": "muse-nvfp4",
+  "why": "Muse Glimmer 1.5 NVFP4 did not load on the RTX 5060 Ti. With the drafter off, context 1024 and no VRAM reserve, the planner counted 17160 MiB of weights and 15172 MiB free.",
+  "server": "[server] error: Muse-Glimmer-1.5-30B did not load: --max-context 24576 needs 1643 MiB, 0 MiB available"
  }
 ]
