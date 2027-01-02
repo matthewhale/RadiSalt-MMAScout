@@ -1,0 +1,74 @@
+{
+ "test": "quick_probe_v1",
+ "label": "qwen4-bf16-df2",
+ "machine": "STRIXHALO",
+ "hw": "AMD Strix Halo 128 GB",
+ "model": "Qwen4-35B-A3B",
+ "pack": "Qwen4-35B-A3B-BF16-DF2-MMAScout.rad",
+ "pack_gib": 104.88,
+ "engine": "Radiance HIP",
+ "method": "",
+ "engine_version": "2.10.1",
+ "origin": "MMAScout build",
+ "idea": "",
+ "flags": {},
+ "note": "KV k8v4, speculative tokens 7, n-gram on disk. Resident load failed under the 64 GiB card budget, so weights-disk-tier was on with host-pool-mib 2048. gpu-memory-mib 65536, host-headroom-mib 8192. Server /version reported radiance 2.10.1. No MMAScout-Strix-Halo commit was reported.",
+ "baseline": null,
+ "runs": [
+  {
+   "temperature": 0.7,
+   "effort": "low",
+   "seed": 42,
+   "n": 3,
+   "right": 1,
+   "by_kind": {
+    "knowledge": "1/2",
+    "math": "0/1",
+    "language": "0/0"
+   },
+   "tokens": 497,
+   "seconds": 165.7,
+   "tok_s": 3.0,
+   "cut_off": 0,
+   "errors": 2,
+   "thought_on": 1,
+   "items": [
+    {
+     "id": "mmlu-11297",
+     "kind": "knowledge",
+     "ok": true,
+     "tokens": 497,
+     "seconds": 165.69,
+     "finish": "stop",
+     "thought": true
+    },
+    {
+     "id": "math-01",
+     "kind": "math",
+     "ok": false,
+     "tokens": 0,
+     "seconds": 0.0,
+     "finish": "error",
+     "thought": false
+    },
+    {
+     "id": "mmlu-12229",
+     "kind": "knowledge",
+     "ok": false,
+     "tokens": 0,
+     "seconds": 0.0,
+     "finish": "error",
+     "thought": false
+    }
+   ],
+   "measured": "2027-01-01 22:55",
+   "drive_read_gib": 664.41
+  }
+ ],
+ "resources": {
+  "vram_before_mib": null,
+  "vram_peak_mib": null,
+  "ram_added_gib": 1.84,
+  "run_drive_read_gib": 664.41
+ }
+}
